@@ -7,13 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: '#2563EB',
-        canvas: '#F8FAFC',
-        surface: '#FFFFFF',
-        ink: '#0F172A',
-        muted: '#64748B',
-        line: '#E2E8F0',
-        ok: '#16A34A'
+        // Nilai aktual ada di app/assets/css/main.css (:root dan html.dark) supaya bisa ganti tema.
+        brand: 'var(--c-brand)',
+        canvas: 'var(--c-canvas)',
+        surface: 'var(--c-surface)',
+        ink: 'var(--c-ink)',
+        muted: 'var(--c-muted)',
+        line: 'var(--c-line)',
+        ok: 'var(--c-ok)'
       }
     }
   }

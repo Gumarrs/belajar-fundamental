@@ -13,7 +13,7 @@ const title = computed(() => {
   const match = items
     .filter(i => i.to === route.path || (i.to !== '/' && route.path.startsWith(i.to + '/')))
     .sort((a, b) => b.to.length - a.to.length)[0]
-  return match?.label ?? 'CodePath Academy'
+  return match?.label ?? 'Belajar Bareng Kak Agus'
 })
 </script>
 
@@ -24,7 +24,8 @@ const title = computed(() => {
     </button>
     <p class="font-semibold">{{ title }}</p>
     <div class="ml-auto flex items-center gap-3 text-sm text-muted">
-      <span class="badge gap-1"><UIcon name="i-lucide-flame" class="size-3.5" /> {{ streak(days) }} hari</span>
+      <ThemeToggle />
+      <span class="badge gap-1"><UIcon name="i-lucide-flame" class="anim-flame size-3.5" /> {{ streak(days) }} hari</span>
       <NuxtLink to="/settings" class="hidden font-medium text-ink sm:inline">{{ settings.name }}</NuxtLink>
     </div>
   </header>

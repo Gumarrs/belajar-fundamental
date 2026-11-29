@@ -130,7 +130,7 @@ async function addMistake() {
       <p v-if="runtimeError" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ runtimeError }}</p>
       <div v-if="verdict" class="card !p-3" aria-live="polite">
         <div class="flex items-center justify-between gap-2">
-          <p class="font-bold" :class="verdict === 'Accepted' ? 'text-ok' : 'text-red-600'">{{ verdict }}</p>
+          <p class="w-fit font-bold" :class="verdict === 'Accepted' ? 'anim-pop text-ok' : 'anim-shake text-red-600'">{{ verdict }}</p>
           <button v-if="verdict !== 'Accepted'" class="btn text-xs" :disabled="noted" @click="addMistake">{{ noted ? 'Tercatat' : 'Catat ke Mistake Notebook' }}</button>
         </div>
         <ul class="mt-2 space-y-2">

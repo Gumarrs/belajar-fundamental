@@ -10,10 +10,14 @@ export default defineNuxtConfig({
   icon: { clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}', 'data/**/*.ts'] } } },
   app: {
     head: {
-      title: 'CodePath Academy',
+      title: 'Belajar Bareng Kak Agus',
       htmlAttrs: { lang: 'id' },
       meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      // Terapkan tema sebelum halaman tampil supaya tidak berkedip putih saat mode gelap.
+      script: [{
+        innerHTML: "(function(){try{var t=localStorage.getItem('bbka-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.style.colorScheme=t}catch(e){}})()"
+      }]
     }
   },
   fonts: {

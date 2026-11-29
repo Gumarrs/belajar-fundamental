@@ -39,3 +39,134 @@ body {
   .table th { @apply border-b border-line bg-slate-50 px-3 py-2 text-left font-semibold whitespace-nowrap; }
   .table td { @apply border-b border-line px-3 py-1.5 font-mono text-xs whitespace-nowrap; }
 }
+
+/* ==========================================================================
+   Tema (terang / gelap)
+   Warna kustom (bg-surface, text-ink, dst.) membaca variabel di bawah lewat tailwind.config.ts.
+   Mode gelap = class "dark" di <html>, diatur oleh app/composables/useTheme.ts.
+   ========================================================================== */
+:root {
+  --c-canvas: #F8FAFC;
+  --c-surface: #FFFFFF;
+  --c-ink: #0F172A;
+  --c-muted: #64748B;
+  --c-line: #E2E8F0;
+  --c-brand: #2563EB;
+  --c-ok: #16A34A;
+}
+
+html.dark {
+  color-scheme: dark;
+  --c-canvas: #0B1120;
+  --c-surface: #111A2E;
+  --c-ink: #E2E8F0;
+  --c-muted: #94A3B8;
+  --c-line: #243049;
+  --c-brand: #60A5FA;
+  --c-ok: #4ADE80;
+  --ui-primary: #60A5FA;
+  --ui-text-muted: #94A3B8;
+
+  /* Palet bawaan Tailwind yang dipakai langsung di komponen (badge, error, hover, dll). */
+  --color-slate-50: #172033;
+  --color-slate-100: #1E293B;
+  --color-blue-50: #13264F;
+  --color-red-50: #3A1219;
+  --color-red-200: #7F1D1D;
+  --color-red-300: #991B1B;
+  --color-red-600: #F87171;
+  --color-red-700: #FCA5A5;
+  --color-green-50: #0E2A1B;
+  --color-green-700: #4ADE80;
+  --color-amber-50: #33260A;
+  --color-amber-700: #FBBF24;
+  --color-amber-800: #FCD34D;
+}
+html.dark .text-slate-600 { color: #94A3B8; }
+html.dark .btn-primary { border-color: #2563EB; background-color: #2563EB; color: #fff; }
+html.dark .btn-primary:hover { border-color: #1D4ED8; background-color: #1D4ED8; }
+html.dark .card-link:hover { border-color: var(--c-brand); }
+
+/* Visualizer (SVG): teks bawaan mengikuti warna tema, node & garis disesuaikan. */
+svg text:not([fill]) { fill: currentColor; }
+html.dark svg [fill="#FFFFFF"] { fill: var(--c-surface); }
+html.dark svg [fill="#FEF3C7"] { fill: #78350F; }
+html.dark svg [fill="#DCFCE7"] { fill: #14532D; }
+html.dark svg [fill="#DBEAFE"] { fill: #1E3A8A; }
+html.dark svg [stroke="#CBD5E1"] { stroke: #475569; }
+
+/* Transisi halus saat tema berganti (kelas dipasang sebentar oleh useTheme). */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease, stroke .35s ease !important;
+}
+
+/* ==========================================================================
+   Animasi & interaksi
+   ========================================================================== */
+@keyframes bbka-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes bbka-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bbka-slide-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes bbka-pop { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes bbka-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+@keyframes bbka-flame { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(-6deg); } }
+@keyframes bbka-node { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
+.anim-rise { animation: bbka-rise .4s cubic-bezier(.22, 1, .36, 1) both; }
+.anim-fade { animation: bbka-fade .2s ease both; }
+.anim-slide-in { animation: bbka-slide-in .25s cubic-bezier(.22, 1, .36, 1) both; }
+.anim-pop { animation: bbka-pop .4s cubic-bezier(.22, 1, .36, 1) both; }
+.anim-shake { animation: bbka-shake .45s ease both; }
+.anim-flame { animation: bbka-flame 1.8s ease-in-out infinite; }
+
+/* Setiap halaman masuk dengan fade-up; kartu dan daftar muncul berurutan (stagger). */
+main > * { animation: bbka-rise .4s cubic-bezier(.22, 1, .36, 1) both; }
+main .grid > *, main ol > li { animation: bbka-rise .45s cubic-bezier(.22, 1, .36, 1) both; }
+main .grid > :nth-child(2), main ol > li:nth-child(2) { animation-delay: .05s; }
+main .grid > :nth-child(3), main ol > li:nth-child(3) { animation-delay: .1s; }
+main .grid > :nth-child(4), main ol > li:nth-child(4) { animation-delay: .15s; }
+main .grid > :nth-child(5), main ol > li:nth-child(5) { animation-delay: .2s; }
+main .grid > :nth-child(n + 6), main ol > li:nth-child(n + 6) { animation-delay: .25s; }
+
+/* Kartu, tombol, dan navigasi. */
+.card-link { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card-link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgb(37 99 235 / .5); }
+.btn, .btn-primary, .btn-danger { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.btn:hover:not(:disabled), .btn-primary:hover:not(:disabled), .btn-danger:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled), .btn-primary:active:not(:disabled), .btn-danger:active:not(:disabled) { transform: scale(.96); }
+.input { transition: border-color .15s ease, box-shadow .15s ease; }
+.input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-brand) 22%, transparent); }
+nav[aria-label="Navigasi utama"] a { transition: transform .15s ease, background-color .15s ease, color .15s ease; }
+nav[aria-label="Navigasi utama"] a:hover { transform: translateX(3px); }
+.logo-mark { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+a:hover > .logo-mark { transform: rotate(-12deg) scale(1.1); }
+.progress-fill { transition: width .8s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
+
+/* Tombol ganti tema: ikon berputar dan bertukar. */
+.theme-icon { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
+.theme-icon--off { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.theme-toggle:hover .theme-icon:not(.theme-icon--off) { transform: rotate(15deg) scale(1.1); }
+
+/* Flashcard: membalik 3D. */
+.flip-scene { perspective: 1000px; }
+.flip-card { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+.flip-card.is-flipped { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Visualizer: node muncul dengan efek pop, perubahan warna dan posisi meluncur halus. */
+svg circle, svg rect[rx="6"] { transform-box: fill-box; transform-origin: center; animation: bbka-node .35s cubic-bezier(.34, 1.56, .64, 1) both; }
+svg circle, svg rect { transition: fill .3s ease, stroke .3s ease, cx .4s ease, cy .4s ease, x .3s ease, y .3s ease, height .3s ease; }
+svg line { transition: x1 .4s ease, y1 .4s ease, x2 .4s ease, y2 .4s ease; }
+
+/* Hormati pengguna yang mematikan animasi di sistemnya. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

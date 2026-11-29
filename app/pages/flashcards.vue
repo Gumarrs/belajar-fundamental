@@ -44,14 +44,27 @@ const resetDeck = () => db.flashReviews.bulkDelete(flashcards.filter(c => !deck.
     </PageHeader>
     <p class="mb-2 text-sm text-muted">{{ due.length }} kartu perlu direview</p>
     <template v-if="card">
-      <button class="card grid min-h-56 w-full cursor-pointer place-items-center text-center" @click="flipped = !flipped">
-        <div>
-          <p class="label mb-3">{{ card.deck }} · {{ flipped ? 'Jawaban' : 'Pertanyaan' }}</p>
-          <p class="text-lg font-semibold">{{ flipped ? card.back : card.front }}</p>
-          <p class="mt-4 text-xs text-muted">Klik untuk membalik</p>
-        </div>
-      </button>
-      <div v-if="flipped" class="mt-3 grid grid-cols-2 gap-3">
+      <div :key="card.id" class="anim-rise">
+        <button class="flip-scene w-full cursor-pointer" :aria-label="flipped ? 'Tampilkan pertanyaan' : 'Tampilkan jawaban'" @click="flipped = !flipped">
+          <div class="flip-card" :class="{ 'is-flipped': flipped }">
+            <div class="card flip-face grid min-h-56 place-items-center text-center" :aria-hidden="flipped">
+              <div>
+                <p class="label mb-3">{{ card.deck }} · Pertanyaan</p>
+                <p class="text-lg font-semibold">{{ card.front }}</p>
+                <p class="mt-4 text-xs text-muted">Klik untuk membalik</p>
+              </div>
+            </div>
+            <div class="card flip-face flip-back grid min-h-56 place-items-center text-center" :aria-hidden="!flipped">
+              <div>
+                <p class="label mb-3">{{ card.deck }} · Jawaban</p>
+                <p class="text-lg font-semibold">{{ card.back }}</p>
+                <p class="mt-4 text-xs text-muted">Klik untuk membalik</p>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div v-if="flipped" class="anim-rise mt-3 grid grid-cols-2 gap-3">
         <button class="btn-danger" @click="answer(false)">Belum ingat</button>
         <button class="btn-primary" @click="answer(true)">Ingat</button>
       </div>

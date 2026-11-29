@@ -1,6 +1,12 @@
-# CodePath Academy
+# Belajar Bareng Kak Agus
 
 Platform belajar programming interaktif, **local-first** dan tanpa backend: tidak ada akun, API key, atau server database.
+
+## Perubahan terbaru
+
+- **Nama** aplikasi menjadi *Belajar Bareng Kak Agus* (judul tab, sidebar, header, nama file backup). Nama database lokal (`codepath-academy`) sengaja **tidak diubah** agar progress pengguna yang sudah ada tidak hilang.
+- **Dark mode**: tombol bulan/matahari di header. Pilihan disimpan di `localStorage` (`bbka-theme`); pertama kali mengikuti tema sistem. Warna ada di `app/assets/css/main.css` (`:root` dan `html.dark`); logika di `app/composables/useTheme.ts`. Monaco dan terminal xterm ikut berganti tema.
+- **Animasi & interaksi**: transisi halaman, kartu muncul berurutan, hover kartu/tombol, progress bar dan angka statistik yang menghitung naik, flashcard membalik 3D, quiz (benar *pop*, salah *shake*), verdict challenge, node visualizer yang muncul dan bergeser halus. Semua dimatikan otomatis bila sistem memakai *reduce motion*.
 
 ## Status verifikasi (baca dulu)
 

@@ -7,6 +7,7 @@ const props = defineProps<{ lessonId: string; title: string; questions: QuizQues
 const picked = ref<(number | undefined)[]>([])
 const submitted = ref(false)
 const score = computed(() => props.questions.filter((q, i) => picked.value[i] === q.answer).length)
+const perfect = computed(() => submitted.value && score.value === props.questions.length)
 const ready = computed(() => props.questions.every((_, i) => picked.value[i] !== undefined))
 
 async function submit() {
@@ -28,7 +29,10 @@ function retry() {
       <label
         v-for="(option, o) in q.options" :key="o"
         class="mb-1.5 flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-        :class="submitted && o === q.answer ? 'border-ok bg-green-50' : submitted && picked[i] === o ? 'border-red-300 bg-red-50' : 'border-line'"
+        :class="[
+          submitted && o === q.answer ? 'anim-pop border-ok bg-green-50' : submitted && picked[i] === o ? 'anim-shake border-red-300 bg-red-50' : 'border-line',
+          !submitted && 'hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-blue-50'
+        ]"
       >
         <input v-model="picked[i]" type="radio" :name="`${lessonId}-${i}`" :value="o">
         <span class="font-mono text-[13px]">{{ option }}</span>
@@ -37,7 +41,8 @@ function retry() {
     </fieldset>
     <button v-if="!submitted" class="btn-primary" :disabled="!ready" @click="submit">Periksa jawaban</button>
     <div v-else class="flex items-center gap-3">
-      <b>Skor {{ score }}/{{ questions.length }}</b>
+      <b :class="perfect ? 'anim-pop' : ''">Skor {{ score }}/{{ questions.length }}</b>
+      <UIcon v-if="perfect" name="i-lucide-party-popper" class="anim-pop size-5 text-ok" />
       <button class="btn" @click="retry">Ulangi</button>
     </div>
   </section>

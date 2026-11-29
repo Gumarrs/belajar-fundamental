@@ -3,6 +3,10 @@ import '@xterm/xterm/css/xterm.css'
 
 const props = defineProps<{ output: string; error?: string | null }>()
 const el = ref<HTMLDivElement>()
+const { isDark } = useTheme()
+const termTheme = () => isDark.value
+  ? { background: '#111A2E', foreground: '#E2E8F0', cursor: '#111A2E', selectionBackground: '#1E40AF' }
+  : { background: '#FFFFFF', foreground: '#0F172A', cursor: '#FFFFFF', selectionBackground: '#BFDBFE' }
 let term: any = null
 let observer: ResizeObserver | null = null
 let disposed = false
@@ -22,7 +26,7 @@ onMounted(async () => {
     disableStdin: true,
     fontFamily: "'JetBrains Mono', monospace",
     fontSize: 13,
-    theme: { background: '#FFFFFF', foreground: '#0F172A', cursor: '#FFFFFF', selectionBackground: '#BFDBFE' }
+    theme: termTheme()
   })
   const fit = new FitAddon()
   term.loadAddon(fit)
@@ -33,6 +37,7 @@ onMounted(async () => {
   render()
 })
 watch(() => [props.output, props.error], render)
+watch(isDark, () => { if (term) term.options.theme = termTheme() })
 onBeforeUnmount(() => {
   disposed = true
   observer?.disconnect()

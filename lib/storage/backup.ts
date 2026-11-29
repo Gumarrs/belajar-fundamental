@@ -12,7 +12,7 @@ export async function exportBackup(): Promise<string> {
 export async function importBackup(json: string) {
   const parsed = JSON.parse(json)
   if (parsed?.app !== APP || parsed?.version !== 1 || typeof parsed.data !== 'object') {
-    throw new Error('File ini bukan backup CodePath Academy yang valid.')
+    throw new Error('File ini bukan backup Belajar Bareng Kak Agus yang valid.')
   }
   for (const table of db.tables) {
     const rows = parsed.data[table.name]

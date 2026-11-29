@@ -11,8 +11,8 @@ function active(to: string) {
 <template>
   <div class="flex h-full flex-col">
     <NuxtLink to="/" class="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4 font-bold">
-      <img src="/favicon.svg" alt="" class="size-7">
-      CodePath Academy
+      <img src="/favicon.svg" alt="" class="logo-mark size-7">
+      <span class="leading-tight">Belajar Bareng<br><span class="text-brand">Kak Agus</span></span>
     </NuxtLink>
     <nav class="flex-1 overflow-y-auto px-3 py-3" aria-label="Navigasi utama">
       <div v-for="group in navGroups" :key="group.title" class="mb-4">

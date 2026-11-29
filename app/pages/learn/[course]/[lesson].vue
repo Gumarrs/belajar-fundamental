@@ -35,7 +35,7 @@ const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
           {{ bookmarked ? 'Tersimpan' : 'Bookmark' }}
         </button>
         <button :class="completed.has(id) ? 'btn text-ok' : 'btn-primary'" @click="toggleLesson(id, courseId, lesson.title)">
-          <UIcon name="i-lucide-check" class="size-4" /> {{ completed.has(id) ? 'Selesai (batalkan)' : 'Tandai selesai' }}
+          <UIcon :key="String(completed.has(id))" name="i-lucide-check" class="size-4" :class="completed.has(id) ? 'anim-pop' : ''" /> {{ completed.has(id) ? 'Selesai (batalkan)' : 'Tandai selesai' }}
         </button>
       </template>
     </PageHeader>

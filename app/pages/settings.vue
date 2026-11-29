@@ -22,7 +22,7 @@ function update(key: 'name' | 'fontSize' | 'timeoutSec', event: Event) {
 }
 async function download() {
   const url = URL.createObjectURL(new Blob([await exportBackup()], { type: 'application/json' }))
-  const a = Object.assign(document.createElement('a'), { href: url, download: `codepath-backup-${dateKey()}.json` })
+  const a = Object.assign(document.createElement('a'), { href: url, download: `belajar-bareng-kak-agus-backup-${dateKey()}.json` })
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
   report('Backup diunduh.')

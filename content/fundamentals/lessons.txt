@@ -220,7 +220,7 @@ Operator membentuk ekspresi; modulo sangat sering dipakai dalam soal logika.
 :: definition
 Input adalah data yang masuk ke program; output adalah data yang dihasilkan program.
 :: explanation
-Python memakai input() dan print(). Di playground CodePath, input() membaca satu baris dari panel Input. Untuk JavaScript, playground menyediakan fungsi input() serupa, dan console.log() untuk output.
+Python memakai input() dan print(). Di playground Belajar Bareng Kak Agus, input() membaca satu baris dari panel Input. Untuk JavaScript, playground menyediakan fungsi input() serupa, dan console.log() untuk output.
 :: syntax
 ```python
 name = input()

@@ -10,8 +10,8 @@ watch(() => route.fullPath, () => { open.value = false })
       <AppSidebar />
     </aside>
     <div v-if="open" class="fixed inset-0 z-50 lg:hidden">
-      <div class="absolute inset-0 bg-slate-900/40" @click="open = false" />
-      <aside class="relative h-full w-64 bg-surface">
+      <div class="anim-fade absolute inset-0 bg-slate-900/40" @click="open = false" />
+      <aside class="anim-slide-in relative h-full w-64 bg-surface">
         <AppSidebar />
       </aside>
     </div>

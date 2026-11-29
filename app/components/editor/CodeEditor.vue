@@ -11,6 +11,8 @@ const emit = defineEmits<{ run: [] }>()
 const el = ref<HTMLDivElement>()
 const failed = ref(false)
 const settings = useSettings()
+const { isDark } = useTheme()
+const monacoTheme = () => (isDark.value ? 'vs-dark' : 'vs')
 let editor: any = null
 let monaco: any = null
 let disposed = false
@@ -26,7 +28,7 @@ onMounted(async () => {
     editor = monaco.editor.create(el.value, {
       value: model.value,
       language: props.language,
-      theme: 'vs',
+      theme: monacoTheme(),
       automaticLayout: true,
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
@@ -50,6 +52,7 @@ watch(() => props.language, (lang) => {
   monaco.editor.setModelLanguage(editor.getModel(), lang)
   editor.getModel().updateOptions({ tabSize: lang === 'python' ? 4 : 2 })
 })
+watch(isDark, () => monaco?.editor.setTheme(monacoTheme()))
 watch(() => settings.value.fontSize, fontSize => editor?.updateOptions({ fontSize }))
 onBeforeUnmount(() => {
   disposed = true
