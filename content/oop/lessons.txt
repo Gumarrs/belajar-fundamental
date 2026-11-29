@@ -1,0 +1,601 @@
+=== classes-and-objects | Classes and Objects
+:: definition
+Class adalah cetakan; object adalah instance konkret dari class.
+:: explanation
+Satu class dapat menghasilkan banyak object dengan data masing-masing.
+:: syntax
+```python
+class Car:
+    pass
+
+car = Car()
+```
+:: example
+```python
+class Book:
+    def __init__(self, title):
+        self.title = title
+
+a, b = Book('A'), Book('B')
+print(a.title, b.title)
+```
+:: practical
+```python
+class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+
+    def average(self):
+        return sum(self.scores) / len(self.scores)
+
+print(Student('Nia', [80, 90]).average())
+```
+:: mistakes
+- Mencampur class dengan instance
+- Membuat class raksasa
+:: exercise
+Buat class Rectangle dengan method area.
+:: solution
+```python
+class Rectangle:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+
+    def area(self):
+        return self.w * self.h
+
+print(Rectangle(3, 4).area())
+```
+:: quiz
+? Object adalah...
+* Instance dari class
+- Nama file
+- Jenis loop
+> Class mendefinisikan, object mewujudkan.
+:: summary
+Class mendefinisikan bentuk, object menyimpan keadaan.
+=== constructor | Constructor
+:: definition
+Method khusus yang menyiapkan object saat dibuat.
+:: explanation
+Python memakai __init__, JavaScript memakai constructor. Pastikan object valid sejak awal.
+:: syntax
+```python
+class A:
+    def __init__(self, x=0):
+        self.x = x
+```
+:: example
+```python
+class User:
+    def __init__(self, name, role='member'):
+        self.name = name
+        self.role = role
+
+print(User('Ari').role)
+```
+:: practical
+```python
+class Product:
+    def __init__(self, price):
+        if price < 0:
+            raise ValueError('harga negatif')
+        self.price = price
+
+try:
+    Product(-1)
+except ValueError as e:
+    print(e)
+```
+:: mistakes
+- Melakukan kerja berat di constructor
+- Lupa menyimpan parameter ke self
+:: exercise
+Buat class Point dengan default 0, 0.
+:: solution
+```python
+class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+p = Point()
+print(p.x, p.y)
+```
+:: quiz
+? Constructor di Python bernama...
+- constructor
+* __init__
+- new_object
+> __init__ dipanggil setelah instance dibuat.
+:: summary
+Constructor menjamin keadaan awal yang valid.
+=== attributes-and-methods | Attributes and Methods
+:: definition
+Attribute menyimpan data; method adalah perilaku object.
+:: explanation
+Ada instance attribute, class attribute, instance method, classmethod, dan staticmethod.
+:: syntax
+```python
+class A:
+    shared = 1
+    def method(self):
+        return self.shared
+```
+:: example
+```python
+class Counter:
+    created = 0
+    def __init__(self):
+        Counter.created += 1
+
+Counter(); Counter()
+print(Counter.created)
+```
+:: practical
+```python
+class Temperature:
+    def __init__(self, c):
+        self.c = c
+
+    @property
+    def f(self):
+        return self.c * 9 / 5 + 32
+
+print(Temperature(25).f)
+```
+:: mistakes
+- List sebagai class attribute yang tak sengaja dibagi
+- Method yang tidak memakai data object
+:: exercise
+Tambahkan method reset pada class counter.
+:: solution
+```python
+class C:
+    def __init__(self):
+        self.n = 5
+
+    def reset(self):
+        self.n = 0
+
+c = C()
+c.reset()
+print(c.n)
+```
+:: quiz
+? Class attribute dimiliki oleh...
+- Satu instance
+- Modul
+* Class, dibagi semua instance
+> Semua instance melihat nilai yang sama.
+:: summary
+Pisahkan data milik instance dan milik class.
+=== encapsulation | Encapsulation
+:: definition
+Menyembunyikan detail internal dan membatasi akses lewat antarmuka yang jelas.
+:: explanation
+Di Python awalan garis bawah adalah konvensi privat; dua garis bawah memicu name mangling. JavaScript memakai #.
+:: syntax
+```python
+class A:
+    def __init__(self):
+        self.__secret = 1
+```
+:: example
+```python
+class Account:
+    def __init__(self):
+        self._balance = 0
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError('harus positif')
+        self._balance += amount
+
+    @property
+    def balance(self):
+        return self._balance
+
+a = Account()
+a.deposit(100)
+print(a.balance)
+```
+:: practical
+```python
+class Password:
+    def __init__(self, raw):
+        self.__length = len(raw)
+
+    def is_strong(self):
+        return self.__length >= 8
+
+print(Password('rahasia123').is_strong())
+```
+:: mistakes
+- Membuat getter dan setter untuk semua hal tanpa alasan
+- Mengubah state internal dari luar
+:: exercise
+Buat class Wallet yang menolak penarikan melebihi saldo.
+:: solution
+```python
+class Wallet:
+    def __init__(self, balance):
+        self._balance = balance
+
+    def withdraw(self, n):
+        if n > self._balance:
+            return False
+        self._balance -= n
+        return True
+
+print(Wallet(10).withdraw(20))
+```
+:: quiz
+? Tujuan encapsulation?
+* Menjaga invariant data
+- Mempercepat loop
+- Menghapus class
+> Perubahan hanya lewat jalur yang tervalidasi.
+:: summary
+Lindungi data lewat method.
+=== inheritance | Inheritance
+:: definition
+Class turunan mewarisi atribut dan method class induk.
+:: explanation
+Gunakan untuk hubungan 'adalah' (is-a). Panggil super() untuk memakai logika induk.
+:: syntax
+```python
+class Child(Parent):
+    pass
+```
+:: example
+```python
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+class Manager(Employee):
+    def __init__(self, name, team):
+        super().__init__(name)
+        self.team = team
+
+m = Manager('Ayu', 5)
+print(m.name, m.team)
+```
+:: practical
+```python
+class Notification:
+    def send(self, msg):
+        return f'Kirim: {msg}'
+
+class Email(Notification):
+    def send(self, msg):
+        return '[Email] ' + super().send(msg)
+
+print(Email().send('halo'))
+```
+:: mistakes
+- Hierarki terlalu dalam
+- Mewarisi hanya demi memakai ulang kode
+:: exercise
+Buat Square yang mewarisi Rectangle.
+:: solution
+```python
+class Rectangle:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+
+    def area(self):
+        return self.w * self.h
+
+class Square(Rectangle):
+    def __init__(self, s):
+        super().__init__(s, s)
+
+print(Square(4).area())
+```
+:: quiz
+? super() digunakan untuk...
+- Menghapus object
+* Memanggil implementasi induk
+- Membuat module
+> Berguna terutama di constructor.
+:: summary
+Warisi bila hubungannya memang is-a.
+=== polymorphism | Polymorphism
+:: definition
+Satu antarmuka, banyak implementasi.
+:: explanation
+Kode pemanggil tidak perlu tahu tipe konkret. Python juga mendukung duck typing.
+:: syntax
+```python
+for shape in shapes:
+    shape.area()
+```
+:: example
+```python
+class Cat:
+    def speak(self): return 'meong'
+
+class Dog:
+    def speak(self): return 'guk'
+
+for animal in [Cat(), Dog()]:
+    print(animal.speak())
+```
+:: practical
+```python
+class Circle:
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14 * self.r ** 2
+
+class Square:
+    def __init__(self, s): self.s = s
+    def area(self): return self.s ** 2
+
+print(sum(x.area() for x in [Circle(1), Square(2)]))
+```
+:: mistakes
+- Banyak if berdasarkan tipe
+- Nama method berbeda untuk perilaku sama
+:: exercise
+Buat dua class pembayaran dengan method pay.
+:: solution
+```python
+class Cash:
+    def pay(self, n): return f'tunai {n}'
+
+class Card:
+    def pay(self, n): return f'kartu {n}'
+
+for m in (Cash(), Card()):
+    print(m.pay(50))
+```
+:: quiz
+? Polymorphism mengurangi...
+- Jumlah method
+- Kebutuhan object
+* Percabangan berdasarkan tipe
+> Perilaku dipilih oleh object itu sendiri.
+:: summary
+Program terhadap antarmuka, bukan tipe konkret.
+=== abstraction | Abstraction
+:: definition
+Menampilkan hal penting dan menyembunyikan cara kerjanya.
+:: explanation
+Python menyediakan abc.ABC dan abstractmethod untuk mendefinisikan kontrak.
+:: syntax
+```python
+from abc import ABC, abstractmethod
+
+class Base(ABC):
+    @abstractmethod
+    def run(self): ...
+```
+:: example
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
+
+class Square(Shape):
+    def area(self): return 16
+
+print(Square().area())
+```
+:: practical
+```python
+from abc import ABC, abstractmethod
+
+class Storage(ABC):
+    @abstractmethod
+    def save(self, data): ...
+
+class Memory(Storage):
+    def __init__(self): self.rows = []
+    def save(self, data): self.rows.append(data)
+
+s = Memory()
+s.save('x')
+print(s.rows)
+```
+:: mistakes
+- Abstraksi terlalu dini
+- Membocorkan detail implementasi
+:: exercise
+Buat abstract class Vehicle dengan method wheels.
+:: solution
+```python
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    @abstractmethod
+    def wheels(self): ...
+
+class Bike(Vehicle):
+    def wheels(self): return 2
+
+print(Bike().wheels())
+```
+:: quiz
+? Bisakah class abstrak diinstansiasi?
+* Tidak, selama masih ada abstract method
+- Selalu bisa
+- Hanya di loop
+> Python melempar TypeError.
+:: summary
+Abstraksi mendefinisikan kontrak.
+=== composition | Composition
+:: definition
+Object tersusun dari object lain yang menjadi bagiannya (has-a).
+:: explanation
+Bagian dibuat dan dimiliki oleh keseluruhan. Sering lebih fleksibel daripada inheritance.
+:: syntax
+```python
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+```
+:: example
+```python
+class Engine:
+    def start(self): return 'vroom'
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        return self.engine.start()
+
+print(Car().start())
+```
+:: practical
+```python
+class Logger:
+    def log(self, m): print('[log]', m)
+
+class Service:
+    def __init__(self, logger=None):
+        self.logger = logger or Logger()
+
+    def run(self):
+        self.logger.log('jalan')
+
+Service().run()
+```
+:: mistakes
+- Memakai inheritance untuk has-a
+- Terlalu banyak lapisan delegasi
+:: exercise
+Buat Computer yang memiliki CPU.
+:: solution
+```python
+class CPU:
+    cores = 8
+
+class Computer:
+    def __init__(self):
+        self.cpu = CPU()
+
+print(Computer().cpu.cores)
+```
+:: quiz
+? Composition menyatakan hubungan...
+- is-a
+* has-a
+- like-a
+> Object memiliki bagian.
+:: summary
+Utamakan composition saat ragu.
+=== aggregation | Aggregation
+:: definition
+Hubungan has-a di mana bagian dapat hidup tanpa keseluruhan.
+:: explanation
+Object bagian dibuat di luar dan hanya direferensikan.
+:: syntax
+```python
+team = Team(members=[existing_player])
+```
+:: example
+```python
+class Player:
+    def __init__(self, name): self.name = name
+
+class Team:
+    def __init__(self, players): self.players = players
+
+p = Player('Ani')
+team = Team([p])
+del team
+print(p.name)
+```
+:: practical
+```python
+class Course:
+    def __init__(self): self.students = []
+    def enroll(self, s): self.students.append(s)
+
+c = Course()
+c.enroll('Budi')
+print(c.students)
+```
+:: mistakes
+- Menyamakan aggregation dengan composition
+- Mengubah object bersama tanpa sadar
+:: exercise
+Buat Library yang menerima daftar buku dari luar.
+:: solution
+```python
+class Library:
+    def __init__(self, books): self.books = books
+
+books = ['A', 'B']
+print(len(Library(books).books))
+```
+:: quiz
+? Pada aggregation, bagian...
+- Selalu ikut terhapus
+- Harus berupa class abstrak
+* Bisa hidup tanpa keseluruhan
+> Itulah bedanya dengan composition.
+:: summary
+Aggregation adalah kepemilikan longgar.
+=== solid-principles | SOLID Principles
+:: definition
+Lima prinsip desain: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
+:: explanation
+S: satu alasan untuk berubah. O: terbuka diperluas, tertutup dimodifikasi. L: turunan dapat menggantikan induk. I: antarmuka kecil. D: bergantung pada abstraksi.
+:: syntax
+```python
+class Service:
+    def __init__(self, repository):
+        self.repository = repository
+```
+:: example
+```python
+class ConsoleSender:
+    def send(self, m): print(m)
+
+class Alert:
+    def __init__(self, sender):  # Dependency Inversion
+        self.sender = sender
+
+    def fire(self):
+        self.sender.send('alert')
+
+Alert(ConsoleSender()).fire()
+```
+:: practical
+```python
+# Open/Closed: tambah diskon tanpa mengubah checkout
+def checkout(total, discount):
+    return discount(total)
+
+print(checkout(100, lambda t: t * 0.9))
+```
+:: mistakes
+- Menerapkan semua prinsip secara berlebihan
+- Class yang mengurus logika, penyimpanan, dan tampilan sekaligus
+:: exercise
+Pisahkan perhitungan total dari pencetakan.
+:: solution
+```python
+def total(items):
+    return sum(items)
+
+def show(value):
+    print('Total:', value)
+
+show(total([1, 2, 3]))
+```
+:: quiz
+? Huruf S pada SOLID?
+* Single Responsibility
+- Static Binding
+- Safe Memory
+> Satu class, satu tanggung jawab.
+:: summary
+SOLID membantu kode tetap mudah diubah.

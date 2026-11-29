@@ -1,0 +1,568 @@
+=== syntax-and-variables | Syntax and Variables
+:: definition
+Python adalah bahasa dinamis yang memakai indentasi untuk menandai blok kode.
+:: explanation
+Variabel dibuat saat pertama kali diberi nilai, tanpa deklarasi tipe. Konvensi penamaan adalah snake_case. Komentar diawali tanda pagar.
+:: syntax
+```python
+user_name = "Sari"
+if user_name:
+    print(user_name)  # indentasi 4 spasi
+```
+:: example
+```python
+x, y, z = 1, 2, 3
+print(x + y + z)
+```
+:: practical
+```python
+name, age = "Sari", 22
+print(f"{name} berusia {age} tahun")
+```
+:: mistakes
+- Indentasi tidak konsisten.
+- Menimpa nama bawaan seperti list atau str.
+:: exercise
+Simpan nama dan kota, lalu cetak dalam satu kalimat dengan f-string.
+:: solution
+```python
+name, city = "Rina", "Bandung"
+print(f"{name} tinggal di {city}")
+```
+:: quiz
+? Apa yang menandai blok kode di Python?
+- Kurung kurawal
+* Indentasi
+- Titik koma
+> Indentasi adalah bagian dari sintaks.
+:: summary
+Sintaks Python ringkas; jaga indentasi dan penamaan.
+=== data-types | Data Types
+:: definition
+Tipe bawaan utama Python: int, float, complex, str, bool, NoneType, serta koleksi list, tuple, set, dict.
+:: explanation
+Setiap nilai adalah objek. Tipe immutable (int, str, tuple) tidak bisa diubah isinya; mutable (list, dict, set) bisa.
+:: syntax
+```python
+isinstance(5, int)
+```
+:: example
+```python
+print(type(3), type(3.0), type("3"), type(None))
+```
+:: practical
+```python
+record = {"id": 1, "tags": ["a", "b"], "price": 9.9}
+for key, value in record.items():
+    print(key, type(value).__name__)
+```
+:: mistakes
+- Memakai == None; lebih tepat is None.
+- Mengira int punya batas 32-bit (int Python presisi bebas).
+:: exercise
+Periksa apakah nilai 3.0 adalah float.
+:: solution
+```python
+print(isinstance(3.0, float))
+```
+:: quiz
+? Mana yang immutable?
+- list
+- dict
+* tuple
+> Tuple tidak bisa diubah setelah dibuat.
+:: summary
+Pahami mutable vs immutable untuk menghindari efek samping.
+=== string | String
+:: definition
+String adalah urutan karakter yang immutable.
+:: explanation
+Dapat diindeks dan di-slice. Method penting: upper, lower, strip, split, join, replace, find. Gunakan f-string untuk format.
+:: syntax
+```python
+s = "CodePath"
+print(s[0], s[-1], s[0:4], s[::-1])
+```
+:: example
+```python
+text = "  belajar python  "
+print(text.strip().title())
+```
+:: practical
+```python
+email = "User@Example.com"
+local, domain = email.lower().split("@")
+print(local, domain)
+```
+:: mistakes
+- Mencoba mengubah s[0] secara langsung.
+- Menggabungkan banyak string dalam loop alih-alih join.
+:: exercise
+Hitung jumlah kata dalam sebuah kalimat.
+:: solution
+```python
+print(len("saya suka kode".split()))
+```
+:: quiz
+? "abc"[::-1] menghasilkan...
+- "abc"
+* "cba"
+- Error
+> Step -1 membaca dari belakang.
+:: summary
+Slicing dan method string menyelesaikan sebagian besar kebutuhan teks.
+=== list-tuple-set-dictionary | List, Tuple, Set, Dictionary
+:: definition
+List berurutan dan bisa diubah; tuple berurutan dan tetap; set menyimpan nilai unik; dictionary memetakan key ke value.
+:: explanation
+Pencarian di set dan dict rata-rata O(1), sedangkan di list O(n). Pilih struktur sesuai operasi yang paling sering dilakukan.
+:: syntax
+```python
+a = [1, 2]
+b = (1, 2)
+c = {1, 2}
+d = {"x": 1}
+```
+:: example
+```python
+fruits = ["apel", "jeruk", "apel"]
+fruits.append("mangga")
+print(fruits, set(fruits))
+```
+:: practical
+```python
+counts = {}
+for ch in "banana":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)
+```
+:: mistakes
+- Menulis {} untuk set kosong (itu dict; gunakan set()).
+- Mengubah list saat sedang diiterasi.
+:: exercise
+Ambil elemen yang ada di kedua list.
+:: solution
+```python
+print(sorted(set([1, 2, 3]) & set([2, 3, 4])))
+```
+:: quiz
+? Struktur terbaik untuk cek keanggotaan cepat?
+- list
+- tuple
+* set
+> Set memakai hashing.
+:: summary
+Empat koleksi, empat kegunaan berbeda.
+=== conditions-and-loops | Conditions and Loops
+:: definition
+Python memakai if/elif/else untuk keputusan serta for dan while untuk perulangan.
+:: explanation
+For mengiterasi elemen secara langsung. Gunakan enumerate untuk indeks dan zip untuk berjalan paralel. Nilai kosong (0, "", [], None) dianggap False.
+:: syntax
+```python
+for i, value in enumerate(["a", "b"]):
+    print(i, value)
+```
+:: example
+```python
+for name, score in zip(["A", "B"], [90, 60]):
+    print(name, "lulus" if score >= 70 else "remedial")
+```
+:: practical
+```python
+total = 0
+for price in [12, 30, 7]:
+    if price < 10:
+        continue
+    total += price
+print(total)
+```
+:: mistakes
+- Memakai range(len(x)) padahal bisa iterasi langsung.
+- Menulis if x == True.
+:: exercise
+Cetak bilangan genap 1 sampai 10.
+:: solution
+```python
+for n in range(2, 11, 2):
+    print(n)
+```
+:: quiz
+? Mana yang dianggap False?
+* []
+- "0"
+- [0]
+> Koleksi kosong bernilai False.
+:: summary
+Iterasi gaya Python: langsung pada elemen.
+=== functions | Functions
+:: definition
+Function Python dibuat dengan def dan merupakan objek yang bisa dioper seperti nilai lain.
+:: explanation
+Mendukung default argument, keyword argument, *args, dan **kwargs.
+:: syntax
+```python
+def f(a, b=1, *args, **kwargs):
+    return a, b, args, kwargs
+```
+:: example
+```python
+def total(*numbers):
+    return sum(numbers)
+
+print(total(1, 2, 3))
+```
+:: practical
+```python
+def add_item(item, basket=None):
+    basket = [] if basket is None else basket
+    basket.append(item)
+    return basket
+
+print(add_item("a"), add_item("b"))
+```
+:: mistakes
+- Default mutable seperti basket=[].
+- Terlalu banyak parameter posisi.
+:: exercise
+Buat function describe(**info) yang mencetak setiap pasangan.
+:: solution
+```python
+def describe(**info):
+    for k, v in info.items():
+        print(k, "=", v)
+
+describe(name="Ayu", level=2)
+```
+:: quiz
+? *args di dalam function bertipe...
+- list
+* tuple
+- dict
+> Argumen posisi tambahan dikumpulkan sebagai tuple.
+:: summary
+Parameter fleksibel, tetapi hindari default mutable.
+=== lambda | Lambda
+:: definition
+Lambda adalah function anonim berisi satu ekspresi.
+:: explanation
+Cocok sebagai argumen pendek untuk sorted, map, filter, atau max. Untuk logika lebih panjang gunakan def.
+:: syntax
+```python
+double = lambda x: x * 2
+```
+:: example
+```python
+people = [("Ayu", 30), ("Budi", 25)]
+print(sorted(people, key=lambda p: p[1]))
+```
+:: practical
+```python
+words = ["pisang", "apel", "semangka"]
+print(max(words, key=lambda w: len(w)))
+```
+:: mistakes
+- Memaksakan logika rumit ke dalam lambda.
+:: exercise
+Urutkan list angka berdasarkan nilai absolutnya.
+:: solution
+```python
+print(sorted([-5, 2, -1], key=lambda n: abs(n)))
+```
+:: quiz
+? Lambda dapat berisi...
+* Satu ekspresi
+- Banyak statement
+- Hanya print
+> Hasil ekspresi otomatis dikembalikan.
+:: summary
+Gunakan lambda untuk fungsi kecil sekali pakai.
+=== list-comprehension | List Comprehension
+:: definition
+Sintaks ringkas untuk membuat list dari iterable lain.
+:: explanation
+Bentuknya ekspresi, for, lalu filter opsional. Ada juga set, dict, dan generator comprehension.
+:: syntax
+```python
+squares = [x * x for x in range(5) if x % 2 == 0]
+```
+:: example
+```python
+print([w.upper() for w in ["a", "b"]])
+```
+:: practical
+```python
+prices = {"a": 10, "b": 25}
+print({k: v * 2 for k, v in prices.items() if v > 15})
+```
+:: mistakes
+- Comprehension bersarang yang sulit dibaca.
+:: exercise
+Buat list kelipatan 3 di bawah 20.
+:: solution
+```python
+print([n for n in range(20) if n % 3 == 0])
+```
+:: quiz
+? [x*2 for x in [1,2]] menghasilkan...
+* [2, 4]
+- [1, 2, 1, 2]
+- (2, 4)
+> Ekspresi diterapkan pada tiap elemen.
+:: summary
+Ringkas dan jelas untuk transformasi sederhana.
+=== modules | Modules
+:: definition
+Module adalah file Python yang berisi kode yang bisa diimpor.
+:: explanation
+Pustaka standar menyediakan math, random, datetime, collections, itertools, dan lainnya.
+:: syntax
+```python
+import math
+from collections import Counter
+```
+:: example
+```python
+import math
+print(math.sqrt(49), math.pi)
+```
+:: practical
+```python
+from collections import Counter
+print(Counter("mississippi").most_common(2))
+```
+:: mistakes
+- Memberi nama file sama dengan modul standar (misalnya random.py).
+- Memakai from module import *.
+:: exercise
+Hitung selisih hari antara 1 Januari dan 1 Maret 2026.
+:: solution
+```python
+from datetime import date
+print((date(2026, 3, 1) - date(2026, 1, 1)).days)
+```
+:: quiz
+? Cara mengimpor Counter saja?
+* from collections import Counter
+- import Counter
+- include collections.Counter
+> Gunakan from ... import.
+:: summary
+Manfaatkan pustaka standar sebelum menulis sendiri.
+=== exception-handling | Exception Handling
+:: definition
+Exception adalah objek yang menandai kondisi gagal dan dapat ditangkap.
+:: explanation
+Urutan blok: try, except, else (jika tidak ada error), finally. Kamu bisa membuat exception sendiri dengan mewarisi Exception.
+:: syntax
+```python
+try:
+    pass
+except (TypeError, ValueError) as e:
+    print(e)
+else:
+    print("sukses")
+```
+:: example
+```python
+class SaldoKurang(Exception):
+    pass
+
+try:
+    raise SaldoKurang("Saldo tidak cukup")
+except SaldoKurang as e:
+    print(e)
+```
+:: practical
+```python
+def to_int(text, default=0):
+    try:
+        return int(text)
+    except ValueError:
+        return default
+
+print(to_int("12"), to_int("x"))
+```
+:: mistakes
+- except: tanpa tipe.
+- Blok try terlalu besar.
+:: exercise
+Akses key yang tidak ada dan tangani errornya.
+:: solution
+```python
+try:
+    {}["x"]
+except KeyError:
+    print("key tidak ditemukan")
+```
+:: quiz
+? Blok else pada try dijalankan ketika...
+* Tidak ada exception
+- Selalu
+- Ada exception
+> else hanya untuk jalur sukses.
+:: summary
+Tangkap yang spesifik, lempar yang bermakna.
+=== file-handling | File Handling
+:: definition
+Membaca dan menulis data ke file melalui fungsi open.
+:: explanation
+Gunakan context manager with agar file otomatis ditutup. Mode umum: r, w, a. Di playground, file disimpan di memori virtual Pyodide, bukan di komputermu.
+:: syntax
+```python
+with open("data.txt", "w") as f:
+    f.write("halo")
+```
+:: example
+```python
+with open("notes.txt", "w") as f:
+    f.write("baris 1\nbaris 2\n")
+with open("notes.txt") as f:
+    for line in f:
+        print(line.strip())
+```
+:: practical
+```python
+import json
+with open("config.json", "w") as f:
+    json.dump({"theme": "light"}, f)
+with open("config.json") as f:
+    print(json.load(f))
+```
+:: mistakes
+- Mode w menghapus isi lama.
+- Lupa menutup file bila tidak memakai with.
+:: exercise
+Tambahkan satu baris ke file lalu baca semuanya.
+:: solution
+```python
+with open("log.txt", "w") as f:
+    f.write("a\n")
+with open("log.txt", "a") as f:
+    f.write("b\n")
+print(open("log.txt").read())
+```
+:: quiz
+? Mode untuk menambah di akhir file?
+- r
+- w
+* a
+> a berarti append.
+:: summary
+Selalu gunakan with.
+=== iterators-and-generators | Iterators and Generators
+:: definition
+Iterator menghasilkan elemen satu per satu; generator adalah function ber-yield yang membuat iterator.
+:: explanation
+Generator menghemat memori karena nilai dihitung saat diminta.
+:: syntax
+```python
+def gen():
+    yield 1
+    yield 2
+```
+:: example
+```python
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+print(list(countdown(3)))
+```
+:: practical
+```python
+def fib():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+from itertools import islice
+print(list(islice(fib(), 8)))
+```
+:: mistakes
+- Mengiterasi generator dua kali (sudah habis).
+- Mengubah generator tak hingga menjadi list.
+:: exercise
+Buat generator bilangan genap sampai n.
+:: solution
+```python
+def evens(n):
+    yield from range(0, n + 1, 2)
+
+print(list(evens(6)))
+```
+:: quiz
+? Keyword yang membuat function menjadi generator?
+- return
+* yield
+- async
+> yield menjeda dan melanjutkan eksekusi.
+:: summary
+Generator cocok untuk data besar atau tak terbatas.
+=== oop | OOP
+:: definition
+OOP mengorganisasi program sebagai objek yang menggabungkan data dan perilaku.
+:: explanation
+Empat pilar: encapsulation, inheritance, polymorphism, abstraction. Di Python, class adalah cetakan objek.
+:: syntax
+```python
+class Name:
+    def __init__(self, value):
+        self.value = value
+```
+:: example
+```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        return f"{self.name}: guk!"
+
+print(Dog("Bruno").bark())
+```
+:: practical
+```python
+class Cart:
+    def __init__(self):
+        self.items = []
+
+    def add(self, price):
+        self.items.append(price)
+
+    def total(self):
+        return sum(self.items)
+
+cart = Cart()
+cart.add(10)
+cart.add(15)
+print(cart.total())
+```
+:: mistakes
+- Lupa parameter self.
+- Membuat class untuk hal yang cukup dengan function.
+:: exercise
+Buat class Counter dengan method increment.
+:: solution
+```python
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def increment(self):
+        self.value += 1
+
+c = Counter()
+c.increment()
+print(c.value)
+```
+:: quiz
+? self merujuk ke...
+* Instance yang sedang dipakai
+- Class induk
+- Modul
+> Python mengoper instance sebagai argumen pertama.
+:: summary
+Objek menyatukan state dan perilaku.

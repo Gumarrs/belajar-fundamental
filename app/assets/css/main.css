@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@config "../../../tailwind.config.ts";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --ui-primary: #2563EB;
+  --ui-text-muted: #64748B;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+/* Catatan: Tailwind v4 tidak bisa @apply class buatan sendiri, jadi gaya dasar dibagi lewat selector gabungan. */
+@layer components {
+  .card, .card-link { @apply rounded-xl border border-line bg-surface p-5; }
+  .card-link { @apply block transition-colors; }
+  .card-link:hover { @apply border-brand; }
+
+  .btn, .btn-primary, .btn-danger { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink cursor-pointer; }
+  .btn:hover { @apply bg-slate-50; }
+  .btn-primary { @apply border-brand bg-brand text-white; }
+  .btn-primary:hover { @apply bg-blue-700; }
+  .btn-danger { @apply text-red-600; }
+  .btn-danger:hover { @apply bg-red-50; }
+  .btn:disabled, .btn-primary:disabled, .btn-danger:disabled { @apply cursor-not-allowed opacity-50; }
+
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none; }
+  .input:focus { @apply border-brand; }
+  .badge { @apply inline-flex items-center rounded-md border border-line bg-slate-50 px-2 py-0.5 text-xs font-medium text-muted; }
+  .label { @apply text-xs font-semibold uppercase tracking-wide text-muted; }
+  .code-block { @apply overflow-x-auto rounded-lg border border-line bg-slate-50 p-4 font-mono text-[13px] leading-relaxed whitespace-pre; }
+  .table { @apply w-full border-collapse text-sm; }
+  .table th { @apply border-b border-line bg-slate-50 px-3 py-2 text-left font-semibold whitespace-nowrap; }
+  .table td { @apply border-b border-line px-3 py-1.5 font-mono text-xs whitespace-nowrap; }
+}

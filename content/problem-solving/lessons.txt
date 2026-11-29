@@ -1,0 +1,263 @@
+=== problem-solving-framework | Problem Solving Framework
+:: definition
+Langkah sistematis menyelesaikan soal: pahami, contoh, rencana, kode, uji.
+:: explanation
+Ulangi soal dengan kata sendiri, tulis contoh input-output, pikirkan solusi paling sederhana, baru optimalkan.
+:: syntax
+```python
+# 1 pahami  2 contoh  3 rencana  4 kode  5 uji
+```
+:: example
+```python
+# Soal: jumlah bilangan genap
+def sum_even(a):
+    return sum(x for x in a if x % 2 == 0)
+
+assert sum_even([1, 2, 3, 4]) == 6
+assert sum_even([]) == 0
+print('lolos')
+```
+:: practical
+```python
+def second_largest(a):
+    unique = sorted(set(a))
+    return unique[-2] if len(unique) > 1 else None
+
+print(second_largest([5, 5, 3]), second_largest([1]))
+```
+:: mistakes
+- Langsung mengoptimalkan
+- Tidak menulis contoh
+:: exercise
+Selesaikan: hitung huruf kapital dalam string.
+:: solution
+```python
+print(sum(c.isupper() for c in 'HaLo'))
+```
+:: quiz
+? Langkah pertama?
+* Memahami soal
+- Menulis kode
+- Optimasi
+> Solusi yang benar dimulai dari pemahaman.
+:: summary
+Pahami, rencanakan, kerjakan, uji.
+=== debugging | Debugging
+:: definition
+Proses menemukan dan memperbaiki penyebab perilaku yang salah.
+:: explanation
+Reproduksi, perkecil kasus, bentuk hipotesis, cetak nilai antara, perbaiki satu hal, lalu uji ulang.
+:: syntax
+```python
+print(f'{variable=}')
+```
+:: example
+```python
+def average(a):
+    total = 0
+    for x in a:
+        total += x
+        print(f'{x=} {total=}')
+    return total / len(a)
+
+print(average([2, 4]))
+```
+:: practical
+```python
+try:
+    [1][3]
+except IndexError as e:
+    print(type(e).__name__, e)
+```
+:: mistakes
+- Mengubah banyak hal sekaligus
+- Tidak membaca pesan error
+:: exercise
+Perbaiki function maksimum agar benar untuk angka negatif.
+:: solution
+```python
+def maximum(a):
+    best = a[0]
+    for x in a:
+        best = max(best, x)
+    return best
+
+print(maximum([-5, -2]))
+```
+:: quiz
+? Setelah memperbaiki bug sebaiknya...
+- Menghapus tes
+* Menguji ulang
+- Menambah fitur
+> Pastikan perbaikan tidak memunculkan bug lain.
+:: summary
+Debugging adalah investigasi berbasis bukti.
+=== edge-cases | Edge Cases
+:: definition
+Input batas yang sering membuat solusi gagal.
+:: explanation
+Periksa input kosong, satu elemen, duplikat, negatif, nol, sangat besar, dan sudah terurut.
+:: syntax
+```python
+if not items:
+    return None
+```
+:: example
+```python
+def safe_max(a):
+    return max(a) if a else None
+
+for case in ([], [1], [-3, -3]):
+    print(case, safe_max(case))
+```
+:: practical
+```python
+def divide(a, b):
+    return None if b == 0 else a / b
+
+print(divide(1, 0))
+```
+:: mistakes
+- Hanya menguji contoh dari soal
+- Mengabaikan input kosong
+:: exercise
+Buat function first yang aman untuk list kosong.
+:: solution
+```python
+def first(a):
+    return a[0] if a else None
+
+print(first([]))
+```
+:: quiz
+? Mana edge case?
+- List berisi 5 angka acak
+- Nama variabel
+* List kosong
+> Batas input adalah sumber bug umum.
+:: summary
+Pikirkan batas sebelum mengirim jawaban.
+=== optimization | Optimization
+:: definition
+Memperbaiki efisiensi solusi yang sudah benar.
+:: explanation
+Cari pekerjaan berulang. Teknik umum: hash map, sorting, two pointers, prefix sum, memoization.
+:: syntax
+```python
+seen = set()
+```
+:: example
+```python
+def has_pair(a, t):
+    seen = set()
+    for x in a:
+        if t - x in seen:
+            return True
+        seen.add(x)
+    return False
+
+print(has_pair([3, 5, 8], 11))
+```
+:: practical
+```python
+words = ['a'] * 5
+print(''.join(words))
+```
+:: mistakes
+- Optimasi sebelum benar
+- Mengorbankan keterbacaan tanpa pengukuran
+:: exercise
+Ganti pencarian list berulang dengan set.
+:: solution
+```python
+allowed = {2, 4}
+print([x for x in range(6) if x in allowed])
+```
+:: quiz
+? Teknik umum mengganti O(n^2) pencarian pasangan?
+* Hash set
+- Rekursi tanpa memo
+- Nested loop tambahan
+> Lookup menjadi O(1).
+:: summary
+Benar dulu, cepat kemudian.
+=== coding-interview-strategy | Coding Interview Strategy
+:: definition
+Cara menyampaikan proses berpikir saat wawancara teknis.
+:: explanation
+Klarifikasi soal, sebutkan contoh, jelaskan brute force, tawarkan optimasi, tulis kode, uji, lalu sebutkan kompleksitas.
+:: syntax
+```python
+# klarifikasi -> brute force -> optimasi -> kode -> uji -> Big O
+```
+:: example
+```python
+def two_sum(a, t):
+    seen = {}  # nilai -> indeks, O(n) waktu dan ruang
+    for i, x in enumerate(a):
+        if t - x in seen:
+            return [seen[t - x], i]
+        seen[x] = i
+    return []
+
+print(two_sum([3, 2, 4], 6))
+```
+:: practical
+```python
+print('Trade-off: waktu O(n), ruang tambahan O(n)')
+```
+:: mistakes
+- Diam terlalu lama
+- Tidak menanyakan batasan
+:: exercise
+Jelaskan dan implementasikan pembalikan string.
+:: solution
+```python
+print('abc'[::-1])
+```
+:: quiz
+? Sebelum menulis kode sebaiknya...
+- Langsung submit
+* Klarifikasi dan jelaskan rencana
+- Menghafal solusi
+> Komunikasi dinilai.
+:: summary
+Pikirkan dengan suara keras.
+=== timed-test | Timed Test
+:: definition
+Latihan dengan batas waktu untuk mensimulasikan tekanan tes.
+:: explanation
+Baca semua soal, mulai dari yang termudah, alokasikan waktu, dan sisakan waktu untuk edge case. Gunakan halaman Mock Interview.
+:: syntax
+```python
+# alokasi: baca 10%, kerjakan 75%, uji 15%
+```
+:: example
+```python
+import time
+start = time.perf_counter()
+sum(range(10000))
+print(f'{time.perf_counter() - start:.4f} detik')
+```
+:: practical
+```python
+plan = {'easy': 10, 'medium': 20}
+print(sum(plan.values()), 'menit')
+```
+:: mistakes
+- Terpaku pada satu soal
+- Tidak menyisakan waktu uji
+:: exercise
+Susun alokasi waktu untuk 45 menit dan 3 soal.
+:: solution
+```python
+print({'easy': 8, 'medium': 15, 'hard': 22})
+```
+:: quiz
+? Strategi awal timed test?
+- Mulai dari tersulit
+- Tidak membaca soal lain
+* Mulai dari soal yang paling dikuasai
+> Amankan poin lebih dulu.
+:: summary
+Latih manajemen waktu.

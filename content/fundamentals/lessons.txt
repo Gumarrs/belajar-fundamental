@@ -1,0 +1,791 @@
+=== programming-concepts | Programming Concepts
+:: definition
+Pemrograman adalah menulis instruksi yang jelas dan berurutan agar komputer menyelesaikan suatu tugas.
+:: explanation
+Setiap program pada dasarnya menerima input, memprosesnya, lalu menghasilkan output. Komputer menjalankan instruksi persis seperti yang ditulis, bukan seperti yang kamu maksud. Tiga struktur dasar pembentuk logika adalah sequence (berurutan), selection (percabangan), dan iteration (perulangan).
+:: syntax
+```python
+# input -> proses -> output
+value = 5
+result = value * 2
+print(result)
+```
+:: example
+```python
+print("Halo, CodePath!")
+```
+```javascript
+console.log("Halo, CodePath!");
+```
+:: practical
+```python
+price = 25000
+quantity = 3
+print("Total:", price * quantity)
+```
+:: mistakes
+- Langsung menulis kode sebelum memahami masalahnya.
+- Menganggap urutan instruksi tidak penting.
+:: exercise
+Hitung luas persegi panjang dengan panjang 8 dan lebar 5, lalu cetak hasilnya.
+:: solution
+```python
+length, width = 8, 5
+print(length * width)
+```
+:: quiz
+? Urutan dasar kerja program adalah...
+* Input, proses, output
+- Output, input, proses
+- Proses, output, input
+> Data masuk, diolah, lalu hasilnya ditampilkan.
+:: summary
+Program adalah instruksi presisi: input, proses, output.
+=== algorithm-pseudocode-flowchart | Algorithm, Pseudocode, Flowchart
+:: definition
+Algoritma adalah langkah terhingga untuk memecahkan masalah. Pseudocode menuliskannya dengan bahasa semi-formal; flowchart menggambarkannya sebagai diagram.
+:: explanation
+Rancang dulu, baru kode. Simbol flowchart yang umum: oval untuk mulai/selesai, jajar genjang untuk input/output, persegi untuk proses, dan belah ketupat untuk keputusan. Algoritma yang baik punya input jelas, output jelas, dan pasti berhenti.
+:: syntax
+```text
+MULAI
+  BACA a, b
+  JIKA a > b MAKA CETAK a
+  SELAIN ITU CETAK b
+SELESAI
+```
+:: example
+```python
+a, b = 12, 30
+if a > b:
+    print(a)
+else:
+    print(b)
+```
+:: practical
+```javascript
+// Algoritma mencari total belanja
+const prices = [5000, 12000, 8000];
+let total = 0;
+for (const price of prices) total += price;
+console.log(total);
+```
+:: mistakes
+- Lupa kondisi berhenti.
+- Pseudocode terlalu mirip kalimat bebas sehingga ambigu.
+:: exercise
+Tulis algoritma menghitung rata-rata tiga angka, lalu implementasikan.
+:: solution
+```python
+numbers = [70, 80, 90]
+print(sum(numbers) / len(numbers))
+```
+:: quiz
+? Simbol belah ketupat pada flowchart berarti...
+- Proses
+* Keputusan
+- Mulai
+> Belah ketupat memecah alur berdasarkan kondisi.
+:: summary
+Rencanakan langkah dengan pseudocode atau flowchart sebelum menulis kode.
+=== variables-and-constants | Variables and Constants
+:: definition
+Variabel adalah nama yang merujuk ke nilai yang bisa berubah. Konstanta adalah nama yang nilainya tidak diubah setelah dibuat.
+:: explanation
+JavaScript punya const untuk mencegah penugasan ulang dan let untuk nilai yang berubah. Python tidak punya konstanta sejati; konvensinya memakai HURUF_BESAR sebagai tanda "jangan diubah".
+:: syntax
+```python
+name = "Ayu"
+MAX_USERS = 100
+```
+```javascript
+let score = 0;
+const MAX_USERS = 100;
+```
+:: example
+```python
+score = 10
+score = score + 5
+print(score)
+```
+:: practical
+```javascript
+const TAX_RATE = 0.11;
+let subtotal = 100000;
+console.log(subtotal + subtotal * TAX_RATE);
+```
+:: mistakes
+- Nama tidak bermakna seperti x1 atau data2.
+- Menugaskan ulang const di JavaScript (menghasilkan TypeError).
+:: exercise
+Tukar isi dua variabel a = 1 dan b = 2.
+:: solution
+```python
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+```
+```javascript
+let a = 1, b = 2;
+[a, b] = [b, a];
+console.log(a, b);
+```
+:: quiz
+? Keyword JavaScript untuk nama yang tidak bisa ditugaskan ulang?
+- let
+- var
+* const
+> const mencegah penugasan ulang, tetapi isi objek tetap bisa diubah.
+:: summary
+Gunakan nama deskriptif; pakai konstanta untuk nilai tetap.
+=== data-types | Data Types
+:: definition
+Tipe data menentukan jenis nilai dan operasi yang boleh dilakukan terhadapnya.
+:: explanation
+Tipe dasar: bilangan bulat, desimal, teks, boolean, dan "tidak ada nilai" (None di Python, null/undefined di JavaScript). Tipe koleksi menyimpan banyak nilai, misalnya list atau array.
+:: syntax
+```python
+age = 21          # int
+price = 9.5       # float
+name = "Budi"     # str
+active = True     # bool
+```
+:: example
+```python
+for value in [21, 9.5, "Budi", True, None]:
+    print(type(value).__name__, value)
+```
+```javascript
+console.log(typeof 21, typeof "Budi", typeof true, typeof undefined);
+```
+:: practical
+```javascript
+const product = { name: "Keyboard", price: 250000, inStock: true };
+console.log(product);
+```
+:: mistakes
+- Menjumlahkan string dengan angka tanpa konversi.
+- Membandingkan desimal dengan sama persis (0.1 + 0.2 bukan tepat 0.3).
+:: exercise
+Cetak tipe dari nilai "100" dan 100.
+:: solution
+```python
+print(type("100"), type(100))
+```
+:: quiz
+? Tipe dari nilai "42" adalah...
+* String
+- Integer
+- Boolean
+> Tanda kutip menjadikannya teks.
+:: summary
+Kenali tipe data agar operasi menghasilkan nilai yang benar.
+=== operators | Operators
+:: definition
+Operator adalah simbol untuk melakukan operasi pada nilai: aritmetika, perbandingan, logika, dan penugasan.
+:: explanation
+Aritmetika: + - * / % dan pangkat (**). Perbandingan menghasilkan boolean. Logika: and/or/not (Python) atau &&, ||, ! (JavaScript). Di JavaScript gunakan === agar tidak terjadi konversi tipe diam-diam.
+:: syntax
+```python
+print(7 // 2, 7 % 2, 2 ** 3)
+```
+:: example
+```javascript
+console.log(7 % 2, 2 ** 3, 5 === "5", 5 == "5");
+```
+:: practical
+```python
+age, has_ticket = 20, True
+print(age >= 17 and has_ticket)
+```
+:: mistakes
+- Memakai = (penugasan) saat maksudnya == (perbandingan).
+- Lupa prioritas operator; gunakan tanda kurung.
+:: exercise
+Cek apakah 2024 tahun kabisat.
+:: solution
+```python
+y = 2024
+print(y % 400 == 0 or (y % 4 == 0 and y % 100 != 0))
+```
+:: quiz
+? Hasil 10 % 3 adalah...
+- 3
+* 1
+- 0
+> Modulo mengembalikan sisa bagi.
+:: summary
+Operator membentuk ekspresi; modulo sangat sering dipakai dalam soal logika.
+=== input-and-output | Input and Output
+:: definition
+Input adalah data yang masuk ke program; output adalah data yang dihasilkan program.
+:: explanation
+Python memakai input() dan print(). Di playground CodePath, input() membaca satu baris dari panel Input. Untuk JavaScript, playground menyediakan fungsi input() serupa, dan console.log() untuk output.
+:: syntax
+```python
+name = input()
+print("Halo", name)
+```
+:: example
+```python
+a = int(input())
+b = int(input())
+print(a + b)
+```
+```javascript
+const a = Number(input());
+const b = Number(input());
+console.log(a + b);
+```
+:: practical
+```python
+items = input().split(",")
+print(len(items), "item")
+```
+:: mistakes
+- Lupa bahwa input() selalu menghasilkan string.
+- Mencetak teks tambahan saat soal hanya meminta hasil.
+:: exercise
+Baca sebuah nama dan cetak sapaan.
+:: solution
+```python
+print(f"Halo, {input()}!")
+```
+:: quiz
+? Tipe nilai yang dikembalikan input() di Python?
+- int
+* str
+- bool
+> Konversi dengan int() atau float() bila perlu angka.
+:: summary
+Baca, konversi, proses, lalu cetak.
+=== type-conversion | Type Conversion
+:: definition
+Konversi tipe mengubah nilai dari satu tipe ke tipe lain.
+:: explanation
+Konversi eksplisit dilakukan dengan int(), float(), str() di Python atau Number(), String(), Boolean() di JavaScript. JavaScript juga melakukan konversi implisit (coercion) yang sering mengejutkan.
+:: syntax
+```python
+int("42"); float("3.5"); str(10)
+```
+:: example
+```javascript
+console.log("5" + 1);
+console.log("5" - 1);
+console.log(Number("abc"));
+```
+:: practical
+```python
+raw = "15000"
+print(int(raw) * 2)
+```
+:: mistakes
+- int("3.5") menghasilkan error; gunakan float() dulu.
+- Tidak memeriksa NaN setelah Number().
+:: exercise
+Jumlahkan string "10" dan "20" sebagai angka.
+:: solution
+```javascript
+console.log(Number("10") + Number("20"));
+```
+:: quiz
+? Hasil "5" + 1 di JavaScript?
+- 6
+* "51"
+- Error
+> Operator + menggabungkan string jika salah satu operand string.
+:: summary
+Konversi secara eksplisit agar perilaku mudah ditebak.
+=== if-else-if-else | If, Else If, Else
+:: definition
+Percabangan menjalankan blok kode berbeda berdasarkan kondisi.
+:: explanation
+Kondisi diperiksa dari atas; hanya blok pertama yang bernilai benar yang dijalankan. Else menangani sisanya. Susun kondisi dari yang paling spesifik.
+:: syntax
+```python
+if condition:
+    pass
+elif other:
+    pass
+else:
+    pass
+```
+:: example
+```python
+score = 78
+if score >= 85:
+    print("A")
+elif score >= 70:
+    print("B")
+else:
+    print("C")
+```
+```javascript
+const score = 78;
+if (score >= 85) console.log("A");
+else if (score >= 70) console.log("B");
+else console.log("C");
+```
+:: practical
+```javascript
+const balance = 50000, price = 75000;
+console.log(balance >= price ? "Berhasil" : "Saldo kurang");
+```
+:: mistakes
+- Urutan kondisi terbalik sehingga cabang tertentu tidak pernah tercapai.
+- Menulis if terpisah padahal kondisinya saling eksklusif.
+:: exercise
+Tentukan apakah sebuah angka positif, negatif, atau nol.
+:: solution
+```python
+n = -4
+print("positif" if n > 0 else "negatif" if n < 0 else "nol")
+```
+:: quiz
+? Jika dua kondisi if/elif sama-sama benar, yang dijalankan...
+* Hanya yang pertama
+- Keduanya
+- Yang terakhir
+> Rantai if/elif berhenti pada kecocokan pertama.
+:: summary
+Gunakan if/else if/else untuk keputusan bertingkat.
+=== switch-case | Switch Case
+:: definition
+Switch memilih cabang berdasarkan kecocokan satu nilai dengan beberapa kemungkinan.
+:: explanation
+JavaScript memiliki switch; tanpa break eksekusi berlanjut ke case berikutnya (fall-through). Python 3.10+ memiliki match-case tanpa fall-through.
+:: syntax
+```javascript
+switch (value) {
+  case 1: break;
+  default: break;
+}
+```
+:: example
+```javascript
+const day = 6;
+switch (day) {
+  case 6:
+  case 7:
+    console.log("Akhir pekan");
+    break;
+  default:
+    console.log("Hari kerja");
+}
+```
+```python
+match 3:
+    case 1:
+        print("satu")
+    case 3:
+        print("tiga")
+    case _:
+        print("lain")
+```
+:: practical
+```python
+command = "stop"
+match command:
+    case "start" | "run":
+        print("Mulai")
+    case "stop":
+        print("Berhenti")
+```
+:: mistakes
+- Lupa break di JavaScript.
+- Tidak menyediakan default.
+:: exercise
+Ubah angka 1-3 menjadi nama bulan.
+:: solution
+```javascript
+const names = { 1: "Januari", 2: "Februari", 3: "Maret" };
+console.log(names[2] ?? "Tidak dikenal");
+```
+:: quiz
+? Apa akibat lupa break pada switch JavaScript?
+- Syntax error
+* Eksekusi lanjut ke case berikutnya
+- Switch diabaikan
+> Perilaku ini disebut fall-through.
+:: summary
+Switch cocok untuk banyak pilihan diskret.
+=== for-while-do-while | For, While, Do While
+:: definition
+Loop mengulang blok kode selama kondisi terpenuhi atau untuk setiap elemen.
+:: explanation
+For dipakai bila jumlah iterasi diketahui, while bila bergantung pada kondisi, dan do-while (JavaScript) menjalankan isi minimal sekali. Python tidak punya do-while; gunakan while True dengan break.
+:: syntax
+```javascript
+for (let i = 0; i < 3; i++) {}
+let n = 0;
+while (n < 3) n++;
+do { n--; } while (n > 0);
+```
+:: example
+```python
+for i in range(1, 6):
+    print(i)
+```
+:: practical
+```javascript
+let n = 12345, digits = 0;
+do {
+  digits++;
+  n = Math.floor(n / 10);
+} while (n > 0);
+console.log(digits);
+```
+:: mistakes
+- Infinite loop karena variabel kondisi tidak berubah.
+- Off-by-one pada batas range.
+:: exercise
+Jumlahkan angka 1 sampai 100.
+:: solution
+```python
+total = 0
+for i in range(1, 101):
+    total += i
+print(total)
+```
+:: quiz
+? range(1, 5) menghasilkan...
+* 1, 2, 3, 4
+- 1, 2, 3, 4, 5
+- 0 sampai 5
+> Batas akhir range tidak disertakan.
+:: summary
+Pilih jenis loop sesuai cara kamu tahu kapan harus berhenti.
+=== nested-loops | Nested Loops
+:: definition
+Nested loop adalah loop di dalam loop.
+:: explanation
+Loop dalam selesai penuh untuk setiap satu iterasi loop luar. Bila keduanya berjalan n kali, total kerja n x n, yaitu O(n^2).
+:: syntax
+```python
+for i in range(2):
+    for j in range(3):
+        print(i, j)
+```
+:: example
+```python
+for i in range(1, 5):
+    print("*" * i)
+```
+:: practical
+```javascript
+const grid = [[1, 2], [3, 4]];
+let sum = 0;
+for (const row of grid) for (const v of row) sum += v;
+console.log(sum);
+```
+:: mistakes
+- Memakai nama indeks yang sama pada loop luar dan dalam.
+- Tidak menyadari biaya kuadratik pada data besar.
+:: exercise
+Cetak tabel perkalian 1 sampai 3.
+:: solution
+```python
+for i in range(1, 4):
+    print([i * j for j in range(1, 4)])
+```
+:: quiz
+? Loop luar 3 kali dan dalam 4 kali menjalankan isi sebanyak...
+- 7
+* 12
+- 4
+> Jumlah iterasi dikalikan.
+:: summary
+Berguna untuk grid dan pasangan elemen, tetapi perhatikan kompleksitas.
+=== break-and-continue | Break and Continue
+:: definition
+Break menghentikan loop; continue melompat ke iterasi berikutnya.
+:: explanation
+Break berguna setelah hasil ditemukan. Continue membantu menyaring data tanpa if bersarang. Keduanya hanya memengaruhi loop terdalam.
+:: syntax
+```python
+for x in range(5):
+    if x == 1:
+        continue
+    if x == 3:
+        break
+    print(x)
+```
+:: example
+```javascript
+for (let i = 1; i <= 10; i++) {
+  if (i % 2 === 0) continue;
+  if (i > 7) break;
+  console.log(i);
+}
+```
+:: practical
+```python
+users = ["ani", "budi", "citra"]
+for u in users:
+    if u == "budi":
+        print("ditemukan")
+        break
+```
+:: mistakes
+- Mengira break keluar dari semua loop bersarang.
+- Continue pada while sebelum counter bertambah sehingga loop tak berakhir.
+:: exercise
+Cari angka pertama di atas 50 yang habis dibagi 7.
+:: solution
+```python
+n = 51
+while True:
+    if n % 7 == 0:
+        print(n)
+        break
+    n += 1
+```
+:: quiz
+? Perintah untuk melewati sisa iterasi saat ini?
+- break
+* continue
+- return
+> continue langsung memulai iterasi berikutnya.
+:: summary
+Break untuk berhenti, continue untuk melewati.
+=== functions | Functions
+:: definition
+Function adalah blok kode bernama yang dapat dipanggil berulang kali.
+:: explanation
+Function mengurangi duplikasi dan memecah masalah besar menjadi bagian kecil. Satu function sebaiknya mengerjakan satu hal.
+:: syntax
+```python
+def greet():
+    print("Halo")
+```
+```javascript
+function greet() { console.log("Halo"); }
+```
+:: example
+```python
+def square(n):
+    return n * n
+
+print(square(4))
+```
+:: practical
+```javascript
+function formatRupiah(n) {
+  return "Rp" + n.toLocaleString("id-ID");
+}
+console.log(formatRupiah(1500000));
+```
+:: mistakes
+- Mencetak hasil padahal pemanggil butuh nilai return.
+- Satu function mengerjakan terlalu banyak hal.
+:: exercise
+Buat function is_even(n).
+:: solution
+```python
+def is_even(n):
+    return n % 2 == 0
+
+print(is_even(10))
+```
+:: quiz
+? Manfaat utama function?
+* Kode bisa dipakai ulang
+- Program otomatis lebih cepat
+- Menghapus kebutuhan variabel
+> Function mengelompokkan logika agar mudah dipakai dan diuji.
+:: summary
+Bungkus logika berulang dalam function dengan nama yang jelas.
+=== parameters-and-return-values | Parameters and Return Values
+:: definition
+Parameter adalah input function; return value adalah hasil yang dikirim kembali ke pemanggil.
+:: explanation
+Argumen adalah nilai nyata yang diberikan saat pemanggilan. Parameter bisa punya nilai default. Return mengakhiri function seketika.
+:: syntax
+```python
+def power(base, exp=2):
+    return base ** exp
+```
+:: example
+```javascript
+function power(base, exp = 2) { return base ** exp; }
+console.log(power(3), power(2, 5));
+```
+:: practical
+```python
+def min_max(values):
+    return min(values), max(values)
+
+low, high = min_max([4, 9, 1])
+print(low, high)
+```
+:: mistakes
+- Lupa return sehingga hasilnya None/undefined.
+- Memakai list sebagai default parameter di Python (dibagi antar pemanggilan).
+:: exercise
+Buat function yang mengembalikan rata-rata list, atau 0 jika kosong.
+:: solution
+```python
+def average(xs):
+    return sum(xs) / len(xs) if xs else 0
+
+print(average([2, 4]), average([]))
+```
+:: quiz
+? Function Python tanpa return mengembalikan...
+- 0
+* None
+- String kosong
+> None adalah nilai default.
+:: summary
+Parameter membuat function fleksibel; return membuat hasilnya bisa digunakan lagi.
+=== scope | Scope
+:: definition
+Scope adalah wilayah kode tempat sebuah nama dapat diakses.
+:: explanation
+Variabel lokal hanya ada di dalam function. Variabel global dapat dibaca di mana saja, tetapi mengubahnya sembarangan membuat bug sulit dilacak. let dan const di JavaScript memiliki block scope.
+:: syntax
+```javascript
+{ let inside = 1; }
+// inside tidak tersedia di sini
+```
+:: example
+```python
+x = "global"
+def show():
+    x = "lokal"
+    print(x)
+
+show()
+print(x)
+```
+:: practical
+```javascript
+function counter(items) {
+  let total = 0;
+  for (const item of items) total += item;
+  return total;
+}
+console.log(counter([1, 2, 3]));
+```
+:: mistakes
+- Bergantung pada variabel global yang berubah-ubah.
+- Mengira var memiliki block scope.
+:: exercise
+Buat function yang menghitung diskon tanpa memakai variabel global.
+:: solution
+```python
+def discount(price, rate):
+    return price * (1 - rate)
+
+print(discount(100, 0.2))
+```
+:: quiz
+? let di dalam blok if dapat diakses...
+* Hanya di dalam blok itu
+- Di seluruh file
+- Di semua function
+> let bersifat block scoped.
+:: summary
+Jaga scope sekecil mungkin.
+=== recursion | Recursion
+:: definition
+Rekursi adalah function yang memanggil dirinya sendiri untuk menyelesaikan versi masalah yang lebih kecil.
+:: explanation
+Wajib ada base case (kapan berhenti) dan recursive case yang mendekati base case. Tiap pemanggilan memakai ruang di call stack.
+:: syntax
+```python
+def f(n):
+    if n == 0:
+        return 0
+    return n + f(n - 1)
+```
+:: example
+```python
+def factorial(n):
+    return 1 if n <= 1 else n * factorial(n - 1)
+
+print(factorial(5))
+```
+:: practical
+```javascript
+function flatten(list) {
+  return list.reduce((acc, x) => acc.concat(Array.isArray(x) ? flatten(x) : x), []);
+}
+console.log(flatten([1, [2, [3, 4]]]));
+```
+:: mistakes
+- Tidak ada base case sehingga stack overflow.
+- Menghitung ulang submasalah yang sama (Fibonacci naif).
+:: exercise
+Hitung jumlah digit sebuah bilangan secara rekursif.
+:: solution
+```python
+def digit_sum(n):
+    return n if n < 10 else n % 10 + digit_sum(n // 10)
+
+print(digit_sum(9875))
+```
+:: quiz
+? Apa yang menghentikan rekursi?
+* Base case
+- Variabel global
+- Loop
+> Base case mengembalikan nilai tanpa memanggil diri lagi.
+:: summary
+Tentukan base case, lalu percayakan sisanya pada pemanggilan yang lebih kecil.
+=== error-handling | Error Handling
+:: definition
+Error handling adalah cara menangkap dan merespons kegagalan tanpa membuat program berhenti tak terkendali.
+:: explanation
+Gunakan try/except (Python) atau try/catch (JavaScript). Tangkap error yang memang bisa kamu tangani, dan beri pesan yang membantu.
+:: syntax
+```python
+try:
+    pass
+except ValueError:
+    pass
+finally:
+    pass
+```
+:: example
+```python
+try:
+    print(int("abc"))
+except ValueError as e:
+    print("Input bukan angka:", e)
+```
+```javascript
+try {
+  JSON.parse("{salah}");
+} catch (e) {
+  console.log("JSON tidak valid:", e.name);
+}
+```
+:: practical
+```javascript
+function divide(a, b) {
+  if (b === 0) throw new Error("Pembagi tidak boleh nol");
+  return a / b;
+}
+try { divide(1, 0); } catch (e) { console.log(e.message); }
+```
+:: mistakes
+- except kosong yang menelan semua error.
+- Memakai exception untuk alur normal.
+:: exercise
+Bagi dua angka dan tangani pembagian dengan nol di Python.
+:: solution
+```python
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("Tidak bisa membagi dengan nol")
+```
+:: quiz
+? Blok yang selalu dijalankan, ada error atau tidak?
+- except
+* finally
+- else
+> finally cocok untuk membersihkan resource.
+:: summary
+Tangani error secara spesifik dan jangan sembunyikan.

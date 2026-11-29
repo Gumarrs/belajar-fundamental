@@ -1,0 +1,29 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  // Local-first: semua data ada di browser, jadi cukup SPA.
+  ssr: false,
+  modules: ['@nuxt/ui'],
+  css: ['~/assets/css/main.css'],
+  components: [{ path: '~/components', pathPrefix: false }],
+  ui: { colorMode: false },
+  // Sertakan ikon yang namanya ditulis di file .ts (navigasi, roadmap).
+  icon: { clientBundle: { scan: { globInclude: ['app/**/*.{vue,ts}', 'data/**/*.ts'] } } },
+  app: {
+    head: {
+      title: 'CodePath Academy',
+      htmlAttrs: { lang: 'id' },
+      meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+    }
+  },
+  fonts: {
+    families: [
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700], global: true },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], global: true }
+    ]
+  },
+  vite: {
+    worker: { format: 'es' },
+    optimizeDeps: { include: ['sql.js', 'dexie', '@xterm/xterm', '@xterm/addon-fit'] }
+  }
+})

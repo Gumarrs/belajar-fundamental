@@ -1,0 +1,845 @@
+=== linear-search | Linear Search
+:: definition
+Memeriksa elemen satu per satu sampai ditemukan.
+:: explanation
+Tidak butuh data terurut. Waktu O(n), ruang O(1).
+:: syntax
+```python
+for i, x in enumerate(items):
+    if x == target:
+        return i
+```
+:: example
+```python
+def search(items, target):
+    for i, x in enumerate(items):
+        if x == target:
+            return i
+    return -1
+
+print(search([4, 2, 9], 9))
+```
+:: practical
+```python
+users = [{'id': 1}, {'id': 7}]
+print(next((u for u in users if u['id'] == 7), None))
+```
+:: mistakes
+- Lupa nilai kembalian bila tidak ditemukan
+- Dipakai berulang pada data besar
+:: exercise
+Temukan semua indeks nilai 3.
+:: solution
+```python
+print([i for i, x in enumerate([3, 1, 3]) if x == 3])
+```
+:: quiz
+? Kasus terburuk linear search?
+* O(n)
+- O(1)
+- O(log n)
+> Semua elemen diperiksa.
+:: summary
+Sederhana dan selalu bisa dipakai.
+=== binary-search | Binary Search
+:: definition
+Mencari pada data terurut dengan membagi dua rentang setiap langkah.
+:: explanation
+Waktu O(log n). Jaga batas kiri dan kanan dengan konsisten.
+:: syntax
+```javascript
+let lo = 0, hi = a.length - 1;
+```
+:: example
+```javascript
+function search(a, t) {
+  let lo = 0, hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (a[mid] === t) return mid;
+    if (a[mid] < t) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+console.log(search([1, 3, 5, 7, 9], 7));
+```
+:: practical
+```javascript
+// Akar kuadrat bulat
+const isqrt = (n) => {
+  let lo = 0, hi = n;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (mid * mid <= n) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+};
+console.log(isqrt(50));
+```
+:: mistakes
+- Dipakai pada data tidak terurut
+- Batas tidak bergerak sehingga loop tak berakhir
+:: exercise
+Temukan posisi sisip untuk 4 pada [1,3,5].
+:: solution
+```javascript
+const a = [1, 3, 5];
+let lo = 0, hi = a.length;
+while (lo < hi) {
+  const m = (lo + hi) >> 1;
+  if (a[m] < 4) lo = m + 1;
+  else hi = m;
+}
+console.log(lo);
+```
+:: quiz
+? Syarat binary search?
+- Data unik
+* Data terurut
+- Data berupa string
+> Tanpa urutan, membuang separuh tidak sah.
+:: summary
+Setiap langkah membuang separuh kemungkinan.
+=== bubble-sort | Bubble Sort
+:: definition
+Menukar pasangan bersebelahan yang salah urutan secara berulang.
+:: explanation
+Elemen terbesar 'menggelembung' ke akhir tiap putaran. O(n^2), stabil.
+:: syntax
+```python
+if a[j] > a[j + 1]:
+    a[j], a[j + 1] = a[j + 1], a[j]
+```
+:: example
+```python
+a = [5, 2, 4, 1]
+for i in range(len(a)):
+    swapped = False
+    for j in range(len(a) - 1 - i):
+        if a[j] > a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+            swapped = True
+    if not swapped:
+        break
+print(a)
+```
+:: practical
+```python
+a = [1, 2, 3]
+print('sudah terurut:', all(x <= y for x, y in zip(a, a[1:])))
+```
+:: mistakes
+- Batas loop dalam salah
+- Tidak berhenti lebih awal
+:: exercise
+Urutkan menurun dengan bubble sort.
+:: solution
+```python
+a = [1, 3, 2]
+for i in range(len(a)):
+    for j in range(len(a) - 1 - i):
+        if a[j] < a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+print(a)
+```
+:: quiz
+? Kasus terbaik dengan early exit?
+- O(n^2)
+- O(log n)
+* O(n)
+> Satu putaran tanpa tukar.
+:: summary
+Bagus untuk belajar, lambat untuk data besar.
+=== selection-sort | Selection Sort
+:: definition
+Berulang kali memilih elemen minimum dan menaruhnya di posisi depan.
+:: explanation
+Selalu O(n^2) perbandingan, tetapi maksimal n-1 pertukaran.
+:: syntax
+```python
+m = min(range(i, n), key=a.__getitem__)
+```
+:: example
+```python
+a = [29, 10, 14]
+for i in range(len(a)):
+    m = min(range(i, len(a)), key=a.__getitem__)
+    a[i], a[m] = a[m], a[i]
+print(a)
+```
+:: practical
+```python
+scores = [70, 95, 80]
+best = max(range(len(scores)), key=scores.__getitem__)
+print(best, scores[best])
+```
+:: mistakes
+- Menganggapnya stabil
+- Menukar di dalam loop dalam
+:: exercise
+Pilih 2 elemen terkecil dengan cara selection.
+:: solution
+```python
+a = [4, 1, 3, 2]
+for i in range(2):
+    m = min(range(i, len(a)), key=a.__getitem__)
+    a[i], a[m] = a[m], a[i]
+print(a[:2])
+```
+:: quiz
+? Keunggulan selection sort?
+* Sedikit pertukaran
+- Waktu O(n)
+- Selalu stabil
+> Maksimal n-1 swap.
+:: summary
+Pilih minimum, tempatkan, ulangi.
+=== insertion-sort | Insertion Sort
+:: definition
+Menyisipkan tiap elemen ke posisi yang tepat pada bagian yang sudah terurut.
+:: explanation
+O(n^2) umumnya, O(n) bila hampir terurut. Stabil dan in-place.
+:: syntax
+```javascript
+while (j >= 0 && a[j] > key) a[j + 1] = a[j--];
+```
+:: example
+```javascript
+const a = [5, 2, 4, 6, 1];
+for (let i = 1; i < a.length; i++) {
+  const key = a[i];
+  let j = i - 1;
+  while (j >= 0 && a[j] > key) a[j + 1] = a[j--];
+  a[j + 1] = key;
+}
+console.log(a);
+```
+:: practical
+```javascript
+const sorted = [10, 30, 50];
+const x = 40;
+let i = sorted.length;
+while (i > 0 && sorted[i - 1] > x) i--;
+sorted.splice(i, 0, x);
+console.log(sorted);
+```
+:: mistakes
+- Lupa menyimpan key sebelum menggeser
+- Salah batas j
+:: exercise
+Sisipkan 3 ke [1,2,4,5].
+:: solution
+```javascript
+const b = [1, 2, 4, 5];
+b.splice(b.findIndex(v => v > 3), 0, 3);
+console.log(b);
+```
+:: quiz
+? Paling efisien untuk data...
+- Terbalik
+* Hampir terurut
+- Sangat besar acak
+> Sedikit pergeseran yang diperlukan.
+:: summary
+Seperti menyusun kartu di tangan.
+=== merge-sort | Merge Sort
+:: definition
+Divide and conquer: bagi dua, urutkan, lalu gabungkan.
+:: explanation
+Selalu O(n log n), stabil, butuh memori O(n).
+:: syntax
+```python
+left = merge_sort(a[:mid])
+right = merge_sort(a[mid:])
+```
+:: example
+```python
+def merge_sort(a):
+    if len(a) <= 1:
+        return a
+    mid = len(a) // 2
+    l, r = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out, i, j = [], 0, 0
+    while i < len(l) and j < len(r):
+        if l[i] <= r[j]:
+            out.append(l[i]); i += 1
+        else:
+            out.append(r[j]); j += 1
+    return out + l[i:] + r[j:]
+
+print(merge_sort([38, 27, 43, 3]))
+```
+:: practical
+```python
+import heapq
+print(list(heapq.merge([1, 4], [2, 3])))
+```
+:: mistakes
+- Lupa menambahkan sisa elemen
+- Base case salah
+:: exercise
+Gabungkan dua list terurut.
+:: solution
+```python
+a, b, out = [1, 5], [2, 6], []
+while a and b:
+    out.append(a.pop(0) if a[0] <= b[0] else b.pop(0))
+print(out + a + b)
+```
+:: quiz
+? Kompleksitas merge sort?
+- O(n^2)
+- O(n)
+* O(n log n)
+> log n level, tiap level O(n).
+:: summary
+Andal dan konsisten.
+=== quick-sort | Quick Sort
+:: definition
+Memilih pivot, memisahkan elemen lebih kecil dan lebih besar, lalu mengulang.
+:: explanation
+Rata-rata O(n log n), terburuk O(n^2) bila pivot buruk.
+:: syntax
+```javascript
+const [pivot, ...rest] = a;
+```
+:: example
+```javascript
+function quickSort(a) {
+  if (a.length <= 1) return a;
+  const pivot = a[a.length >> 1];
+  return [
+    ...quickSort(a.filter(x => x < pivot)),
+    ...a.filter(x => x === pivot),
+    ...quickSort(a.filter(x => x > pivot))
+  ];
+}
+console.log(quickSort([3, 8, 2, 5, 1]));
+```
+:: practical
+```javascript
+function partition(a, lo, hi) {
+  const p = a[hi];
+  let i = lo;
+  for (let j = lo; j < hi; j++) {
+    if (a[j] < p) { [a[i], a[j]] = [a[j], a[i]]; i++; }
+  }
+  [a[i], a[hi]] = [a[hi], a[i]];
+  return i;
+}
+const d = [4, 7, 1, 3];
+console.log(partition(d, 0, 3), d);
+```
+:: mistakes
+- Pivot selalu elemen pertama pada data terurut
+- Rekursi menyertakan pivot lagi
+:: exercise
+Temukan elemen terkecil ke-2 dengan quick select sederhana.
+:: solution
+```javascript
+const select = (a, k) => {
+  const p = a[0];
+  const less = a.filter(x => x < p);
+  const more = a.filter(x => x > p);
+  if (k < less.length) return select(less, k);
+  if (k >= a.length - more.length) return select(more, k - (a.length - more.length));
+  return p;
+};
+console.log(select([9, 2, 7, 4], 1));
+```
+:: quiz
+? Kasus terburuk quick sort?
+* O(n^2)
+- O(n log n)
+- O(n)
+> Terjadi saat partisi sangat timpang.
+:: summary
+Cepat dalam praktik, pivot menentukan.
+=== recursion | Recursion
+:: definition
+Teknik menyelesaikan masalah melalui submasalah serupa.
+:: explanation
+Selalu definisikan base case. Pada algoritma, rekursi dipakai untuk tree, backtracking, dan divide and conquer.
+:: syntax
+```python
+def solve(n):
+    if n == 0:
+        return
+    solve(n - 1)
+```
+:: example
+```python
+def hanoi(n, a='A', c='C', b='B'):
+    if n:
+        hanoi(n - 1, a, b, c)
+        print(a, '->', c)
+        hanoi(n - 1, b, c, a)
+
+hanoi(2)
+```
+:: practical
+```python
+from functools import lru_cache
+
+@lru_cache
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(40))
+```
+:: mistakes
+- Tanpa base case
+- Melebihi batas kedalaman rekursi
+:: exercise
+Hitung pangkat secara rekursif.
+:: solution
+```python
+def power(b, e):
+    return 1 if e == 0 else b * power(b, e - 1)
+
+print(power(2, 8))
+```
+:: quiz
+? Rekursi memakai memori dari...
+- Disk
+* Call stack
+- CPU register saja
+> Tiap panggilan menambah frame.
+:: summary
+Percayai langkah rekursif, pastikan base case.
+=== backtracking | Backtracking
+:: definition
+Mencoba pilihan, lalu membatalkannya bila tidak menuju solusi.
+:: explanation
+Polanya pilih, jelajahi, batalkan. Dipakai untuk permutasi, subset, sudoku, N-Queens.
+:: syntax
+```python
+path.append(x)
+explore()
+path.pop()
+```
+:: example
+```python
+def subsets(nums):
+    out, path = [], []
+    def go(i):
+        if i == len(nums):
+            out.append(path[:])
+            return
+        go(i + 1)
+        path.append(nums[i])
+        go(i + 1)
+        path.pop()
+    go(0)
+    return out
+
+print(subsets([1, 2]))
+```
+:: practical
+```python
+def permutations(s):
+    if len(s) <= 1:
+        return [s]
+    return [c + p for i, c in enumerate(s) for p in permutations(s[:i] + s[i+1:])]
+
+print(permutations('abc'))
+```
+:: mistakes
+- Lupa menyalin path saat disimpan
+- Lupa membatalkan pilihan
+:: exercise
+Hasilkan semua string biner panjang 3.
+:: solution
+```python
+def go(s=''):
+    if len(s) == 3:
+        print(s)
+        return
+    go(s + '0')
+    go(s + '1')
+
+go()
+```
+:: quiz
+? Langkah setelah menjelajahi pilihan?
+- Mengulang dari awal
+- Mengurutkan
+* Membatalkan pilihan
+> Agar state bersih untuk pilihan lain.
+:: summary
+Eksplorasi sistematis dengan undo.
+=== bfs-and-dfs | BFS and DFS
+:: definition
+BFS menjelajah per level memakai queue; DFS menelusuri sedalam mungkin memakai stack atau rekursi.
+:: explanation
+Keduanya O(V + E). BFS memberi jarak terpendek pada graph tanpa bobot.
+:: syntax
+```python
+q = deque([start])
+stack = [start]
+```
+:: example
+```python
+def dfs(g, node, seen=None):
+    seen = set() if seen is None else seen
+    seen.add(node)
+    print(node)
+    for n in g[node]:
+        if n not in seen:
+            dfs(g, n, seen)
+
+dfs({'A': ['B', 'C'], 'B': [], 'C': []}, 'A')
+```
+:: practical
+```python
+from collections import deque
+
+def distance(g, s, t):
+    q, seen = deque([(s, 0)]), {s}
+    while q:
+        node, d = q.popleft()
+        if node == t:
+            return d
+        for n in g[node]:
+            if n not in seen:
+                seen.add(n)
+                q.append((n, d + 1))
+    return -1
+
+print(distance({1: [2], 2: [3], 3: []}, 1, 3))
+```
+:: mistakes
+- Menandai visited terlambat
+- Memakai DFS untuk jarak terpendek
+:: exercise
+Hitung node yang terjangkau dari A.
+:: solution
+```python
+g = {'A': ['B'], 'B': ['A'], 'C': []}
+seen, st = set(), ['A']
+while st:
+    n = st.pop()
+    if n not in seen:
+        seen.add(n)
+        st.extend(g[n])
+print(len(seen))
+```
+:: quiz
+? Struktur data BFS?
+* Queue
+- Stack
+- Heap
+> FIFO menghasilkan urutan per level.
+:: summary
+Dua cara dasar menjelajah graph.
+=== two-pointers | Two Pointers
+:: definition
+Dua indeks bergerak untuk menghindari nested loop.
+:: explanation
+Umum pada data terurut atau pemeriksaan dari dua ujung.
+:: syntax
+```javascript
+let l = 0, r = a.length - 1;
+```
+:: example
+```javascript
+function pairSum(a, t) {
+  let l = 0, r = a.length - 1;
+  while (l < r) {
+    const s = a[l] + a[r];
+    if (s === t) return [l, r];
+    s < t ? l++ : r--;
+  }
+  return null;
+}
+console.log(pairSum([1, 2, 4, 7, 11], 9));
+```
+:: practical
+```javascript
+const isPal = s => {
+  for (let l = 0, r = s.length - 1; l < r; l++, r--) {
+    if (s[l] !== s[r]) return false;
+  }
+  return true;
+};
+console.log(isPal('katak'));
+```
+:: mistakes
+- Dipakai pada data tak terurut untuk pair sum
+- Pointer tidak bergerak
+:: exercise
+Hapus duplikat dari array terurut secara in-place.
+:: solution
+```javascript
+const a = [1, 1, 2, 3, 3];
+let w = 0;
+for (const x of a) if (w === 0 || a[w - 1] !== x) a[w++] = x;
+console.log(a.slice(0, w));
+```
+:: quiz
+? Two pointers sering mengubah O(n^2) menjadi...
+- O(2^n)
+* O(n)
+- O(n^3)
+> Tiap pointer bergerak paling banyak n kali.
+:: summary
+Gerakkan pointer dengan aturan yang jelas.
+=== sliding-window | Sliding Window
+:: definition
+Mempertahankan jendela bagian data yang bergeser.
+:: explanation
+Cocok untuk subarray atau substring berurutan.
+:: syntax
+```python
+window += a[i] - a[i - k]
+```
+:: example
+```python
+def max_sum(a, k):
+    window = best = sum(a[:k])
+    for i in range(k, len(a)):
+        window += a[i] - a[i - k]
+        best = max(best, window)
+    return best
+
+print(max_sum([2, 1, 5, 1, 3, 2], 3))
+```
+:: practical
+```python
+def longest_unique(s):
+    last, start, best = {}, 0, 0
+    for i, c in enumerate(s):
+        if last.get(c, -1) >= start:
+            start = last[c] + 1
+        last[c] = i
+        best = max(best, i - start + 1)
+    return best
+
+print(longest_unique('abcabcbb'))
+```
+:: mistakes
+- Menghitung ulang jendela dari nol
+- Salah menggeser batas kiri
+:: exercise
+Rata-rata bergerak ukuran 2.
+:: solution
+```python
+a = [1, 3, 5, 7]
+print([(a[i] + a[i + 1]) / 2 for i in range(len(a) - 1)])
+```
+:: quiz
+? Sliding window cocok untuk...
+- Pasangan acak
+- Tree
+* Elemen berurutan
+> Jendela selalu kontigu.
+:: summary
+Perbarui, jangan hitung ulang.
+=== prefix-sum | Prefix Sum
+:: definition
+Array jumlah kumulatif untuk menjawab jumlah rentang dengan cepat.
+:: explanation
+Pra-proses O(n), tiap query O(1).
+:: syntax
+```python
+range_sum = p[r + 1] - p[l]
+```
+:: example
+```python
+from itertools import accumulate
+a = [3, 1, 4, 1, 5]
+p = [0] + list(accumulate(a))
+print(p[4] - p[1])
+```
+:: practical
+```python
+def count_subarrays(a, k):
+    seen, s, n = {0: 1}, 0, 0
+    for x in a:
+        s += x
+        n += seen.get(s - k, 0)
+        seen[s] = seen.get(s, 0) + 1
+    return n
+
+print(count_subarrays([1, 1, 1], 2))
+```
+:: mistakes
+- Lupa elemen 0 di awal
+- Off-by-one pada batas rentang
+:: exercise
+Cari indeks keseimbangan.
+:: solution
+```python
+a = [1, 7, 3, 6, 5, 6]
+left, total = 0, sum(a)
+for i, x in enumerate(a):
+    if left == total - left - x:
+        print(i)
+    left += x
+```
+:: quiz
+? Biaya query rentang setelah prefix sum?
+* O(1)
+- O(n)
+- O(log n)
+> Cukup satu pengurangan.
+:: summary
+Hitung sekali, tanya berkali-kali.
+=== greedy | Greedy
+:: definition
+Mengambil pilihan terbaik saat ini pada setiap langkah.
+:: explanation
+Hanya benar bila masalah memiliki greedy-choice property. Selalu uji dengan contoh tandingan.
+:: syntax
+```python
+items.sort(key=lambda x: x.end)
+```
+:: example
+```python
+def activities(intervals):
+    end, n = 0, 0
+    for s, e in sorted(intervals, key=lambda x: x[1]):
+        if s >= end:
+            n, end = n + 1, e
+    return n
+
+print(activities([(1, 3), (2, 4), (3, 5)]))
+```
+:: practical
+```python
+def change(amount, coins=(1000, 500, 200, 100)):
+    used = []
+    for c in coins:
+        while amount >= c:
+            amount -= c
+            used.append(c)
+    return used
+
+print(change(1800))
+```
+:: mistakes
+- Mengira greedy selalu optimal
+- Salah kriteria pengurutan
+:: exercise
+Ambil barang termurah sebanyak mungkin dengan budget 10.
+:: solution
+```python
+budget, n = 10, 0
+for p in sorted([7, 2, 3, 4]):
+    if p <= budget:
+        budget, n = budget - p, n + 1
+print(n)
+```
+:: quiz
+? Greedy pada koin {1,3,4} untuk 6 menghasilkan 3 koin, optimalnya...
+- 3 koin
+* 2 koin (3+3)
+- 6 koin
+> Contoh greedy gagal.
+:: summary
+Cepat, tetapi harus dibuktikan.
+=== divide-and-conquer | Divide and Conquer
+:: definition
+Membagi masalah, menyelesaikan bagian, lalu menggabungkan hasil.
+:: explanation
+Contoh: merge sort, quick sort, binary search.
+:: syntax
+```python
+solve(left); solve(right); combine()
+```
+:: example
+```python
+def maximum(a):
+    if len(a) == 1:
+        return a[0]
+    m = len(a) // 2
+    return max(maximum(a[:m]), maximum(a[m:]))
+
+print(maximum([3, 9, 2, 8]))
+```
+:: practical
+```python
+def power(b, e):
+    if e == 0:
+        return 1
+    half = power(b, e // 2)
+    return half * half * (b if e % 2 else 1)
+
+print(power(3, 5))
+```
+:: mistakes
+- Menghitung submasalah sama dua kali
+- Penggabungan mahal
+:: exercise
+Jumlahkan list dengan divide and conquer.
+:: solution
+```python
+def total(a):
+    if len(a) < 2:
+        return sum(a)
+    m = len(a) // 2
+    return total(a[:m]) + total(a[m:])
+
+print(total([1, 2, 3, 4]))
+```
+:: quiz
+? Tiga langkahnya?
+- Sort, search, print
+- Push, pop, peek
+* Divide, conquer, combine
+> Itulah kerangkanya.
+:: summary
+Pecah sampai mudah, lalu satukan.
+=== dynamic-programming | Dynamic Programming
+:: definition
+Menyimpan hasil submasalah yang tumpang tindih agar tidak dihitung ulang.
+:: explanation
+Dua gaya: memoization (top-down) dan tabulation (bottom-up). Tentukan state, transisi, dan base case.
+:: syntax
+```python
+dp[i] = dp[i - 1] + dp[i - 2]
+```
+:: example
+```python
+def climb(n):
+    a, b = 1, 1
+    for _ in range(n - 1):
+        a, b = b, a + b
+    return b
+
+print(climb(5))
+```
+:: practical
+```python
+def coin_change(coins, amount):
+    dp = [0] + [float('inf')] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount] if dp[amount] != float('inf') else -1
+
+print(coin_change([1, 3, 4], 6))
+```
+:: mistakes
+- State tidak lengkap
+- Base case salah
+:: exercise
+Cari jumlah maksimum tanpa mengambil dua elemen bersebelahan.
+:: solution
+```python
+take, skip = 0, 0
+for x in [2, 7, 9, 3, 1]:
+    take, skip = skip + x, max(take, skip)
+print(max(take, skip))
+```
+:: quiz
+? DP efektif bila ada...
+* Submasalah tumpang tindih
+- Data terurut saja
+- Input kecil saja
+> Dan optimal substructure.
+:: summary
+Ingat hasil, jangan hitung ulang.

@@ -1,0 +1,499 @@
+=== static-array | Static Array
+:: definition
+Blok memori berurutan dengan ukuran tetap.
+:: explanation
+Akses indeks O(1). Menyisipkan di tengah butuh menggeser elemen, O(n). JavaScript menyediakan typed array berukuran tetap.
+:: syntax
+```javascript
+const a = new Int32Array(5);
+```
+:: example
+```javascript
+const a = new Int32Array(3);
+a[0] = 7;
+console.log(a, a.length);
+```
+:: practical
+```javascript
+const temps = new Float64Array([30.5, 31, 29.5]);
+let max = temps[0];
+for (const t of temps) max = Math.max(max, t);
+console.log(max);
+```
+:: mistakes
+- Mengakses di luar batas
+- Mengira ukuran bisa bertambah
+:: exercise
+Hitung jumlah elemen sebuah typed array.
+:: solution
+```javascript
+const a = new Int32Array([1, 2, 3]);
+console.log(a.reduce((s, x) => s + x, 0));
+```
+:: quiz
+? Akses elemen array berdasarkan indeks?
+* O(1)
+- O(n)
+- O(log n)
+> Alamat dihitung langsung.
+:: summary
+Cepat diakses, kaku ukurannya.
+=== dynamic-array | Dynamic Array
+:: definition
+Array yang kapasitasnya tumbuh otomatis.
+:: explanation
+Saat penuh, dialokasikan buffer lebih besar (biasanya dua kali) lalu elemen disalin. Append menjadi O(1) amortized. list Python dan Array JavaScript adalah contohnya.
+:: syntax
+```python
+items = []
+items.append(1)
+```
+:: example
+```python
+nums = [1, 2]
+nums.append(3)
+nums.insert(0, 0)
+print(nums, nums.pop())
+```
+:: practical
+```python
+import sys
+data = []
+last = 0
+for i in range(10):
+    data.append(i)
+    size = sys.getsizeof(data)
+    if size != last:
+        print(len(data), 'elemen -> kapasitas berubah')
+        last = size
+```
+:: mistakes
+- Sering insert(0, x) yang O(n)
+- Menghapus elemen saat iterasi
+:: exercise
+Balik list tanpa slicing, memakai dua pointer.
+:: solution
+```python
+a = [1, 2, 3, 4]
+i, j = 0, len(a) - 1
+while i < j:
+    a[i], a[j] = a[j], a[i]
+    i, j = i + 1, j - 1
+print(a)
+```
+:: quiz
+? Biaya append rata-rata (amortized)?
+- O(n)
+* O(1)
+- O(n^2)
+> Resize jarang terjadi.
+:: summary
+Fleksibel dengan append murah.
+=== linked-list | Linked List
+:: definition
+Rangkaian node, tiap node menyimpan nilai dan referensi ke node berikutnya.
+:: explanation
+Menyisipkan di depan O(1), tetapi mencari berdasarkan posisi O(n). Varian: singly, doubly, circular.
+:: syntax
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+```
+:: example
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+head = Node(1, Node(2, Node(3)))
+node = head
+while node:
+    print(node.value)
+    node = node.next
+```
+:: practical
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+def reverse(head):
+    prev = None
+    while head:
+        head.next, prev, head = prev, head, head.next
+    return prev
+
+n = reverse(Node(1, Node(2)))
+print(n.value, n.next.value)
+```
+:: mistakes
+- Kehilangan referensi ke sisa list
+- Lupa menangani list kosong
+:: exercise
+Hitung panjang linked list.
+:: solution
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+node, n = Node(1, Node(2)), 0
+while node:
+    n, node = n + 1, node.next
+print(n)
+```
+:: quiz
+? Menyisipkan di head butuh...
+- O(n)
+- O(log n)
+* O(1)
+> Cukup mengubah satu referensi.
+:: summary
+Murah menyisipkan, mahal mencari.
+=== stack | Stack
+:: definition
+Struktur LIFO: yang terakhir masuk keluar pertama.
+:: explanation
+Operasi push, pop, peek semuanya O(1). Dipakai untuk undo, call stack, dan pengecekan kurung.
+:: syntax
+```javascript
+stack.push(x);
+stack.pop();
+```
+:: example
+```javascript
+const s = [];
+s.push(1);
+s.push(2);
+console.log(s.pop(), s);
+```
+:: practical
+```javascript
+function balanced(text) {
+  const pairs = { ')': '(', ']': '[', '}': '{' };
+  const s = [];
+  for (const c of text) {
+    if ('([{'.includes(c)) s.push(c);
+    else if (pairs[c] && s.pop() !== pairs[c]) return false;
+  }
+  return s.length === 0;
+}
+console.log(balanced('{[()]}'), balanced('(]'));
+```
+:: mistakes
+- Pop pada stack kosong
+- Memakai shift untuk stack
+:: exercise
+Balik string menggunakan stack.
+:: solution
+```javascript
+const st = [...'abc'];
+let out = '';
+while (st.length) out += st.pop();
+console.log(out);
+```
+:: quiz
+? Prinsip stack?
+* LIFO
+- FIFO
+- Acak
+> Last In, First Out.
+:: summary
+Stack mengingat urutan terbalik.
+=== queue | Queue
+:: definition
+Struktur FIFO: yang pertama masuk keluar pertama.
+:: explanation
+Operasi enqueue di belakang dan dequeue di depan. Di Python gunakan collections.deque agar O(1).
+:: syntax
+```python
+from collections import deque
+q = deque()
+q.append(1)
+q.popleft()
+```
+:: example
+```python
+from collections import deque
+q = deque(['a', 'b'])
+q.append('c')
+print(q.popleft(), list(q))
+```
+:: practical
+```python
+from collections import deque
+jobs = deque(['cetak', 'kirim'])
+while jobs:
+    print('proses', jobs.popleft())
+```
+:: mistakes
+- Memakai list.pop(0) yang O(n)
+- Tidak memeriksa queue kosong
+:: exercise
+Simulasikan antrean 3 pelanggan.
+:: solution
+```python
+from collections import deque
+q = deque(['A', 'B', 'C'])
+while q:
+    print(q.popleft())
+```
+:: quiz
+? Prinsip queue?
+- LIFO
+* FIFO
+- Sorted
+> First In, First Out.
+:: summary
+Queue menjaga urutan kedatangan.
+=== hash-table | Hash Table
+:: definition
+Struktur yang memetakan key ke indeks lewat fungsi hash.
+:: explanation
+Rata-rata pencarian, penyisipan, penghapusan O(1). Tabrakan ditangani dengan chaining atau open addressing; kasus terburuk O(n).
+:: syntax
+```python
+d = {}
+d['key'] = 1
+```
+:: example
+```python
+phone = {'ani': '081', 'budi': '082'}
+print(phone.get('ani'), phone.get('x', 'tidak ada'))
+```
+:: practical
+```python
+def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i
+
+print(two_sum([2, 7, 11], 9))
+```
+:: mistakes
+- Memakai key mutable
+- Mengira urutan selalu terurut
+:: exercise
+Temukan karakter pertama yang tidak berulang.
+:: solution
+```python
+from collections import Counter
+s = 'swiss'
+c = Counter(s)
+print(next(ch for ch in s if c[ch] == 1))
+```
+:: quiz
+? Pencarian rata-rata hash table?
+- O(n)
+- O(n log n)
+* O(1)
+> Hash langsung menunjuk bucket.
+:: summary
+Tukar memori dengan kecepatan.
+=== binary-tree | Binary Tree
+:: definition
+Tree dengan maksimal dua anak per node.
+:: explanation
+Traversal utama: preorder, inorder, postorder, dan level order.
+:: syntax
+```python
+class Node:
+    def __init__(self, v, l=None, r=None):
+        self.v, self.l, self.r = v, l, r
+```
+:: example
+```python
+class Node:
+    def __init__(self, v, l=None, r=None):
+        self.v, self.l, self.r = v, l, r
+
+def inorder(n):
+    if n:
+        inorder(n.l)
+        print(n.v)
+        inorder(n.r)
+
+inorder(Node(2, Node(1), Node(3)))
+```
+:: practical
+```python
+class Node:
+    def __init__(self, v, l=None, r=None):
+        self.v, self.l, self.r = v, l, r
+
+def height(n):
+    return 0 if not n else 1 + max(height(n.l), height(n.r))
+
+print(height(Node(1, Node(2, Node(3)))))
+```
+:: mistakes
+- Lupa base case node kosong
+- Mengira binary tree selalu terurut
+:: exercise
+Hitung jumlah node.
+:: solution
+```python
+class Node:
+    def __init__(self, v, l=None, r=None):
+        self.v, self.l, self.r = v, l, r
+
+def count(n):
+    return 0 if not n else 1 + count(n.l) + count(n.r)
+
+print(count(Node(1, Node(2), Node(3))))
+```
+:: quiz
+? Inorder mengunjungi...
+* Kiri, akar, kanan
+- Akar, kiri, kanan
+- Kiri, kanan, akar
+> Pada BST hasilnya terurut.
+:: summary
+Tree cocok untuk data hierarkis.
+=== binary-search-tree | Binary Search Tree
+:: definition
+Binary tree dengan aturan kiri lebih kecil dan kanan lebih besar dari induk.
+:: explanation
+Operasi O(h). Bila seimbang h = log n, bila miring h = n.
+:: syntax
+```javascript
+// insert: bandingkan, lalu turun kiri atau kanan
+```
+:: example
+```javascript
+const insert = (node, v) => {
+  if (!node) return { v };
+  const side = v < node.v ? 'left' : 'right';
+  node[side] = insert(node[side], v);
+  return node;
+};
+let root;
+for (const v of [5, 3, 8]) root = insert(root, v);
+console.log(root.left.v, root.right.v);
+```
+:: practical
+```javascript
+const tree = { v: 5, left: { v: 3 }, right: { v: 8 } };
+function has(n, v) {
+  if (!n) return false;
+  if (n.v === v) return true;
+  return has(v < n.v ? n.left : n.right, v);
+}
+console.log(has(tree, 8), has(tree, 4));
+```
+:: mistakes
+- Memasukkan data terurut sehingga menjadi linked list
+- Mengabaikan nilai duplikat
+:: exercise
+Cari nilai minimum BST.
+:: solution
+```javascript
+let n = { v: 5, left: { v: 3, left: { v: 1 } } };
+while (n.left) n = n.left;
+console.log(n.v);
+```
+:: quiz
+? Nilai minimum BST ada di...
+- Akar
+* Node paling kiri
+- Node paling kanan
+> Selalu turun ke kiri.
+:: summary
+BST memberi pencarian terurut yang efisien bila seimbang.
+=== heap | Heap
+:: definition
+Binary tree lengkap yang memenuhi sifat heap: induk selalu <= anak (min-heap) atau >= (max-heap).
+:: explanation
+Disimpan sebagai array. Push dan pop O(log n), melihat minimum O(1). Dipakai untuk priority queue.
+:: syntax
+```python
+import heapq
+h = []
+heapq.heappush(h, 3)
+heapq.heappop(h)
+```
+:: example
+```python
+import heapq
+h = [5, 1, 4]
+heapq.heapify(h)
+print([heapq.heappop(h) for _ in range(3)])
+```
+:: practical
+```python
+import heapq
+tasks = []
+heapq.heappush(tasks, (2, 'review'))
+heapq.heappush(tasks, (1, 'bug kritis'))
+print(heapq.heappop(tasks)[1])
+```
+:: mistakes
+- Mengira array heap terurut penuh
+- Lupa heapq hanya min-heap
+:: exercise
+Ambil 3 angka terbesar.
+:: solution
+```python
+import heapq
+print(heapq.nlargest(3, [4, 9, 1, 7, 3]))
+```
+:: quiz
+? Akar min-heap berisi...
+- Nilai terbesar
+- Median
+* Nilai terkecil
+> Itu sifat min-heap.
+:: summary
+Heap efisien untuk selalu mengambil prioritas teratas.
+=== graph | Graph
+:: definition
+Kumpulan vertex yang dihubungkan edge.
+:: explanation
+Bisa berarah atau tidak, berbobot atau tidak. Representasi umum: adjacency list dan adjacency matrix.
+:: syntax
+```python
+graph = {'A': ['B'], 'B': ['A']}
+```
+:: example
+```python
+edges = [('A', 'B'), ('A', 'C')]
+graph = {}
+for u, v in edges:
+    graph.setdefault(u, []).append(v)
+    graph.setdefault(v, []).append(u)
+print(graph)
+```
+:: practical
+```python
+from collections import deque
+graph = {'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': []}
+seen, q = {'A'}, deque(['A'])
+while q:
+    node = q.popleft()
+    print(node)
+    for nxt in graph[node]:
+        if nxt not in seen:
+            seen.add(nxt)
+            q.append(nxt)
+```
+:: mistakes
+- Lupa menandai node yang sudah dikunjungi
+- Matrix untuk graph yang sangat jarang
+:: exercise
+Hitung derajat tiap vertex.
+:: solution
+```python
+graph = {'A': ['B', 'C'], 'B': ['A'], 'C': ['A']}
+print({k: len(v) for k, v in graph.items()})
+```
+:: quiz
+? Representasi hemat untuk graph jarang?
+* Adjacency list
+- Adjacency matrix
+- Stack
+> Memori O(V + E).
+:: summary
+Graph memodelkan hubungan.

@@ -1,0 +1,648 @@
+=== database-fundamentals | Database Fundamentals
+:: definition
+Database adalah kumpulan data terstruktur yang dikelola oleh DBMS.
+:: explanation
+Database relasional menyimpan data dalam tabel yang saling terhubung. SQL adalah bahasa untuk mendefinisikan, membaca, dan mengubah data. Playground ini memakai SQLite.
+:: syntax
+```sql
+SELECT column FROM table_name;
+```
+:: example
+```sql
+SELECT * FROM departments;
+```
+:: practical
+```sql
+SELECT name, city FROM customers;
+```
+:: mistakes
+- Menyimpan banyak nilai dalam satu kolom
+- Menganggap semua dialek SQL identik
+:: exercise
+Tampilkan semua produk.
+:: solution
+```sql
+SELECT * FROM products;
+```
+:: quiz
+? SQL digunakan untuk...
+* Mengelola data relasional
+- Mendesain tampilan web
+- Mengompilasi program
+> SQL adalah bahasa query database.
+:: summary
+Data relasional diorganisasi dalam tabel dan diakses dengan SQL.
+=== tables-rows-columns | Tables, Rows, Columns
+:: definition
+Tabel terdiri dari kolom (atribut) dan baris (record).
+:: explanation
+Setiap kolom punya tipe dan dapat diberi constraint seperti NOT NULL, UNIQUE, atau DEFAULT.
+:: syntax
+```sql
+CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+```
+:: example
+```sql
+CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL, year INTEGER);
+INSERT INTO books (title, year) VALUES ('Clean Code', 2008);
+SELECT * FROM books;
+```
+:: practical
+```sql
+CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER DEFAULT 0);
+INSERT INTO tasks (title) VALUES ('Belajar SQL');
+SELECT * FROM tasks;
+```
+:: mistakes
+- Tidak menentukan NOT NULL pada data wajib
+- Nama kolom tidak konsisten
+:: exercise
+Buat tabel notes dengan kolom id dan body, isi satu baris.
+:: solution
+```sql
+CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT);
+INSERT INTO notes (body) VALUES ('halo');
+SELECT * FROM notes;
+```
+:: quiz
+? Satu record disebut...
+- Column
+* Row
+- Schema
+> Baris mewakili satu data.
+:: summary
+Rancang kolom dengan tipe dan constraint yang tepat.
+=== primary-key-and-foreign-key | Primary Key and Foreign Key
+:: definition
+Primary key mengidentifikasi baris secara unik; foreign key merujuk primary key tabel lain.
+:: explanation
+Relasi ini menjaga integritas referensial. Di SQLite, pengecekan foreign key diaktifkan dengan PRAGMA foreign_keys = ON (sudah aktif di sample database).
+:: syntax
+```sql
+CREATE TABLE child (id INTEGER PRIMARY KEY, parent_id INTEGER REFERENCES parent(id));
+```
+:: example
+```sql
+SELECT e.name, d.name AS department
+FROM employees e JOIN departments d ON e.department_id = d.id;
+```
+:: practical
+```sql
+CREATE TABLE reviews (
+  id INTEGER PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id),
+  rating INTEGER CHECK (rating BETWEEN 1 AND 5)
+);
+INSERT INTO reviews (product_id, rating) VALUES (1, 5);
+SELECT * FROM reviews;
+```
+:: mistakes
+- Lupa mengaktifkan foreign key di SQLite
+- Memakai data yang bisa berubah sebagai primary key
+:: exercise
+Tampilkan pesanan beserta nama pelanggannya.
+:: solution
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;
+```
+:: quiz
+? Foreign key merujuk ke...
+- Nama database
+- Index acak
+* Primary key tabel terkait
+> Itulah dasar relasi antar tabel.
+:: summary
+Key membentuk identitas dan relasi.
+=== select-insert-update-delete | SELECT, INSERT, UPDATE, DELETE
+:: definition
+Empat operasi dasar data (CRUD).
+:: explanation
+INSERT menambah, SELECT membaca, UPDATE mengubah, DELETE menghapus. UPDATE dan DELETE tanpa WHERE mengenai semua baris.
+:: syntax
+```sql
+INSERT INTO t (a) VALUES (1);
+-- UPDATE t SET a = 2 WHERE id = 1;
+-- DELETE FROM t WHERE id = 1;
+```
+:: example
+```sql
+INSERT INTO products (name, category, price, stock) VALUES ('Webcam', 'Aksesoris', 375000, 40);
+SELECT * FROM products WHERE name = 'Webcam';
+```
+:: practical
+```sql
+UPDATE products SET stock = stock - 1 WHERE id = 1;
+SELECT name, stock FROM products WHERE id = 1;
+```
+:: mistakes
+- UPDATE atau DELETE tanpa WHERE
+- Jumlah kolom dan nilai tidak cocok
+:: exercise
+Naikkan gaji karyawan di department 3 sebesar 500000.
+:: solution
+```sql
+UPDATE employees SET salary = salary + 500000 WHERE department_id = 3;
+SELECT name, salary FROM employees WHERE department_id = 3;
+```
+:: quiz
+? DELETE tanpa WHERE akan...
+* Menghapus semua baris
+- Error
+- Menghapus satu baris
+> Selalu periksa klausa WHERE.
+:: summary
+CRUD adalah fondasi; berhati-hatilah dengan WHERE.
+=== where-order-by-limit | WHERE, ORDER BY, LIMIT
+:: definition
+Menyaring, mengurutkan, dan membatasi hasil query.
+:: explanation
+WHERE mendukung AND, OR, IN, BETWEEN, LIKE, IS NULL. ORDER BY default menaik (ASC).
+:: syntax
+```sql
+SELECT * FROM products WHERE price > 0 ORDER BY price DESC LIMIT 5;
+```
+:: example
+```sql
+SELECT name, price FROM products WHERE category = 'Aksesoris' ORDER BY price DESC;
+```
+:: practical
+```sql
+SELECT name, salary FROM employees
+WHERE salary BETWEEN 10000000 AND 17000000
+ORDER BY salary DESC LIMIT 3;
+```
+:: mistakes
+- Memakai = NULL alih-alih IS NULL
+- Mengharapkan urutan tanpa ORDER BY
+:: exercise
+Cari 2 produk termurah yang stoknya masih ada.
+:: solution
+```sql
+SELECT name, price FROM products WHERE stock > 0 ORDER BY price LIMIT 2;
+```
+:: quiz
+? Cara benar mencari nilai kosong?
+- = NULL
+* IS NULL
+- == NULL
+> NULL tidak bisa dibandingkan dengan =.
+:: summary
+Saring dulu, urutkan, lalu batasi.
+=== aggregate-functions | Aggregate Functions
+:: definition
+Fungsi yang meringkas banyak baris menjadi satu nilai.
+:: explanation
+COUNT, SUM, AVG, MIN, MAX. COUNT(kolom) mengabaikan NULL, COUNT(*) tidak.
+:: syntax
+```sql
+SELECT COUNT(*), AVG(salary) FROM employees;
+```
+:: example
+```sql
+SELECT COUNT(*) AS total, MIN(price) AS termurah, MAX(price) AS termahal FROM products;
+```
+:: practical
+```sql
+SELECT SUM(p.price * o.quantity) AS pendapatan
+FROM orders o JOIN products p ON p.id = o.product_id;
+```
+:: mistakes
+- Mencampur kolom biasa dengan agregat tanpa GROUP BY
+- Lupa NULL diabaikan AVG
+:: exercise
+Hitung rata-rata gaji.
+:: solution
+```sql
+SELECT ROUND(AVG(salary)) AS rata FROM employees;
+```
+:: quiz
+? COUNT(department_id) menghitung...
+- Semua baris
+- Jumlah department unik
+* Baris dengan department_id tidak NULL
+> Gunakan COUNT(DISTINCT ...) untuk nilai unik.
+:: summary
+Agregat merangkum data.
+=== group-by-and-having | GROUP BY and HAVING
+:: definition
+GROUP BY mengelompokkan baris; HAVING menyaring hasil kelompok.
+:: explanation
+WHERE bekerja sebelum pengelompokan, HAVING sesudahnya.
+:: syntax
+```sql
+SELECT department_id, COUNT(*) FROM employees GROUP BY department_id HAVING COUNT(*) > 1;
+```
+:: example
+```sql
+SELECT category, COUNT(*) AS jumlah, AVG(price) AS rata FROM products GROUP BY category;
+```
+:: practical
+```sql
+SELECT customer_id, SUM(quantity) AS item
+FROM orders GROUP BY customer_id HAVING SUM(quantity) >= 3;
+```
+:: mistakes
+- Memakai agregat di WHERE
+- Menampilkan kolom yang tidak ada di GROUP BY
+:: exercise
+Hitung jumlah pelanggan per kota.
+:: solution
+```sql
+SELECT city, COUNT(*) AS total FROM customers GROUP BY city;
+```
+:: quiz
+? Klausa untuk menyaring hasil agregat?
+* HAVING
+- WHERE
+- ORDER BY
+> HAVING bekerja pada grup.
+:: summary
+Kelompokkan, hitung, lalu saring grup.
+=== join | JOIN
+:: definition
+JOIN menggabungkan baris dari beberapa tabel berdasarkan kondisi.
+:: explanation
+INNER JOIN hanya yang cocok. LEFT JOIN mempertahankan semua baris kiri. RIGHT JOIN mempertahankan semua baris kanan (didukung SQLite 3.39+); hasil yang sama bisa diperoleh dengan menukar posisi tabel pada LEFT JOIN.
+:: syntax
+```sql
+SELECT * FROM a INNER JOIN b ON a.id = b.a_id;
+```
+:: example
+```sql
+SELECT e.name, d.name AS department
+FROM employees e LEFT JOIN departments d ON d.id = e.department_id;
+```
+:: practical
+```sql
+-- department tanpa karyawan
+SELECT d.name FROM departments d
+LEFT JOIN employees e ON e.department_id = d.id
+WHERE e.id IS NULL;
+```
+:: mistakes
+- Lupa kondisi ON sehingga menjadi cartesian product
+- Menaruh filter tabel kanan di WHERE sehingga LEFT JOIN menjadi INNER
+:: exercise
+Tampilkan pelanggan yang belum pernah memesan.
+:: solution
+```sql
+SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+```
+:: quiz
+? JOIN yang mempertahankan semua baris tabel kiri?
+- INNER JOIN
+* LEFT JOIN
+- CROSS JOIN
+> Baris tanpa pasangan berisi NULL di sisi kanan.
+:: summary
+Pilih jenis JOIN sesuai baris mana yang harus dipertahankan.
+=== subquery | Subquery
+:: definition
+Query di dalam query lain.
+:: explanation
+Bisa muncul di WHERE, FROM, atau SELECT. Correlated subquery merujuk baris query luar.
+:: syntax
+```sql
+SELECT * FROM t WHERE x > (SELECT AVG(x) FROM t);
+```
+:: example
+```sql
+SELECT name, salary FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+```
+:: practical
+```sql
+SELECT name FROM products p
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.product_id = p.id);
+```
+:: mistakes
+- Subquery skalar yang mengembalikan banyak baris
+- NOT IN pada daftar yang mengandung NULL
+:: exercise
+Cari produk termahal.
+:: solution
+```sql
+SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products);
+```
+:: quiz
+? Subquery yang merujuk query luar disebut...
+- Recursive
+- Static
+* Correlated
+> Ia dievaluasi per baris luar.
+:: summary
+Subquery membantu menyusun query bertahap.
+=== cte | CTE
+:: definition
+Common Table Expression adalah hasil sementara bernama yang didefinisikan dengan WITH.
+:: explanation
+CTE membuat query panjang lebih terbaca dan mendukung rekursi.
+:: syntax
+```sql
+WITH name AS (SELECT 1 AS x) SELECT * FROM name;
+```
+:: example
+```sql
+WITH totals AS (
+  SELECT customer_id, SUM(quantity) AS qty FROM orders GROUP BY customer_id
+)
+SELECT c.name, t.qty FROM totals t JOIN customers c ON c.id = t.customer_id;
+```
+:: practical
+```sql
+WITH RECURSIVE n(i) AS (
+  SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 5
+)
+SELECT i FROM n;
+```
+:: mistakes
+- CTE rekursif tanpa kondisi berhenti
+- Menganggap CTE bertahan antar statement
+:: exercise
+Gunakan CTE untuk menampilkan department dengan rata-rata gaji di atas 14 juta.
+:: solution
+```sql
+WITH a AS (SELECT department_id, AVG(salary) AS avg_salary FROM employees GROUP BY department_id)
+SELECT d.name, a.avg_salary FROM a JOIN departments d ON d.id = a.department_id WHERE a.avg_salary > 14000000;
+```
+:: quiz
+? Keyword pembuka CTE?
+* WITH
+- CTE
+- DEFINE
+> CTE diawali WITH.
+:: summary
+CTE memberi nama pada langkah query.
+=== case-when | CASE WHEN
+:: definition
+Ekspresi kondisional di dalam SQL.
+:: explanation
+Dapat dipakai di SELECT, ORDER BY, maupun di dalam agregat.
+:: syntax
+```sql
+SELECT CASE WHEN 1 > 0 THEN 'ya' ELSE 'tidak' END;
+```
+:: example
+```sql
+SELECT name, CASE WHEN stock = 0 THEN 'Habis' WHEN stock < 20 THEN 'Menipis' ELSE 'Aman' END AS status
+FROM products;
+```
+:: practical
+```sql
+SELECT SUM(CASE WHEN salary >= 15000000 THEN 1 ELSE 0 END) AS senior,
+       SUM(CASE WHEN salary < 15000000 THEN 1 ELSE 0 END) AS junior
+FROM employees;
+```
+:: mistakes
+- Lupa END
+- Urutan kondisi membuat cabang tak terjangkau
+:: exercise
+Beri label harga 'mahal' bila di atas 1 juta.
+:: solution
+```sql
+SELECT name, CASE WHEN price > 1000000 THEN 'mahal' ELSE 'terjangkau' END AS label FROM products;
+```
+:: quiz
+? CASE tanpa ELSE yang tidak cocok menghasilkan...
+- 0
+* NULL
+- Error
+> Default-nya NULL.
+:: summary
+CASE membawa logika if ke dalam query.
+=== union | UNION
+:: definition
+Menggabungkan hasil beberapa SELECT secara vertikal.
+:: explanation
+Jumlah kolom harus sama. UNION menghapus duplikat, UNION ALL mempertahankannya dan lebih cepat.
+:: syntax
+```sql
+SELECT 1 UNION ALL SELECT 2;
+```
+:: example
+```sql
+SELECT name, 'customer' AS tipe FROM customers
+UNION ALL
+SELECT name, 'employee' FROM employees;
+```
+:: practical
+```sql
+SELECT city AS lokasi FROM customers
+UNION
+SELECT location FROM departments
+ORDER BY lokasi;
+```
+:: mistakes
+- Jumlah kolom berbeda
+- Memakai UNION padahal UNION ALL cukup
+:: exercise
+Gabungkan daftar kota unik pelanggan dengan 'Online'.
+:: solution
+```sql
+SELECT city FROM customers UNION SELECT 'Online';
+```
+:: quiz
+? Yang menghapus duplikat?
+- UNION ALL
+- JOIN
+* UNION
+> UNION ALL tidak melakukan deduplikasi.
+:: summary
+UNION menumpuk hasil query.
+=== window-functions | Window Functions
+:: definition
+Fungsi yang menghitung lintas baris tanpa menggabungkannya menjadi satu.
+:: explanation
+Memakai OVER dengan PARTITION BY dan ORDER BY. Contoh: ROW_NUMBER, RANK, DENSE_RANK, SUM OVER.
+:: syntax
+```sql
+SELECT ROW_NUMBER() OVER (ORDER BY salary DESC) FROM employees;
+```
+:: example
+```sql
+SELECT name, department_id, salary,
+  RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS peringkat
+FROM employees;
+```
+:: practical
+```sql
+SELECT id, ordered_at, quantity,
+  SUM(quantity) OVER (ORDER BY id) AS total_berjalan
+FROM orders;
+```
+:: mistakes
+- Memakai window function langsung di WHERE
+- Lupa ORDER BY pada running total
+:: exercise
+Ambil gaji tertinggi tiap department.
+:: solution
+```sql
+WITH r AS (SELECT name, department_id, salary, ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rn FROM employees)
+SELECT name, department_id, salary FROM r WHERE rn = 1;
+```
+:: quiz
+? Klausa penanda window function?
+* OVER
+- GROUP BY
+- WINDOWED
+> OVER mendefinisikan jendela perhitungan.
+:: summary
+Window function menganalisis tanpa kehilangan detail baris.
+=== index | Index
+:: definition
+Struktur tambahan (umumnya B-tree) yang mempercepat pencarian.
+:: explanation
+Index mempercepat baca tetapi memperlambat tulis dan memakai ruang. Gunakan EXPLAIN QUERY PLAN untuk melihat apakah index dipakai.
+:: syntax
+```sql
+CREATE INDEX idx_name ON customers(city);
+```
+:: example
+```sql
+EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 1;
+```
+:: practical
+```sql
+CREATE INDEX idx_orders_customer ON orders(customer_id);
+EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 1;
+```
+:: mistakes
+- Mengindeks semua kolom
+- Membungkus kolom ber-index dengan fungsi di WHERE
+:: exercise
+Buat index pada employees.department_id.
+:: solution
+```sql
+CREATE INDEX idx_emp_dept ON employees(department_id);
+SELECT name FROM sqlite_master WHERE type = 'index';
+```
+:: quiz
+? Biaya utama index?
+- Baca lebih lambat
+* Tulis lebih lambat dan butuh ruang
+- Data hilang
+> Index harus ikut diperbarui saat data berubah.
+:: summary
+Index dibuat berdasarkan pola query nyata.
+=== normalization | Normalization
+:: definition
+Proses menyusun tabel agar redundansi dan anomali berkurang.
+:: explanation
+1NF: nilai atomik. 2NF: atribut bergantung pada seluruh primary key. 3NF: tidak ada ketergantungan transitif antar atribut non-key.
+:: syntax
+```sql
+CREATE TABLE cities (id INTEGER PRIMARY KEY, name TEXT UNIQUE);
+```
+:: example
+```sql
+CREATE TABLE cities (id INTEGER PRIMARY KEY, name TEXT UNIQUE);
+INSERT INTO cities (name) SELECT DISTINCT city FROM customers;
+SELECT * FROM cities;
+```
+:: practical
+```sql
+SELECT o.id, c.name, p.name AS produk, p.price
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+JOIN products p ON p.id = o.product_id;
+```
+:: mistakes
+- Menyimpan daftar dipisah koma
+- Menyalin nama pelanggan ke setiap pesanan
+:: exercise
+Pisahkan kategori produk ke tabel sendiri.
+:: solution
+```sql
+CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT UNIQUE);
+INSERT INTO categories (name) SELECT DISTINCT category FROM products;
+SELECT * FROM categories;
+```
+:: quiz
+? 1NF mensyaratkan...
+- Tidak ada index
+- Hanya satu tabel
+* Nilai atomik di tiap sel
+> Satu sel satu nilai.
+:: summary
+Normalisasi menjaga konsistensi data.
+=== query-optimization | Query Optimization
+:: definition
+Upaya membuat query memakai sumber daya sesedikit mungkin.
+:: explanation
+Pilih kolom yang diperlukan, saring sedini mungkin, gunakan index yang sesuai, dan periksa rencana eksekusi.
+:: syntax
+```sql
+EXPLAIN QUERY PLAN SELECT name FROM customers WHERE email = 'rina@example.com';
+```
+:: example
+```sql
+EXPLAIN QUERY PLAN SELECT name FROM customers WHERE email = 'rina@example.com';
+```
+:: practical
+```sql
+CREATE INDEX idx_products_category ON products(category, price);
+EXPLAIN QUERY PLAN SELECT price FROM products WHERE category = 'Furnitur';
+```
+:: mistakes
+- SELECT * di produksi
+- LIKE dengan wildcard di depan
+:: exercise
+Tulis ulang query agar hanya mengambil nama produk termurah.
+:: solution
+```sql
+SELECT name FROM products ORDER BY price LIMIT 1;
+```
+:: quiz
+? Alat melihat rencana query di SQLite?
+* EXPLAIN QUERY PLAN
+- SHOW PLAN
+- DEBUG
+> Perintah itu menunjukkan scan atau penggunaan index.
+:: summary
+Ukur dulu, baru optimalkan.
+=== transactions | Transactions
+:: definition
+Sekumpulan operasi yang berhasil seluruhnya atau tidak sama sekali.
+:: explanation
+Sifat ACID: Atomicity, Consistency, Isolation, Durability. Gunakan BEGIN, COMMIT, ROLLBACK.
+:: syntax
+```sql
+BEGIN;
+-- operasi
+COMMIT;
+```
+:: example
+```sql
+BEGIN;
+UPDATE products SET stock = 0 WHERE id = 1;
+ROLLBACK;
+SELECT stock FROM products WHERE id = 1;
+```
+:: practical
+```sql
+BEGIN;
+INSERT INTO orders (customer_id, product_id, quantity, ordered_at) VALUES (5, 2, 1, '2026-05-01');
+UPDATE products SET stock = stock - 1 WHERE id = 2;
+COMMIT;
+SELECT stock FROM products WHERE id = 2;
+```
+:: mistakes
+- Lupa COMMIT
+- Transaksi terlalu lama
+:: exercise
+Hapus semua order dalam transaksi lalu batalkan.
+:: solution
+```sql
+BEGIN;
+DELETE FROM orders;
+ROLLBACK;
+SELECT COUNT(*) FROM orders;
+```
+:: quiz
+? Perintah membatalkan transaksi?
+- UNDO
+* ROLLBACK
+- REVERT
+> ROLLBACK mengembalikan keadaan sebelum BEGIN.
+:: summary
+Transaksi menjaga data tetap konsisten.
