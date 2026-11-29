@@ -19,6 +19,9 @@ const order = courses.flatMap(c => c.modules.flatMap(m => m.topics.map(t => `${c
 const nextId = order.slice(order.indexOf(id) + 1).find(x => lessonMap.has(x))
 const next = allLessonsInOrder.find(l => l.id === nextId)
 
+// Explanation boleh terdiri dari beberapa paragraf (dipisah baris kosong).
+const paragraphs = (lesson?.explanation ?? '').split(/\n{2,}/).map(t => t.trim()).filter(Boolean)
+
 const { completed } = useProgress()
 const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
 </script>
@@ -48,7 +51,19 @@ const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
     <template v-else>
       <section class="card space-y-3">
         <div><p class="label">Definition</p><p class="mt-1">{{ lesson.definition }}</p></div>
-        <div><p class="label">Explanation</p><p class="mt-1 text-sm leading-relaxed">{{ lesson.explanation }}</p></div>
+        <div>
+          <p class="label">Explanation</p>
+          <div class="mt-1 space-y-3 text-sm leading-relaxed">
+            <p
+              v-for="(para, i) in paragraphs" :key="i"
+              class="whitespace-pre-wrap"
+              :class="[
+                /^(Contoh|Analogi)/.test(para) && 'rounded-lg border-l-4 border-brand bg-slate-50 px-3 py-2',
+                /\n {2,}/.test(para) && 'overflow-x-auto font-mono text-[13px]'
+              ]"
+            >{{ para }}</p>
+          </div>
+        </div>
       </section>
       <CodeSamples title="Syntax" illustrative :samples="lesson.syntax" />
       <CodeSamples title="Code Example" :samples="lesson.example" />

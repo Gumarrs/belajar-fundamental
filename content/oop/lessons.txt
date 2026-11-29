@@ -1,8 +1,15 @@
 === classes-and-objects | Classes and Objects
 :: definition
-Class adalah cetakan; object adalah instance konkret dari class.
+"Class" berarti golongan atau kelas, sedangkan "object" berarti benda. Class adalah cetakan yang mendefinisikan data dan perilaku; object (disebut juga instance) adalah benda nyata yang dibuat dari cetakan tersebut.
 :: explanation
-Satu class dapat menghasilkan banyak object dengan data masing-masing.
+Bayangkan cetakan kue bentuk bintang. Cetakan itu sendiri bukan kue, ia hanya rancangan. Kue bintang yang keluar dari cetakan adalah object. Dari satu cetakan kamu bisa membuat banyak kue, dan masing-masing boleh punya warna atau topping berbeda.
+
+Contoh: class Mobil mendefinisikan bahwa setiap mobil punya merek dan warna, serta bisa melaju. Dari situ kita membuat dua object.
+mobil1 = Mobil("Toyota", "merah")
+mobil2 = Mobil("Honda", "biru")
+Keduanya sama-sama mobil dan sama-sama bisa melaju, tetapi data mereka terpisah. Mengecat mobil1 menjadi hitam tidak memengaruhi mobil2.
+
+Cara berpikir ini berguna karena kamu cukup mendefinisikan struktur dan perilaku sekali, lalu membuat sebanyak apa pun object yang dibutuhkan, misalnya seribu siswa dari satu class Siswa. Saat membaca soal, latihlah naluri ini: kata benda biasanya calon class (Siswa, Pesanan, Rekening), dan kata kerja biasanya calon method (daftar, bayar, setor).
 :: syntax
 ```python
 class Car:
@@ -57,9 +64,21 @@ print(Rectangle(3, 4).area())
 Class mendefinisikan bentuk, object menyimpan keadaan.
 === constructor | Constructor
 :: definition
-Method khusus yang menyiapkan object saat dibuat.
+"Constructor" berarti pembangun. Constructor adalah method khusus yang otomatis dijalankan saat sebuah object dibuat, tugasnya menyiapkan data awal object tersebut.
 :: explanation
-Python memakai __init__, JavaScript memakai constructor. Pastikan object valid sejak awal.
+Analogi: saat membeli ponsel baru, ada proses setup awal (pilih bahasa, masukkan akun). Setelah setup, ponsel siap dipakai. Constructor adalah proses setup untuk object: sebelum object dipakai, datanya diisi dulu.
+
+Di Python namanya __init__, di JavaScript namanya constructor. Kata self (Python) atau this (JavaScript) merujuk ke object yang sedang dibuat.
+
+Contoh di Python:
+class Siswa:
+    def __init__(self, nama, nilai):
+        self.nama = nama
+        self.nilai = nilai
+budi = Siswa("Budi", 80)
+Saat baris terakhir dijalankan, __init__ dipanggil otomatis dan budi punya nama "Budi" dan nilai 80.
+
+Manfaat utamanya adalah memastikan object selalu valid sejak lahir. Kamu bisa memeriksa di constructor, misalnya menolak nilai negatif atau nama kosong, sehingga tidak ada object yang setengah jadi. Tanpa constructor, kamu harus ingat mengisi atribut satu per satu setelah object dibuat, dan itu mudah terlupa.
 :: syntax
 ```python
 class A:
@@ -112,9 +131,29 @@ print(p.x, p.y)
 Constructor menjamin keadaan awal yang valid.
 === attributes-and-methods | Attributes and Methods
 :: definition
-Attribute menyimpan data; method adalah perilaku object.
+Atribut (attribute) adalah data milik object atau class, sedangkan method adalah function milik class yang menggambarkan perilaku. Singkatnya: atribut menjawab "apa yang dimiliki?", method menjawab "apa yang bisa dilakukan?".
 :: explanation
-Ada instance attribute, class attribute, instance method, classmethod, dan staticmethod.
+Ambil contoh rekening bank. Atribut-nya: nomor, pemilik, dan saldo. Method-nya: setor, tarik, dan cek_saldo. Atribut adalah kata benda, method adalah kata kerja.
+
+Contoh:
+class Rekening:
+    def __init__(self, pemilik, saldo):
+        self.pemilik = pemilik
+        self.saldo = saldo
+    def setor(self, jumlah):
+        self.saldo += jumlah
+rek = Rekening("Sari", 100000)
+rek.setor(50000)
+Sekarang rek.saldo adalah 150000.
+
+Jenis-jenisnya:
+Instance attribute: milik masing-masing object (saldo Sari berbeda dengan saldo Budi).
+Class attribute: dipakai bersama oleh semua object, misalnya bunga = 0.02 untuk semua rekening.
+Instance method: bekerja pada data satu object, menerima self.
+Classmethod: bekerja pada class itu sendiri, menerima cls.
+Staticmethod: function biasa yang diletakkan di dalam class karena topiknya berkaitan, tanpa mengakses data object.
+
+Pilih instance attribute kalau datanya berbeda tiap object, dan class attribute kalau nilainya sama untuk semua.
 :: syntax
 ```python
 class A:
@@ -172,9 +211,15 @@ print(c.n)
 Pisahkan data milik instance dan milik class.
 === encapsulation | Encapsulation
 :: definition
-Menyembunyikan detail internal dan membatasi akses lewat antarmuka yang jelas.
+"Encapsulation" berasal dari "capsule" (kapsul), yaitu pembungkusan. Encapsulation adalah menyembunyikan detail internal sebuah object dan hanya membuka antarmuka yang jelas untuk berinteraksi dengannya.
 :: explanation
-Di Python awalan garis bawah adalah konvensi privat; dua garis bawah memicu name mangling. JavaScript memakai #.
+Analogi: mesin ATM. Kamu hanya memakai layar dan tombol. Kamu tidak bisa membuka laci uang dan mengambil sendiri. Isi dalam mesin dilindungi, dan kamu hanya boleh berinteraksi lewat jalur resmi (tarik, setor, cek saldo).
+
+Mengapa penting? Kalau semua bagian program bisa mengubah data sembarangan, kita tidak bisa menjamin datanya tetap benar. Contoh: saldo rekening tidak boleh negatif. Jika saldo bisa diubah langsung dari mana saja (rek.saldo = -999), aturan itu mudah dilanggar. Dengan encapsulation, perubahan saldo hanya lewat method tarik() yang memeriksa dulu apakah saldo cukup.
+
+Di Python, enkapsulasi berbasis konvensi. Awalan satu garis bawah (_saldo) berarti "ini internal, jangan disentuh dari luar". Awalan dua garis bawah (__saldo) memicu name mangling yang mempersulit akses dari luar. Di JavaScript, tanda # (#saldo) benar-benar membuat field privat yang tidak bisa diakses dari luar class.
+
+Hasilnya: bagian dalam class boleh kamu ubah bebas (misalnya cara menyimpan saldo) tanpa merusak kode lain, selama antarmuka luarnya tetap sama.
 :: syntax
 ```python
 class A:
@@ -240,9 +285,21 @@ print(Wallet(10).withdraw(20))
 Lindungi data lewat method.
 === inheritance | Inheritance
 :: definition
-Class turunan mewarisi atribut dan method class induk.
+"Inheritance" berarti pewarisan. Inheritance adalah mekanisme ketika sebuah class (turunan/child) otomatis mewarisi atribut dan method dari class lain (induk/parent), lalu boleh menambah atau mengubahnya.
 :: explanation
-Gunakan untuk hubungan 'adalah' (is-a). Panggil super() untuk memakai logika induk.
+Analogi: anak mewarisi sifat orang tua, tetapi punya ciri sendiri. Kucing dan Anjing sama-sama Hewan: keduanya makan, tidur, dan punya nama. Daripada menulis ulang sifat umum itu di tiap class, tulis sekali di class Hewan, lalu biarkan Kucing dan Anjing mewarisinya.
+
+Contoh:
+class Hewan:
+    def __init__(self, nama): self.nama = nama
+    def makan(self): return self.nama + " makan"
+class Kucing(Hewan):
+    def suara(self): return "meong"
+Object Kucing("Tom") otomatis bisa makan() walaupun method itu tidak ditulis di class Kucing. Ia juga punya suara() miliknya sendiri.
+
+Gunakan super() di class turunan untuk memanggil logika class induk, misalnya agar constructor induk tetap menyiapkan nama.
+
+Tes yang baik sebelum memakai pewarisan: apakah hubungannya "adalah" (is-a)? Kucing adalah Hewan, benar. Mobil adalah Mesin, kurang tepat karena mobil memiliki mesin. Kalau hubungannya "memiliki", pakai composition. Pewarisan yang berlapis-lapis terlalu dalam juga membuat kode sulit dilacak.
 :: syntax
 ```python
 class Child(Parent):
@@ -304,9 +361,19 @@ print(Square(4).area())
 Warisi bila hubungannya memang is-a.
 === polymorphism | Polymorphism
 :: definition
-Satu antarmuka, banyak implementasi.
+"Polymorphism" berasal dari bahasa Yunani "poly" (banyak) dan "morph" (bentuk), yaitu banyak bentuk. Dalam OOP, polymorphism berarti satu antarmuka yang dapat bekerja dengan banyak implementasi berbeda.
 :: explanation
-Kode pemanggil tidak perlu tahu tipe konkret. Python juga mendukung duck typing.
+Analogi: tombol "putar" pada remote. Menekannya pada pemutar musik memutar lagu, pada TV memutar video, pada kipas menyalakan putaran. Tombolnya sama, tetapi hasilnya menyesuaikan perangkat.
+
+Contoh: class Kucing, Anjing, dan Bebek masing-masing punya method suara().
+Kucing.suara() mengembalikan "meong".
+Anjing.suara() mengembalikan "guk".
+Bebek.suara() mengembalikan "kwek".
+Sekarang kita bisa menulis satu loop:
+for hewan in [Kucing(), Anjing(), Bebek()]: print(hewan.suara())
+Kode pemanggil tidak peduli hewan apa yang sedang dihadapi; ia cukup memanggil suara() dan tiap object menjawab sesuai jenisnya. Kalau besok ada class Sapi, loop ini tetap jalan tanpa diubah sama sekali.
+
+Itulah kekuatan polymorphism: menambah tipe baru tanpa memodifikasi kode lama. Python juga mendukung duck typing: "jika berjalan seperti bebek dan bersuara seperti bebek, perlakukan sebagai bebek". Artinya, object tidak perlu mewarisi class tertentu; selama punya method yang dibutuhkan, ia dapat dipakai.
 :: syntax
 ```python
 for shape in shapes:
@@ -361,9 +428,20 @@ for m in (Cash(), Card()):
 Program terhadap antarmuka, bukan tipe konkret.
 === abstraction | Abstraction
 :: definition
-Menampilkan hal penting dan menyembunyikan cara kerjanya.
+"Abstraksi" berasal dari bahasa Latin "abstrahere" yang berarti menarik keluar atau memisahkan. Abstraksi adalah menampilkan hal yang penting dan menyembunyikan cara kerjanya yang rumit.
 :: explanation
-Python menyediakan abc.ABC dan abstractmethod untuk mendefinisikan kontrak.
+Analogi: saat mengendarai mobil, kamu memakai setir, gas, dan rem. Kamu tidak perlu tahu cara kerja pembakaran di dalam mesin. Pengemudi hanya melihat versi sederhananya. Itulah abstraksi: fokus pada "apa yang dilakukan", bukan "bagaimana caranya".
+
+Dalam kode, abstraksi sering diwujudkan lewat class abstrak: class yang menentukan kontrak (method apa yang wajib ada) tanpa menuliskan isinya, dan tidak boleh dibuat object langsung. Class turunan wajib mengisinya.
+
+Contoh di Python:
+from abc import ABC, abstractmethod
+class Pembayaran(ABC):
+    @abstractmethod
+    def bayar(self, jumlah): ...
+Kemudian class Transfer dan class Dompet mewarisi Pembayaran dan masing-masing menulis bayar() dengan caranya sendiri. Jika ada class yang lupa menulis bayar(), Python langsung menolak membuat object-nya. Kontraknya terjaga.
+
+Beda dengan encapsulation: encapsulation soal melindungi data, abstraksi soal menyederhanakan antarmuka. Kode yang memakai Pembayaran cukup tahu ada bayar(jumlah), tidak perlu tahu apakah di baliknya transfer bank atau dompet digital.
 :: syntax
 ```python
 from abc import ABC, abstractmethod
@@ -429,9 +507,20 @@ print(Bike().wheels())
 Abstraksi mendefinisikan kontrak.
 === composition | Composition
 :: definition
-Object tersusun dari object lain yang menjadi bagiannya (has-a).
+"Composition" berarti penyusunan. Composition adalah hubungan "memiliki" (has-a): sebuah object tersusun dari object lain yang menjadi bagiannya, dan bagian itu dibuat serta dimiliki oleh keseluruhannya.
 :: explanation
-Bagian dibuat dan dimiliki oleh keseluruhan. Sering lebih fleksibel daripada inheritance.
+Analogi: mobil memiliki mesin. Mesin itu dibuat sebagai bagian dari mobil, dan kalau mobilnya dihancurkan, mesin itu ikut tidak ada. Mobil bukan jenis dari mesin, jadi pewarisan tidak cocok; yang tepat adalah mobil menyimpan object mesin.
+
+Contoh:
+class Mesin:
+    def nyalakan(self): return "brum"
+class Mobil:
+    def __init__(self):
+        self.mesin = Mesin()
+    def jalan(self): return self.mesin.nyalakan()
+Mobil membuat Mesin sendiri di dalam constructor. Memanggil Mobil().jalan() menghasilkan "brum".
+
+Mengapa sering lebih baik daripada pewarisan? Pewarisan mengikat dua class dengan erat; mengubah induk bisa merusak semua turunannya. Composition lebih fleksibel: kamu bisa mengganti bagian tanpa menyentuh yang lain, misalnya mengganti Mesin biasa dengan MesinListrik. Ada pedoman terkenal: "utamakan composition daripada inheritance". Tanyakan selalu: apakah hubungannya "adalah" atau "memiliki"?
 :: syntax
 ```python
 class Car:
@@ -492,9 +581,24 @@ print(Computer().cpu.cores)
 Utamakan composition saat ragu.
 === aggregation | Aggregation
 :: definition
-Hubungan has-a di mana bagian dapat hidup tanpa keseluruhan.
+"Aggregation" berarti pengumpulan atau penghimpunan. Aggregation adalah hubungan "memiliki" (has-a) yang longgar: object bagian dibuat di luar dan hanya dirujuk, sehingga ia tetap bisa hidup walaupun keseluruhannya tidak ada lagi.
 :: explanation
-Object bagian dibuat di luar dan hanya direferensikan.
+Bandingkan dengan composition. Mobil dan mesinnya menyatu (composition). Tetapi kelas dan siswanya berbeda: kelas memiliki siswa, tetapi kalau kelas dibubarkan, siswanya tidak ikut lenyap; mereka tetap ada dan bisa pindah ke kelas lain. Itulah aggregation.
+
+Perbedaannya ada pada siapa yang membuat dan memiliki bagian. Pada composition, keseluruhan membuat bagiannya sendiri. Pada aggregation, bagian dibuat lebih dulu di luar, lalu diberikan ke keseluruhan.
+
+Contoh:
+class Siswa:
+    def __init__(self, nama): self.nama = nama
+class Kelas:
+    def __init__(self): self.daftar = []
+    def tambah(self, siswa): self.daftar.append(siswa)
+budi = Siswa("Budi")
+kelas_a = Kelas()
+kelas_a.tambah(budi)
+Object budi dibuat di luar Kelas. Kalau kelas_a dihapus, budi tetap ada dan bisa ditambahkan ke kelas lain.
+
+Cara cepat membedakan: jika bagian tidak masuk akal tanpa keseluruhannya (mesin tanpa mobil dalam konteks ini), itu composition. Jika bagian berdiri sendiri (siswa tanpa kelas), itu aggregation.
 :: syntax
 ```python
 team = Team(members=[existing_player])
@@ -545,9 +649,19 @@ print(len(Library(books).books))
 Aggregation adalah kepemilikan longgar.
 === solid-principles | SOLID Principles
 :: definition
-Lima prinsip desain: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
+SOLID adalah akronim lima prinsip desain OOP: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, dan Dependency Inversion. Prinsip-prinsip ini diperkenalkan dan dipopulerkan oleh Robert C. Martin ("Uncle Bob") untuk membuat kode mudah dirawat dan dikembangkan.
 :: explanation
-S: satu alasan untuk berubah. O: terbuka diperluas, tertutup dimodifikasi. L: turunan dapat menggantikan induk. I: antarmuka kecil. D: bergantung pada abstraksi.
+SOLID bukan aturan yang kaku, melainkan kebiasaan baik supaya kode tidak berantakan saat membesar. Kita lihat satu per satu.
+
+S, Single Responsibility: satu class hanya punya satu alasan untuk berubah. Contoh: class Laporan yang menghitung nilai, mencetak PDF, dan mengirim email melanggar prinsip ini. Pecah menjadi tiga class.
+
+O, Open/Closed: terbuka untuk diperluas, tertutup untuk dimodifikasi. Menambah jenis diskon baru sebaiknya dengan membuat class baru, bukan menambah if di kode lama yang sudah berjalan.
+
+L, Liskov Substitution: class turunan harus bisa menggantikan induknya tanpa merusak program. Contoh pelanggaran: class Burung punya terbang(), lalu Penguin mewarisinya padahal tidak bisa terbang.
+
+I, Interface Segregation: lebih baik banyak antarmuka kecil daripada satu antarmuka besar. Jangan paksa class Printer sederhana mengimplementasikan fax() dan scan().
+
+D, Dependency Inversion: bergantung pada abstraksi, bukan implementasi konkret. Contoh: class Pesanan cukup meminta "sesuatu yang bisa bayar()", bukan langsung terikat ke satu class Transfer. Dengan begitu metode pembayaran mudah diganti.
 :: syntax
 ```python
 class Service:

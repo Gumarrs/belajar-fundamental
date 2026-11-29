@@ -1,8 +1,23 @@
 === var-let-const | var, let, const
 :: definition
-Tiga cara mendeklarasikan variabel di JavaScript.
+Dari bahasa Inggris: var dari "variable" (dapat berubah), let berarti "biarkan" (misalnya "let x be 5", anggap x bernilai 5), dan const dari "constant" (tetap). Ketiganya adalah kata kunci untuk mendeklarasikan variabel di JavaScript.
 :: explanation
-const tidak bisa ditugaskan ulang, let bisa dan bersifat block scoped, var bersifat function scoped serta di-hoist sebagai undefined. Gunakan const secara default.
+JavaScript dibuat Brendan Eich tahun 1995, dan namanya hanya kebetulan mirip Java; keduanya bahasa yang berbeda. Di awal, var adalah satu-satunya cara membuat variabel. Sejak 2015 hadir let dan const yang lebih aman.
+
+Perbedaan utamanya:
+const: nilainya tidak boleh ditugaskan ulang. Cocok untuk hampir semua variabel.
+let: nilainya boleh diganti. Dipakai ketika kamu tahu nilainya akan berubah, misalnya penghitung di loop.
+var: cara lama. Cakupannya function (bukan blok) dan perilakunya sering membingungkan.
+
+Contoh:
+const nama = "Sari";
+let skor = 0;
+skor = skor + 10; // boleh
+nama = "Budi"; // ERROR, const tidak boleh ditugaskan ulang
+
+Penting: const mengunci "penugasan", bukan isi. Kalau const daftar = [1, 2], kamu tetap boleh daftar.push(3), tetapi tidak boleh mengganti daftar menjadi array lain.
+
+Aturan praktis: mulai dengan const. Ubah ke let hanya kalau memang perlu diubah. Hindari var di kode baru.
 :: syntax
 ```javascript
 const a = 1;
@@ -45,9 +60,17 @@ console.log(count);
 const dulu, let bila perlu berubah, hindari var.
 === data-types | Data Types
 :: definition
-Tipe primitif: string, number, bigint, boolean, undefined, null, symbol. Selebihnya adalah object.
+Tipe data adalah jenis sebuah nilai. JavaScript punya tujuh tipe primitif: string, number, bigint, boolean, undefined, null, dan symbol. Semua selain itu adalah object (termasuk array dan function).
 :: explanation
-Primitif disalin berdasarkan nilai; object dirujuk berdasarkan referensi.
+Primitif adalah nilai sederhana yang berdiri sendiri. Object adalah wadah yang bisa berisi banyak nilai. Perbedaan terpenting ada pada cara disalin.
+
+Primitif disalin berdasarkan nilai. Contoh: let a = 5; let b = a; b = 10; maka a tetap 5. Masing-masing punya salinan sendiri, seperti fotokopi.
+
+Object disalin berdasarkan referensi. Contoh: const x = { poin: 1 }; const y = x; y.poin = 99; maka x.poin ikut menjadi 99. Keduanya menunjuk object yang sama, seperti dua orang yang memegang kunci rumah yang sama.
+
+Hal yang sering membingungkan pemula: undefined berarti "belum diberi nilai", sedangkan null berarti "sengaja dikosongkan". Dan number di JavaScript dipakai untuk bilangan bulat maupun desimal; ada nilai khusus NaN (Not a Number) untuk hasil hitungan yang tidak valid, misalnya Number("abc").
+
+Gunakan typeof untuk mengecek tipe: typeof "hai" menghasilkan "string". Catatan aneh yang terkenal: typeof null menghasilkan "object", sebuah kekeliruan sejarah yang tidak diperbaiki demi kompatibilitas.
 :: syntax
 ```javascript
 typeof value;
@@ -86,9 +109,17 @@ console.log(source, copy);
 Bedakan nilai primitif dan referensi.
 === operators | Operators
 :: definition
-Simbol operasi aritmetika, perbandingan, logika, dan penugasan di JavaScript.
+"Operator" dari bahasa Latin "operari" yang berarti bekerja. Di JavaScript, operator adalah simbol untuk operasi aritmetika, perbandingan, logika, dan penugasan, ditambah beberapa operator modern seperti ??, ?., dan ternary.
 :: explanation
-Selain operator umum, ada ?? (nullish coalescing), ?. (optional chaining), dan ternary.
+Operator dasarnya sama seperti bahasa lain: + - * / % dan ** untuk pangkat, perbandingan seperti > dan <=, serta logika && (dan), || (atau), dan ! (bukan). Yang perlu diperhatikan khusus JavaScript adalah perbandingan: == mengubah tipe diam-diam (5 == "5" bernilai true), sedangkan === membandingkan nilai sekaligus tipe (5 === "5" bernilai false). Biasakan memakai ===.
+
+Tiga operator modern yang sangat berguna:
+
+Ternary (kondisi ? a : b): if-else dalam satu baris. Contoh: const status = umur >= 17 ? "dewasa" : "anak"; Jika umur 20, status adalah "dewasa".
+
+Nullish coalescing (??): memberi nilai cadangan hanya jika sisi kiri null atau undefined. Contoh: const nama = input ?? "Tamu"; Jika input kosong (null), nama menjadi "Tamu". Beda dengan ||, nilai 0 dan "" tetap dianggap valid oleh ??.
+
+Optional chaining (?.): mengakses properti dengan aman. Contoh: user?.alamat?.kota menghasilkan undefined, bukan error, jika user atau alamat tidak ada.
 :: syntax
 ```javascript
 const value = input ?? "default";
@@ -123,9 +154,17 @@ console.log(age >= 18 ? "dewasa" : "anak");
 Pilih === dan ?? untuk perilaku yang presisi.
 === conditions-and-loops | Conditions and Loops
 :: definition
-Percabangan dan perulangan di JavaScript.
+Percabangan (if, else if, else, switch) memilih jalur kode berdasarkan kondisi, dan perulangan (for, while, do...while, for...of, for...in) mengulang blok kode. Kata "falsy" berarti nilai yang dianggap salah saat dipakai sebagai kondisi.
 :: explanation
-for...of mengiterasi nilai; for...in mengiterasi key. Nilai falsy: false, 0, "", null, undefined, NaN.
+If/else di JavaScript ditulis dengan kurung dan kurung kurawal. Kondisi diperiksa dari atas dan hanya blok pertama yang benar dijalankan. Contoh: jika nilai >= 80 cetak "A", jika tidak jika nilai >= 70 cetak "B", selain itu cetak "C".
+
+Perulangan klasik: for (let i = 0; i < 3; i++) mengulang tiga kali dengan i bernilai 0, 1, 2. While dipakai bila berhenti bergantung kondisi.
+
+Dua bentuk for yang sering tertukar:
+for...of mengiterasi nilai. Contoh: for (const buah of ["apel", "jeruk"]) mengambil "apel" lalu "jeruk".
+for...in mengiterasi key (nama properti). Contoh: for (const k in { a: 1, b: 2 }) mengambil "a" lalu "b". Hindari for...in untuk array; gunakan for...of.
+
+Hati-hati dengan nilai falsy, yaitu nilai yang dianggap salah di dalam kondisi: false, 0, "" (teks kosong), null, undefined, dan NaN. Selain itu dianggap benar (truthy), bahkan array kosong [] dan object kosong {}. Jadi if (0) tidak dijalankan, tetapi if ([]) dijalankan. Kalau 0 adalah nilai valid, periksa dengan perbandingan eksplisit seperti x !== undefined.
 :: syntax
 ```javascript
 for (const value of [1, 2]) console.log(value);
@@ -165,9 +204,17 @@ console.log(sum);
 for...of untuk nilai, Object.entries untuk objek.
 === functions-and-arrow-functions | Functions and Arrow Functions
 :: definition
-Function adalah nilai kelas satu; arrow function adalah sintaks ringkas tanpa this sendiri.
+Function adalah blok kode bernama yang bisa dipanggil berulang. Di JavaScript, function adalah "nilai kelas satu", artinya bisa disimpan di variabel dan dikirim sebagai argumen. Arrow function (fungsi panah) adalah sintaks ringkas dengan tanda =>.
 :: explanation
-Function declaration di-hoist. Arrow function dengan satu ekspresi mengembalikannya otomatis.
+Ada dua cara umum menulis function. Function declaration:
+function tambah(a, b) { return a + b; }
+Arrow function:
+const tambah = (a, b) => a + b;
+Keduanya menghasilkan hal yang sama, tetapi arrow lebih ringkas. Jika isinya hanya satu ekspresi, hasilnya otomatis dikembalikan tanpa kata return. Jika hanya ada satu parameter, kurung boleh dihilangkan: const kali2 = n => n * 2.
+
+Karena function adalah nilai, kamu bisa mengoper function ke function lain. Contoh: [1, 2, 3].map(n => n * 2) menghasilkan [2, 4, 6]. Di sinilah arrow function paling sering dipakai, sebagai callback pendek.
+
+Dua perbedaan penting. Function declaration di-hoist, artinya bisa dipanggil sebelum barisnya ditulis di kode. Arrow function tidak punya this sendiri; ia memakai this dari tempat ia dibuat. Karena itu arrow cocok untuk callback, tetapi kurang cocok untuk method di dalam object yang butuh this miliknya sendiri.
 :: syntax
 ```javascript
 function add(a, b) { return a + b; }
@@ -203,9 +250,18 @@ console.log(cube(3));
 Arrow function ringkas untuk callback.
 === arrays-and-array-methods | Arrays and Array Methods
 :: definition
-Array adalah koleksi berurutan dengan method transformasi bawaan.
+"Array" berarti susunan atau deretan. Array di JavaScript adalah koleksi nilai berurutan dengan indeks dimulai dari 0, dilengkapi method bawaan untuk mengubah, menyaring, dan meringkas data.
 :: explanation
-map mengubah, filter menyaring, reduce meringkas, find mencari, some/every memeriksa. sort memodifikasi array asli.
+Array seperti rak berlaci bernomor 0, 1, 2, dan seterusnya. Contoh: const nilai = [70, 85, 90]; nilai[0] adalah 70 dan nilai.length adalah 3.
+
+Method paling penting, anggap sebagai alat di pabrik:
+map: mengubah tiap elemen dan menghasilkan array baru. nilai.map(n => n + 5) menghasilkan [75, 90, 95].
+filter: menyaring yang memenuhi syarat. nilai.filter(n => n >= 80) menghasilkan [85, 90].
+reduce: meringkas banyak nilai menjadi satu. nilai.reduce((total, n) => total + n, 0) menghasilkan 245.
+find: mengambil elemen pertama yang cocok. nilai.find(n => n > 80) menghasilkan 85.
+some dan every: mengecek apakah sebagian atau semua elemen memenuhi syarat.
+
+Method seperti map dan filter tidak mengubah array asli; keduanya membuat yang baru. Beda dengan push, pop, dan sort yang mengubah array aslinya. Perhatikan sort: tanpa pembanding, ia mengurutkan sebagai teks, sehingga [10, 2, 1] menjadi [1, 10, 2]. Untuk angka, tulis sort((a, b) => a - b).
 :: syntax
 ```javascript
 arr.map(fn);
@@ -242,9 +298,17 @@ console.log([...data].sort((a, b) => a - b), data);
 Method array membuat kode deklaratif.
 === objects | Objects
 :: definition
-Object adalah kumpulan pasangan key-value.
+"Object" berarti benda. Object di JavaScript adalah kumpulan pasangan key (nama) dan value (nilai) yang menggambarkan satu benda atau konsep, ditulis dengan kurung kurawal.
 :: explanation
-Akses dengan titik atau kurung siku. Spread menyalin secara dangkal. Object.keys, values, entries untuk iterasi.
+Object seperti kartu identitas: setiap kolom punya nama dan isi. Contoh:
+const siswa = { nama: "Sari", umur: 16, aktif: true };
+Di sini nama, umur, dan aktif adalah key; "Sari", 16, dan true adalah value.
+
+Cara mengaksesnya: siswa.nama menghasilkan "Sari". Kalau nama key ada di variabel atau mengandung spasi, pakai kurung siku: siswa["umur"]. Untuk mengubah: siswa.umur = 17. Untuk menambah: siswa.kelas = "10A".
+
+Untuk menelusuri, pakai Object.keys(siswa) (daftar key), Object.values(siswa) (daftar nilai), dan Object.entries(siswa) (pasangan key-value).
+
+Spread menyalin object: const salinan = { ...siswa, umur: 18 }. Hasilnya object baru dengan umur 18, sementara siswa asli tidak berubah. Catatan: salinan ini dangkal. Object yang ada di dalam object tetap dipakai bersama. Jika siswa punya alamat berupa object, salinan dan asli masih berbagi alamat yang sama.
 :: syntax
 ```javascript
 const o = { a: 1, "b c": 2 };
@@ -281,9 +345,22 @@ console.log(Object.keys({ x: 1, y: 2 }));
 Object adalah struktur data serbaguna di JavaScript.
 === destructuring | Destructuring
 :: definition
-Mengambil nilai dari array atau object ke variabel secara ringkas.
+"Destructuring" artinya membongkar susunan. Di JavaScript, destructuring adalah sintaks untuk mengambil nilai dari array atau property dari object lalu langsung menaruhnya ke variabel dalam satu baris.
 :: explanation
-Mendukung default, rename, rest, dan dapat dipakai langsung pada parameter.
+Tanpa destructuring, mengambil tiga nilai dari object butuh tiga baris. Dengan destructuring, cukup satu. Bayangkan membuka kotak berisi beberapa barang lalu langsung menaruhnya di rak masing-masing.
+
+Pada object, nama variabel mengikuti nama key:
+const siswa = { nama: "Sari", umur: 16 };
+const { nama, umur } = siswa;
+Sekarang nama adalah "Sari" dan umur adalah 16.
+
+Pada array, yang berlaku adalah urutan:
+const [pertama, kedua] = [10, 20];
+Sekarang pertama adalah 10 dan kedua adalah 20.
+
+Fitur tambahan: nilai default ({ kota = "Jakarta" } dipakai bila key tidak ada), rename ({ nama: namaSiswa } mengambil key nama tetapi menyimpannya di variabel namaSiswa), dan rest ([a, ...sisanya] mengumpulkan sisa elemen).
+
+Destructuring juga bisa langsung di parameter function: function sapa({ nama }) { ... } sehingga kamu bisa memanggil sapa(siswa) dan hanya mengambil bagian yang dibutuhkan. Trik swap tanpa variabel bantu: [a, b] = [b, a].
 :: syntax
 ```javascript
 const [first, ...rest] = [1, 2, 3];
@@ -318,9 +395,21 @@ console.log(second);
 Destructuring mengurangi kode berulang.
 === scope-and-hoisting | Scope and Hoisting
 :: definition
-Scope menentukan akses nama; hoisting adalah pendaftaran deklarasi sebelum kode dijalankan.
+Scope berarti jangkauan, yaitu area kode tempat sebuah nama bisa dipakai. "Hoisting" berarti mengangkat; di JavaScript, deklarasi diproses lebih dulu sebelum kode dijalankan, seolah-olah "diangkat" ke atas scope-nya.
 :: explanation
-var di-hoist bernilai undefined. let dan const berada di temporal dead zone sampai barisnya dijalankan.
+Scope: ada tiga jenis. Global (terlihat di mana saja), function (hanya di dalam function), dan block (hanya di dalam kurung kurawal { }). let dan const memakai block scope, sedangkan var hanya mengenal function scope.
+
+Contoh:
+if (true) { let a = 1; var b = 2; }
+console.log(b); // 2, var bocor keluar blok
+console.log(a); // ERROR, a hanya hidup di dalam blok
+Karena itulah let dan const lebih aman.
+
+Hoisting membuat urutan penulisan terasa aneh. Deklarasi var di-hoist dan diberi nilai undefined, sehingga menulis console.log(x); var x = 5; mencetak undefined, bukan error. Function declaration di-hoist penuh sehingga bisa dipanggil sebelum ditulis.
+
+let dan const juga di-hoist, tetapi ditaruh di "temporal dead zone": dari awal scope sampai barisnya dijalankan, mengaksesnya menghasilkan error. Itu lebih baik karena bug langsung ketahuan, tidak diam-diam bernilai undefined.
+
+Kesimpulan praktis: deklarasikan variabel sebelum dipakai, gunakan let dan const, dan hindari var.
 :: syntax
 ```javascript
 hoisted();
@@ -361,9 +450,22 @@ var v = 10;
 Deklarasikan sebelum digunakan.
 === closures | Closures
 :: definition
-Closure adalah function yang tetap mengingat variabel dari scope tempat ia dibuat.
+"Closure" berarti penutupan atau pengurungan. Closure adalah function yang tetap mengingat variabel dari scope tempat ia dibuat, bahkan setelah scope luar itu selesai dijalankan.
 :: explanation
-Berguna untuk state privat, factory function, dan callback.
+Bayangkan sebuah ransel. Saat function dibuat, ia membawa ransel berisi variabel-variabel di sekitarnya. Ke mana pun function itu dibawa dan kapan pun dipanggil, ranselnya tetap ikut.
+
+Contoh klasik: penghitung.
+function buatPenghitung() {
+  let hitung = 0;
+  return () => { hitung = hitung + 1; return hitung; };
+}
+const a = buatPenghitung();
+a() menghasilkan 1, a() lagi menghasilkan 2, lalu 3.
+Padahal buatPenghitung sudah selesai, variabel hitung tetap hidup karena function yang dikembalikan "membawanya". Dan tidak ada kode luar yang bisa mengubah hitung secara langsung, jadi ia bersifat privat.
+
+Kalau kamu membuat penghitung kedua, const b = buatPenghitung(), ia punya hitung sendiri yang terpisah dari a.
+
+Closure dipakai untuk menyimpan state privat, membuat factory function (function yang menghasilkan function lain yang sudah dikonfigurasi), dan hampir semua callback. Kamu sebenarnya sudah memakainya setiap kali menulis callback yang membaca variabel dari luar.
 :: syntax
 ```javascript
 const make = () => { let n = 0; return () => ++n; };
@@ -411,9 +513,19 @@ init();
 Closure memberi function ingatan.
 === higher-order-functions | Higher Order Functions
 :: definition
-Function yang menerima atau mengembalikan function.
+"Higher-order" berarti tingkat yang lebih tinggi. Higher-order function adalah function yang menerima function lain sebagai argumen, atau mengembalikan function sebagai hasilnya.
 :: explanation
-map, filter, reduce adalah contoh bawaan. Berguna untuk abstraksi perilaku.
+Anggap function biasa sebagai pekerja yang mengolah data. Higher-order function adalah manajer: ia tidak mengolah data sendiri, tetapi menerima "instruksi kerja" (sebuah function) lalu menerapkannya.
+
+Karena function adalah nilai di JavaScript, kamu bisa mengoper function seperti mengoper angka. Contoh yang paling akrab: map, filter, dan reduce.
+[1, 2, 3].map(n => n * 10) menghasilkan [10, 20, 30]. Function map tidak tahu apa yang akan dilakukan; ia hanya tahu "terapkan function ini ke setiap elemen". Kamu yang menentukan perilakunya.
+
+Manfaatnya adalah abstraksi: pola yang berulang (mengulang, menyaring, meringkas) ditulis sekali, dan bagian yang berbeda-beda dikirim sebagai function.
+
+Contoh membuat sendiri:
+function ulangi(n, aksi) { for (let i = 0; i < n; i++) aksi(i); }
+ulangi(3, i => console.log("Ke-" + i)) mencetak Ke-0, Ke-1, Ke-2.
+Fungsi ulangi tidak peduli apa aksinya; ia hanya mengulanginya n kali.
 :: syntax
 ```javascript
 const apply = (fn, x) => fn(x);
@@ -452,9 +564,15 @@ repeat(3, i => console.log(i));
 Perlakukan perilaku sebagai data.
 === callbacks | Callbacks
 :: definition
-Callback adalah function yang diberikan ke function lain untuk dipanggil kemudian.
+"Callback" berarti panggilan balik. Callback adalah function yang diberikan ke function lain agar dipanggil nanti, pada saat yang tepat atau ketika suatu pekerjaan selesai.
 :: explanation
-Bisa sinkron (forEach) atau asinkron (setTimeout). Callback bertingkat membuat kode sulit dibaca.
+Analogi: kamu memesan makanan di restoran lalu meninggalkan nomor teleponmu. "Telepon saya kalau sudah siap." Nomor teleponmu adalah callback: instruksi yang akan dijalankan nanti oleh pihak lain.
+
+Ada dua jenis. Callback sinkron dipanggil seketika di tengah proses, misalnya pada forEach: [1, 2].forEach(n => console.log(n)). Callback asinkron dipanggil nanti setelah menunggu sesuatu, misalnya setTimeout(() => console.log("Halo"), 1000) yang mencetak "Halo" setelah satu detik, sementara program terus berjalan.
+
+Kelemahannya muncul ketika beberapa pekerjaan asinkron harus berurutan: callback di dalam callback di dalam callback, membentuk piramida kode yang sulit dibaca yang disebut "callback hell". Contohnya: ambil user, di dalamnya ambil pesanan, di dalamnya ambil detail, dan seterusnya, makin menjorok ke kanan.
+
+Masalah inilah yang mendorong lahirnya Promise dan async/await (materi berikutnya), yang membuat kode asinkron terbaca berurutan dari atas ke bawah.
 :: syntax
 ```javascript
 setTimeout(() => console.log("nanti"), 100);
@@ -492,9 +610,21 @@ run(5, console.log);
 Callback adalah dasar pemrograman asinkron.
 === promises | Promises
 :: definition
-Promise merepresentasikan hasil operasi asinkron: pending, fulfilled, atau rejected.
+"Promise" berarti janji. Di JavaScript, Promise adalah object yang mewakili hasil operasi asinkron yang belum selesai, dengan tiga keadaan: pending (menunggu), fulfilled (berhasil), atau rejected (gagal).
 :: explanation
-Rangkai dengan then, catch, finally. Promise.all menunggu banyak promise sekaligus.
+Analogi: kamu memesan barang online. Kamu belum memegang barangnya, tetapi mendapat nomor resi sebagai janji bahwa barang akan datang. Statusnya mula-mula "dikirim" (pending), lalu berakhir "diterima" (fulfilled) atau "dikembalikan" (rejected).
+
+Kamu "mendengarkan" hasil janji itu dengan method berantai: then untuk saat berhasil, catch untuk saat gagal, dan finally yang selalu jalan.
+
+Contoh:
+ambilData()
+  .then(data => console.log("Berhasil:", data))
+  .catch(err => console.log("Gagal:", err))
+  .finally(() => console.log("Selesai"));
+
+Kelebihan utamanya, then bisa dirantai sehingga langkah berurutan terbaca datar, tidak menjorok seperti callback bertingkat.
+
+Kalau ada banyak janji yang berjalan bersamaan, Promise.all menunggu semuanya selesai dan memberi array hasil. Contoh: mengambil profil, postingan, dan komentar sekaligus. Jika salah satu gagal, seluruhnya dianggap gagal. Ingat juga bahwa sebuah Promise hanya berakhir satu kali: setelah fulfilled atau rejected, statusnya tidak berubah lagi.
 :: syntax
 ```javascript
 new Promise((resolve, reject) => resolve(1))
@@ -530,9 +660,24 @@ Promise.reject(new Error("gagal")).catch(e => console.log(e.message));
 Promise membuat alur asinkron bisa dirangkai.
 === async-await | Async Await
 :: definition
-Sintaks untuk menulis kode berbasis promise seperti kode sinkron.
+"Async" adalah singkatan dari asynchronous (tidak serempak, tidak menunggu), dan "await" berarti menunggu. Async/await adalah sintaks untuk menulis kode berbasis Promise supaya terbaca seperti kode biasa yang berjalan berurutan.
 :: explanation
-Function async selalu mengembalikan promise. await menjeda function tersebut sampai promise selesai.
+Async/await adalah pembungkus yang lebih enak dipandang untuk Promise. Hasilnya sama, tetapi tulisannya terbaca dari atas ke bawah seperti cerita.
+
+Aturannya sederhana. Tulis async di depan function, maka function itu otomatis mengembalikan Promise. Di dalamnya kamu boleh memakai await di depan sebuah Promise: function akan "menunggu" sampai Promise selesai, lalu mengambil hasilnya.
+
+Contoh:
+async function tampilkanUser() {
+  try {
+    const user = await ambilUser();
+    console.log(user.nama);
+  } catch (err) {
+    console.log("Gagal:", err);
+  }
+}
+Error ditangkap dengan try/catch biasa, sama seperti kode sinkron.
+
+Penting dipahami: await hanya menjeda function itu sendiri, bukan seluruh program. Bagian lain tetap berjalan. Satu jebakan umum: kalau dua pekerjaan tidak saling bergantung, jangan await satu per satu karena jadi lambat. Jalankan bersamaan dengan await Promise.all([a(), b()]).
 :: syntax
 ```javascript
 async function f() {
@@ -582,9 +727,20 @@ console.log(a + b);
 async/await membuat kode asinkron mudah dibaca.
 === event-loop | Event Loop
 :: definition
-Mekanisme yang menjadwalkan callback pada JavaScript yang berjalan di satu thread.
+"Event loop" berarti putaran kejadian. Event loop adalah mekanisme yang mengatur kapan callback dijalankan di JavaScript, yang hanya punya satu thread (satu jalur eksekusi pada satu waktu).
 :: explanation
-Call stack dikosongkan dulu, lalu semua microtask (promise), baru satu macrotask (timer, event).
+Bayangkan seorang koki tunggal di dapur kecil. Ia hanya bisa mengerjakan satu hal pada satu waktu. Pesanan yang butuh waktu menunggu (misalnya merebus) tidak membuatnya berdiri diam; ia menaruh panci dan mengerjakan hal lain, lalu kembali ketika timer berbunyi. Event loop adalah cara koki itu mengatur giliran.
+
+Komponennya: call stack (pekerjaan yang sedang dikerjakan), serta antrean untuk pekerjaan yang menunggu. Ada dua antrean: microtask (callback Promise) dan macrotask (setTimeout, event klik). Aturannya: selesaikan call stack, jalankan semua microtask sampai habis, lalu ambil satu macrotask, dan ulangi.
+
+Contoh yang sering ditanya saat wawancara:
+console.log("1");
+setTimeout(() => console.log("2"), 0);
+Promise.resolve().then(() => console.log("3"));
+console.log("4");
+Urutan keluarnya: 1, 4, 3, 2. Kode biasa (1 dan 4) jalan dulu. Lalu microtask Promise (3) didahulukan, baru macrotask setTimeout (2), walaupun waktunya 0 milidetik.
+
+Akibatnya, pekerjaan berat yang memblokir call stack membuat seluruh halaman macet.
 :: syntax
 ```javascript
 queueMicrotask(() => {});
@@ -627,9 +783,19 @@ Promise.resolve().then(() => console.log("promise"));
 Sinkron, microtask, lalu macrotask.
 === prototypes | Prototypes
 :: definition
-Setiap object dapat mewarisi properti dari object lain melalui prototype chain.
+"Prototype" berarti purwarupa atau contoh asal. Di JavaScript, setiap object punya tautan ke object lain yang disebut prototype-nya, dari situ ia mewarisi properti dan method. Rangkaian tautan ini disebut prototype chain.
 :: explanation
-Saat properti tidak ditemukan di object, JavaScript mencarinya di prototype. Class dibangun di atas mekanisme ini.
+Analogi: kamu bertanya pada seorang siswa, "Siapa nama kepala sekolah?" Kalau ia tidak tahu, ia bertanya pada gurunya; kalau guru tidak tahu, ia bertanya ke sekolah, dan seterusnya sampai ada yang tahu atau pertanyaan habis. Begitulah JavaScript mencari properti.
+
+Saat kamu membaca obj.sesuatu, JavaScript mengecek di obj dulu. Kalau tidak ada, ia naik ke prototype-nya, lalu ke prototype berikutnya, sampai ketemu atau habis (hasilnya undefined).
+
+Contoh:
+const hewan = { suara: "...", bersuara() { return this.suara; } };
+const kucing = Object.create(hewan);
+kucing.suara = "meong";
+kucing.bersuara() menghasilkan "meong". Object kucing tidak punya method bersuara sendiri; ia meminjamnya dari prototype-nya, yaitu hewan.
+
+Inilah alasan semua array bisa memakai map dan push: method itu tersimpan sekali di Array.prototype, bukan disalin ke setiap array. Hemat memori dan konsisten. Class di JavaScript (materi berikutnya) sebenarnya hanya tampilan yang lebih rapi di atas mekanisme prototype ini.
 :: syntax
 ```javascript
 const child = Object.create(parent);
@@ -667,9 +833,23 @@ console.log(rect.area());
 Prototype adalah dasar pewarisan JavaScript.
 === classes-and-oop | Classes and OOP
 :: definition
-Class adalah sintaks untuk membuat object dengan struktur dan perilaku yang sama.
+"Class" berarti golongan atau kelas, yaitu cetakan. Di JavaScript, class adalah sintaks untuk membuat banyak object yang punya struktur dan perilaku yang sama. OOP (Object-Oriented Programming) adalah pemrograman berorientasi objek.
 :: explanation
-Mendukung constructor, extends, super, field privat (#), getter, dan static.
+Class adalah cetakan kue, object adalah kue yang dihasilkan. Satu cetakan bisa menghasilkan banyak kue, dan masing-masing boleh punya topping berbeda.
+
+Contoh:
+class Siswa {
+  constructor(nama, nilai) { this.nama = nama; this.nilai = nilai; }
+  sapa() { return "Halo, aku " + this.nama; }
+}
+const budi = new Siswa("Budi", 80);
+budi.sapa() menghasilkan "Halo, aku Budi".
+
+Constructor adalah method khusus yang dijalankan saat new dipakai, tugasnya mengisi data awal. Kata this merujuk ke object yang sedang dibuat.
+
+Pewarisan memakai extends: class Mahasiswa extends Siswa mewarisi semua milik Siswa dan boleh menambah atau mengubahnya. Di dalamnya, super(...) memanggil constructor induk.
+
+Fitur lain: field privat dengan awalan # (hanya bisa diakses dari dalam class), getter dan setter, serta static (milik class itu sendiri, bukan milik tiap object). Ingat, di balik layar class tetap memakai prototype, jadi ia hanya sintaks yang lebih rapi, bukan mekanisme baru.
 :: syntax
 ```javascript
 class A {

@@ -1,8 +1,18 @@
 === syntax-and-variables | Syntax and Variables
 :: definition
-Python adalah bahasa dinamis yang memakai indentasi untuk menandai blok kode.
+Python adalah bahasa pemrograman yang dibuat Guido van Rossum dan dirilis tahun 1991. Namanya diambil dari grup komedi Inggris "Monty Python", bukan dari ular. "Syntax" (sintaks) berasal dari bahasa Yunani yang berarti penyusunan, yaitu aturan penulisan kode. Variabel adalah nama untuk menyimpan nilai.
 :: explanation
-Variabel dibuat saat pertama kali diberi nilai, tanpa deklarasi tipe. Konvensi penamaan adalah snake_case. Komentar diawali tanda pagar.
+Python terkenal mudah dibaca karena sintaksnya mirip kalimat biasa. Yang paling khas: blok kode ditandai dengan indentasi (menjorok ke dalam), bukan dengan kurung kurawal seperti bahasa lain. Jadi rapi atau tidaknya spasi di awal baris benar-benar memengaruhi arti program.
+
+Contoh:
+umur = 17
+if umur >= 17:
+    print("Boleh bikin KTP")
+Baris print menjorok empat spasi, itu tanda bahwa baris tersebut "milik" if. Kalau tidak menjorok, Python akan menampilkan error indentasi.
+
+Variabel di Python dibuat saat pertama kali diberi nilai, tanpa perlu menyebut tipenya. Menulis nama = "Sari" otomatis membuat variabel bertipe teks, dan kapan saja kamu boleh mengisinya dengan angka. Konvensi penamaan adalah snake_case: huruf kecil dengan garis bawah, misalnya total_harga, bukan TotalHarga.
+
+Komentar diawali tanda pagar (#). Python mengabaikan seluruh teks sesudahnya, jadi gunakan untuk menjelaskan "kenapa" sebuah kode ditulis, bukan "apa" yang sudah jelas dari kodenya.
 :: syntax
 ```python
 user_name = "Sari"
@@ -39,9 +49,17 @@ print(f"{name} tinggal di {city}")
 Sintaks Python ringkas; jaga indentasi dan penamaan.
 === data-types | Data Types
 :: definition
-Tipe bawaan utama Python: int, float, complex, str, bool, NoneType, serta koleksi list, tuple, set, dict.
+Tipe data adalah jenis sebuah nilai. Python menyediakan tipe bawaan: int (bilangan bulat), float (desimal), complex (bilangan kompleks), str (teks), bool (benar/salah), NoneType (tidak ada nilai), serta koleksi list, tuple, set, dan dict.
 :: explanation
-Setiap nilai adalah objek. Tipe immutable (int, str, tuple) tidak bisa diubah isinya; mutable (list, dict, set) bisa.
+Di Python, semua nilai adalah objek yang punya tipe. Kamu bisa mengeceknya dengan type(). Contoh: type(5) menghasilkan int, type(5.0) menghasilkan float, dan type("5") menghasilkan str. Ketiganya tampak mirip tetapi berperilaku berbeda.
+
+Pembeda penting adalah mutable dan immutable. Immutable berarti isinya tidak bisa diubah setelah dibuat (int, float, str, tuple). Mutable berarti isinya bisa diubah di tempat (list, dict, set).
+
+Analogi: immutable seperti foto yang sudah dicetak, kalau mau beda harus cetak foto baru. Mutable seperti papan tulis yang bisa dihapus dan ditulis ulang.
+
+Contoh: nama = "budi". Mencoba mengubah huruf pertama dengan nama[0] = "B" menghasilkan error karena string immutable. Kamu harus membuat string baru: nama = "B" + nama[1:]. Sebaliknya, angka = [1, 2, 3] lalu angka[0] = 99 berhasil dan list menjadi [99, 2, 3].
+
+Memahami perbedaan ini mencegah banyak kebingungan, misalnya mengapa dua variabel bisa tiba-tiba ikut berubah bersama ketika menunjuk ke list yang sama.
 :: syntax
 ```python
 isinstance(5, int)
@@ -75,9 +93,19 @@ print(isinstance(3.0, float))
 Pahami mutable vs immutable untuk menghindari efek samping.
 === string | String
 :: definition
-String adalah urutan karakter yang immutable.
+"String" dalam bahasa Inggris berarti tali atau untaian; dalam pemrograman, string adalah untaian karakter (huruf, angka, simbol) yang membentuk teks. Di Python, string bersifat immutable, artinya isinya tidak bisa diubah setelah dibuat.
 :: explanation
-Dapat diindeks dan di-slice. Method penting: upper, lower, strip, split, join, replace, find. Gunakan f-string untuk format.
+Bayangkan string sebagai kalung manik-manik, dan tiap manik adalah satu karakter. Setiap manik punya nomor urut yang dimulai dari 0.
+
+Contoh: kata = "PYTHON"
+kata[0] adalah "P", kata[1] adalah "Y", dan kata[-1] adalah "N" (indeks negatif menghitung dari belakang).
+Slicing mengambil potongan: kata[0:3] menghasilkan "PYT" (dari indeks 0 sampai sebelum 3).
+
+Beberapa method yang paling sering dipakai: upper() dan lower() mengubah huruf besar/kecil, strip() membuang spasi di ujung, split() memecah teks menjadi list, join() menggabungkan list menjadi teks, replace() mengganti potongan teks, dan find() mencari posisi.
+
+Contoh: "  Halo Dunia  ".strip().upper() menghasilkan "HALO DUNIA". Method bisa dirantai, dan masing-masing mengembalikan string baru (karena yang lama tidak bisa diubah).
+
+Untuk menyisipkan variabel ke dalam teks, gunakan f-string: nama = "Sari" lalu f"Halo, {nama}!" menghasilkan "Halo, Sari!". Ini jauh lebih rapi daripada menyambung teks dengan tanda +.
 :: syntax
 ```python
 s = "CodePath"
@@ -113,9 +141,19 @@ print(len("saya suka kode".split()))
 Slicing dan method string menyelesaikan sebagian besar kebutuhan teks.
 === list-tuple-set-dictionary | List, Tuple, Set, Dictionary
 :: definition
-List berurutan dan bisa diubah; tuple berurutan dan tetap; set menyimpan nilai unik; dictionary memetakan key ke value.
+Empat koleksi bawaan Python. List ("daftar") berurutan dan bisa diubah. Tuple (dari istilah n-tuple, rangkaian n elemen) berurutan dan tetap. Set ("himpunan") menyimpan nilai unik tanpa urutan. Dictionary ("kamus") memetakan key ke value.
 :: explanation
-Pencarian di set dan dict rata-rata O(1), sedangkan di list O(n). Pilih struktur sesuai operasi yang paling sering dilakukan.
+Anggap keempatnya sebagai wadah dengan sifat berbeda.
+
+List seperti daftar belanja: urutannya penting, isinya boleh ditambah, dihapus, dan diubah. Contoh: belanja = ["telur", "susu"]; belanja.append("roti").
+
+Tuple seperti koordinat: sekali ditetapkan, isinya tetap. Contoh: titik = (3, 4). Cocok untuk data yang memang tidak boleh berubah.
+
+Set seperti daftar hadir: tidak ada nama ganda. Contoh: set([1, 2, 2, 3]) menghasilkan {1, 2, 3}. Sangat berguna untuk membuang duplikat dan mengecek keanggotaan.
+
+Dictionary seperti kamus atau buku telepon: kamu mencari lewat key untuk mendapat value. Contoh: umur = {"Budi": 17, "Sari": 16}; umur["Sari"] menghasilkan 16.
+
+Soal kecepatan: mencari elemen di list harus memeriksa satu per satu (O(n)), sedangkan di set dan dict rata-rata langsung ketemu (O(1)). Jadi kalau kamu sering bertanya "apakah X ada di sini?" pada data besar, pakai set atau dict. Pilih struktur sesuai operasi yang paling sering kamu lakukan.
 :: syntax
 ```python
 a = [1, 2]
@@ -155,9 +193,22 @@ print(sorted(set([1, 2, 3]) & set([2, 3, 4])))
 Empat koleksi, empat kegunaan berbeda.
 === conditions-and-loops | Conditions and Loops
 :: definition
-Python memakai if/elif/else untuk keputusan serta for dan while untuk perulangan.
+Kondisi (if/elif/else) membuat program memilih jalur berdasarkan benar atau salah. Loop (for dan while) mengulang blok kode. "Elif" adalah singkatan "else if", yaitu "jika tidak, tetapi jika".
 :: explanation
-For mengiterasi elemen secara langsung. Gunakan enumerate untuk indeks dan zip untuk berjalan paralel. Nilai kosong (0, "", [], None) dianggap False.
+Di Python, kondisi ditulis if, elif, lalu else, masing-masing diakhiri titik dua dan isinya menjorok. Python memeriksa dari atas dan menjalankan blok pertama yang benar.
+
+Contoh:
+suhu = 35
+if suhu > 30: print("Panas")
+elif suhu > 20: print("Sejuk")
+else: print("Dingin")
+Hasilnya "Panas".
+
+Perulangan for di Python langsung mengambil elemen, bukan indeks. Contoh: for buah in ["apel", "jeruk"] mengambil "apel" dulu, lalu "jeruk". Kalau kamu butuh nomor urut sekaligus, pakai enumerate; kalau ingin berjalan di dua list sekaligus, pakai zip. Untuk mengulang sejumlah kali, pakai range: range(3) menghasilkan 0, 1, 2.
+
+While dipakai ketika berhenti bergantung pada kondisi, misalnya while saldo > 0.
+
+Satu kebiasaan khas Python: nilai kosong dianggap False. Angka 0, teks kosong "", list kosong [], dan None semuanya dianggap salah di dalam if. Jadi kamu cukup menulis if daftar: untuk mengecek apakah list tidak kosong.
 :: syntax
 ```python
 for i, value in enumerate(["a", "b"]):
@@ -197,9 +248,20 @@ for n in range(2, 11, 2):
 Iterasi gaya Python: langsung pada elemen.
 === functions | Functions
 :: definition
-Function Python dibuat dengan def dan merupakan objek yang bisa dioper seperti nilai lain.
+Function adalah blok kode bernama yang dapat dipanggil berulang kali. Di Python, function dibuat dengan kata kunci def (singkatan "define", mendefinisikan) dan merupakan objek, sehingga bisa disimpan di variabel atau dikirim sebagai argumen seperti nilai lain.
 :: explanation
-Mendukung default argument, keyword argument, *args, dan **kwargs.
+Function di Python ditulis begini: def, nama, kurung berisi parameter, titik dua, lalu isi yang menjorok. Gunakan return untuk mengirim hasil keluar.
+
+Contoh:
+def luas_persegi(sisi):
+    return sisi * sisi
+luas_persegi(4) menghasilkan 16.
+
+Python punya beberapa fitur parameter yang praktis. Default argument memberi nilai bawaan: def sapa(nama, salam="Halo") boleh dipanggil sapa("Budi") dan hasilnya "Halo Budi". Keyword argument memanggil dengan nama: sapa(salam="Hai", nama="Budi"), sehingga urutan tidak penting dan kodenya lebih jelas dibaca.
+
+*args menampung sejumlah argumen tambahan dalam sebuah tuple, dan **kwargs menampung argumen bernama dalam sebuah dict. Contoh: def jumlah(*angka): return sum(angka) bisa dipanggil jumlah(1, 2, 3, 4) dan hasilnya 10, berapa pun banyaknya angka.
+
+Karena function adalah objek, kamu bisa mengoper function ke function lain, misalnya sorted(data, key=len) mengurutkan berdasarkan panjang.
 :: syntax
 ```python
 def f(a, b=1, *args, **kwargs):
@@ -244,9 +306,19 @@ describe(name="Ayu", level=2)
 Parameter fleksibel, tetapi hindari default mutable.
 === lambda | Lambda
 :: definition
-Lambda adalah function anonim berisi satu ekspresi.
+"Lambda" adalah nama huruf Yunani (λ) yang dipakai dalam lambda calculus, cabang logika matematika karya Alonzo Church untuk menggambarkan function. Di Python, lambda adalah function anonim (tanpa nama) yang isinya hanya satu ekspresi.
 :: explanation
-Cocok sebagai argumen pendek untuk sorted, map, filter, atau max. Untuk logika lebih panjang gunakan def.
+Kadang kita butuh function sangat kecil yang dipakai sekali saja. Membuat function lengkap dengan def terasa berlebihan, seperti menyewa gedung hanya untuk menaruh satu kursi. Lambda adalah jalan pintasnya.
+
+Bentuknya: lambda parameter: ekspresi. Hasil ekspresi otomatis dikembalikan, tanpa kata return.
+
+Contoh: lambda x: x * 2 sama dengan function yang menggandakan angka. Memakainya: (lambda x: x * 2)(5) menghasilkan 10.
+
+Lambda paling berguna sebagai argumen pendek untuk function lain seperti sorted, map, filter, atau max. Contoh: mengurutkan daftar kata berdasarkan panjangnya.
+kata = ["pisang", "ara", "semangka"]
+sorted(kata, key=lambda k: len(k)) menghasilkan ["ara", "pisang", "semangka"].
+
+Batasannya: lambda hanya boleh satu ekspresi, tidak bisa berisi beberapa baris atau if-else panjang. Kalau logikamu mulai rumit, pakai def dengan nama yang jelas. Kode yang mudah dibaca lebih penting daripada kode yang singkat.
 :: syntax
 ```python
 double = lambda x: x * 2
@@ -279,9 +351,21 @@ print(sorted([-5, 2, -1], key=lambda n: abs(n)))
 Gunakan lambda untuk fungsi kecil sekali pakai.
 === list-comprehension | List Comprehension
 :: definition
-Sintaks ringkas untuk membuat list dari iterable lain.
+"Comprehension" diambil dari notasi pembentukan himpunan di matematika (set comprehension, misalnya "semua x dari 1 sampai 10 yang genap"). Di Python, list comprehension adalah sintaks ringkas untuk membuat list baru dari iterable lain dalam satu baris.
 :: explanation
-Bentuknya ekspresi, for, lalu filter opsional. Ada juga set, dict, dan generator comprehension.
+Biasanya, membuat list baru dari list lama butuh empat baris: buat list kosong, loop, olah, lalu append. List comprehension merangkum semuanya jadi satu baris yang terbaca seperti kalimat matematika.
+
+Bentuknya: [ekspresi for item in iterable if kondisi]. Bagian "if kondisi" opsional untuk menyaring.
+
+Contoh 1, kuadrat angka 1 sampai 5:
+[n * n for n in range(1, 6)] menghasilkan [1, 4, 9, 16, 25].
+
+Contoh 2, hanya yang genap:
+[n for n in range(1, 11) if n % 2 == 0] menghasilkan [2, 4, 6, 8, 10].
+
+Cara membacanya: "ambil n, untuk setiap n dalam range, jika n genap". Bentuk yang sama tersedia untuk set ({...}), dict ({k: v ...}), dan generator (kurung biasa).
+
+Jangan berlebihan. Kalau comprehension sudah bersarang dan sulit dibaca, pecah menjadi loop biasa. Tujuannya membuat kode lebih jelas, bukan lebih pendek semata.
 :: syntax
 ```python
 squares = [x * x for x in range(5) if x % 2 == 0]
@@ -313,9 +397,20 @@ print([n for n in range(20) if n % 3 == 0])
 Ringkas dan jelas untuk transformasi sederhana.
 === modules | Modules
 :: definition
-Module adalah file Python yang berisi kode yang bisa diimpor.
+"Module" berasal dari bahasa Latin "modulus", ukuran kecil atau satuan. Di Python, module adalah file .py berisi kode (function, class, variabel) yang bisa diimpor dan dipakai di program lain.
 :: explanation
-Pustaka standar menyediakan math, random, datetime, collections, itertools, dan lainnya.
+Bayangkan kotak peralatan. Kamu tidak membuat palu dan obeng sendiri setiap kali memperbaiki sesuatu; kamu mengambilnya dari kotak. Module adalah kotak peralatan itu: kode yang sudah ditulis orang lain (atau kamu sendiri) yang tinggal dipakai.
+
+Cara memakainya dengan import. Contoh:
+import math
+math.sqrt(16) menghasilkan 4.0.
+Atau hanya mengambil bagian tertentu: from math import sqrt, lalu cukup menulis sqrt(16).
+
+Python datang dengan pustaka standar yang kaya. math untuk fungsi matematika, random untuk bilangan acak, datetime untuk tanggal dan waktu, collections untuk struktur data tambahan seperti deque dan Counter, dan itertools untuk alat perulangan.
+
+Contoh: random.randint(1, 6) memberi angka acak antara 1 sampai 6, seperti melempar dadu.
+
+Bonus: file .py buatanmu sendiri otomatis menjadi module. Memecah program besar ke beberapa file membuat kode lebih tertata dan mudah dipakai ulang.
 :: syntax
 ```python
 import math
@@ -351,9 +446,22 @@ print((date(2026, 3, 1) - date(2026, 1, 1)).days)
 Manfaatkan pustaka standar sebelum menulis sendiri.
 === exception-handling | Exception Handling
 :: definition
-Exception adalah objek yang menandai kondisi gagal dan dapat ditangkap.
+"Exception" berasal dari bahasa Latin "excipere" yang berarti mengecualikan, yaitu kejadian di luar alur normal. Di Python, exception adalah objek yang menandai kondisi gagal saat program berjalan dan dapat ditangkap dengan try dan except.
 :: explanation
-Urutan blok: try, except, else (jika tidak ada error), finally. Kamu bisa membuat exception sendiri dengan mewarisi Exception.
+Saat sesuatu salah, Python "melempar" exception. Kalau tidak ada yang menangkapnya, program berhenti dan menampilkan pesan error. Dengan try/except, kamu menangkapnya dan memutuskan sendiri langkah berikutnya.
+
+Contoh: mengubah input pengguna menjadi angka.
+try:
+    angka = int("abc")
+except ValueError:
+    print("Itu bukan angka")
+Program tidak mati; ia mencetak pesan ramah. Python punya banyak jenis exception, misalnya ValueError (nilai salah), ZeroDivisionError (bagi nol), KeyError (key tidak ada di dict), dan FileNotFoundError.
+
+Urutan lengkap blok: try (kode yang berisiko), except (jika gagal), else (dijalankan jika tidak ada error), finally (selalu dijalankan, cocok untuk membersihkan sumber daya).
+
+Kamu juga bisa melempar exception sendiri dengan raise, dan membuat jenis baru dengan mewarisi Exception. Contoh: raise ValueError("Umur tidak boleh negatif").
+
+Tangkap jenis error yang spesifik, bukan sekadar except kosong, supaya bug lain tidak ikut tertelan tanpa kamu sadari.
 :: syntax
 ```python
 try:
@@ -405,9 +513,23 @@ except KeyError:
 Tangkap yang spesifik, lempar yang bermakna.
 === file-handling | File Handling
 :: definition
-Membaca dan menulis data ke file melalui fungsi open.
+"File" awalnya berarti arsip dokumen yang disimpan teratur; dalam komputer, file adalah wadah data bernama di penyimpanan. File handling adalah proses membaca dan menulis data ke file lewat fungsi open di Python.
 :: explanation
-Gunakan context manager with agar file otomatis ditutup. Mode umum: r, w, a. Di playground, file disimpan di memori virtual Pyodide, bukan di komputermu.
+Variabel hilang begitu program selesai. Kalau ingin data bertahan (misalnya daftar nilai atau catatan), simpan ke file. Ibaratnya kamu menulis di buku catatan, bukan hanya mengingat di kepala.
+
+Alurnya selalu tiga langkah: buka file, baca atau tulis, lalu tutup. Cara paling aman adalah memakai with, karena file otomatis ditutup walau terjadi error.
+
+Contoh menulis:
+with open("catatan.txt", "w") as f:
+    f.write("Belajar Python")
+
+Contoh membaca:
+with open("catatan.txt", "r") as f:
+    isi = f.read()
+
+Mode yang umum: "r" untuk membaca, "w" untuk menulis (menimpa isi lama, hati-hati), dan "a" untuk menambah di akhir tanpa menghapus isi lama.
+
+Perlu diingat, di playground ini file disimpan di memori virtual Pyodide di dalam browser, bukan di komputermu. Jadi file hanya ada selama program berjalan dan tidak muncul di folder laptopmu.
 :: syntax
 ```python
 with open("data.txt", "w") as f:
@@ -452,9 +574,20 @@ print(open("log.txt").read())
 Selalu gunakan with.
 === iterators-and-generators | Iterators and Generators
 :: definition
-Iterator menghasilkan elemen satu per satu; generator adalah function ber-yield yang membuat iterator.
+"Iterator" dari bahasa Latin "iterare" yang berarti mengulang; ia memberikan elemen satu per satu. "Generator" berarti pembangkit atau penghasil. Di Python, generator adalah function yang memakai yield untuk menghasilkan nilai satu per satu secara bertahap.
 :: explanation
-Generator menghemat memori karena nilai dihitung saat diminta.
+Bayangkan dispenser permen yang mengeluarkan satu permen setiap kamu menekan tuas, bukan menumpahkan seluruh isi toples ke mejamu. Itulah iterator: nilai diberikan satu demi satu sesuai permintaan.
+
+Generator adalah cara termudah membuat iterator. Alih-alih return yang mengakhiri function, kamu memakai yield yang menjeda function dan menyerahkan satu nilai. Saat diminta lagi, function lanjut dari tempat ia berhenti.
+
+Contoh:
+def hitung_mundur(n):
+    while n > 0:
+        yield n
+        n -= 1
+for x in hitung_mundur(3): print(x) mencetak 3, 2, 1.
+
+Keuntungan terbesarnya adalah hemat memori. Kalau kamu butuh jutaan angka, membuat list berisi semuanya akan memakan banyak memori. Dengan generator, hanya satu angka yang ada di memori pada satu waktu karena nilai dihitung saat diminta (lazy evaluation). Perlu diingat, generator hanya bisa dilewati satu kali; setelah habis, kamu perlu membuat yang baru.
 :: syntax
 ```python
 def gen():
@@ -503,9 +636,15 @@ print(list(evens(6)))
 Generator cocok untuk data besar atau tak terbatas.
 === oop | OOP
 :: definition
-OOP mengorganisasi program sebagai objek yang menggabungkan data dan perilaku.
+OOP adalah singkatan dari Object-Oriented Programming, atau pemrograman berorientasi objek. Pendekatan ini mengorganisasi program sebagai kumpulan objek yang menggabungkan data (atribut) dan perilaku (method) dalam satu kesatuan.
 :: explanation
-Empat pilar: encapsulation, inheritance, polymorphism, abstraction. Di Python, class adalah cetakan objek.
+Dunia nyata terdiri dari benda: mobil, siswa, rekening bank. Setiap benda punya ciri (warna, nama, saldo) dan kemampuan (melaju, belajar, menyetor). OOP memodelkan program dengan cara yang sama, sehingga lebih alami untuk dipikirkan.
+
+Di Python, class adalah cetakan dan objek adalah barang yang dicetak darinya. Satu cetakan "Siswa" bisa menghasilkan banyak objek siswa dengan data masing-masing.
+
+Contoh: class Siswa punya atribut nama dan nilai, serta method sapa(). Objek budi = Siswa("Budi", 80) dan sari = Siswa("Sari", 90) sama-sama bisa sapa(), tetapi masing-masing membawa data sendiri.
+
+Empat pilar OOP: encapsulation (membungkus data dan membatasi aksesnya), inheritance (pewarisan sifat dari class induk), polymorphism (satu antarmuka, banyak bentuk perilaku), dan abstraction (menyembunyikan detail rumit di balik antarmuka sederhana). Masing-masing dibahas lebih dalam di course OOP.
 :: syntax
 ```python
 class Name:

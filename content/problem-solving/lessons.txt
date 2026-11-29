@@ -1,8 +1,19 @@
 === problem-solving-framework | Problem Solving Framework
 :: definition
-Langkah sistematis menyelesaikan soal: pahami, contoh, rencana, kode, uji.
+"Problem solving" berarti pemecahan masalah. Framework pemecahan masalah adalah langkah sistematis yang bisa diulang untuk menyelesaikan soal: pahami, buat contoh, rencanakan, tulis kode, lalu uji.
 :: explanation
-Ulangi soal dengan kata sendiri, tulis contoh input-output, pikirkan solusi paling sederhana, baru optimalkan.
+Pemula sering langsung menulis kode begitu selesai membaca soal. Hasilnya, kode berantakan dan penuh perbaikan darurat. Bayangkan membangun rumah tanpa denah: kamu mungkin selesai, tetapi tidak rapi dan butuh banyak bongkar pasang. Framework adalah denahnya.
+
+Lima langkah:
+1. Pahami. Ulangi soal dengan kata-katamu sendiri. Apa inputnya? Apa outputnya? Apa batasannya?
+2. Buat contoh. Tulis beberapa pasangan input dan output, termasuk satu yang tricky. Contoh membuat soal menjadi nyata.
+3. Rencanakan. Pikirkan solusi paling sederhana dulu, walau lambat. Tulis langkahnya dalam pseudocode.
+4. Kode. Terjemahkan rencana ke program, sedikit demi sedikit.
+5. Uji. Jalankan pada contoh, lalu pada kasus tepi. Setelah benar, baru pikirkan optimasi.
+
+Contoh: soal "cari angka terbesar di sebuah list". Pahami: input list angka, output satu angka. Contoh: [3, 9, 2] menghasilkan 9. Rencana: simpan angka terbesar sementara, lalu telusuri satu per satu dan perbarui jika menemukan yang lebih besar. Kode, lalu uji pada list yang hanya berisi satu angka.
+
+Kebiasaan ini membuatmu lebih tenang dan lebih cepat dalam jangka panjang, terutama pada soal yang sulit.
 :: syntax
 ```python
 # 1 pahami  2 contoh  3 rencana  4 kode  5 uji
@@ -44,9 +55,20 @@ print(sum(c.isupper() for c in 'HaLo'))
 Pahami, rencanakan, kerjakan, uji.
 === debugging | Debugging
 :: definition
-Proses menemukan dan memperbaiki penyebab perilaku yang salah.
+"Bug" berarti serangga, dan istilah ini dipakai untuk kesalahan pada program. "De-bugging" berarti membuang bug. Debugging adalah proses menemukan dan memperbaiki penyebab perilaku program yang salah.
 :: explanation
-Reproduksi, perkecil kasus, bentuk hipotesis, cetak nilai antara, perbaiki satu hal, lalu uji ulang.
+Debugging itu seperti detektif. Ada kejadian (hasil salah), kamu mengumpulkan bukti, menyusun dugaan, lalu membuktikannya. Jangan menebak-nebak sambil mengubah banyak hal sekaligus.
+
+Langkah yang bisa kamu ikuti:
+1. Reproduksi. Pastikan kamu bisa memunculkan bug itu secara konsisten dengan input tertentu.
+2. Perkecil kasus. Cari input paling kecil yang masih memunculkan masalah. Bug pada 3 elemen jauh lebih mudah ditelusuri daripada pada 3.000 elemen.
+3. Bentuk hipotesis. Tebak penyebabnya berdasarkan bukti, bukan perasaan.
+4. Periksa. Cetak nilai variabel di titik-titik penting (print atau console.log) untuk melihat apa yang sebenarnya terjadi.
+5. Perbaiki satu hal, lalu uji ulang. Mengubah banyak hal sekaligus membuatmu tidak tahu mana yang berhasil.
+
+Contoh: fungsi jumlah([1, 2, 3]) seharusnya menghasilkan 6, tetapi mengembalikan 3. Setelah mencetak nilai di tiap putaran, terlihat loop berhenti satu elemen lebih awal karena batas range kurang satu, sehingga angka terakhir tidak ikut dijumlahkan. Ketemu.
+
+Tips tambahan: baca pesan error dengan teliti (biasanya menyebut baris dan jenis kesalahan), dan jelaskan kodemu keras-keras ke teman atau bahkan ke boneka (rubber duck debugging). Sering kali kamu menemukan kesalahannya saat sedang menjelaskan.
 :: syntax
 ```python
 print(f'{variable=}')
@@ -94,9 +116,22 @@ print(maximum([-5, -2]))
 Debugging adalah investigasi berbasis bukti.
 === edge-cases | Edge Cases
 :: definition
-Input batas yang sering membuat solusi gagal.
+"Edge" berarti tepi atau batas, dan "case" berarti kasus. Edge case adalah input di titik-titik batas atau kondisi tidak biasa yang sering membuat solusi yang tampak benar justru gagal.
 :: explanation
-Periksa input kosong, satu elemen, duplikat, negatif, nol, sangat besar, dan sudah terurut.
+Analogi: mendesain pintu untuk orang dewasa biasa. Pintu itu berfungsi untuk kebanyakan orang, tetapi bagaimana dengan anak kecil, pengguna kursi roda, atau orang yang sangat tinggi? Edge case adalah "orang-orang di ujung" yang menguji apakah rancanganmu benar-benar kokoh.
+
+Daftar pemeriksaan yang berguna untuk hampir semua soal:
+Kosong: list kosong [], teks kosong "".
+Satu elemen saja.
+Elemen duplikat atau semuanya sama.
+Angka nol dan angka negatif.
+Angka yang sangat besar.
+Data yang sudah terurut atau terurut terbalik.
+Elemen yang berada di ujung (indeks pertama dan terakhir).
+
+Contoh: fungsi mencari angka terbesar yang menganggap elemen pertama sebagai nilai awal. Untuk [3, 9, 2] benar. Tetapi untuk list kosong [], membaca elemen pertama langsung error. Atau jika nilai awalnya 0 dan listnya [-5, -2], hasilnya 0 yang salah, padahal seharusnya -2.
+
+Biasakan menulis daftar kasus tepi sebelum mengetik kode, lalu menjalankan kodemu terhadap daftar itu. Banyak soal dinilai gagal hanya karena satu kasus tepi.
 :: syntax
 ```python
 if not items:
@@ -139,9 +174,20 @@ print(first([]))
 Pikirkan batas sebelum mengirim jawaban.
 === optimization | Optimization
 :: definition
-Memperbaiki efisiensi solusi yang sudah benar.
+"Optimasi" berasal dari "optimum", yaitu terbaik. Dalam pemrograman, optimasi adalah memperbaiki efisiensi (waktu atau memori) dari solusi yang sudah benar.
 :: explanation
-Cari pekerjaan berulang. Teknik umum: hash map, sorting, two pointers, prefix sum, memoization.
+Urutan yang sehat: buat benar dulu, baru buat cepat. Solusi cepat tetapi salah tidak berguna. Mulailah dari solusi paling sederhana (brute force), pastikan hasilnya benar, kemudian tanyakan: "bagian mana yang bekerja berulang-ulang atau sia-sia?"
+
+Teknik yang paling sering dipakai:
+Hash map atau set: ganti pencarian O(n) dengan lookup O(1).
+Sorting: urutkan dulu agar bisa memakai binary search atau two pointers.
+Two pointers dan sliding window: ganti nested loop dengan satu lintasan.
+Prefix sum: hitung jumlah kumulatif sekali agar pertanyaan rentang menjadi O(1).
+Memoization: simpan hasil yang sudah dihitung agar tidak diulang.
+
+Contoh: mencari dua angka yang berjumlah target. Brute force memakai nested loop, O(n^2). Optimasi: telusuri sekali sambil menyimpan angka yang sudah dilihat di set. Untuk tiap angka x, cek apakah (target - x) sudah ada di set. Hasilnya O(n) dengan memakai O(n) memori tambahan.
+
+Selalu perhatikan batas soal untuk menentukan seberapa jauh harus mengoptimasi. Jika n paling banyak 1.000, O(n^2) masih aman. Jika sampai 100.000, kamu perlu O(n log n) atau lebih baik. Jangan mengorbankan kejelasan kode untuk penghematan yang tidak diperlukan.
 :: syntax
 ```python
 seen = set()
@@ -183,9 +229,22 @@ print([x for x in range(6) if x in allowed])
 Benar dulu, cepat kemudian.
 === coding-interview-strategy | Coding Interview Strategy
 :: definition
-Cara menyampaikan proses berpikir saat wawancara teknis.
+"Strategy" berarti strategi atau rencana tindakan. Strategi wawancara coding adalah cara terstruktur untuk menyampaikan proses berpikirmu dengan jelas saat wawancara teknis, bukan hanya menghasilkan jawaban akhir.
 :: explanation
-Klarifikasi soal, sebutkan contoh, jelaskan brute force, tawarkan optimasi, tulis kode, uji, lalu sebutkan kompleksitas.
+Pewawancara tidak hanya menilai apakah kodemu jalan. Mereka ingin melihat cara berpikirmu: apakah kamu bertanya, mempertimbangkan opsi, dan berkomunikasi dengan jelas. Anggap wawancara seperti ujian lisan matematika: langkah-langkahnya ikut dinilai, bukan cuma jawabannya.
+
+Urutan yang bisa kamu ikuti:
+1. Klarifikasi soal. Tanyakan batasan, tipe input, dan kasus tepi. Contoh: "Apakah list boleh kosong? Apakah ada angka negatif?"
+2. Sebutkan contoh. Jalankan satu contoh secara lisan untuk memastikan kamu paham.
+3. Jelaskan brute force. Sampaikan solusi paling sederhana dan kompleksitasnya, walau lambat. Ini menunjukkan kamu punya dasar.
+4. Tawarkan optimasi. Jelaskan ide perbaikan dan apa yang dikorbankan.
+5. Tulis kode. Sambil menulis, ceritakan apa yang kamu lakukan.
+6. Uji. Telusuri kodemu dengan contoh dan satu kasus tepi.
+7. Sebutkan kompleksitas waktu dan ruang.
+
+Contoh kalimat yang bagus: "Solusi sederhananya dengan dua loop, O(n^2). Kita bisa menurunkannya menjadi O(n) dengan menyimpan angka yang sudah dilihat di set, dengan biaya memori O(n). Boleh saya lanjut dengan pendekatan itu?"
+
+Jika buntu, jangan diam. Ceritakan apa yang sedang kamu pikirkan, dan minta petunjuk kalau perlu. Pewawancara sering memberi arahan, dan cara kamu menanggapinya ikut dinilai.
 :: syntax
 ```python
 # klarifikasi -> brute force -> optimasi -> kode -> uji -> Big O
@@ -225,9 +284,20 @@ print('abc'[::-1])
 Pikirkan dengan suara keras.
 === timed-test | Timed Test
 :: definition
-Latihan dengan batas waktu untuk mensimulasikan tekanan tes.
+"Timed test" berarti tes dengan batas waktu. Ini adalah latihan mengerjakan soal dalam waktu terbatas untuk meniru tekanan tes atau wawancara yang sebenarnya.
 :: explanation
-Baca semua soal, mulai dari yang termudah, alokasikan waktu, dan sisakan waktu untuk edge case. Gunakan halaman Mock Interview.
+Mengerjakan soal tanpa batas waktu dan mengerjakannya dengan jam berjalan adalah dua pengalaman yang sangat berbeda. Di bawah tekanan waktu, otak mudah panik dan lupa hal yang sebenarnya sudah kamu kuasai. Sama seperti atlet yang berlatih dalam kondisi pertandingan, kamu perlu terbiasa dengan situasi ini.
+
+Strategi yang membantu:
+Baca semua soal di awal. Dalam beberapa menit pertama, kamu bisa menilai mana yang mudah dan mana yang sulit.
+Mulai dari yang termudah. Poin yang pasti didapat memberi rasa percaya diri dan menyisakan waktu untuk soal sulit.
+Alokasikan waktu. Jika ada 3 soal dalam 60 menit, beri patokan kira-kira 15 menit untuk yang mudah, 20 untuk sedang, dan 25 untuk sulit.
+Jangan terjebak. Kalau 10 menit macet pada satu soal, tinggalkan dan kembali nanti.
+Sisakan 5 sampai 10 menit terakhir untuk menguji kasus tepi dan memeriksa kesalahan kecil.
+
+Contoh: kamu mendapat tiga soal dan waktu 45 menit. Selesaikan soal termudah dalam 10 menit, soal kedua dalam 15 menit, lalu pakai 15 menit untuk soal ketiga dan 5 menit terakhir untuk memeriksa. Solusi yang sederhana tetapi benar lebih baik daripada solusi canggih yang tidak selesai.
+
+Gunakan halaman Mock Interview untuk berlatih. Setelah selesai, tinjau soal yang gagal dan catat penyebabnya di Mistake Notebook.
 :: syntax
 ```python
 # alokasi: baca 10%, kerjakan 75%, uji 15%

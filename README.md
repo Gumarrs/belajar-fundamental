@@ -8,6 +8,8 @@ Platform belajar programming interaktif, **local-first** dan tanpa backend: tida
 - **Dark mode**: tombol bulan/matahari di header. Pilihan disimpan di `localStorage` (`bbka-theme`); pertama kali mengikuti tema sistem. Warna ada di `app/assets/css/main.css` (`:root` dan `html.dark`); logika di `app/composables/useTheme.ts`. Monaco dan terminal xterm ikut berganti tema.
 - **Animasi & interaksi**: transisi halaman, kartu muncul berurutan, hover kartu/tombol, progress bar dan angka statistik yang menghitung naik, flashcard membalik 3D, quiz (benar *pop*, salah *shake*), verdict challenge, node visualizer yang muncul dan bergeser halus. Semua dimatikan otomatis bila sistem memakai *reduce motion*.
 
+- **Materi diperdalam**: seluruh 117 materi kini punya *Definition* (asal kata/arti harfiah + pengertian) dan *Explanation* (bahasa sederhana, analogi, contoh nyata). Explanation boleh berisi beberapa paragraf yang dipisah baris kosong; paragraf berawalan "Contoh" atau "Analogi" tampil sebagai kotak sorotan, dan paragraf berindentasi tampil dengan font mono (lihat `app/pages/learn/[course]/[lesson].vue`). Bagian materi lain tidak diubah.
+
 ## Status verifikasi (baca dulu)
 
 Project ini dibuat di lingkungan **tanpa akses ke registry npm**, sehingga `npm install`, `nuxt build`, dan tampilan di browser **belum pernah dijalankan**.

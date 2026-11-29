@@ -1,8 +1,15 @@
 === o-1 | O(1)
 :: definition
-Waktu konstan: tidak bergantung pada ukuran input.
+O(1) dibaca "O satu" dan disebut waktu konstan. Artinya jumlah langkah yang dibutuhkan tidak bergantung pada ukuran input: data sebanyak 10 atau 10 juta, langkahnya sama.
 :: explanation
-Akses indeks dan lookup hash rata-rata termasuk konstan. Konstan bukan berarti selalu cepat, hanya tidak tumbuh
+Bayangkan kamu mengambil buku dari rak yang sudah kamu tahu nomor slotnya. Mau rak itu berisi 10 buku atau 10.000 buku, kamu tetap langsung mengambil buku itu dalam satu gerakan. Itulah O(1).
+
+Contoh dalam kode:
+Mengakses elemen array lewat indeks: angka[3] selalu satu langkah.
+Mencari key di dict atau set (rata-rata): umur["Budi"] langsung ketemu tanpa memeriksa key lain.
+Menambah atau mengeluarkan elemen teratas stack: push dan pop.
+
+Satu hal yang sering disalahpahami: konstan bukan berarti selalu cepat. Artinya hanya "tidak bertambah lambat saat data membesar". Sebuah operasi O(1) yang sangat berat tetap bisa lebih lambat daripada operasi O(n) yang ringan pada data kecil. Tetapi untuk data yang terus tumbuh, O(1) adalah yang terbaik yang bisa kamu harapkan.
 :: syntax
 ```python
 # Notasi / konsep: O(1)
@@ -35,9 +42,18 @@ print([1, 2, 3][-1])
 Biaya tetap berapa pun n.
 === o-log-n | O(log n)
 :: definition
-Waktu logaritmik: input yang digandakan hanya menambah satu langkah.
+O(log n) dibaca "O log n" dan disebut waktu logaritmik. Artinya jika ukuran input digandakan, pekerjaan hanya bertambah satu langkah.
 :: explanation
-Muncul saat ruang pencarian dibagi dua tiap langkah. Binary search adalah contoh utamanya
+Ingat permainan tebak angka 1 sampai 100. Dengan selalu menebak angka tengah dan diberi tahu "lebih besar" atau "lebih kecil", kamu membuang setengah kemungkinan setiap tebakan. Kamu tidak butuh 100 tebakan; cukup sekitar 7.
+
+Itulah log n: berapa kali sebuah angka bisa dibagi dua sampai tinggal satu. Contoh: 1.000.000 dibagi dua berulang kali hanya butuh sekitar 20 langkah. Data yang membesar satu juta kali lipat hanya menambah belasan langkah.
+
+Tabel mini:
+n = 8 butuh sekitar 3 langkah.
+n = 1.024 butuh sekitar 10 langkah.
+n = 1.048.576 butuh sekitar 20 langkah.
+
+Muncul ketika ruang pencarian dibagi dua di setiap langkah. Contoh utamanya binary search pada data terurut, dan operasi pada tree yang seimbang. Dalam praktik, O(log n) dianggap hampir secepat konstan, jadi sangat diinginkan.
 :: syntax
 ```python
 # Notasi / konsep: O(log n)
@@ -77,9 +93,19 @@ print(c)
 Membagi dua sangat efisien.
 === o-n | O(n)
 :: definition
-Waktu linear: sebanding dengan ukuran input.
+O(n) dibaca "O n" dan disebut waktu linear. Artinya jumlah langkah tumbuh sebanding dengan ukuran input: data dua kali lebih banyak, waktunya kira-kira dua kali lebih lama.
 :: explanation
-Satu loop atas seluruh data adalah linear. Dua loop berurutan tetap O(n) karena konstanta diabaikan
+Analogi: membaca buku. Buku 100 halaman butuh 100 kali membalik halaman, buku 200 halaman butuh sekitar 200 kali. Waktunya mengikuti jumlah halaman.
+
+Contoh dalam kode: satu loop yang melewati semua elemen.
+total = 0
+for angka in daftar:
+    total += angka
+Jika daftar berisi 1.000 angka, loop berjalan 1.000 kali. Jika berisi 1.000.000, berjalan 1.000.000 kali.
+
+Linear search juga O(n), karena pada kasus terburuk semua elemen diperiksa.
+
+Aturan penting: konstanta diabaikan. Dua loop berurutan (loop pertama n kali, loop kedua n kali) totalnya 2n, tetapi tetap ditulis O(n). Alasannya, Big O hanya menggambarkan pola pertumbuhan, bukan hitungan persis. Ketika n makin besar, perbedaan "dua kali" tidak mengubah bentuk pertumbuhannya.
 :: syntax
 ```python
 # Notasi / konsep: O(n)
@@ -114,9 +140,18 @@ print(sum(1 for x in [1, 2, 3, 4] if x % 2 == 0))
 Konstanta dibuang.
 === o-n-log-n | O(n log n)
 :: definition
-Kompleksitas khas sorting berbasis perbandingan yang efisien.
+O(n log n) dibaca "O n log n". Ini adalah kompleksitas khas algoritma pengurutan berbasis perbandingan yang efisien: sedikit lebih lambat dari linear, tetapi jauh lebih cepat dari kuadratik.
 :: explanation
-Merge sort membagi data menjadi log n level dengan kerja n per level. sorted() Python juga O(n log n)
+Bayangkan merge sort. Data dibagi dua berulang kali sampai satu elemen, menghasilkan sekitar log n tingkat. Di setiap tingkat, semua n elemen digabungkan. Jadi total pekerjaan adalah n dikali log n.
+
+Contoh: n = 1.000.000.
+O(n^2) butuh sekitar 1.000.000.000.000 langkah.
+O(n log n) butuh sekitar 20.000.000 langkah.
+Selisihnya sangat besar. Itu sebabnya sorting yang baik tidak pernah memakai O(n^2) untuk data besar.
+
+Algoritma yang O(n log n): merge sort, heap sort, quick sort (rata-rata), dan fungsi sorted() di Python serta sort() di JavaScript. Ada batas teoretis bahwa mengurutkan lewat perbandingan tidak bisa lebih cepat dari O(n log n) pada kasus umum, jadi ini sudah yang terbaik yang bisa diharapkan.
+
+Praktisnya: jika soal membuatmu mengurutkan dulu lalu mengerjakan satu lintasan O(n), total kompleksitasnya O(n log n), dan itu hampir selalu bisa diterima.
 :: syntax
 ```python
 # Notasi / konsep: O(n log n)
@@ -149,9 +184,19 @@ print(sorted([4, 9, 7])[-2])
 Efisien untuk data besar.
 === o-n-2 | O(n^2)
 :: definition
-Waktu kuadratik: input dua kali, kerja empat kali.
+O(n^2) dibaca "O n kuadrat" dan disebut waktu kuadratik. Artinya jika input menjadi dua kali lebih besar, pekerjaan menjadi empat kali lebih banyak.
 :: explanation
-Biasanya dari nested loop atas data yang sama. Sering bisa diperbaiki dengan hash set
+Analogi: di sebuah pesta ada n orang dan setiap orang bersalaman dengan semua orang lain. Jika dihitung dari sisi tiap orang, 10 orang berarti sekitar 10 x 10 = 100 salaman, dan 100 orang berarti 100 x 100 = 10.000. Orangnya naik 10 kali, salamannya naik 100 kali.
+
+Biasanya berasal dari nested loop atas data yang sama.
+for a in daftar:
+    for b in daftar:
+        bandingkan(a, b)
+Jika daftar berisi 1.000 elemen, dalamnya dikerjakan 1.000 x 1.000 = 1.000.000 kali. Untuk 100.000 elemen, jadi 10 miliar, dan program terasa membeku.
+
+Contoh yang umum: bubble sort, selection sort, insertion sort, dan mengecek duplikat dengan membandingkan semua pasangan.
+
+Kabar baiknya, sering bisa diperbaiki. Misalnya mengecek duplikat: alih-alih membandingkan semua pasangan, masukkan elemen ke set sambil berjalan. Karena pencarian di set rata-rata O(1), seluruhnya menjadi O(n). Ini salah satu trik optimasi paling sering dipakai.
 :: syntax
 ```python
 # Notasi / konsep: O(n^2)
@@ -187,9 +232,18 @@ print(sum(1 for i in range(n) for j in range(i + 1, n)))
 Hati-hati pada data besar.
 === o-2-n | O(2^n)
 :: definition
-Waktu eksponensial: tiap tambahan satu elemen menggandakan kerja.
+O(2^n) dibaca "O dua pangkat n" dan disebut waktu eksponensial. Artinya setiap tambahan satu elemen input menggandakan jumlah pekerjaan.
 :: explanation
-Contoh: menghasilkan semua subset atau Fibonacci rekursif naif. Memoization bisa memangkasnya drastis
+Analogi: sebuah rumor. Hari pertama satu orang tahu, lalu tiap orang menceritakannya ke satu orang baru setiap hari: 1, 2, 4, 8, 16, 32... Jumlahnya meledak dengan sangat cepat.
+
+Contoh angka:
+n = 10 berarti sekitar 1.024 langkah.
+n = 30 berarti sekitar satu miliar langkah.
+n = 50 berarti sekitar satu kuadriliun langkah, tidak akan selesai dalam waktu wajar.
+
+Dua contoh umum. Pertama, menghasilkan semua subset dari n elemen: tiap elemen bisa dipilih atau tidak, sehingga ada 2^n kemungkinan. Kedua, Fibonacci rekursif yang naif: fib(n) memanggil fib(n - 1) dan fib(n - 2), dan pemanggilan yang sama dihitung berulang kali sehingga jumlah panggilan membengkak.
+
+Kabar baik untuk kasus kedua: dengan memoization (menyimpan hasil yang sudah dihitung), Fibonacci turun dari eksponensial menjadi O(n). Jika kamu melihat rekursi yang bercabang dua dan menghitung ulang hal yang sama, curigai O(2^n) dan pikirkan dynamic programming.
 :: syntax
 ```python
 # Notasi / konsep: O(2^n)
@@ -229,9 +283,21 @@ print(2 ** 10)
 Hanya layak untuk n kecil.
 === o-n-factorial | O(n!)
 :: definition
-Waktu faktorial: tumbuh jauh lebih cepat daripada eksponensial.
+O(n!) dibaca "O n faktorial" dan disebut waktu faktorial. Pekerjaan tumbuh jauh lebih cepat bahkan dibanding eksponensial.
 :: explanation
-Muncul saat mencoba semua permutasi, misalnya brute force travelling salesman. 10! sudah 3,6 juta
+Faktorial n (ditulis n!) adalah hasil kali semua bilangan bulat dari 1 sampai n. Contoh: 4! = 4 x 3 x 2 x 1 = 24. Angka ini sama dengan jumlah cara menyusun n benda berbeda dalam satu barisan (permutasi).
+
+Analogi: kamu mengatur tempat duduk n tamu. Kursi pertama punya n pilihan, kursi kedua n - 1 pilihan, dan seterusnya, sehingga totalnya n x (n - 1) x ... x 1.
+
+Lihat betapa cepatnya naik:
+5! = 120.
+10! = 3.628.800 (sudah 3,6 juta).
+15! = lebih dari satu triliun.
+20! = sekitar 2,4 triliun miliar.
+
+Muncul ketika program mencoba semua urutan atau permutasi, misalnya brute force pada travelling salesman problem: mencari rute terpendek yang mengunjungi n kota dengan mencoba semua urutan kunjungan. Dengan 20 kota saja, komputer tercepat pun tidak akan selesai.
+
+Karena itu, bila soalmu berujung ke O(n!), carilah cara lain, misalnya backtracking dengan pemangkasan, dynamic programming, atau algoritma pendekatan (heuristik). Pada praktiknya O(n!) hanya dapat diterima untuk n yang sangat kecil.
 :: syntax
 ```python
 # Notasi / konsep: O(n!)
@@ -266,9 +332,20 @@ print([''.join(p) for p in permutations('ab')])
 Hindari bila ada alternatif.
 === time-complexity | Time Complexity
 :: definition
-Cara pertumbuhan jumlah operasi terhadap ukuran input.
+"Time complexity" berarti kompleksitas waktu. Ini adalah cara menyatakan bagaimana jumlah operasi yang dikerjakan algoritma bertambah ketika ukuran input (n) bertambah, ditulis dengan notasi Big O.
 :: explanation
-Buang konstanta dan suku yang lebih kecil. Loop berurutan dijumlahkan, loop bersarang dikalikan
+Penting dipahami: kita tidak mengukur waktu dalam detik, karena detik bergantung pada komputer. Kita menghitung pertumbuhan jumlah langkah terhadap n, sehingga hasilnya berlaku untuk komputer mana pun.
+
+Cara menghitungnya, ikuti tiga aturan:
+Buang konstanta. 3n menjadi O(n), 100 menjadi O(1).
+Buang suku yang lebih kecil. n^2 + n menjadi O(n^2), karena saat n besar, n^2 mendominasi.
+Loop berurutan dijumlahkan, loop bersarang dikalikan.
+
+Contoh 1: dua loop berurutan, masing-masing n kali. Totalnya n + n = 2n, jadi O(n).
+Contoh 2: loop di dalam loop, masing-masing n kali. Totalnya n x n, jadi O(n^2).
+Contoh 3: n + n^2 + 5. Suku terbesar n^2, jadi O(n^2).
+
+Urutan pertumbuhan dari yang paling baik: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n), O(n!). Saat membaca soal, lihat batas inputnya. Jika n sampai 100.000, O(n^2) biasanya terlalu lambat, sedangkan O(n log n) aman.
 :: syntax
 ```python
 # Notasi / konsep: Time Complexity
@@ -308,9 +385,17 @@ print('O(n): n/2 tetap linear')
 Ukur pertumbuhan, bukan detik.
 === space-complexity | Space Complexity
 :: definition
-Pertumbuhan memori tambahan terhadap ukuran input.
+"Space complexity" berarti kompleksitas ruang. Ini adalah cara menyatakan bagaimana kebutuhan memori tambahan sebuah algoritma tumbuh ketika ukuran input (n) bertambah.
 :: explanation
-Hitung struktur data baru dan kedalaman call stack. Algoritma in-place memakai O(1) memori tambahan
+Waktu bukan satu-satunya sumber daya. Memori juga terbatas. Analogi: saat memasak, "waktu" adalah lamanya memasak, sedangkan "ruang" adalah berapa banyak panci dan piring tambahan yang dipakai di dapur.
+
+Yang dihitung adalah memori tambahan di luar input itu sendiri, termasuk dua hal: struktur data baru yang dibuat, dan kedalaman call stack pada rekursi.
+
+Contoh 1: membalik array dengan membuat array baru berukuran n membutuhkan O(n) ruang. Membaliknya di tempat dengan menukar elemen dari kedua ujung hanya butuh beberapa variabel, yaitu O(1) ruang. Algoritma seperti ini disebut in-place.
+
+Contoh 2: fungsi rekursif yang memanggil dirinya n kali berturut-turut memakai n lapis di call stack, sehingga O(n) ruang walau tidak membuat array apa pun.
+
+Sering ada tukar-menukar antara waktu dan ruang. Menyimpan hasil di hash set bisa mempercepat dari O(n^2) ke O(n), tetapi memakai O(n) memori tambahan. Pilihlah sesuai kebutuhan: kalau memori terbatas, prioritaskan ruang; kalau kecepatan penting, boleh menukar memori dengan waktu.
 :: syntax
 ```python
 # Notasi / konsep: Space Complexity
@@ -350,9 +435,20 @@ print(s)
 Waktu dan memori sering saling ditukar.
 === best-average-worst-case | Best, Average, Worst Case
 :: definition
-Tiga sudut pandang performa tergantung bentuk input.
+Best case (kasus terbaik), average case (kasus rata-rata), dan worst case (kasus terburuk) adalah tiga sudut pandang performa sebuah algoritma, karena waktu kerjanya bisa berbeda tergantung bentuk dan isi input.
 :: explanation
-Linear search: terbaik O(1), rata-rata dan terburuk O(n). Big O biasanya dipakai untuk membahas batas terburuk
+Analogi: mencari kontak di ponsel dengan menggulir dari atas. Kalau namanya ada di paling atas, kamu cepat menemukannya (terbaik). Kalau di tengah, kira-kira setengah daftar (rata-rata). Kalau di paling bawah atau tidak ada, kamu menggulir semuanya (terburuk).
+
+Contoh: linear search pada daftar n elemen.
+Terbaik: target ada di indeks pertama, hanya 1 pemeriksaan, O(1).
+Rata-rata: target di sekitar tengah, sekitar n / 2 pemeriksaan, O(n).
+Terburuk: target di akhir atau tidak ada, n pemeriksaan, O(n).
+
+Contoh lain: quick sort. Rata-rata O(n log n), tetapi terburuk O(n^2) jika pivot selalu buruk.
+
+Biasanya yang kita bahas adalah kasus terburuk, karena itu jaminan: "tidak akan lebih lambat dari ini". Kasus terbaik jarang berguna karena kita tidak bisa mengandalkan keberuntungan. Kasus rata-rata penting ketika kasus terburuk sangat jarang terjadi, misalnya pada hash table.
+
+Saat ditanya "apa kompleksitasnya?", jelaskan kasusnya: "rata-rata O(n log n), terburuk O(n^2)" jauh lebih lengkap daripada satu angka saja.
 :: syntax
 ```python
 # Notasi / konsep: Best, Average, Worst Case
@@ -390,9 +486,13 @@ print('target tidak ada atau berada di akhir')
 Rancang untuk kasus yang realistis dan terburuk.
 === amortized-complexity | Amortized Complexity
 :: definition
-Biaya rata-rata per operasi dalam serangkaian operasi.
+"Amortized" berasal dari kata "amortisasi", yaitu mencicil biaya besar menjadi bagian-bagian kecil sepanjang waktu. Kompleksitas amortized adalah biaya rata-rata per operasi dalam serangkaian operasi, termasuk operasi mahal yang jarang terjadi.
 :: explanation
-Append pada dynamic array sesekali O(n) karena resize, tetapi rata-ratanya O(1). Berbeda dengan average case yang bergantung pada probabilitas input
+Analogi: membeli laptop seharga 12 juta lalu menggunakannya 12 bulan. Pengeluaran besar terjadi sekali, tetapi bila "dicicil" per bulan, biayanya terasa 1 juta per bulan. Operasi mahal yang jarang terjadi "dicicil" ke banyak operasi murah.
+
+Contoh klasik: append pada dynamic array. Hampir semua append hanya O(1). Tetapi saat kapasitas penuh, array harus diperbesar dan semua elemen disalin, yaitu O(n). Misal kapasitas berlipat dua setiap penuh: untuk 8 append (mulai dari kapasitas 1), pembesaran terjadi pada append ke-2, ke-3, dan ke-5, dengan total salinan 1 + 2 + 4 = 7 elemen. Tujuh salinan tersebar di delapan operasi, kira-kira satu salinan per operasi. Jadi rata-ratanya tetap O(1) amortized.
+
+Jangan tertukar dengan average case. Average case bergantung pada probabilitas bentuk input (misalnya data acak). Amortized adalah jaminan untuk urutan operasi apa pun, tanpa asumsi apa pun tentang input. Satu operasi tertentu mungkin lambat, tetapi totalnya untuk n operasi dijamin tidak lebih dari n dikali biaya amortisasinya.
 :: syntax
 ```python
 # Notasi / konsep: Amortized Complexity

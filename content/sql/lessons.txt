@@ -1,8 +1,14 @@
 === database-fundamentals | Database Fundamentals
 :: definition
-Database adalah kumpulan data terstruktur yang dikelola oleh DBMS.
+"Database" berarti basis data: "data" adalah fakta mentah dan "base" adalah dasar atau pangkalan. Database adalah kumpulan data terstruktur yang disimpan dan dikelola oleh DBMS (Database Management System). SQL (Structured Query Language) adalah bahasa untuk berbicara dengan database.
 :: explanation
-Database relasional menyimpan data dalam tabel yang saling terhubung. SQL adalah bahasa untuk mendefinisikan, membaca, dan mengubah data. Playground ini memakai SQLite.
+Bayangkan lemari arsip sekolah. Kalau semua kertas dilempar ke satu kotak, mencari data seorang siswa sangat sulit. Kalau dikelompokkan rapi (map siswa, map guru, map nilai), mencari jadi cepat. Database adalah lemari arsip digital itu, dan DBMS adalah petugas arsipnya yang tahu cara menyimpan, mencari, dan menjaga data tetap aman.
+
+Database relasional menyimpan data dalam tabel yang saling berhubungan, seperti sheet-sheet di Excel yang bisa saling merujuk. Contoh: tabel siswa dan tabel nilai, terhubung lewat nomor induk siswa.
+
+SQL dipakai untuk empat pekerjaan utama: mendefinisikan struktur tabel (CREATE), menambah data (INSERT), membaca data (SELECT), serta mengubah dan menghapus data (UPDATE dan DELETE).
+
+Contoh: SELECT nama FROM siswa WHERE kelas = '10A'; artinya "tampilkan kolom nama dari tabel siswa, hanya untuk yang kelasnya 10A". Perhatikan bahwa kamu menyatakan apa yang kamu mau, bukan bagaimana cara mencarinya. Playground ini memakai SQLite, database ringan yang berjalan langsung di browser.
 :: syntax
 ```sql
 SELECT column FROM table_name;
@@ -34,9 +40,22 @@ SELECT * FROM products;
 Data relasional diorganisasi dalam tabel dan diakses dengan SQL.
 === tables-rows-columns | Tables, Rows, Columns
 :: definition
-Tabel terdiri dari kolom (atribut) dan baris (record).
+Tabel adalah struktur penyimpan data berbentuk kotak-kotak. Kolom (column) adalah jenis informasi atau atribut, dan baris (row, juga disebut record) adalah satu data lengkap.
 :: explanation
-Setiap kolom punya tipe dan dapat diberi constraint seperti NOT NULL, UNIQUE, atau DEFAULT.
+Bayangkan tabel absensi kelas. Judul di atas (Nama, Umur, Kelas) adalah kolom. Setiap siswa di bawahnya mengisi satu baris.
+
+Contoh tabel siswa:
+id | nama | umur
+1 | Budi | 16
+2 | Sari | 15
+Kolom: id, nama, umur. Baris: data Budi dan data Sari. Satu sel (misalnya "Budi") adalah perpotongan satu baris dan satu kolom.
+
+Setiap kolom punya tipe data (misalnya INTEGER untuk angka atau TEXT untuk teks) sehingga isinya konsisten. Kamu juga bisa memasang aturan (constraint) pada kolom:
+NOT NULL: tidak boleh kosong.
+UNIQUE: tidak boleh ada nilai kembar.
+DEFAULT: nilai otomatis jika tidak diisi.
+
+Contoh: kolom email dibuat UNIQUE agar dua akun tidak memakai email yang sama, dan kolom nama dibuat NOT NULL agar tidak ada siswa tanpa nama. Aturan ini menjaga kualitas data sejak awal, sehingga kamu tidak perlu memeriksanya manual satu per satu.
 :: syntax
 ```sql
 CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
@@ -74,9 +93,18 @@ SELECT * FROM notes;
 Rancang kolom dengan tipe dan constraint yang tepat.
 === primary-key-and-foreign-key | Primary Key and Foreign Key
 :: definition
-Primary key mengidentifikasi baris secara unik; foreign key merujuk primary key tabel lain.
+"Primary key" berarti kunci utama, yaitu kolom yang mengenali setiap baris secara unik. "Foreign key" berarti kunci asing, yaitu kolom yang merujuk ke primary key di tabel lain sehingga dua tabel terhubung.
 :: explanation
-Relasi ini menjaga integritas referensial. Di SQLite, pengecekan foreign key diaktifkan dengan PRAGMA foreign_keys = ON (sudah aktif di sample database).
+Analogi: NIK di KTP. Dua orang bisa bernama sama, tetapi NIK-nya tidak pernah sama. NIK adalah primary key: tidak boleh kosong dan tidak boleh kembar, sehingga kita pasti menunjuk orang yang tepat.
+
+Foreign key adalah cara satu tabel "menyebut" baris di tabel lain. Contoh: tabel pesanan menyimpan kolom pelanggan_id yang berisi id dari tabel pelanggan. Jadi alih-alih menulis ulang nama dan alamat pelanggan di setiap pesanan, kita cukup menyimpan nomor id-nya.
+
+Contoh:
+pelanggan: id 7, nama Sari.
+pesanan: id 101, pelanggan_id 7.
+Dari pesanan 101 kita tahu pemesannya adalah pelanggan nomor 7, yaitu Sari.
+
+Hubungan ini menjaga integritas referensial: database menolak pesanan dengan pelanggan_id 999 kalau pelanggan nomor 999 tidak ada, dan bisa mencegah penghapusan pelanggan yang masih punya pesanan. Di SQLite, pengecekan ini perlu diaktifkan dengan PRAGMA foreign_keys = ON, dan di sample database playground ini sudah aktif.
 :: syntax
 ```sql
 CREATE TABLE child (id INTEGER PRIMARY KEY, parent_id INTEGER REFERENCES parent(id));
@@ -115,9 +143,17 @@ SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;
 Key membentuk identitas dan relasi.
 === select-insert-update-delete | SELECT, INSERT, UPDATE, DELETE
 :: definition
-Empat operasi dasar data (CRUD).
+Empat operasi dasar terhadap data yang dikenal sebagai CRUD: Create (INSERT, tambah), Read (SELECT, baca), Update (UPDATE, ubah), dan Delete (DELETE, hapus).
 :: explanation
-INSERT menambah, SELECT membaca, UPDATE mengubah, DELETE menghapus. UPDATE dan DELETE tanpa WHERE mengenai semua baris.
+Pikirkan buku kontak di ponsel. Menambah kontak baru adalah INSERT. Melihat daftar kontak adalah SELECT. Mengubah nomor seseorang adalah UPDATE. Menghapus kontak adalah DELETE. Hampir semua aplikasi, dari media sosial sampai toko online, pada intinya mengerjakan keempat hal ini.
+
+Contoh pada tabel siswa:
+INSERT INTO siswa (nama, umur) VALUES ('Budi', 16); menambah satu baris.
+SELECT nama, umur FROM siswa; membaca kolom nama dan umur semua siswa.
+UPDATE siswa SET umur = 17 WHERE nama = 'Budi'; mengubah umur Budi.
+DELETE FROM siswa WHERE nama = 'Budi'; menghapus baris Budi.
+
+Peringatan paling penting: UPDATE dan DELETE tanpa WHERE mengenai SEMUA baris. Menulis DELETE FROM siswa; berarti menghapus seluruh isi tabel. Biasakan menulis WHERE dulu, dan sebelum menjalankan UPDATE atau DELETE, uji kondisinya dengan SELECT yang memakai WHERE yang sama untuk melihat baris mana yang akan terkena.
 :: syntax
 ```sql
 INSERT INTO t (a) VALUES (1);
@@ -154,9 +190,17 @@ SELECT name, salary FROM employees WHERE department_id = 3;
 CRUD adalah fondasi; berhati-hatilah dengan WHERE.
 === where-order-by-limit | WHERE, ORDER BY, LIMIT
 :: definition
-Menyaring, mengurutkan, dan membatasi hasil query.
+WHERE (di mana) menyaring baris berdasarkan syarat, ORDER BY (urutkan menurut) mengurutkan hasil, dan LIMIT (batas) membatasi jumlah baris yang ditampilkan.
 :: explanation
-WHERE mendukung AND, OR, IN, BETWEEN, LIKE, IS NULL. ORDER BY default menaik (ASC).
+Bayangkan mencari barang di toko online. Kamu memilih filter "harga di bawah 100 ribu" (WHERE), mengurutkan "termurah dulu" (ORDER BY), lalu hanya melihat 10 hasil teratas (LIMIT). Ketiganya sama persis dengan yang dilakukan SQL.
+
+Contoh:
+SELECT nama, harga FROM produk WHERE harga < 100000 ORDER BY harga ASC LIMIT 3;
+Artinya: dari tabel produk, ambil yang harganya di bawah 100.000, urutkan dari termurah, tampilkan 3 teratas.
+
+Pada WHERE kamu bisa menggabungkan syarat dengan AND (keduanya benar) dan OR (salah satu benar). Alat bantu lain: IN untuk beberapa pilihan (kota IN ('Jakarta', 'Bandung')), BETWEEN untuk rentang (umur BETWEEN 15 AND 17), LIKE untuk pola teks (nama LIKE 'A%' berarti diawali huruf A), dan IS NULL untuk mengecek nilai kosong. Ingat, mengecek kosong harus IS NULL, bukan = NULL.
+
+ORDER BY secara default menaik (ASC, kecil ke besar). Tulis DESC untuk menurun, misalnya ORDER BY harga DESC untuk termahal dulu.
 :: syntax
 ```sql
 SELECT * FROM products WHERE price > 0 ORDER BY price DESC LIMIT 5;
@@ -190,9 +234,20 @@ SELECT name, price FROM products WHERE stock > 0 ORDER BY price LIMIT 2;
 Saring dulu, urutkan, lalu batasi.
 === aggregate-functions | Aggregate Functions
 :: definition
-Fungsi yang meringkas banyak baris menjadi satu nilai.
+"Aggregate" berarti kumpulan atau gabungan. Fungsi agregat meringkas banyak baris menjadi satu nilai, yaitu COUNT (menghitung jumlah), SUM (total), AVG (rata-rata), MIN (terkecil), dan MAX (terbesar).
 :: explanation
-COUNT, SUM, AVG, MIN, MAX. COUNT(kolom) mengabaikan NULL, COUNT(*) tidak.
+Anggap fungsi agregat sebagai laporan ringkas. Alih-alih membaca 500 baris transaksi, kamu cukup bertanya "berapa total penjualan?" dan database menjawab dengan satu angka.
+
+Contoh pada tabel nilai dengan isi 80, 90, 70:
+SELECT COUNT(*) FROM nilai; menghasilkan 3.
+SELECT SUM(skor) FROM nilai; menghasilkan 240.
+SELECT AVG(skor) FROM nilai; menghasilkan 80.
+SELECT MAX(skor) FROM nilai; menghasilkan 90.
+SELECT MIN(skor) FROM nilai; menghasilkan 70.
+
+Satu perbedaan halus yang sering keluar di soal ujian: COUNT(*) menghitung semua baris, sedangkan COUNT(kolom) hanya menghitung baris yang kolom tersebut tidak NULL. Contoh: dari 10 pelanggan, 3 belum mengisi email. COUNT(*) menghasilkan 10, tetapi COUNT(email) menghasilkan 7. SUM dan AVG juga mengabaikan NULL.
+
+Tanpa GROUP BY, agregat meringkas seluruh tabel menjadi satu baris. Untuk meringkas per kelompok, lanjutkan ke materi GROUP BY.
 :: syntax
 ```sql
 SELECT COUNT(*), AVG(salary) FROM employees;
@@ -225,9 +280,19 @@ SELECT ROUND(AVG(salary)) AS rata FROM employees;
 Agregat merangkum data.
 === group-by-and-having | GROUP BY and HAVING
 :: definition
-GROUP BY mengelompokkan baris; HAVING menyaring hasil kelompok.
+"Group by" berarti kelompokkan menurut; "having" berarti memiliki. GROUP BY mengelompokkan baris yang punya nilai sama, lalu HAVING menyaring kelompok-kelompok itu berdasarkan hasil agregatnya.
 :: explanation
-WHERE bekerja sebelum pengelompokan, HAVING sesudahnya.
+Bayangkan setumpuk struk belanja. Kamu mengelompokkannya per kasir, lalu menghitung total tiap kasir. Itulah GROUP BY: pisahkan ke dalam tumpukan, lalu agregat dihitung per tumpukan.
+
+Contoh: tabel penjualan dengan kolom kota dan jumlah.
+SELECT kota, SUM(jumlah) FROM penjualan GROUP BY kota;
+Hasilnya satu baris per kota, misalnya Jakarta 500 dan Bandung 300.
+
+Lalu bagaimana kalau kita hanya mau kota yang totalnya di atas 400? Di sinilah HAVING dipakai:
+SELECT kota, SUM(jumlah) FROM penjualan GROUP BY kota HAVING SUM(jumlah) > 400;
+Hasilnya hanya Jakarta.
+
+Perbedaan WHERE dan HAVING adalah soal waktu. WHERE menyaring baris SEBELUM dikelompokkan, dan tidak bisa memakai agregat. HAVING menyaring kelompok SESUDAH dihitung, dan boleh memakai agregat. Contoh: WHERE tahun = 2025 membuang transaksi tahun lain dulu, baru dikelompokkan; HAVING COUNT(*) > 5 membuang kelompok yang isinya terlalu sedikit.
 :: syntax
 ```sql
 SELECT department_id, COUNT(*) FROM employees GROUP BY department_id HAVING COUNT(*) > 1;
@@ -260,9 +325,18 @@ SELECT city, COUNT(*) AS total FROM customers GROUP BY city;
 Kelompokkan, hitung, lalu saring grup.
 === join | JOIN
 :: definition
-JOIN menggabungkan baris dari beberapa tabel berdasarkan kondisi.
+"Join" berarti menggabungkan. JOIN menggabungkan baris dari dua tabel atau lebih berdasarkan kolom yang saling berkaitan, biasanya foreign key yang cocok dengan primary key.
 :: explanation
-INNER JOIN hanya yang cocok. LEFT JOIN mempertahankan semua baris kiri. RIGHT JOIN mempertahankan semua baris kanan (didukung SQLite 3.39+); hasil yang sama bisa diperoleh dengan menukar posisi tabel pada LEFT JOIN.
+Data yang baik dipisah ke beberapa tabel supaya tidak berulang. Tetapi saat butuh laporan lengkap (misalnya nama pelanggan beserta pesanannya), kita perlu menggabungkannya lagi. JOIN adalah "lem" yang menyatukan tabel lewat kolom penghubung.
+
+Contoh: tabel pelanggan (id, nama) dan pesanan (id, pelanggan_id, total).
+SELECT pelanggan.nama, pesanan.total FROM pesanan JOIN pelanggan ON pesanan.pelanggan_id = pelanggan.id;
+Hasilnya pasangan nama dan total pesanan, misalnya Sari 150.000.
+
+Jenis JOIN yang penting:
+INNER JOIN: hanya baris yang cocok di kedua tabel. Pelanggan yang belum pernah memesan tidak muncul.
+LEFT JOIN: semua baris tabel kiri tetap muncul. Pelanggan tanpa pesanan tetap tampil, dengan kolom pesanan berisi NULL. Cocok untuk pertanyaan "siapa yang belum pernah memesan?" (tambahkan WHERE pesanan.id IS NULL).
+RIGHT JOIN: kebalikan LEFT JOIN, didukung SQLite versi 3.39 ke atas. Hasil sama bisa didapat dengan menukar posisi tabel pada LEFT JOIN.
 :: syntax
 ```sql
 SELECT * FROM a INNER JOIN b ON a.id = b.a_id;
@@ -298,9 +372,17 @@ SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE 
 Pilih jenis JOIN sesuai baris mana yang harus dipertahankan.
 === subquery | Subquery
 :: definition
-Query di dalam query lain.
+"Sub" berarti di bawah atau bagian dalam. Subquery adalah query yang bersarang di dalam query lain, hasilnya dipakai oleh query luar.
 :: explanation
-Bisa muncul di WHERE, FROM, atau SELECT. Correlated subquery merujuk baris query luar.
+Kadang untuk menjawab satu pertanyaan, kamu harus menjawab pertanyaan lain dulu. "Siapa siswa yang nilainya di atas rata-rata?" Kamu perlu tahu rata-ratanya dulu, baru membandingkan. Subquery membuat dua langkah itu menjadi satu query.
+
+Contoh:
+SELECT nama, skor FROM nilai WHERE skor > (SELECT AVG(skor) FROM nilai);
+Query dalam dihitung dulu (misalnya hasilnya 80), lalu query luar mengambil semua siswa dengan skor di atas 80.
+
+Subquery bisa muncul di tiga tempat. Di WHERE untuk membandingkan atau memeriksa keanggotaan (WHERE id IN (SELECT ...)). Di FROM sebagai tabel sementara. Di SELECT untuk menghasilkan satu nilai per baris.
+
+Ada juga correlated subquery, yaitu subquery yang merujuk kolom dari baris query luar, sehingga dihitung ulang untuk setiap baris. Contoh: "karyawan yang gajinya di atas rata-rata departemennya sendiri". Hasilnya benar, tetapi bisa lambat pada data besar. Kalau query mulai bersarang dalam, pertimbangkan memakai CTE agar lebih terbaca.
 :: syntax
 ```sql
 SELECT * FROM t WHERE x > (SELECT AVG(x) FROM t);
@@ -334,9 +416,20 @@ SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products);
 Subquery membantu menyusun query bertahap.
 === cte | CTE
 :: definition
-Common Table Expression adalah hasil sementara bernama yang didefinisikan dengan WITH.
+CTE adalah singkatan Common Table Expression, yaitu "ekspresi tabel umum". Ini adalah hasil sementara yang diberi nama lewat kata kunci WITH dan bisa dipakai seperti tabel di query sesudahnya.
 :: explanation
-CTE membuat query panjang lebih terbaca dan mendukung rekursi.
+Analogi: saat mengerjakan soal panjang, kamu menulis hasil antara di kertas coret dan memberinya label ("hasil A", "hasil B"), lalu memakainya di langkah berikutnya. CTE adalah kertas coret yang berlabel itu.
+
+Tanpa CTE, query yang rumit menjadi subquery bertumpuk yang sulit dibaca dari dalam ke luar. Dengan CTE, kamu menyusun langkah dari atas ke bawah.
+
+Contoh:
+WITH total_per_kota AS (
+  SELECT kota, SUM(jumlah) AS total FROM penjualan GROUP BY kota
+)
+SELECT kota FROM total_per_kota WHERE total > 400;
+Langkah 1 menghitung total per kota dan memberinya nama total_per_kota. Langkah 2 memakainya seperti tabel biasa.
+
+Kamu bisa membuat beberapa CTE berurutan, dipisah koma. CTE hanya hidup selama satu query, tidak tersimpan permanen. Keunggulan lain: CTE mendukung rekursi, berguna untuk data berjenjang seperti struktur organisasi atau kategori bersarang (atasan dari atasan dari atasan).
 :: syntax
 ```sql
 WITH name AS (SELECT 1 AS x) SELECT * FROM name;
@@ -375,9 +468,23 @@ SELECT d.name, a.avg_salary FROM a JOIN departments d ON d.id = a.department_id 
 CTE memberi nama pada langkah query.
 === case-when | CASE WHEN
 :: definition
-Ekspresi kondisional di dalam SQL.
+"Case" berarti kasus dan "when" berarti ketika. CASE WHEN adalah ekspresi kondisional di SQL, serupa if-else dalam bahasa pemrograman: memilih nilai berdasarkan kondisi.
 :: explanation
-Dapat dipakai di SELECT, ORDER BY, maupun di dalam agregat.
+CASE WHEN dipakai ketika kamu ingin menghasilkan nilai berbeda tergantung kondisi, misalnya mengubah angka menjadi label.
+
+Contoh: mengubah skor menjadi predikat.
+SELECT nama,
+  CASE
+    WHEN skor >= 80 THEN 'A'
+    WHEN skor >= 70 THEN 'B'
+    ELSE 'C'
+  END AS predikat
+FROM nilai;
+Skor 85 menjadi A, skor 72 menjadi B, skor 50 menjadi C. Kondisi diperiksa dari atas dan berhenti di yang pertama benar, sama seperti else-if. END menutup ekspresi, dan AS memberi nama kolom hasil.
+
+Kegunaan lain: mengurutkan dengan aturan sendiri (di ORDER BY), dan menghitung bersyarat di dalam agregat. Contoh: SUM(CASE WHEN status = 'lunas' THEN 1 ELSE 0 END) menghitung berapa pesanan yang lunas dalam satu baris, sementara tetap bisa dikelompokkan dengan GROUP BY.
+
+Jika tidak ada ELSE dan tidak ada kondisi yang cocok, hasilnya NULL. Jadi biasakan menulis ELSE agar hasilnya tidak mengejutkan.
 :: syntax
 ```sql
 SELECT CASE WHEN 1 > 0 THEN 'ya' ELSE 'tidak' END;
@@ -412,9 +519,17 @@ SELECT name, CASE WHEN price > 1000000 THEN 'mahal' ELSE 'terjangkau' END AS lab
 CASE membawa logika if ke dalam query.
 === union | UNION
 :: definition
-Menggabungkan hasil beberapa SELECT secara vertikal.
+"Union" berarti penyatuan, seperti gabungan himpunan. UNION menggabungkan hasil dua atau lebih SELECT secara vertikal, yaitu menumpuk baris-barisnya menjadi satu daftar.
 :: explanation
-Jumlah kolom harus sama. UNION menghapus duplikat, UNION ALL mempertahankannya dan lebih cepat.
+Bedakan dengan JOIN. JOIN menempelkan tabel ke samping (menambah kolom). UNION menumpuk ke bawah (menambah baris). Bayangkan dua daftar hadir dari dua kelas yang kamu gabung menjadi satu daftar panjang.
+
+Contoh: tabel siswa_a dan siswa_b, masing-masing punya kolom nama.
+SELECT nama FROM siswa_a UNION SELECT nama FROM siswa_b;
+Hasilnya satu daftar nama dari kedua kelas.
+
+Aturannya: jumlah kolom di setiap SELECT harus sama, dan tipe kolom yang sejajar harus cocok. Nama kolom hasil mengikuti SELECT yang pertama.
+
+Perbedaan UNION dan UNION ALL: UNION menghapus baris duplikat. Jika Budi ada di kedua kelas, ia hanya muncul sekali. UNION ALL mempertahankan semua baris, sehingga Budi muncul dua kali. UNION ALL lebih cepat karena tidak perlu mencari duplikat. Gunakan UNION ALL kalau kamu yakin tidak ada duplikat atau memang ingin menghitungnya.
 :: syntax
 ```sql
 SELECT 1 UNION ALL SELECT 2;
@@ -451,9 +566,17 @@ SELECT city FROM customers UNION SELECT 'Online';
 UNION menumpuk hasil query.
 === window-functions | Window Functions
 :: definition
-Fungsi yang menghitung lintas baris tanpa menggabungkannya menjadi satu.
+"Window" berarti jendela. Window function adalah fungsi yang menghitung sesuatu di atas sekumpulan baris terkait (sebuah "jendela") tanpa menggabungkan baris-baris tersebut menjadi satu, sehingga setiap baris tetap tampil.
 :: explanation
-Memakai OVER dengan PARTITION BY dan ORDER BY. Contoh: ROW_NUMBER, RANK, DENSE_RANK, SUM OVER.
+GROUP BY meringkas banyak baris menjadi satu baris per kelompok, jadi detailnya hilang. Kadang kita ingin keduanya: tetap melihat tiap baris sekaligus mendapat angka ringkasan atau peringkat. Itulah tugas window function.
+
+Bentuknya: fungsi() OVER (PARTITION BY kolom ORDER BY kolom). PARTITION BY membagi baris menjadi kelompok, ORDER BY menentukan urutan di dalam kelompok.
+
+Contoh: peringkat gaji per departemen.
+SELECT nama, departemen, gaji, RANK() OVER (PARTITION BY departemen ORDER BY gaji DESC) AS peringkat FROM karyawan;
+Setiap karyawan tetap tampil satu baris, dan kolom peringkat menunjukkan posisinya di dalam departemennya.
+
+Fungsi yang umum: ROW_NUMBER memberi nomor urut unik (1, 2, 3). RANK memberi peringkat dan melompat jika ada nilai kembar (1, 1, 3). DENSE_RANK tidak melompat (1, 1, 2). Agregat juga bisa dipakai: SUM(jumlah) OVER (ORDER BY tanggal) memberi total berjalan, yaitu jumlah kumulatif dari hari pertama sampai hari itu.
 :: syntax
 ```sql
 SELECT ROW_NUMBER() OVER (ORDER BY salary DESC) FROM employees;
@@ -490,9 +613,16 @@ SELECT name, department_id, salary FROM r WHERE rn = 1;
 Window function menganalisis tanpa kehilangan detail baris.
 === index | Index
 :: definition
-Struktur tambahan (umumnya B-tree) yang mempercepat pencarian.
+"Index" berarti indeks atau daftar petunjuk, seperti indeks di belakang buku. Index adalah struktur data tambahan (umumnya B-tree) yang dibuat pada kolom tertentu untuk mempercepat pencarian.
 :: explanation
-Index mempercepat baca tetapi memperlambat tulis dan memakai ruang. Gunakan EXPLAIN QUERY PLAN untuk melihat apakah index dipakai.
+Bayangkan mencari kata "algoritma" di buku tebal 500 halaman. Tanpa indeks, kamu membuka halaman satu per satu (lambat). Dengan indeks di belakang buku, kamu langsung tahu kata itu ada di halaman 142. Index di database bekerja persis begitu.
+
+Contoh: tabel pelanggan berisi 1 juta baris, dan kamu sering mencari berdasarkan email. Tanpa index pada kolom email, database memeriksa baris demi baris (full scan). Dengan index, ia langsung melompat ke baris yang tepat dalam hitungan langkah yang sangat sedikit.
+CREATE INDEX idx_pelanggan_email ON pelanggan (email);
+
+Tetapi index ada harganya. Setiap kali kamu INSERT, UPDATE, atau DELETE, index ikut diperbarui, sehingga penulisan sedikit melambat. Index juga memakan ruang penyimpanan. Jadi jangan membuat index di semua kolom; buat pada kolom yang sering dipakai di WHERE, JOIN, atau ORDER BY.
+
+Untuk memastikan index benar-benar dipakai, gunakan EXPLAIN QUERY PLAN di depan query. Hasilnya menunjukkan apakah database memakai index atau memindai seluruh tabel.
 :: syntax
 ```sql
 CREATE INDEX idx_name ON customers(city);
@@ -526,9 +656,16 @@ SELECT name FROM sqlite_master WHERE type = 'index';
 Index dibuat berdasarkan pola query nyata.
 === normalization | Normalization
 :: definition
-Proses menyusun tabel agar redundansi dan anomali berkurang.
+"Normalisasi" berasal dari kata "normal", yaitu membuat menjadi teratur sesuai kaidah. Normalisasi adalah proses menyusun tabel supaya data tidak berulang-ulang (redundansi) dan terhindar dari anomali saat data diubah.
 :: explanation
-1NF: nilai atomik. 2NF: atribut bergantung pada seluruh primary key. 3NF: tidak ada ketergantungan transitif antar atribut non-key.
+Bayangkan satu tabel pesanan yang di setiap barisnya mengulang nama, alamat, dan nomor telepon pelanggan. Kalau pelanggan pindah rumah, kamu harus mengubah alamat di puluhan baris. Terlewat satu saja, datanya jadi saling bertentangan. Normalisasi memecah data itu ke tabel-tabel yang terpisah agar setiap fakta hanya disimpan sekali.
+
+Tiga bentuk normal yang paling umum:
+1NF: setiap sel hanya berisi satu nilai (atomik). Contoh pelanggaran: kolom hobi berisi "membaca, berenang, menulis" dalam satu sel.
+2NF: setiap kolom bergantung pada seluruh primary key, bukan sebagian. Relevan bila primary key terdiri dari beberapa kolom.
+3NF: tidak ada kolom non-key yang bergantung pada kolom non-key lain. Contoh pelanggaran: tabel karyawan menyimpan kota dan kode_pos, padahal kode_pos menentukan kota.
+
+Contoh hasil: tabel pesanan hanya menyimpan pelanggan_id, sementara nama dan alamat tinggal di tabel pelanggan. Alamat berubah, cukup diubah di satu baris. Catatan: normalisasi terlalu jauh bisa memerlukan banyak JOIN, jadi kadang sengaja dilonggarkan demi kecepatan baca.
 :: syntax
 ```sql
 CREATE TABLE cities (id INTEGER PRIMARY KEY, name TEXT UNIQUE);
@@ -567,9 +704,18 @@ SELECT * FROM categories;
 Normalisasi menjaga konsistensi data.
 === query-optimization | Query Optimization
 :: definition
-Upaya membuat query memakai sumber daya sesedikit mungkin.
+"Optimasi" berasal dari kata "optimum", yaitu terbaik. Optimasi query adalah upaya membuat sebuah query memakai waktu dan sumber daya sesedikit mungkin tanpa mengubah hasilnya.
 :: explanation
-Pilih kolom yang diperlukan, saring sedini mungkin, gunakan index yang sesuai, dan periksa rencana eksekusi.
+Analogi: kamu disuruh membeli tiga barang di mal. Kamu bisa berkeliling ke semua toko tanpa rencana, atau langsung menuju toko yang tepat. Hasilnya sama, tetapi waktunya sangat berbeda. Optimasi query adalah soal memilih rute yang efisien.
+
+Kebiasaan yang paling berpengaruh:
+Pilih kolom yang diperlukan saja. SELECT nama, email lebih ringan daripada SELECT * yang membawa semua kolom.
+Saring sedini mungkin. WHERE yang membuang banyak baris lebih awal membuat langkah berikutnya (JOIN, GROUP BY) memproses data lebih sedikit.
+Gunakan index yang sesuai pada kolom yang sering dipakai di WHERE dan JOIN.
+Batasi hasil dengan LIMIT bila kamu tidak butuh semuanya.
+Hindari membungkus kolom indexed dengan fungsi di WHERE. Contoh: WHERE YEAR(tanggal) = 2025 sering membuat index tidak terpakai.
+
+Langkah pertama bukan menebak, tetapi mengukur. Pakai EXPLAIN QUERY PLAN untuk melihat apakah database memindai seluruh tabel atau memakai index, lalu perbaiki bagian yang paling lambat. Mengoptimasi tanpa mengukur sering hanya membuang waktu.
 :: syntax
 ```sql
 EXPLAIN QUERY PLAN SELECT name FROM customers WHERE email = 'rina@example.com';
@@ -602,9 +748,27 @@ SELECT name FROM products ORDER BY price LIMIT 1;
 Ukur dulu, baru optimalkan.
 === transactions | Transactions
 :: definition
-Sekumpulan operasi yang berhasil seluruhnya atau tidak sama sekali.
+"Transaksi" berarti urusan jual-beli atau pertukaran. Dalam database, transaksi adalah sekumpulan operasi yang diperlakukan sebagai satu kesatuan: berhasil seluruhnya, atau dibatalkan seluruhnya.
 :: explanation
-Sifat ACID: Atomicity, Consistency, Isolation, Durability. Gunakan BEGIN, COMMIT, ROLLBACK.
+Contoh klasik: transfer uang 100 ribu dari rekening A ke rekening B. Ada dua langkah: kurangi saldo A, lalu tambah saldo B. Kalau sistem mati setelah langkah pertama, uang hilang begitu saja. Transaksi memastikan kedua langkah itu "semua atau tidak sama sekali".
+
+Perintahnya:
+BEGIN; memulai transaksi.
+COMMIT; mengesahkan, semua perubahan disimpan permanen.
+ROLLBACK; membatalkan, semua perubahan sejak BEGIN dikembalikan seperti semula.
+
+Contoh:
+BEGIN;
+UPDATE rekening SET saldo = saldo - 100000 WHERE id = 1;
+UPDATE rekening SET saldo = saldo + 100000 WHERE id = 2;
+COMMIT;
+Jika ada error di tengah, jalankan ROLLBACK dan saldo kembali seperti sebelum BEGIN.
+
+Transaksi yang andal memenuhi sifat ACID:
+Atomicity: semua atau tidak sama sekali.
+Consistency: data selalu berada dalam keadaan yang sah menurut aturan.
+Isolation: transaksi yang berjalan bersamaan tidak saling mengganggu.
+Durability: setelah COMMIT, data tetap aman walau listrik mati.
 :: syntax
 ```sql
 BEGIN;

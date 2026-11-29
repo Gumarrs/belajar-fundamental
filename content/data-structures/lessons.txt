@@ -1,8 +1,14 @@
 === static-array | Static Array
 :: definition
-Blok memori berurutan dengan ukuran tetap.
+"Array" berarti susunan atau deretan. Static array adalah blok memori berurutan berukuran tetap yang menyimpan elemen bertipe sama, di mana setiap elemen diakses lewat nomor indeksnya.
 :: explanation
-Akses indeks O(1). Menyisipkan di tengah butuh menggeser elemen, O(n). JavaScript menyediakan typed array berukuran tetap.
+Bayangkan deretan loker sekolah bernomor 0, 1, 2, 3, dan seterusnya. Jumlah lokernya sudah ditentukan sejak dibangun dan tidak bisa ditambah. Kalau kamu tahu nomornya, kamu langsung menuju loker itu tanpa membuka loker lain.
+
+Karena elemen berjajar rapat di memori, komputer bisa menghitung letak elemen mana pun secara langsung: alamat awal ditambah nomor indeks kali ukuran elemen. Itu sebabnya akses lewat indeks selalu cepat, O(1), baik di indeks 0 maupun di indeks 1.000.
+
+Contoh: angka = [10, 20, 30, 40]. angka[2] langsung memberi 30, tanpa memeriksa 10 dan 20 lebih dulu.
+
+Kelemahannya ada pada penyisipan. Jika ingin menyisipkan 15 di antara 10 dan 20, semua elemen sesudahnya harus digeser satu tempat ke kanan, dan itu O(n). Ukurannya juga tetap, sehingga kalau penuh, kamu tidak bisa menambah. Di JavaScript, struktur berukuran tetap yang sebenarnya disediakan oleh typed array, misalnya Int32Array(4).
 :: syntax
 ```javascript
 const a = new Int32Array(5);
@@ -40,9 +46,15 @@ console.log(a.reduce((s, x) => s + x, 0));
 Cepat diakses, kaku ukurannya.
 === dynamic-array | Dynamic Array
 :: definition
-Array yang kapasitasnya tumbuh otomatis.
+"Dynamic" berarti dinamis atau bisa berubah. Dynamic array adalah array yang kapasitasnya tumbuh otomatis saat penuh. List di Python dan Array di JavaScript adalah contohnya.
 :: explanation
-Saat penuh, dialokasikan buffer lebih besar (biasanya dua kali) lalu elemen disalin. Append menjadi O(1) amortized. list Python dan Array JavaScript adalah contohnya.
+Analogi: kamu membawa koper berisi 4 baju. Saat penuh dan ada baju baru, kamu tidak bisa memaksanya masuk. Jadi kamu membeli koper dua kali lebih besar, memindahkan semua baju ke sana, lalu menambah baju baru. Begitulah cara dynamic array tumbuh.
+
+Cara kerjanya: ada kapasitas (jumlah tempat yang tersedia) dan ukuran (jumlah isi saat ini). Saat append dan kapasitas penuh, komputer membuat buffer baru yang biasanya dua kali lebih besar, menyalin semua elemen lama, lalu menambahkan elemen baru.
+
+Contoh: kapasitas 4 sudah terisi [1, 2, 3, 4]. Menambah 5 memicu pembesaran ke kapasitas 8, menyalin 4 elemen, lalu menaruh 5. Satu kali penambahan itu mahal, O(n). Tetapi pembesaran jarang terjadi, jadi jika dirata-ratakan, append tetap dianggap O(1) amortized.
+
+Akses lewat indeks tetap O(1) seperti array biasa. Menyisipkan atau menghapus di tengah tetap O(n) karena perlu menggeser elemen. Jadi dynamic array unggul sebagai wadah serba guna untuk data yang sering ditambah di belakang dan diakses lewat indeks.
 :: syntax
 ```python
 items = []
@@ -91,9 +103,17 @@ print(a)
 Fleksibel dengan append murah.
 === linked-list | Linked List
 :: definition
-Rangkaian node, tiap node menyimpan nilai dan referensi ke node berikutnya.
+"Linked list" berarti daftar bertaut. Linked list adalah rangkaian node, di mana setiap node menyimpan sebuah nilai dan referensi (penunjuk) ke node berikutnya.
 :: explanation
-Menyisipkan di depan O(1), tetapi mencari berdasarkan posisi O(n). Varian: singly, doubly, circular.
+Analogi: permainan berburu harta. Petunjuk pertama berisi lokasi petunjuk kedua, petunjuk kedua mengarah ke petunjuk ketiga, dan seterusnya. Untuk menemukan petunjuk kelima, kamu harus mengikuti rantai dari awal; tidak bisa langsung melompat.
+
+Setiap node punya dua bagian: data dan penunjuk next. Node terakhir menunjuk ke kosong (None atau null). Kita menyimpan penunjuk ke node pertama yang disebut head.
+
+Contoh: 10 -> 20 -> 30 -> kosong. Head menunjuk node berisi 10.
+
+Karena node tidak berjajar di memori, linked list punya sifat yang berlawanan dengan array. Menyisipkan di depan sangat cepat, O(1): buat node baru, arahkan next-nya ke head lama, lalu jadikan node itu head baru. Tanpa perlu menggeser siapa pun. Tetapi mencari berdasarkan posisi lambat, O(n), karena harus berjalan dari head satu per satu.
+
+Varian: singly (hanya next), doubly (punya next dan prev sehingga bisa berjalan mundur), dan circular (node terakhir kembali ke head). Linked list cocok bila sering menyisipkan atau menghapus di depan, tetapi jarang mengakses lewat indeks.
 :: syntax
 ```python
 class Node:
@@ -153,9 +173,20 @@ print(n)
 Murah menyisipkan, mahal mencari.
 === stack | Stack
 :: definition
-Struktur LIFO: yang terakhir masuk keluar pertama.
+"Stack" berarti tumpukan. Stack adalah struktur data dengan prinsip LIFO (Last In, First Out): elemen yang terakhir masuk adalah yang pertama keluar.
 :: explanation
-Operasi push, pop, peek semuanya O(1). Dipakai untuk undo, call stack, dan pengecekan kurung.
+Bayangkan tumpukan piring. Kamu meletakkan piring baru di atas, dan saat mengambil, kamu mengambil dari atas juga. Piring paling bawah baru bisa diambil setelah semua di atasnya diambil.
+
+Tiga operasi utama, semuanya O(1):
+push: menaruh elemen di atas tumpukan.
+pop: mengambil dan membuang elemen teratas.
+peek: melihat elemen teratas tanpa mengambilnya.
+
+Contoh: push 1, push 2, push 3 membuat tumpukan [1, 2, 3] dengan 3 di atas. pop menghasilkan 3, lalu pop lagi menghasilkan 2.
+
+Stack ada di mana-mana. Tombol undo di editor teks menyimpan perubahan terakhir di stack, sehingga undo membatalkan yang paling baru lebih dulu. Tombol back di browser juga begitu. Call stack di komputer mencatat function mana yang sedang berjalan; itulah sebabnya rekursi yang terlalu dalam bisa menyebabkan stack overflow.
+
+Contoh klasik soal wawancara: memeriksa kurung seimbang. Untuk teks "( [ ] )", tiap kurung buka di-push, tiap kurung tutup mencocokkan dengan pop. Jika semua cocok dan stack kosong di akhir, kurungnya seimbang.
 :: syntax
 ```javascript
 stack.push(x);
@@ -203,9 +234,19 @@ console.log(out);
 Stack mengingat urutan terbalik.
 === queue | Queue
 :: definition
-Struktur FIFO: yang pertama masuk keluar pertama.
+"Queue" berarti antrean. Queue adalah struktur data dengan prinsip FIFO (First In, First Out): elemen yang pertama masuk adalah yang pertama keluar.
 :: explanation
-Operasi enqueue di belakang dan dequeue di depan. Di Python gunakan collections.deque agar O(1).
+Bayangkan antrean di kasir. Orang yang datang lebih dulu dilayani lebih dulu, dan orang baru berdiri di belakang. Tidak ada yang boleh menyerobot.
+
+Dua operasi utama:
+enqueue: menambah elemen di belakang antrean.
+dequeue: mengeluarkan elemen dari depan antrean.
+
+Contoh: enqueue A, enqueue B, enqueue C membentuk antrean A, B, C. dequeue menghasilkan A (yang paling awal), lalu dequeue lagi menghasilkan B.
+
+Queue dipakai di banyak tempat: antrean cetak (dokumen dicetak sesuai urutan kirim), antrean tugas di server, dan algoritma BFS untuk menjelajahi graph per level.
+
+Satu tips implementasi penting: jangan memakai list biasa di Python sebagai queue. Mengeluarkan dari depan lewat list.pop(0) itu O(n) karena semua elemen digeser. Gunakan collections.deque yang menyediakan popleft() dengan O(1). Di JavaScript, shift() pada array besar juga bisa lambat, jadi untuk data besar gunakan struktur yang dirancang untuk queue.
 :: syntax
 ```python
 from collections import deque
@@ -249,9 +290,15 @@ while q:
 Queue menjaga urutan kedatangan.
 === hash-table | Hash Table
 :: definition
-Struktur yang memetakan key ke indeks lewat fungsi hash.
+"Hash" berarti mencincang atau mengacak, dan "table" berarti tabel. Hash table adalah struktur data yang memetakan key ke value dengan memakai fungsi hash untuk menentukan lokasi penyimpanannya.
 :: explanation
-Rata-rata pencarian, penyisipan, penghapusan O(1). Tabrakan ditangani dengan chaining atau open addressing; kasus terburuk O(n).
+Bayangkan lemari arsip dengan laci bertanda huruf pertama nama. Mau menyimpan berkas "Budi"? Langsung ke laci B. Mau mencarinya? Langsung ke laci B juga, tanpa membuka semua laci. Fungsi hash melakukan hal serupa: ia mengubah key menjadi nomor laci (indeks) lewat rumus.
+
+Contoh: key "Budi" dimasukkan ke fungsi hash, hasilnya angka 3. Maka value Budi disimpan di slot nomor 3. Saat mencari "Budi", rumus yang sama menghasilkan 3 lagi, dan kita langsung ke slot itu. Karena tidak perlu memeriksa satu per satu, pencarian, penyisipan, dan penghapusan rata-rata O(1).
+
+Masalahnya: dua key berbeda bisa menghasilkan nomor yang sama, disebut tabrakan (collision). Dua cara menanganinya: chaining (slot berisi daftar, semua key yang bertabrakan ditaruh bersama) dan open addressing (cari slot kosong terdekat). Kalau terlalu banyak tabrakan, performa merosot hingga O(n) pada kasus terburuk.
+
+Di Python hash table dipakai oleh dict dan set; di JavaScript oleh Object, Map, dan Set. Gunakan ketika kamu sering bertanya "apakah X ada?" atau "apa value untuk key X?".
 :: syntax
 ```python
 d = {}
@@ -295,9 +342,26 @@ print(next(ch for ch in s if c[ch] == 1))
 Tukar memori dengan kecepatan.
 === binary-tree | Binary Tree
 :: definition
-Tree dengan maksimal dua anak per node.
+"Binary" berarti dua. Binary tree (pohon biner) adalah struktur data berbentuk pohon di mana setiap node punya paling banyak dua anak, yaitu anak kiri dan anak kanan.
 :: explanation
-Traversal utama: preorder, inorder, postorder, dan level order.
+Bayangkan bagan silsilah yang terbalik: satu orang di puncak (root), di bawahnya ada paling banyak dua anak, dan masing-masing anak bisa punya dua anak lagi. Node tanpa anak disebut leaf (daun).
+
+Istilah penting: root (node paling atas), parent dan child (induk dan anak), leaf (node tanpa anak), dan height (jumlah tingkat dari root sampai daun terjauh).
+
+Contoh:
+        1
+       / \
+      2   3
+     / \
+    4   5
+Node 1 adalah root. Node 2 punya anak 4 dan 5. Node 3, 4, dan 5 adalah leaf.
+
+Untuk mengunjungi semua node, ada empat cara traversal. Pada contoh di atas:
+Preorder (node, kiri, kanan): 1, 2, 4, 5, 3.
+Inorder (kiri, node, kanan): 4, 2, 5, 1, 3.
+Postorder (kiri, kanan, node): 4, 5, 2, 3, 1.
+Level order (per tingkat): 1, 2, 3, 4, 5.
+Tiga yang pertama biasanya ditulis dengan rekursi, sedangkan level order memakai queue.
 :: syntax
 ```python
 class Node:
@@ -355,9 +419,16 @@ print(count(Node(1, Node(2), Node(3))))
 Tree cocok untuk data hierarkis.
 === binary-search-tree | Binary Search Tree
 :: definition
-Binary tree dengan aturan kiri lebih kecil dan kanan lebih besar dari induk.
+Binary Search Tree (BST) adalah binary tree dengan aturan urutan: semua nilai di subtree kiri lebih kecil dari node induknya, dan semua nilai di subtree kanan lebih besar.
 :: explanation
-Operasi O(h). Bila seimbang h = log n, bila miring h = n.
+Analogi: permainan tebak angka 1 sampai 100. Setiap tebakan, kamu diberi tahu "lebih besar" atau "lebih kecil", sehingga setengah kemungkinan langsung gugur. BST menyusun data persis seperti itu, sehingga pencarian tidak perlu memeriksa semuanya.
+
+Contoh: masukkan 8, 3, 10, 1, 6 berurutan.
+8 menjadi root. 3 lebih kecil dari 8, jadi ke kiri. 10 lebih besar, jadi ke kanan. 1 lebih kecil dari 8 dan dari 3, jadi anak kiri 3. 6 lebih kecil dari 8 tetapi lebih besar dari 3, jadi anak kanan 3.
+
+Mencari 6: mulai di 8 (6 < 8, ke kiri), di 3 (6 > 3, ke kanan), ketemu 6. Hanya tiga langkah, tidak perlu melihat 10 dan 1.
+
+Kecepatan operasi bergantung pada tinggi pohon (h), yaitu O(h). Kalau pohon seimbang, h kira-kira log n sehingga sangat cepat. Tetapi jika data dimasukkan sudah terurut (1, 2, 3, 4, 5), pohon menjadi miring seperti linked list dengan h = n, dan operasinya turun menjadi O(n). Itulah alasan ada varian yang menyeimbangkan diri otomatis, seperti AVL dan Red-Black tree. Traversal inorder pada BST menghasilkan data terurut.
 :: syntax
 ```javascript
 // insert: bandingkan, lalu turun kiri atau kanan
@@ -405,9 +476,17 @@ console.log(n.v);
 BST memberi pencarian terurut yang efisien bila seimbang.
 === heap | Heap
 :: definition
-Binary tree lengkap yang memenuhi sifat heap: induk selalu <= anak (min-heap) atau >= (max-heap).
+"Heap" berarti tumpukan atau timbunan. Heap adalah binary tree lengkap yang memenuhi sifat heap: pada min-heap, induk selalu lebih kecil atau sama dengan anaknya; pada max-heap, induk selalu lebih besar atau sama dengan anaknya.
 :: explanation
-Disimpan sebagai array. Push dan pop O(log n), melihat minimum O(1). Dipakai untuk priority queue.
+Bayangkan antrean rumah sakit: bukan siapa datang duluan yang dilayani, tetapi siapa yang paling gawat. Heap menjaga agar elemen "paling penting" selalu ada di puncak dan bisa diambil dengan cepat.
+
+Pada min-heap, nilai terkecil selalu di puncak (root). Melihatnya O(1). Heap tidak mengurutkan seluruh data; ia hanya menjamin hubungan induk dan anak, sehingga lebih murah dirawat daripada menjaga semuanya tetap terurut.
+
+Heap biasanya disimpan sebagai array, tanpa penunjuk. Untuk node di indeks i, anak kirinya ada di 2i + 1, anak kanannya di 2i + 2, dan induknya di (i - 1) // 2.
+
+Contoh min-heap [1, 3, 2, 7, 5]. Puncaknya 1. Saat push 0, elemen itu masuk di ujung array lalu "naik" bertukar dengan induknya sampai sifat heap terpenuhi, hingga 0 menjadi puncak baru. Pop mengambil puncak, memindahkan elemen terakhir ke atas, lalu "turun" ke posisi yang benar. Push dan pop sama-sama O(log n).
+
+Heap adalah dasar priority queue, dan dipakai pada algoritma seperti Dijkstra serta untuk mencari "k elemen terbesar". Di Python tersedia modul heapq.
 :: syntax
 ```python
 import heapq
@@ -450,9 +529,20 @@ print(heapq.nlargest(3, [4, 9, 1, 7, 3]))
 Heap efisien untuk selalu mengambil prioritas teratas.
 === graph | Graph
 :: definition
-Kumpulan vertex yang dihubungkan edge.
+"Graph" berarti graf, yaitu diagram jaringan. Graph adalah kumpulan vertex (simpul) yang dihubungkan oleh edge (sisi).
 :: explanation
-Bisa berarah atau tidak, berbobot atau tidak. Representasi umum: adjacency list dan adjacency matrix.
+Contoh paling mudah: peta jalan. Kota-kota adalah vertex, dan jalan yang menghubungkannya adalah edge. Contoh lain: media sosial, di mana orang adalah vertex dan pertemanan adalah edge. Graph cocok untuk menggambarkan apa pun yang saling terhubung.
+
+Jenis graph:
+Tidak berarah (undirected): hubungan dua arah, misalnya pertemanan. Jika A berteman dengan B, maka B berteman dengan A.
+Berarah (directed): hubungan satu arah, misalnya follow di media sosial. A mengikuti B belum tentu sebaliknya.
+Berbobot: setiap edge punya nilai, misalnya jarak antarkota. Tanpa bobot: edge hanya menunjukkan ada atau tidaknya hubungan.
+
+Contoh: kota A terhubung ke B dan C, sedangkan B terhubung ke D.
+Adjacency list menyimpan: A: [B, C], B: [A, D], C: [A], D: [B].
+Adjacency matrix menyimpan tabel kotak-kotak berisi 1 jika dua vertex terhubung, 0 jika tidak.
+
+Adjacency list hemat memori untuk graph yang jarang terhubung, dan paling umum dipakai. Matrix cocok untuk graph yang rapat dan memudahkan pengecekan "apakah A terhubung ke B?" dalam O(1). Untuk menjelajahi graph, kamu akan memakai BFS dan DFS.
 :: syntax
 ```python
 graph = {'A': ['B'], 'B': ['A']}

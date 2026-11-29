@@ -1,8 +1,17 @@
 === linear-search | Linear Search
 :: definition
-Memeriksa elemen satu per satu sampai ditemukan.
+"Linear" berarti berurutan dalam satu garis, dan "search" berarti mencari. Linear search adalah cara mencari dengan memeriksa elemen satu per satu dari awal sampai ditemukan atau data habis.
 :: explanation
-Tidak butuh data terurut. Waktu O(n), ruang O(1).
+Analogi: mencari kunci motor di tumpukan barang dengan mengangkat barang satu per satu dari atas. Tidak ada trik, tetapi pasti ketemu kalau memang ada di sana.
+
+Cara kerja: mulai dari elemen pertama, bandingkan dengan target. Kalau cocok, selesai dan kembalikan posisinya. Kalau tidak, lanjut ke elemen berikutnya. Kalau sampai habis tidak ada yang cocok, targetnya tidak ada.
+
+Contoh: mencari 7 di [4, 9, 7, 2].
+Cek 4 (bukan), cek 9 (bukan), cek 7 (cocok!). Ditemukan di indeks 2 setelah 3 pemeriksaan.
+
+Kelebihannya: sangat sederhana dan tidak butuh data terurut, jadi bisa dipakai pada data acak. Kelemahannya: pada data besar lambat. Pada kasus terburuk (target di paling akhir atau tidak ada), kita memeriksa semua n elemen, sehingga waktunya O(n). Ruang tambahan hanya O(1).
+
+Gunakan linear search untuk data kecil atau data yang tidak terurut. Untuk data besar yang sudah terurut, binary search jauh lebih cepat.
 :: syntax
 ```python
 for i, x in enumerate(items):
@@ -43,9 +52,18 @@ print([i for i, x in enumerate([3, 1, 3]) if x == 3])
 Sederhana dan selalu bisa dipakai.
 === binary-search | Binary Search
 :: definition
-Mencari pada data terurut dengan membagi dua rentang setiap langkah.
+"Binary" berarti dua, merujuk pada pembagian rentang pencarian menjadi dua bagian. Binary search adalah cara mencari pada data yang sudah terurut dengan membagi dua rentang pencarian di setiap langkah.
 :: explanation
-Waktu O(log n). Jaga batas kiri dan kanan dengan konsisten.
+Analogi: mencari kata di kamus. Kamu tidak membaca dari halaman 1. Kamu membuka halaman tengah, melihat apakah kata yang dicari ada sebelum atau sesudahnya, lalu membuang separuh kamus yang tidak mungkin. Ulangi sampai ketemu.
+
+Syarat mutlak: data harus sudah terurut. Cara kerja: bandingkan target dengan elemen tengah. Jika sama, selesai. Jika target lebih kecil, buang bagian kanan. Jika lebih besar, buang bagian kiri. Ulangi pada sisa rentang.
+
+Contoh: mencari 23 di [2, 5, 8, 12, 16, 23, 38, 56, 72, 91].
+Rentang 0 sampai 9, tengah indeks 4 (16). 23 > 16, buang kiri.
+Rentang 5 sampai 9, tengah indeks 7 (56). 23 < 56, buang kanan.
+Rentang 5 sampai 6, tengah indeks 5 (23). Cocok! Hanya 3 langkah, padahal ada 10 elemen.
+
+Karena tiap langkah membuang separuh data, waktunya O(log n). Untuk satu juta elemen, cukup sekitar 20 langkah. Kesalahan paling umum ada di batas kiri dan kanan (apakah memakai < atau <=, apakah tengah + 1 atau tengah - 1). Tulis dengan konsisten dan uji pada rentang yang sangat kecil.
 :: syntax
 ```javascript
 let lo = 0, hi = a.length - 1;
@@ -104,9 +122,18 @@ console.log(lo);
 Setiap langkah membuang separuh kemungkinan.
 === bubble-sort | Bubble Sort
 :: definition
-Menukar pasangan bersebelahan yang salah urutan secara berulang.
+"Bubble" berarti gelembung dan "sort" berarti mengurutkan. Bubble sort mengurutkan dengan berulang kali menukar dua elemen bersebelahan yang urutannya salah, sampai tidak ada lagi yang perlu ditukar.
 :: explanation
-Elemen terbesar 'menggelembung' ke akhir tiap putaran. O(n^2), stabil.
+Analogi: gelembung udara di air naik ke permukaan. Pada bubble sort, elemen terbesar "menggelembung" naik sampai ke ujung kanan pada setiap putaran.
+
+Cara kerja: baca dari kiri ke kanan, bandingkan setiap dua elemen bersebelahan, dan tukar jika kiri lebih besar dari kanan. Setelah satu putaran penuh, elemen terbesar pasti sudah berada di posisi terakhir. Ulangi untuk sisa elemen.
+
+Contoh: mengurutkan [5, 3, 8, 1].
+Putaran 1: (5,3) tukar jadi [3, 5, 8, 1]; (5,8) tetap; (8,1) tukar jadi [3, 5, 1, 8]. Angka 8 sudah di tempatnya.
+Putaran 2: (3,5) tetap; (5,1) tukar jadi [3, 1, 5, 8].
+Putaran 3: (3,1) tukar jadi [1, 3, 5, 8]. Selesai.
+
+Bubble sort mudah dipahami tetapi lambat: waktunya O(n^2) karena ada loop di dalam loop. Ia bersifat stabil (elemen bernilai sama tidak berubah urutan relatifnya). Hampir tidak dipakai pada data besar, tetapi sangat bagus untuk belajar dasar sorting.
 :: syntax
 ```python
 if a[j] > a[j + 1]:
@@ -154,9 +181,18 @@ print(a)
 Bagus untuk belajar, lambat untuk data besar.
 === selection-sort | Selection Sort
 :: definition
-Berulang kali memilih elemen minimum dan menaruhnya di posisi depan.
+"Selection" berarti pemilihan. Selection sort mengurutkan dengan berulang kali memilih elemen terkecil dari bagian yang belum terurut, lalu menaruhnya di posisi depan.
 :: explanation
-Selalu O(n^2) perbandingan, tetapi maksimal n-1 pertukaran.
+Analogi: memilih pemain untuk barisan dari yang terpendek. Kamu melihat semua orang, memilih yang paling pendek, dan menyuruhnya berdiri di posisi pertama. Lalu dari sisa orang, pilih yang paling pendek lagi untuk posisi kedua, dan seterusnya.
+
+Cara kerja: untuk posisi 0, cari elemen terkecil di seluruh array, lalu tukar dengan elemen di posisi 0. Untuk posisi 1, cari terkecil di sisa array, lalu tukar. Lanjutkan sampai selesai.
+
+Contoh: mengurutkan [29, 10, 14, 37].
+Terkecil di seluruh array adalah 10, tukar dengan posisi 0: [10, 29, 14, 37].
+Terkecil dari sisa (29, 14, 37) adalah 14, tukar dengan posisi 1: [10, 14, 29, 37].
+Sisa sudah terurut. Selesai.
+
+Selection sort selalu melakukan sekitar n^2 / 2 perbandingan, apa pun isi datanya, jadi waktunya selalu O(n^2). Keunikannya: jumlah pertukarannya paling banyak n - 1. Itu berguna jika menukar data sangat mahal. Namun ia tidak stabil, dan tidak ada keuntungan jika datanya sudah hampir terurut.
 :: syntax
 ```python
 m = min(range(i, n), key=a.__getitem__)
@@ -198,9 +234,18 @@ print(a[:2])
 Pilih minimum, tempatkan, ulangi.
 === insertion-sort | Insertion Sort
 :: definition
-Menyisipkan tiap elemen ke posisi yang tepat pada bagian yang sudah terurut.
+"Insertion" berarti penyisipan. Insertion sort mengurutkan dengan mengambil tiap elemen satu per satu lalu menyisipkannya ke posisi yang tepat pada bagian yang sudah terurut.
 :: explanation
-O(n^2) umumnya, O(n) bila hampir terurut. Stabil dan in-place.
+Analogi: menyusun kartu remi di tangan. Kamu mengambil kartu baru dari meja, lalu menyelipkannya di tempat yang pas di antara kartu yang sudah tersusun rapi. Bagian kiri di tanganmu selalu terurut.
+
+Cara kerja: anggap elemen pertama sudah terurut. Ambil elemen berikutnya, bandingkan dengan elemen di sebelah kirinya, dan geser elemen yang lebih besar ke kanan sampai menemukan tempat yang tepat, lalu sisipkan.
+
+Contoh: mengurutkan [4, 7, 2, 5].
+[4] terurut. Ambil 7: lebih besar dari 4, tetap. [4, 7].
+Ambil 2: geser 7 dan 4 ke kanan, sisipkan di depan. [2, 4, 7].
+Ambil 5: geser 7 ke kanan, sisipkan setelah 4. [2, 4, 5, 7].
+
+Pada umumnya O(n^2), tetapi jika data sudah hampir terurut, hanya sedikit pergeseran yang diperlukan sehingga mendekati O(n). Ia juga stabil dan in-place (tidak butuh memori tambahan berarti). Karena kelebihan itu, insertion sort sering dipakai untuk data kecil atau sebagai bagian dari algoritma lain yang lebih canggih.
 :: syntax
 ```javascript
 while (j >= 0 && a[j] > key) a[j + 1] = a[j--];
@@ -246,9 +291,18 @@ console.log(b);
 Seperti menyusun kartu di tangan.
 === merge-sort | Merge Sort
 :: definition
-Divide and conquer: bagi dua, urutkan, lalu gabungkan.
+"Merge" berarti menggabungkan. Merge sort adalah algoritma divide and conquer yang membagi data menjadi dua bagian, mengurutkan masing-masing, lalu menggabungkan keduanya menjadi satu yang terurut.
 :: explanation
-Selalu O(n log n), stabil, butuh memori O(n).
+Analogi: dua tumpukan kartu yang masing-masing sudah terurut. Menggabungkannya mudah: bandingkan kartu teratas dari kedua tumpukan, ambil yang lebih kecil, dan ulangi. Merge sort memanfaatkan fakta bahwa menggabungkan dua daftar terurut itu murah.
+
+Tiga langkah: bagi array menjadi dua bagian, urutkan tiap bagian dengan merge sort lagi (rekursi), lalu gabungkan. Pembagian berhenti ketika tinggal satu elemen, karena satu elemen pasti sudah terurut.
+
+Contoh: [6, 2, 8, 4].
+Bagi menjadi [6, 2] dan [8, 4]. Bagi lagi menjadi [6], [2], [8], [4].
+Gabung [6] dan [2] menjadi [2, 6]. Gabung [8] dan [4] menjadi [4, 8].
+Gabung [2, 6] dan [4, 8]: bandingkan 2 dan 4 (ambil 2), 6 dan 4 (ambil 4), 6 dan 8 (ambil 6), sisa 8. Hasil [2, 4, 6, 8].
+
+Pembagian menghasilkan sekitar log n tingkat, dan setiap tingkat penggabungan mengerjakan n elemen, sehingga total O(n log n), dan itu selalu begitu, baik data acak maupun hampir terurut. Ia stabil, tetapi butuh memori tambahan O(n) untuk menampung hasil gabungan.
 :: syntax
 ```python
 left = merge_sort(a[:mid])
@@ -298,9 +352,16 @@ print(out + a + b)
 Andal dan konsisten.
 === quick-sort | Quick Sort
 :: definition
-Memilih pivot, memisahkan elemen lebih kecil dan lebih besar, lalu mengulang.
+"Quick" berarti cepat. Quick sort adalah algoritma divide and conquer yang memilih satu elemen sebagai pivot, memisahkan elemen yang lebih kecil dan yang lebih besar dari pivot, lalu mengulang pada tiap bagian.
 :: explanation
-Rata-rata O(n log n), terburuk O(n^2) bila pivot buruk.
+Analogi: mengatur barisan siswa berdasarkan tinggi. Pilih satu siswa sebagai patokan (pivot). Siswa yang lebih pendek berdiri di kirinya, yang lebih tinggi di kanannya. Sekarang patokan sudah berada di posisi yang benar. Lalu atur kelompok kiri dan kanan dengan cara yang sama.
+
+Langkah: pilih pivot, partisi (kecil ke kiri, besar ke kanan), lalu urutkan kiri dan kanan secara rekursif.
+
+Contoh: [7, 2, 9, 4, 5] dengan pivot 5 (elemen terakhir).
+Lebih kecil dari 5: [2, 4]. Lebih besar: [7, 9]. Susunannya [2, 4] + [5] + [7, 9]. Angka 5 sudah di tempat finalnya. Lalu [2, 4] dan [7, 9] diurutkan dengan cara yang sama.
+
+Rata-rata waktunya O(n log n) dan sering lebih cepat dalam praktik dibanding merge sort karena bekerja langsung di array tanpa memori tambahan besar. Tetapi pilihan pivot menentukan segalanya. Jika pivot selalu elemen terkecil atau terbesar (misalnya data sudah terurut dan pivot elemen pertama), pembagian jadi sangat timpang dan waktunya turun ke O(n^2). Pivot acak atau median dari tiga nilai membantu menghindarinya. Quick sort tidak stabil.
 :: syntax
 ```javascript
 const [pivot, ...rest] = a;
@@ -359,9 +420,19 @@ console.log(select([9, 2, 7, 4], 1));
 Cepat dalam praktik, pivot menentukan.
 === recursion | Recursion
 :: definition
-Teknik menyelesaikan masalah melalui submasalah serupa.
+"Rekursi" berasal dari bahasa Latin "recurrere" yang berarti berlari kembali. Dalam algoritma, rekursi adalah teknik menyelesaikan masalah dengan memecahnya menjadi submasalah yang serupa tetapi lebih kecil, lalu memanggil function yang sama untuk menyelesaikannya.
 :: explanation
-Selalu definisikan base case. Pada algoritma, rekursi dipakai untuk tree, backtracking, dan divide and conquer.
+Analogi: mencari sesuatu di dalam kotak bersarang. Buka kotak; kalau di dalamnya ada kotak lagi, ulangi cara yang sama sampai ketemu isinya atau kotak terakhir yang kosong.
+
+Prinsip dasar sama seperti materi Fundamentals: base case (kapan berhenti) dan recursive case (memanggil diri sendiri dengan masalah yang lebih kecil). Tanpa base case, rekursi berjalan selamanya.
+
+Contoh: menjumlahkan 1 sampai n.
+jumlah(n): jika n sama dengan 0, kembalikan 0 (base case). Selain itu, kembalikan n + jumlah(n - 1).
+jumlah(3) = 3 + jumlah(2) = 3 + 2 + jumlah(1) = 3 + 2 + 1 + jumlah(0) = 6.
+
+Dalam algoritma, rekursi paling cocok untuk struktur yang berbentuk bersarang atau bercabang: menjelajahi tree, backtracking, dan divide and conquer. Menulisnya sering jauh lebih ringkas dibanding loop.
+
+Biayanya: tiap panggilan memakai ruang di call stack, sehingga rekursi sedalam n memakai memori O(n). Selain itu, rekursi naif bisa menghitung hal yang sama berulang kali (Fibonacci rekursif biasa), dan itu bisa diatasi dengan memoization pada materi Dynamic Programming.
 :: syntax
 ```python
 def solve(n):
@@ -411,9 +482,16 @@ print(power(2, 8))
 Percayai langkah rekursif, pastikan base case.
 === backtracking | Backtracking
 :: definition
-Mencoba pilihan, lalu membatalkannya bila tidak menuju solusi.
+"Backtrack" berarti kembali menelusuri jalan yang sudah dilalui. Backtracking adalah teknik mencoba satu pilihan, melanjutkan, dan bila ternyata tidak menuju solusi, membatalkan pilihan itu lalu mencoba pilihan lain.
 :: explanation
-Polanya pilih, jelajahi, batalkan. Dipakai untuk permutasi, subset, sudoku, N-Queens.
+Analogi: berjalan di labirin. Di tiap persimpangan kamu memilih satu jalan. Kalau ketemu jalan buntu, kamu kembali ke persimpangan terakhir dan mencoba jalan lain. Kamu tidak mengulang dari pintu masuk; hanya mundur selangkah yang diperlukan.
+
+Polanya selalu tiga langkah: pilih, jelajahi, batalkan (choose, explore, un-choose). Kamu menambah satu pilihan ke solusi sementara, menelusuri lanjutannya secara rekursif, lalu menghapus pilihan itu agar bisa mencoba alternatif.
+
+Contoh: membuat semua susunan dari [1, 2, 3] yang berisi dua angka berbeda.
+Pilih 1, lalu pilih 2: hasil [1, 2]. Batalkan 2, pilih 3: [1, 3]. Batalkan 1, pilih 2, lalu 1: [2, 1], dan seterusnya.
+
+Backtracking cerdas karena ia memangkas (pruning): begitu sebuah pilihan jelas melanggar aturan, cabang itu langsung ditinggalkan tanpa menelusuri sampai ujung. Itu jauh lebih hemat daripada mencoba semua kemungkinan. Dipakai untuk permutasi, subset, sudoku, dan N-Queens (menaruh N ratu di papan catur tanpa saling menyerang).
 :: syntax
 ```python
 path.append(x)
@@ -472,9 +550,17 @@ go()
 Eksplorasi sistematis dengan undo.
 === bfs-and-dfs | BFS and DFS
 :: definition
-BFS menjelajah per level memakai queue; DFS menelusuri sedalam mungkin memakai stack atau rekursi.
+BFS adalah Breadth-First Search (pencarian melebar) dan DFS adalah Depth-First Search (pencarian mendalam). Keduanya adalah cara menjelajahi graph atau tree: BFS per tingkat memakai queue, DFS sedalam mungkin lebih dulu memakai stack atau rekursi.
 :: explanation
-Keduanya O(V + E). BFS memberi jarak terpendek pada graph tanpa bobot.
+Bayangkan kamu mencari teman di sebuah gedung bertingkat. BFS: periksa semua ruangan di lantai 1, lalu semua di lantai 2, dan seterusnya. DFS: masuk satu lorong dan terus ke dalam sampai buntu, baru mundur dan coba lorong lain.
+
+BFS memakai queue: kunjungi sebuah node, masukkan tetangganya ke antrean, lalu proses antrean dari depan. DFS memakai stack (atau rekursi, yang otomatis memakai call stack).
+
+Contoh graph: A terhubung ke B dan C, B terhubung ke D, C terhubung ke E.
+BFS dari A: A, B, C, D, E (per lapis: A, lalu B dan C, lalu D dan E).
+DFS dari A: A, B, D, C, E (masuk B sampai D dulu, baru kembali ke C).
+
+Keduanya memerlukan waktu O(V + E), yaitu jumlah vertex ditambah jumlah edge. Perbedaan penting: BFS menjamin jalur terpendek (paling sedikit edge) pada graph tanpa bobot, jadi cocok untuk soal "berapa langkah minimum". DFS cocok untuk mengecek keterhubungan, mencari siklus, dan menjelajahi semua kemungkinan. Jangan lupa mencatat node yang sudah dikunjungi supaya tidak berputar tanpa henti.
 :: syntax
 ```python
 q = deque([start])
@@ -536,9 +622,17 @@ print(len(seen))
 Dua cara dasar menjelajah graph.
 === two-pointers | Two Pointers
 :: definition
-Dua indeks bergerak untuk menghindari nested loop.
+"Two pointers" berarti dua penunjuk. Teknik ini memakai dua indeks yang bergerak pada data untuk menghindari nested loop dan menyelesaikan masalah dalam satu kali lintasan.
 :: explanation
-Umum pada data terurut atau pemeriksaan dari dua ujung.
+Analogi: dua orang mencari pasangan harga di daftar menu yang urut dari termurah ke termahal. Satu mulai dari menu termurah, satu dari termahal. Jika total keduanya terlalu besar, yang di sisi mahal mundur. Jika terlalu kecil, yang di sisi murah maju. Tidak perlu mencoba semua pasangan.
+
+Contoh: pada array terurut [1, 3, 4, 6, 9], cari dua angka yang berjumlah 10.
+Pointer kiri di 1, kanan di 9: 1 + 9 = 10. Ketemu!
+Jika targetnya 7: 1 + 9 = 10 (terlalu besar, geser kanan ke 6), 1 + 6 = 7. Ketemu.
+
+Dengan nested loop, semua pasangan dicoba dalam O(n^2). Dengan two pointers, tiap pointer paling banyak berjalan n langkah sehingga O(n).
+
+Dua pola umum: pointer dari dua ujung yang bergerak saling mendekat (pasangan berjumlah tertentu, memeriksa palindrom), dan dua pointer dengan kecepatan berbeda yang bergerak searah (menghapus duplikat di tempat). Teknik ini biasanya menuntut data terurut atau struktur yang bisa diperiksa dari kedua ujung.
 :: syntax
 ```javascript
 let l = 0, r = a.length - 1;
@@ -588,9 +682,20 @@ console.log(a.slice(0, w));
 Gerakkan pointer dengan aturan yang jelas.
 === sliding-window | Sliding Window
 :: definition
-Mempertahankan jendela bagian data yang bergeser.
+"Sliding window" berarti jendela geser. Teknik ini mempertahankan sebuah jendela (bagian berurutan dari data) yang digeser sepanjang data sambil memperbarui hasilnya secara bertahap.
 :: explanation
-Cocok untuk subarray atau substring berurutan.
+Analogi: kamu melihat deretan rumah lewat jendela kereta yang sempit. Saat kereta bergerak, satu rumah baru masuk dari kanan dan satu rumah lama keluar dari kiri. Kamu tidak perlu menghitung ulang semuanya, cukup memperbarui yang berubah.
+
+Contoh: cari jumlah terbesar dari 3 angka berurutan pada [2, 1, 5, 1, 3, 2].
+Jendela pertama [2, 1, 5] berjumlah 8.
+Geser: keluarkan 2, masukkan 1. Jumlah baru = 8 - 2 + 1 = 7.
+Geser: keluarkan 1, masukkan 3. Jumlah = 7 - 1 + 3 = 9.
+Geser: keluarkan 5, masukkan 2. Jumlah = 9 - 5 + 2 = 6.
+Maksimumnya 9.
+
+Cara naif menjumlahkan ulang tiap 3 angka dari nol, menghasilkan O(n x k). Dengan jendela geser, tiap elemen masuk dan keluar paling banyak satu kali sehingga O(n).
+
+Ada jendela berukuran tetap (seperti contoh) dan berukuran berubah (jendela melebar saat syarat terpenuhi dan menyempit bila dilanggar, misalnya "substring terpanjang tanpa huruf berulang"). Cocok untuk soal tentang subarray atau substring yang berurutan.
 :: syntax
 ```python
 window += a[i] - a[i - k]
@@ -639,9 +744,19 @@ print([(a[i] + a[i + 1]) / 2 for i in range(len(a) - 1)])
 Perbarui, jangan hitung ulang.
 === prefix-sum | Prefix Sum
 :: definition
-Array jumlah kumulatif untuk menjawab jumlah rentang dengan cepat.
+"Prefix" berarti awalan, dan "sum" berarti jumlah. Prefix sum adalah array jumlah kumulatif yang dibuat sekali di awal agar jumlah pada rentang mana pun bisa dijawab dengan cepat.
 :: explanation
-Pra-proses O(n), tiap query O(1).
+Analogi: odometer mobil yang mencatat total jarak sejak awal. Mau tahu jarak tempuh antara jam 2 dan jam 5? Cukup kurangi angka odometer jam 5 dengan angka odometer jam 2. Tidak perlu menjumlahkan jarak tiap jam.
+
+Cara membuat: prefix[i] adalah jumlah semua elemen dari awal sampai sebelum indeks i.
+
+Contoh: data = [3, 1, 4, 2, 5].
+prefix = [0, 3, 4, 8, 10, 15].
+Jumlah dari indeks 1 sampai 3 (1 + 4 + 2 = 7) dihitung sebagai prefix[4] - prefix[1] = 10 - 3 = 7.
+
+Tanpa prefix sum, setiap pertanyaan jumlah rentang harus menelusuri rentang itu, O(n) per pertanyaan. Dengan prefix sum, persiapannya O(n) sekali saja, lalu tiap pertanyaan O(1). Sangat menguntungkan kalau pertanyaannya banyak, misalnya 100.000 query pada data 100.000 elemen.
+
+Idenya bisa diperluas ke dua dimensi (jumlah area dalam grid), dan ke jenis hitungan lain seperti banyaknya kemunculan sebuah nilai.
 :: syntax
 ```python
 range_sum = p[r + 1] - p[l]
@@ -689,9 +804,18 @@ for i, x in enumerate(a):
 Hitung sekali, tanya berkali-kali.
 === greedy | Greedy
 :: definition
-Mengambil pilihan terbaik saat ini pada setiap langkah.
+"Greedy" berarti rakus atau serakah. Algoritma greedy memilih pilihan yang tampak terbaik saat ini pada setiap langkah, dengan harapan keseluruhan hasilnya optimal.
 :: explanation
-Hanya benar bila masalah memiliki greedy-choice property. Selalu uji dengan contoh tandingan.
+Analogi: memberi kembalian dengan uang pecahan paling sedikit. Untuk kembalian 63, ambil pecahan terbesar yang muat: 50, lalu 10, lalu 1 sebanyak tiga kali. Selalu pilih yang terbesar dulu. Setiap langkah mengambil yang terbaik "saat ini" tanpa menyesal.
+
+Contoh: kembalian 63 dengan pecahan 50, 20, 10, 5, 1.
+Ambil 50 (sisa 13), ambil 10 (sisa 3), ambil 1 tiga kali. Total 5 koin: 50 + 10 + 1 + 1 + 1.
+
+Greedy biasanya sederhana dan cepat. Tetapi tidak selalu benar. Hanya benar bila masalahnya punya greedy-choice property: pilihan terbaik lokal memang bagian dari solusi terbaik keseluruhan.
+
+Contoh gagal: pecahan 1, 3, 4 dan kembalian 6. Greedy mengambil 4 lalu 1 lalu 1 (3 koin), padahal yang terbaik adalah 3 + 3 (2 koin). Masalah seperti ini perlu dynamic programming.
+
+Karena itu, jangan percaya greedy hanya dari intuisi. Uji dengan contoh tandingan (counterexample), dan jika bisa, buktikan mengapa pilihan lokal itu aman. Contoh yang cocok untuk greedy: penjadwalan aktivitas dengan jumlah terbanyak, dan interval yang tidak saling tumpang tindih.
 :: syntax
 ```python
 items.sort(key=lambda x: x.end)
@@ -742,9 +866,18 @@ print(n)
 Cepat, tetapi harus dibuktikan.
 === divide-and-conquer | Divide and Conquer
 :: definition
-Membagi masalah, menyelesaikan bagian, lalu menggabungkan hasil.
+Dalam bahasa Inggris, "divide" berarti membagi dan "conquer" berarti menaklukkan. Divide and conquer adalah strategi memecah masalah besar menjadi bagian-bagian lebih kecil, menyelesaikan tiap bagian, lalu menggabungkan hasilnya.
 :: explanation
-Contoh: merge sort, quick sort, binary search.
+Analogi: membereskan rumah yang berantakan bersama teman. Bagi tugas per ruangan, tiap orang membereskan ruangannya, lalu semuanya digabungkan menjadi rumah yang rapi. Masalah besar yang tampak menakutkan jadi mudah ketika dipecah.
+
+Tiga tahap: divide (bagi masalah menjadi submasalah serupa yang lebih kecil), conquer (selesaikan tiap submasalah, biasanya dengan rekursi, dan berhenti di kasus terkecil), combine (gabungkan hasilnya).
+
+Contoh: mencari angka terbesar dari [3, 9, 2, 7].
+Bagi menjadi [3, 9] dan [2, 7]. Terbesar kiri: 9. Terbesar kanan: 7. Gabungkan dengan membandingkan 9 dan 7: hasil 9.
+
+Contoh algoritma yang memakai strategi ini: merge sort (bagi, urutkan, gabung), quick sort (partisi, urutkan tiap bagian), dan binary search (bagi dua, buang separuh).
+
+Tidak semua pembagian efisien. Jika submasalahnya saling tumpang tindih (misalnya Fibonacci), bagian yang sama dihitung berulang kali; di situlah dynamic programming menjadi pilihan. Divide and conquer paling cocok ketika submasalahnya independen.
 :: syntax
 ```python
 solve(left); solve(right); combine()
@@ -794,9 +927,17 @@ print(total([1, 2, 3, 4]))
 Pecah sampai mudah, lalu satukan.
 === dynamic-programming | Dynamic Programming
 :: definition
-Menyimpan hasil submasalah yang tumpang tindih agar tidak dihitung ulang.
+"Dynamic programming" (pemrograman dinamis) adalah teknik menyelesaikan masalah dengan memecahnya menjadi submasalah yang saling tumpang tindih, lalu menyimpan hasil tiap submasalah agar tidak dihitung ulang. Kata "programming" di sini berarti perencanaan bertahap, bukan menulis kode.
 :: explanation
-Dua gaya: memoization (top-down) dan tabulation (bottom-up). Tentukan state, transisi, dan base case.
+Analogi: kamu mengerjakan soal matematika panjang, dan beberapa langkah hasilnya dipakai berkali-kali. Daripada menghitung ulang tiap kali, kamu mencatat hasilnya di kertas coret dan tinggal melihatnya. Itu inti dynamic programming: jangan menghitung hal yang sama dua kali.
+
+Contoh klasik: Fibonacci, di mana fib(n) = fib(n - 1) + fib(n - 2). Dengan rekursi biasa, fib(5) menghitung fib(3) dua kali, fib(2) tiga kali, dan seterusnya; jumlah pekerjaannya meledak secara eksponensial. Dengan mencatat hasil, tiap fib(k) hanya dihitung sekali, sehingga O(n).
+
+Dua gaya:
+Memoization (top-down): tulis rekursi biasa, lalu simpan hasil tiap pemanggilan di sebuah dict. Jika nilainya sudah ada, langsung pakai.
+Tabulation (bottom-up): isi tabel dari kasus terkecil ke yang terbesar tanpa rekursi. Contoh: tabel[0] = 0, tabel[1] = 1, lalu tabel[i] = tabel[i - 1] + tabel[i - 2].
+
+Untuk menyusun solusi DP, jawab tiga pertanyaan: apa state-nya (apa yang mewakili satu submasalah), bagaimana transisinya (bagaimana state baru dihitung dari state lama), dan apa base case-nya. Kalau tiga hal itu jelas, kodenya biasanya pendek.
 :: syntax
 ```python
 dp[i] = dp[i - 1] + dp[i - 2]
