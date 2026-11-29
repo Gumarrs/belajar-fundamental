@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import { setSetting } from '~~/lib/storage/actions'
 import { exportBackup, importBackup, resetAll } from '~~/lib/storage/backup'
 import { dateKey } from '~~/lib/utils/date'

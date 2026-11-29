@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import { db } from '~~/lib/storage/db'
 import { saveCode, setSetting } from '~~/lib/storage/actions'
 import { runCode, SqlSession } from '~~/lib/runner/client'

@@ -100,3 +100,14 @@ test('solusi JavaScript setiap soal lolos test case', () => {
   }
   assert.ok(unique(flashcards.map(f => f.id)))
 })
+
+test('useSettings diimpor eksplisit dan composable-nya hanya mengekspor fungsi', () => {
+  const app = join(import.meta.dirname, '../app')
+  const files = readdirSync(app, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.vue'))
+  for (const f of files) {
+    const source = readFileSync(join(app, f), 'utf8')
+    if (source.includes('useSettings()')) assert.match(source, /import \{ useSettings \} from '~\/composables\/useSettings'/, f)
+  }
+  const composable = readFileSync(join(app, 'composables/useSettings.ts'), 'utf8')
+  assert.deepEqual(composable.match(/^export .*/gm), ['export function useSettings() {'])
+})

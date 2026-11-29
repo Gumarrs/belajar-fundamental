@@ -1,7 +1,6 @@
+import { useLive } from './useLive'
 import { db } from '~~/lib/storage/db'
-
-export interface UserSettings { name: string; fontSize: number; timeoutSec: number }
-export const defaultSettings: UserSettings = { name: 'Developer', fontSize: 14, timeoutSec: 8 }
+import { defaultSettings, type UserSettings } from '~~/lib/utils/settings'
 
 export function useSettings() {
   const rows = useLive(() => db.settings.toArray(), [])

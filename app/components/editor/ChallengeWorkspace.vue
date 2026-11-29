@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import { db } from '~~/lib/storage/db'
 import { logActivity, setSetting } from '~~/lib/storage/actions'
 import { runTests, TimeoutError } from '~~/lib/runner/client'

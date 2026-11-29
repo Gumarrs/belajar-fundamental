@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker'
 import TsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker'
 import type { Language } from '~~/types'

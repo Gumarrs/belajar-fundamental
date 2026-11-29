@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import { navGroups } from '~/composables/useNavigation'
 import { db } from '~~/lib/storage/db'
 import { streak } from '~~/lib/utils/date'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSettings } from '~/composables/useSettings'
 import { db } from '~~/lib/storage/db'
 import { courses, courseLessons, allLessonsInOrder } from '~~/data/roadmap'
 import { challenges, dailyChallenge } from '~~/data/challenges'
