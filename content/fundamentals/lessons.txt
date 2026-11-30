@@ -2,16 +2,60 @@
 :: definition
 Kata "program" berasal dari bahasa Yunani "programma" yang berarti sesuatu yang tertulis lebih dulu, yaitu rencana. Pemrograman adalah kegiatan menulis rencana berupa instruksi yang jelas dan berurutan agar komputer mengerjakan suatu tugas.
 :: explanation
-Bayangkan kamu menulis resep untuk robot koki yang sangat patuh tetapi tidak punya akal sehat. Robot itu mengerjakan persis yang tertulis, tidak lebih dan tidak kurang. Itulah komputer. Kalau resepmu salah, robot tetap menjalankannya tanpa protes.
+Pernah mengikuti resep masakan dari video atau buku? Kamu membaca langkah satu per satu, lalu mengerjakannya persis seperti yang tertulis. Pemrograman itu kurang lebih sama, hanya saja yang membaca resep bukan manusia, melainkan komputer. Dan komputer adalah pembaca resep yang sangat patuh tetapi tidak punya akal sehat sama sekali. Di materi ini kita kenalan dengan cara komputer "berpikir", supaya kamu nyaman sebelum mulai menulis kode.
 
-Setiap program punya tiga tahap: input (data masuk), proses (data diolah), dan output (hasil ditampilkan). Kasir di toko bekerja seperti ini: menerima harga dan jumlah barang, mengalikannya, lalu menampilkan total belanja.
+## 1. Program itu sekumpulan instruksi
 
-Contoh: harga 25.000 dan jumlah 3.
-Input: 25.000 dan 3.
-Proses: 25.000 x 3.
-Output: Total 75.000.
+Program adalah daftar perintah yang dijalankan komputer dari atas ke bawah. Komputer tidak menebak maksudmu. Kalau kamu menulis langkah yang salah, ia tetap mengerjakannya dengan setia.
 
-Logika program dibangun dari tiga struktur dasar. Sequence: instruksi dijalankan berurutan dari atas ke bawah. Selection: memilih jalur, misalnya "jika saldo cukup, izinkan pembayaran". Iteration: mengulang, misalnya "hitung harga untuk setiap barang di keranjang". Program sebesar apa pun hanyalah gabungan dari tiga hal ini.
+Analogi: bayangkan kamu menyuruh robot koki membuat teh. Robot itu hanya mengerti perintah yang sangat jelas. Kalau kamu bilang "buatkan teh" saja, ia bingung karena tidak tahu harus mulai dari mana. Kamu harus merinci: ambil gelas, masukkan kantong teh, tuang air panas, tunggu tiga menit, angkat kantong teh.
+
+Contoh: urutan itu penting. Kalau langkah "tuang air panas" dan "masukkan kantong teh" tertukar, hasilnya mungkin masih jadi teh. Tetapi kalau langkah "angkat kantong teh" dikerjakan sebelum "tuang air panas", robot akan mengangkat gelas kosong. Komputer tidak akan protes, dan hasilnya kacau.
+
+## 2. Input, proses, output
+
+Hampir semua program punya tiga tahap: menerima data (input), mengolahnya (proses), lalu menampilkan hasil (output).
+
+Analogi: warung nasi goreng. Pesananmu adalah input ("nasi goreng pedas satu"). Dapur memasaknya, itu proses. Piring yang diantar ke mejamu adalah output.
+
+Contoh: program kasir sederhana.
+
+  harga = 25000        # input
+  jumlah = 3           # input
+  total = harga * jumlah   # proses
+  print(total)         # output: 75000
+
+Tanda # dipakai untuk komentar, yaitu catatan untuk manusia yang diabaikan komputer.
+
+## 3. Tiga cara menyusun logika
+
+Seberapa pun rumit sebuah program, logikanya selalu tersusun dari tiga hal: urutan (sequence), pilihan (selection), dan pengulangan (iteration).
+
+Analogi: rutinitas pagimu. Bangun, mandi, sarapan, itu urutan. "Kalau hujan, bawa payung" itu pilihan. "Gosok gigi selama dua menit" itu pengulangan.
+
+Contoh: menghitung total belanja di keranjang, ditulis sebagai langkah-langkah.
+
+  untuk setiap barang di keranjang:
+    jika barang sedang diskon:
+      total = total + harga_diskon
+    selain itu:
+      total = total + harga_normal
+
+Satu potongan ini sudah memakai ketiganya: pengulangan ("untuk setiap barang"), pilihan ("jika diskon"), dan urutan (baris dikerjakan satu demi satu).
+
+## 4. Cara berpikir programmer: pecah masalah
+
+Programmer yang baik tidak langsung mengetik kode. Mereka memecah masalah besar menjadi langkah-langkah kecil yang jelas.
+
+Analogi: membuat nasi goreng. Kamu tidak berpikir "buat nasi goreng" sekaligus. Kamu memecahnya: siapkan bahan, tumis bumbu, masukkan nasi, beri kecap, sajikan.
+
+Contoh: soal "hitung rata-rata nilai tiga siswa" bisa dipecah menjadi: (1) simpan tiga nilai, (2) jumlahkan, (3) bagi dengan 3, (4) tampilkan hasil. Setelah itu, tiap langkah tinggal diterjemahkan menjadi satu atau dua baris kode.
+
+Hati-hati: kesalahan paling umum pemula adalah langsung menulis kode sebelum paham soalnya. Ingat, komputer bersifat harfiah. Kalau kamu minta "bagi dua" lalu lupa memeriksa kemungkinan angka nol atau ganjil, ia tetap mengerjakannya apa adanya.
+
+## Ringkasnya
+
+Program adalah resep untuk komputer. Ia menerima input, memproses, lalu menghasilkan output, dan tersusun dari urutan, pilihan, dan pengulangan. Mulailah selalu dengan memahami soal dan memecahnya jadi langkah kecil, baru menulis kode.
 :: syntax
 ```python
 # input -> proses -> output
@@ -54,18 +98,69 @@ Program adalah instruksi presisi: input, proses, output.
 :: definition
 "Algoritma" berasal dari nama Al-Khawarizmi, matematikawan Persia abad ke-9. Algoritma adalah urutan langkah terhingga untuk memecahkan masalah. "Pseudocode" berarti kode semu (pseudo = semu), yaitu langkah ditulis dengan bahasa manusia yang terstruktur. "Flowchart" berarti bagan alur (flow = aliran, chart = bagan), yaitu langkah digambar sebagai diagram.
 :: explanation
-Algoritma itu seperti resep: ada bahan (input), langkah-langkah, dan hasil akhir (output). Resep yang baik tidak ambigu dan pasti selesai. Itu juga syarat algoritma yang baik: input jelas, output jelas, tiap langkah tidak membingungkan, dan pasti berhenti.
+Sebelum membangun rumah, arsitek menggambar denah dulu. Tidak ada tukang yang langsung menumpuk batu bata tanpa rencana. Di dunia pemrograman, denah itu adalah algoritma. Kamu bisa menuliskannya dengan kalimat terstruktur (pseudocode) atau menggambarnya (flowchart), lalu baru menerjemahkannya menjadi kode.
 
-Sebelum menulis kode, rancang dulu. Ada dua alat bantu populer. Pseudocode menuliskan langkah dengan kalimat mirip kode tetapi tidak terikat bahasa tertentu. Flowchart menggambarnya: oval untuk mulai/selesai, jajar genjang untuk input/output, persegi untuk proses, dan belah ketupat untuk keputusan.
+## 1. Algoritma: langkah yang jelas dan pasti selesai
 
-Contoh: mencari angka yang lebih besar dari dua angka.
-MULAI
-BACA a, b
-JIKA a > b MAKA CETAK a
-SELAIN ITU CETAK b
-SELESAI
+Algoritma adalah urutan langkah untuk menyelesaikan masalah. Algoritma yang baik punya empat ciri: input jelas, output jelas, setiap langkah tidak ambigu, dan pasti berhenti.
 
-Kalau a = 12 dan b = 30, kondisi "a > b" salah, jadi yang dicetak adalah b, yaitu 30. Setelah rancangannya benar di atas kertas, menerjemahkannya ke Python atau JavaScript tinggal soal sintaks.
+Analogi: resep mie instan. Bahannya jelas (mie, air, bumbu), langkahnya berurutan (rebus air, masukkan mie, tunggu tiga menit, tiriskan, beri bumbu), dan ada akhirnya (mie siap dimakan). Bandingkan dengan resep yang berbunyi "tambahkan garam secukupnya". Kata "secukupnya" membuat orang bingung, apalagi komputer.
+
+Contoh: algoritma menentukan bilangan genap atau ganjil.
+
+  1. Baca bilangan n.
+  2. Hitung sisa n dibagi 2.
+  3. Jika sisanya 0, cetak "genap".
+  4. Jika tidak, cetak "ganjil".
+
+Untuk n = 8, sisanya 0, jadi hasilnya "genap". Untuk n = 7, sisanya 1, jadi hasilnya "ganjil".
+
+## 2. Pseudocode: kode "pura-pura"
+
+Pseudocode menulis algoritma dengan bahasa manusia yang rapi dan mirip kode, tetapi tidak terikat bahasa pemrograman tertentu. Tidak ada aturan sintaks yang ketat, yang penting jelas.
+
+Analogi: sketsa pensil sebelum melukis. Kamu bebas mencoret dan memperbaiki sebelum mulai memakai cat yang sulit dihapus.
+
+Contoh: mencari angka terbesar dari tiga angka.
+
+  BACA a, b, c
+  terbesar = a
+  JIKA b > terbesar MAKA terbesar = b
+  JIKA c > terbesar MAKA terbesar = c
+  CETAK terbesar
+
+Mari kita uji dengan a = 4, b = 9, c = 7. Mula-mula terbesar = 4. Karena 9 > 4, terbesar menjadi 9. Karena 7 > 9 salah, terbesar tetap 9. Hasil cetak: 9.
+
+## 3. Flowchart: algoritma dalam bentuk gambar
+
+Flowchart memakai simbol dan panah. Oval untuk mulai dan selesai, jajar genjang untuk input dan output, persegi panjang untuk proses, dan belah ketupat untuk keputusan (ya atau tidak).
+
+Analogi: papan petunjuk arah di mal. Kamu tinggal mengikuti panah, dan di tiap persimpangan ada pertanyaan yang menentukan arah berikutnya.
+
+Contoh: mengecek kelulusan.
+
+  Mulai
+    -> Baca nilai
+    -> Apakah nilai >= 70?
+         ya    -> Cetak "Lulus"
+         tidak -> Cetak "Remedial"
+    -> Selesai
+
+Dua jalur keluar dari belah ketupat menunjukkan percabangan, dan keduanya bertemu lagi di "Selesai".
+
+## 4. Menguji di atas kertas (dry run)
+
+Sebelum menulis kode, coba jalankan algoritmamu dengan satu dua contoh angka, langkah demi langkah, seperti komputer. Cara ini disebut dry run.
+
+Analogi: latihan simulasi evakuasi kebakaran. Kamu menjalankan prosedurnya dengan pura-pura sebelum kebakaran sungguhan, sehingga celah prosedur ketahuan lebih awal.
+
+Contoh: algoritma kelulusan di atas dengan nilai 65. Langkah 1: baca 65. Langkah 2: apakah 65 >= 70? Tidak. Langkah 3: cetak "Remedial". Cocok dengan harapan. Kalau hasilnya tidak cocok, kamu menemukan kesalahan sebelum satu baris kode pun ditulis.
+
+Hati-hati: kesalahan klasik adalah lupa kondisi berhenti. Misalnya algoritma "ulangi selama saldo lebih dari 0" tetapi tidak ada langkah yang mengurangi saldo. Algoritma itu tidak akan pernah selesai. Cek juga kata-kata yang ambigu, misalnya "bandingkan dua angka". Dibandingkan untuk apa? Mencari yang besar, yang kecil, atau yang sama?
+
+## Ringkasnya
+
+Algoritma adalah langkah yang jelas dan pasti selesai. Pseudocode dan flowchart adalah dua cara membuat denahnya, dan dry run adalah cara mengujinya di atas kertas. Biasakan merancang dulu, baru mengetik kode.
 :: syntax
 ```text
 MULAI
@@ -112,16 +207,53 @@ Rencanakan langkah dengan pseudocode atau flowchart sebelum menulis kode.
 :: definition
 "Variabel" berasal dari bahasa Latin "variabilis" yang berarti dapat berubah. "Konstanta" dari Latin "constans" yang berarti tetap. Variabel adalah nama untuk sebuah tempat penyimpanan di memori yang isinya boleh diganti; konstanta adalah nama yang isinya dijaga agar tidak diganti setelah dibuat.
 :: explanation
-Anggap variabel sebagai kotak berlabel. Labelnya adalah nama variabel, isinya adalah nilai. Kamu bisa membuang isi kotak lalu mengisinya dengan nilai baru, tetapi labelnya tetap sama. Konstanta adalah kotak yang disegel: isinya ditentukan sekali, lalu tidak boleh diganti.
+Bayangkan kamu pindah ke kamar kos dan membawa banyak barang. Agar mudah dicari, kamu memasukkannya ke kotak-kotak dan menempelkan label di tiap kotak. Dunia kode bekerja dengan cara yang sama. Komputer menyimpan data di memori, dan kita memberi nama pada tempat penyimpanannya supaya mudah dipakai lagi. Tempat bernama itulah yang disebut variabel.
 
-Contoh: skor permainan.
-skor = 0
-skor = skor + 10
-Sekarang skor bernilai 10. Isi kotak "skor" berubah dari 0 ke 10.
+## 1. Variabel: kotak berlabel yang isinya bisa diganti
 
-Konstanta cocok untuk nilai yang memang tidak berubah, misalnya PPN = 0.11 atau PI = 3.14159. Dengan memberi nama, kodenya lebih mudah dibaca (kamu paham "PPN" lebih cepat daripada angka 0.11) dan kalau tarif berubah, cukup ubah di satu tempat.
+Variabel punya nama (label) dan nilai (isi). Kamu boleh mengganti isinya kapan saja, tetapi namanya tetap sama.
 
-Di JavaScript ada const untuk nilai yang tidak boleh ditugaskan ulang, dan let untuk nilai yang akan berubah. Python tidak punya konstanta sejati; konvensinya menulis nama dengan HURUF_BESAR sebagai tanda "tolong jangan diubah".
+Analogi: kotak sepatu berlabel "skor". Hari ini isinya kertas bertuliskan 0. Besok kamu buang kertas itu dan menaruh kertas baru bertuliskan 10. Labelnya tidak berubah, hanya isinya.
+
+Contoh:
+  skor = 0
+  skor = skor + 10
+  skor = skor + 5
+  print(skor)    # 15
+
+Baris skor = skor + 10 sering membingungkan pemula karena terlihat seperti rumus matematika yang mustahil. Cara membacanya: ambil isi kotak skor (0), tambah 10, lalu simpan hasilnya (10) kembali ke kotak yang sama. Tanda = di kode berarti "isi kotak dengan", bukan "sama dengan".
+
+## 2. Konstanta: kotak yang disegel
+
+Konstanta adalah nilai yang kita tetapkan sekali dan tidak diubah lagi, misalnya tarif pajak atau nilai pi.
+
+Analogi: papan tarif parkir di pintu masuk. Tarifnya tertulis jelas dan tidak berganti setiap jam. Kalau suatu hari tarifnya naik, pengelola cukup mengganti papannya satu kali, bukan menempel kertas baru di setiap mesin.
+
+Contoh:
+  PPN = 0.11
+  harga = 100000
+  total = harga + harga * PPN
+  print(total)    # 111000.0
+
+Kalau PPN naik menjadi 0.12, kamu hanya mengubah satu baris. Bandingkan dengan menulis 0.11 langsung di puluhan tempat: kamu harus mencarinya satu per satu dan gampang ada yang terlewat. Di JavaScript, kata kunci const menjaga agar nilainya tidak bisa ditugaskan ulang. Di Python tidak ada konstanta sejati, jadi kebiasaannya menulis nama dengan HURUF_BESAR sebagai tanda "tolong jangan diubah".
+
+## 3. Memberi nama yang baik
+
+Komputer tidak peduli namamu apa, tetapi manusia yang membaca kodemu (termasuk kamu sendiri tiga bulan lagi) sangat peduli.
+
+Analogi: label kotak di gudang. Kotak berlabel "barang2" membuatmu harus membuka semuanya. Kotak berlabel "kabel charger" langsung ketahuan isinya.
+
+Contoh:
+  x = 25000              # kurang jelas
+  harga_kopi = 25000     # jelas
+
+Aturan umum penamaan: tidak boleh diawali angka, tidak boleh mengandung spasi, dan huruf besar dan kecil dianggap berbeda. Di Python kebiasaannya snake_case (huruf kecil dengan garis bawah, misalnya total_harga). Di JavaScript kebiasaannya camelCase (totalHarga).
+
+Hati-hati: tiga kesalahan yang sering terjadi. Pertama, memakai variabel sebelum dibuat, yang menghasilkan error. Kedua, menugaskan ulang const di JavaScript, yang menghasilkan TypeError. Ketiga, memakai nama yang sama untuk dua hal berbeda sehingga isinya tertimpa tanpa sengaja.
+
+## Ringkasnya
+
+Variabel adalah kotak berlabel yang isinya boleh berubah, konstanta adalah kotak yang isinya dikunci. Pilih nama yang menjelaskan isinya, dan jadikan nilai yang tetap sebagai konstanta supaya perubahan cukup dilakukan di satu tempat.
 :: syntax
 ```python
 name = "Ayu"
@@ -171,18 +303,74 @@ Gunakan nama deskriptif; pakai konstanta untuk nilai tetap.
 :: definition
 "Data" dari bahasa Latin "datum" yang berarti sesuatu yang diberikan, dan "type" berarti jenis. Tipe data adalah jenis sebuah nilai yang menentukan apa yang boleh dilakukan terhadapnya, misalnya angka boleh dijumlahkan, teks boleh digabung.
 :: explanation
-Di dunia nyata kita membedakan benda: angka telepon bukan jumlah uang, dan nama bukan tanggal. Komputer juga perlu tahu jenisnya supaya tahu cara memperlakukan nilai tersebut.
+Di dapur, kamu memperlakukan benda berbeda dengan cara berbeda. Gula dituang dengan sendok, air dituang dengan gelas, telur dipecahkan. Kalau gula diperlakukan seperti telur, hasilnya aneh. Data di program juga begitu: ada beberapa jenis data, dan setiap jenis punya cara pakai yang berbeda. Jenis data inilah yang disebut tipe data.
 
-Tipe dasar yang paling sering dipakai:
-Bilangan bulat (integer): 7, -3, 2026.
-Desimal (float): 3.14, 0.5.
-Teks (string): "Budi", "Halo".
-Boolean: hanya benar atau salah (True/False di Python, true/false di JavaScript).
-Tidak ada nilai: None di Python, null atau undefined di JavaScript.
+## 1. Angka: bilangan bulat dan desimal
 
-Contoh: 5 + 3 menghasilkan 8, tetapi "5" + "3" menghasilkan teks "53" karena dua teks digabung, bukan dijumlahkan. Tampilannya mirip, perilakunya beda karena tipenya beda.
+Bilangan bulat (integer) tidak punya koma, sedangkan desimal (float) punya.
 
-Selain tipe dasar ada tipe koleksi yang menyimpan banyak nilai sekaligus, misalnya list (Python) atau array (JavaScript): [10, 20, 30]. Salah satu sumber bug paling umum pemula adalah mencampur tipe tanpa sadar, jadi biasakan bertanya "ini tipenya apa?"
+Analogi: jumlah anak dalam keluarga itu bulat (tidak ada keluarga dengan 2,5 anak), tetapi tinggi badan itu desimal (1,65 meter).
+
+Contoh:
+  umur = 17         # integer
+  tinggi = 1.65     # float
+  print(7 / 2)      # 3.5
+  print(7 // 2)     # 3 (pembagian bulat di Python)
+
+## 2. Teks (string)
+
+String adalah rangkaian karakter yang ditulis di dalam tanda kutip.
+
+Analogi: tulisan di spanduk. Kamu bisa menyambung dua spanduk jadi satu kalimat panjang, tetapi kamu tidak bisa "menjumlahkan" tulisan seperti menjumlahkan angka.
+
+Contoh:
+  nama = "Sari"
+  print("Halo, " + nama)     # Halo, Sari
+  print(len(nama))           # 4
+  print("5" + "3")           # 53 (bukan 8!)
+
+Perhatikan baris terakhir. "5" dengan tanda kutip adalah teks, jadi + menyambungnya menjadi "53".
+
+## 3. Boolean: benar atau salah
+
+Boolean hanya punya dua nilai: True dan False (di JavaScript ditulis huruf kecil, true dan false).
+
+Analogi: saklar lampu. Hanya ada dua keadaan, nyala atau mati.
+
+Contoh:
+  sudah_login = True
+  print(17 >= 17)    # True
+  print(10 < 3)      # False
+
+Boolean sangat penting karena inilah yang dipakai if untuk mengambil keputusan.
+
+## 4. Tidak ada nilai: None, null, undefined
+
+Kadang kita perlu menyatakan bahwa sebuah variabel memang belum punya nilai. Python memakai None, JavaScript memakai null atau undefined.
+
+Analogi: laci kosong berbeda dengan laci yang berisi kertas bertuliskan angka 0. Contoh nyata: nilai ujian kosong berarti siswa belum ikut ujian, sedangkan nilai 0 berarti siswa ikut ujian dan mendapat nol.
+
+Contoh:
+  nilai_ujian = None    # belum ujian
+  nilai_ujian = 0       # sudah ujian, hasilnya nol
+
+## 5. Kumpulan data: list dan dictionary
+
+Untuk menyimpan banyak nilai sekaligus, ada list (array) dan dictionary (object).
+
+Analogi: list seperti antrean di loket, urutannya penting dan tiap orang punya nomor urut mulai dari 0. Dictionary seperti kartu identitas, tiap kolom punya nama dan isi.
+
+Contoh:
+  nilai = [80, 90, 75]
+  print(nilai[0])            # 80
+  siswa = {"nama": "Sari", "umur": 16}
+  print(siswa["nama"])       # Sari
+
+Hati-hati: dua jebakan klasik. Pertama, 0.1 + 0.2 hasilnya 0.30000000000000004, bukan 0.3, karena komputer menyimpan desimal dalam bentuk biner. Jadi jangan membandingkan desimal dengan sama persis. Kedua, "5" + 3 tidak sama dengan 8; di Python itu error, di JavaScript hasilnya "53". Kalau ragu, cek tipenya: type(x) di Python, typeof x di JavaScript.
+
+## Ringkasnya
+
+Tipe data menentukan apa yang boleh dilakukan terhadap sebuah nilai. Kenali lima jenis utama: angka, teks, boolean, tidak ada nilai, dan kumpulan data. Setiap kali muncul hasil yang aneh, tanyakan pada dirimu: "ini tipenya apa?"
 :: syntax
 ```python
 age = 21          # int
@@ -224,15 +412,74 @@ Kenali tipe data agar operasi menghasilkan nilai yang benar.
 :: definition
 "Operator" berasal dari bahasa Latin "operari" yang berarti bekerja. Operator adalah simbol yang menyuruh komputer melakukan suatu operasi pada nilai, seperti menghitung, membandingkan, atau menggabungkan kondisi.
 :: explanation
-Operator itu seperti tombol di kalkulator: kamu memberi angka, lalu menekan tombol untuk menyuruh sesuatu terjadi. Nilai yang dioperasikan disebut operand. Pada 7 + 3, angka 7 dan 3 adalah operand dan + adalah operator.
+Pernah memakai kalkulator? Kamu memasukkan angka, lalu menekan tombol + atau x untuk menyuruhnya melakukan sesuatu. Operator di pemrograman adalah tombol-tombol itu, dan jumlahnya lebih banyak daripada sekadar tambah dan kali. Ada operator untuk menghitung, membandingkan, menggabungkan syarat, bahkan mengisi variabel.
 
-Ada empat kelompok utama:
-Aritmetika: + - * / % (sisa bagi) dan ** (pangkat). Contoh: 17 % 5 = 2 karena 17 dibagi 5 sisanya 2. Operator % sering dipakai untuk mengecek bilangan genap (n % 2 == 0).
-Perbandingan: == != < > <= >=. Hasilnya selalu boolean. Contoh: 10 > 3 hasilnya true.
-Logika: and, or, not di Python; &&, ||, ! di JavaScript. Contoh: umur >= 17 and punya_ktp berarti keduanya harus benar.
-Penugasan: = untuk mengisi nilai ke variabel, dan bentuk singkat seperti += (skor += 5 sama dengan skor = skor + 5).
+## 1. Operator aritmetika: menghitung
 
-Hati-hati: satu tanda = berarti "isi", bukan "sama dengan". Untuk membandingkan gunakan ==. Di JavaScript lebih aman memakai === karena tidak melakukan konversi tipe diam-diam (5 == "5" bernilai true, tetapi 5 === "5" bernilai false).
+Yang umum: + (tambah), - (kurang), * (kali), / (bagi), ** (pangkat), dan % (sisa bagi, disebut modulo).
+
+Analogi untuk %: kamu membagikan 17 permen kepada 5 anak. Tiap anak dapat 3, dan sisanya 2 permen. Jadi 17 % 5 = 2.
+
+Contoh:
+  print(10 + 4)     # 14
+  print(2 ** 3)     # 8
+  print(17 % 5)     # 2
+
+Trik yang sering dipakai: n % 2 == 0 berarti n genap, karena bilangan genap tidak bersisa kalau dibagi 2.
+
+## 2. Operator perbandingan: membandingkan dua nilai
+
+Operatornya: == (sama dengan), != (tidak sama), >, <, >=, <=. Hasilnya selalu benar atau salah.
+
+Analogi: timbangan dua sisi. Kamu bertanya "apakah sisi kiri lebih berat?" dan jawabannya hanya "ya" atau "tidak".
+
+Contoh:
+  print(10 > 3)      # True
+  print(5 == 5.0)    # True
+  print(7 != 7)      # False
+
+## 3. Operator logika: menggabungkan syarat
+
+Ada tiga: and (keduanya harus benar), or (salah satu cukup), dan not (membalikkan).
+
+Analogi: syarat masuk konser. Kamu boleh masuk jika punya tiket DAN umurmu cukup. Pintu keluar bisa lewat pintu A ATAU pintu B. Dan "NOT hari libur" berarti hari kerja.
+
+Contoh:
+  umur = 20
+  punya_tiket = True
+  print(umur >= 17 and punya_tiket)    # True
+  print(umur < 17 or punya_tiket)      # True
+  print(not punya_tiket)               # False
+
+Di JavaScript tulisannya &&, ||, dan !.
+
+## 4. Operator penugasan: mengisi variabel
+
+Tanda = mengisi variabel. Bentuk singkatnya seperti += menambah isi variabel dengan nilai tertentu.
+
+Analogi: mengisi celengan. Isi celengan bertambah setiap kali kamu memasukkan uang, dan kamu tidak perlu mengosongkannya dulu.
+
+Contoh:
+  skor = 10
+  skor += 5     # sama dengan skor = skor + 5
+  skor *= 2
+  print(skor)   # 30
+
+## 5. Urutan prioritas
+
+Seperti di matematika, perkalian dikerjakan sebelum penjumlahan. Kalau ragu, pakai tanda kurung.
+
+Analogi: persimpangan lalu lintas. Ambulans didahulukan, tetapi polisi yang memakai peluit (tanda kurung) bisa mengatur ulang giliran siapa yang jalan lebih dulu.
+
+Contoh:
+  print(2 + 3 * 4)      # 14
+  print((2 + 3) * 4)    # 20
+
+Hati-hati: kesalahan paling sering adalah memakai = (mengisi) padahal maksudnya == (membandingkan). Di JavaScript, biasakan memakai === karena == mengubah tipe diam-diam sehingga 5 == "5" bernilai true, sedangkan 5 === "5" bernilai false.
+
+## Ringkasnya
+
+Operator aritmetika menghitung, perbandingan menghasilkan benar atau salah, logika menggabungkan syarat, dan penugasan mengisi variabel. Gunakan tanda kurung bila ragu urutannya.
 :: syntax
 ```python
 print(7 // 2, 7 % 2, 2 ** 3)
@@ -268,16 +515,61 @@ Operator membentuk ekspresi; modulo sangat sering dipakai dalam soal logika.
 :: definition
 "Input" berarti sesuatu yang dimasukkan, "output" berarti sesuatu yang dikeluarkan. Dalam pemrograman, input adalah data yang masuk ke program (dari pengguna, file, atau sumber lain) dan output adalah hasil yang dikeluarkan program (ke layar, file, dan lainnya).
 :: explanation
-Program yang tidak punya input dan output seperti mesin yang tertutup rapat: ia bekerja, tetapi kita tidak bisa memberi bahan atau melihat hasilnya. Input dan output adalah jendela komunikasi antara program dan dunia luar.
+Percakapan butuh dua hal: mendengar dan berbicara. Program juga begitu. Input adalah cara program "mendengar" data dari luar, dan output adalah cara program "berbicara" menampilkan hasilnya. Tanpa keduanya, program seperti mesin tertutup: bekerja, tetapi kita tidak bisa memberi bahan atau melihat hasilnya.
 
-Di Python, input() menunggu pengguna mengetik lalu mengembalikan teks, dan print() menampilkan sesuatu ke layar. Di JavaScript, console.log() menampilkan output. Di playground Belajar Bareng Kak Agus, isi panel Input sebelum menekan Run, lalu input() akan membaca baris-barisnya satu per satu.
+## 1. Output: menampilkan hasil
+
+Di Python, print() menampilkan sesuatu ke layar. Di JavaScript, gunakan console.log().
+
+Analogi: print adalah mulut program. Apa pun yang kamu masukkan ke dalam tanda kurung akan "diucapkan".
 
 Contoh:
-nama = input()
-print("Halo, " + nama)
-Jika inputnya Sari, outputnya: Halo, Sari
+  print("Halo!")                 # Halo!
+  print("Total:", 75000)         # Total: 75000
 
-Ingat satu jebakan klasik: input() di Python selalu menghasilkan teks, walaupun yang diketik angka. Kalau mengetik 5 lalu langsung dijumlah dengan 3, Python akan protes atau menggabungkan teks. Ubah dulu ke angka (lihat materi Type Conversion).
+Kalau memberi beberapa nilai dipisah koma, Python menaruh satu spasi di antaranya.
+
+## 2. Input: menerima data
+
+Di Python, input() menunggu seseorang mengetik, lalu mengembalikan apa yang diketik. Di playground Belajar Bareng Kak Agus, isi dulu panel Input sebelum menekan Run. Setiap pemanggilan input() membaca satu baris dari panel itu.
+
+Analogi: kolom isian di formulir. Program menyodorkan formulir, dan pengguna mengisinya.
+
+Contoh:
+  nama = input()
+  print("Halo, " + nama)
+
+Jika panel Input berisi Sari, hasilnya Halo, Sari. Kalau programnya memanggil input() dua kali, baris pertama dibaca oleh panggilan pertama dan baris kedua oleh panggilan kedua.
+
+## 3. Input selalu berupa teks
+
+Ini jebakan paling terkenal. Walau kamu mengetik angka, input() tetap menghasilkan string.
+
+Analogi: formulir pendaftaran yang semua kolomnya berupa tulisan tangan. Tulisan "17" itu masih tulisan, belum angka yang bisa dihitung.
+
+Contoh:
+  umur = int(input())
+  print(umur + 1)
+
+Jika input 17, hasilnya 18. Tanpa int(), Python akan error saat mencoba menjumlahkan teks "17" dengan angka 1.
+
+## 4. Memecah input dengan split
+
+Kadang beberapa nilai ditulis dalam satu baris, dipisah spasi atau koma. Method split() memecahnya menjadi list.
+
+Analogi: menggunting pita panjang di setiap tanda titik. Satu pita (teks) menjadi beberapa potongan terpisah, dan kamu yang menentukan di mana guntingnya (spasi atau koma).
+
+Contoh:
+  a, b = input().split()
+  print(int(a) + int(b))
+
+Jika input 4 7, a berisi "4" dan b berisi "7", lalu hasilnya 11. Untuk daftar yang dipisah koma, pakai split(","). Misalnya "apel,jeruk,mangga" dipecah menjadi tiga item.
+
+Hati-hati: banyak soal latihan dinilai persis karakter demi karakter. Jangan mencetak teks tambahan seperti "Masukkan angka:" kalau soal hanya meminta hasilnya, dan perhatikan format yang diminta, termasuk spasi dan huruf besar kecil.
+
+## Ringkasnya
+
+print atau console.log untuk menampilkan, input untuk menerima. Ingat bahwa input() selalu teks, jadi ubah dulu ke angka bila perlu, dan gunakan split untuk memecah beberapa nilai dalam satu baris.
 :: syntax
 ```python
 name = input()
@@ -320,16 +612,64 @@ Baca, konversi, proses, lalu cetak.
 :: definition
 "Konversi" berasal dari bahasa Latin "convertere" yang berarti mengubah arah atau bentuk. Konversi tipe adalah mengubah sebuah nilai dari satu tipe data ke tipe data lain, misalnya teks "42" menjadi angka 42.
 :: explanation
-Bayangkan kamu punya uang dolar dan perlu membayar dengan rupiah. Nilainya sama-sama uang, tetapi harus ditukar dulu. Data juga begitu: teks "42" dan angka 42 kelihatan mirip, tetapi komputer menganggapnya berbeda sampai kamu mengubahnya.
+Bayangkan kamu pergi ke luar negeri membawa uang rupiah, tetapi toko hanya menerima dolar. Uangmu bernilai, namun harus ditukar dulu di money changer. Data di program sama: teks "42" dan angka 42 terlihat mirip, tetapi komputer menganggapnya berbeda sampai kamu "menukarnya" lewat konversi tipe.
 
-Konversi eksplisit adalah ketika kamu sendiri yang menyuruh. Di Python: int("42"), float("3.5"), str(42). Di JavaScript: Number("42"), String(42), Boolean(1).
+## 1. Konversi eksplisit: kamu yang memerintahkan
 
-Contoh: umur dibaca dari input sebagai teks "17". Untuk menghitung umur tahun depan:
-umur = int(input())
-print(umur + 1)
-Hasilnya 18. Tanpa int(), "17" + 1 akan error di Python.
+Konversi eksplisit adalah ketika kamu sendiri menulis perintah untuk mengubah tipe. Di Python ada int(), float(), str(), dan bool(). Di JavaScript ada Number(), String(), dan Boolean().
 
-Konversi implisit (coercion) adalah ketika bahasa mengubah tipe sendiri tanpa diminta. JavaScript terkenal melakukannya: "5" + 3 menghasilkan "53" (teks), sedangkan "5" - 3 menghasilkan 2 (angka). Hasil seperti ini sering mengejutkan, jadi lebih aman mengubah tipe secara eksplisit. Perlu diingat juga bahwa konversi bisa gagal: int("halo") menghasilkan error karena "halo" bukan angka.
+Analogi: transaksi di money changer. Kamu sendiri yang bilang "tukarkan ini ke mata uang itu".
+
+Contoh:
+  print(int("42"))       # 42
+  print(float("3.5"))    # 3.5
+  print(str(42))         # "42"
+  print(bool(0))         # False
+
+## 2. Kenapa konversi diperlukan
+
+Kasus paling umum: data dari input() selalu teks, sedangkan perhitungan butuh angka.
+
+Analogi: tidak bisa membayar bakso pakai uang dolar. Harus ditukar dulu ke rupiah.
+
+Contoh:
+  harga = input()                # pengguna mengetik 15000
+  total = int(harga) * 2
+  print(total)                   # 30000
+
+Coba bayangkan kalau int() dilupakan: "15000" * 2 di Python menghasilkan "1500015000", yaitu teks yang diulang dua kali. Tidak error, tetapi hasilnya salah.
+
+## 3. Konversi yang gagal
+
+Tidak semua teks bisa diubah menjadi angka.
+
+Analogi: menukar uang mainan Monopoli ke rupiah. Kasir mana pun akan menolak, karena uang mainan memang bukan uang. Begitu juga teks "halo", ia tidak bisa menjadi angka.
+
+Contoh:
+  int("halo")     # ValueError
+  int("3.5")      # ValueError
+  int(float("3.5"))   # 3
+
+Teks "3.5" tidak bisa langsung menjadi int, jadi ubah dulu ke float. Perhatikan juga bahwa int(3.5) memotong bagian desimal menjadi 3, bukan membulatkan. Di JavaScript, Number("halo") tidak error tetapi menghasilkan NaN (Not a Number), jadi kamu perlu memeriksanya dengan Number.isNaN().
+
+## 4. Konversi implisit di JavaScript
+
+JavaScript kadang mengubah tipe sendiri tanpa diminta, disebut coercion. Hasilnya sering mengejutkan.
+
+Analogi: kasir yang menebak maksudmu sendiri. Kamu menyebut "lima" dan "tiga", lalu ia menuliskan "53" karena mengira itu nomor, bukan penjumlahan. Kadang tebakannya benar, kadang salah, jadi lebih aman kamu yang menyebut maksudnya dengan jelas.
+
+Contoh:
+  "5" + 3     // "53"  (teks disambung)
+  "5" - 3     // 2     (diubah jadi angka)
+  true + 1    // 2
+
+Untuk operator +, kalau salah satu sisi adalah teks, hasilnya penyambungan teks. Untuk operator - tidak ada arti penyambungan, jadi teks diubah menjadi angka.
+
+Hati-hati: jangan mengandalkan konversi implisit. Selalu ubah tipe secara eksplisit supaya maksudmu jelas. Dan selalu pikirkan apa yang terjadi kalau datanya tidak bisa diubah, misalnya pengguna mengetik huruf padahal diminta angka.
+
+## Ringkasnya
+
+Konversi tipe adalah "menukar" data ke tipe lain agar bisa dipakai. Lakukan secara eksplisit, ingat bahwa konversi bisa gagal, dan waspadai coercion otomatis di JavaScript.
 :: syntax
 ```python
 int("42"); float("3.5"); str(10)
@@ -366,18 +706,82 @@ Konversi secara eksplisit agar perilaku mudah ditebak.
 :: definition
 Dari bahasa Inggris: if = jika, else = jika tidak, else if = jika tidak, tetapi jika. Percabangan adalah struktur yang membuat program menjalankan blok kode yang berbeda tergantung pada benar atau salahnya suatu kondisi.
 :: explanation
-Dalam hidup kita terus membuat keputusan bersyarat: jika hujan, bawa payung; jika tidak, pakai topi. Percabangan memberi program kemampuan yang sama.
+Hidup penuh persimpangan. Kalau hujan, kamu bawa payung. Kalau tidak, kamu pakai topi. Kalau saldo cukup, kamu beli. Kalau tidak, kamu menabung dulu. Percabangan memberi program kemampuan yang sama: memilih langkah berbeda tergantung keadaan. Tanpa percabangan, program hanya bisa mengerjakan hal yang sama untuk semua situasi.
 
-Cara kerjanya: kondisi diperiksa dari atas ke bawah. Begitu ada yang benar, blok itu dijalankan dan sisanya dilewati. Else adalah penampung untuk "semua kasus lainnya".
+## 1. if: satu pilihan
 
-Contoh: menentukan nilai huruf.
-Jika nilai >= 80 maka "A".
-Jika tidak, jika nilai >= 70 maka "B".
-Jika tidak, jika nilai >= 60 maka "C".
-Selain itu "D".
-Untuk nilai 75: cek 75 >= 80 (salah), lalu 75 >= 70 (benar), hasilnya "B", dan pengecekan berhenti di situ.
+If menjalankan sebuah blok kode hanya kalau kondisinya benar. Kalau salah, blok itu dilewati begitu saja.
 
-Karena urutan penting, susun kondisi dari yang paling spesifik atau ketat ke yang paling umum. Kalau kamu menaruh "nilai >= 60" paling atas, nilai 95 pun akan jadi "C" karena kondisi itu benar lebih dulu. Ini bug yang sangat sering terjadi.
+Analogi: "Kalau hujan, bawa payung." Kalau tidak hujan, ya tidak apa-apa, kamu tidak melakukan apa pun.
+
+Contoh:
+  saldo = 80000
+  harga = 50000
+  if saldo >= harga:
+      print("Pembayaran berhasil")
+
+Karena 80000 >= 50000 benar, pesan tercetak. Perhatikan baris print menjorok ke dalam; itu tanda bahwa baris itu "milik" if.
+
+## 2. if-else: dua jalur
+
+Else menangani semua keadaan yang tidak memenuhi kondisi if.
+
+Analogi: lampu lalu lintas. Kalau hijau, jalan. Kalau tidak, berhenti. Tidak ada kemungkinan ketiga.
+
+Contoh:
+  umur = 15
+  if umur >= 17:
+      print("Boleh membuat KTP")
+  else:
+      print("Belum cukup umur")
+
+Dengan umur 15, kondisi salah sehingga yang berjalan adalah blok else.
+
+## 3. else if: banyak jalur
+
+Bila ada lebih dari dua kemungkinan, tambahkan else if (di Python ditulis elif). Kondisi diperiksa dari atas ke bawah, dan begitu satu benar, sisanya diabaikan.
+
+Analogi: resepsionis yang memeriksa satu per satu. "Punya tiket VIP? Silakan lewat pintu VIP. Bukan? Punya tiket reguler? Silakan pintu reguler. Bukan juga? Mohon beli tiket dulu."
+
+Contoh: menentukan nilai huruf untuk nilai 75.
+
+  nilai = 75
+  if nilai >= 80:
+      print("A")
+  elif nilai >= 70:
+      print("B")
+  elif nilai >= 60:
+      print("C")
+  else:
+      print("D")
+
+Pemeriksaan: apakah 75 >= 80? Tidak. Apakah 75 >= 70? Ya, cetak "B", lalu berhenti. Cabang C dan D tidak pernah diperiksa.
+
+## 4. Urutan kondisi itu penting
+
+Karena pemeriksaan berhenti pada kondisi pertama yang benar, urutan menentukan hasil. Susun dari yang paling ketat ke yang paling longgar.
+
+Analogi: penjaga pintu yang memeriksa tiket. Kalau ia memulai dengan "siapa pun yang punya tiket boleh masuk lewat pintu biasa", penumpang VIP tidak pernah diarahkan ke pintu VIP. Pemeriksaan harus dimulai dari kategori yang paling khusus.
+
+Contoh: kalau kamu menaruh nilai >= 60 di paling atas, maka nilai 95 pun akan mendapat "C", karena 95 >= 60 benar lebih dulu, dan pengecekan berhenti di situ. Kondisi untuk "A" tidak pernah dicapai.
+
+## 5. Menggabungkan syarat
+
+Kamu tidak perlu membuat if di dalam if bila syaratnya bisa digabung dengan and atau or.
+
+Analogi: pintu dengan dua kunci. Pintu hanya terbuka kalau kunci A dan kunci B diputar bersamaan (and). Kamu tidak perlu membangun dua pintu berlapis untuk itu.
+
+Contoh:
+  punya_tiket = True
+  umur = 20
+  if punya_tiket and umur >= 17:
+      print("Silakan masuk")
+
+Hati-hati: dua kesalahan umum. Pertama, urutan kondisi terbalik sehingga ada cabang yang tidak pernah tercapai. Kedua, menulis beberapa if terpisah padahal kondisinya saling meniadakan. Misalnya dua if untuk "nilai >= 70" dan "nilai >= 60" akan sama-sama berjalan untuk nilai 75, padahal kamu hanya ingin satu hasil. Pakai else if.
+
+## Ringkasnya
+
+If memilih satu jalur, else menangani sisanya, dan else if memberi banyak jalur yang diperiksa berurutan. Perhatikan urutan kondisi dan gabungkan syarat yang berkaitan dengan and atau or.
 :: syntax
 ```python
 if condition:
@@ -430,15 +834,76 @@ Gunakan if/else if/else untuk keputusan bertingkat.
 :: definition
 "Switch" berarti saklar atau pengalih, "case" berarti kasus. Switch case adalah struktur yang memilih satu cabang dengan mencocokkan sebuah nilai terhadap beberapa kemungkinan kasus.
 :: explanation
-Bayangkan lift: kamu menekan angka 3 dan lift langsung menuju lantai 3, bukan memeriksa "apakah lantai 1? apakah lantai 2?" satu per satu. Switch seperti itu: satu nilai masuk, langsung diarahkan ke kasus yang cocok.
+Pernah naik lift? Kamu menekan angka 5 dan lift langsung menuju lantai 5. Ia tidak bertanya satu-satu "lantai 1? lantai 2? lantai 3?". Switch case bekerja seperti itu: satu nilai masuk, lalu program langsung diarahkan ke "lantai" yang cocok. Ini alternatif yang lebih rapi dibanding deretan else if yang panjang saat kamu membandingkan satu nilai dengan banyak kemungkinan pasti.
 
-Switch cocok ketika satu nilai dibandingkan dengan banyak kemungkinan yang pasti (misalnya nomor hari, kode menu, atau status). Kodenya lebih rapi daripada rangkaian else-if yang panjang.
+## 1. Satu nilai, banyak kemungkinan
 
-Contoh: hari 1 = Senin, 2 = Selasa, 3 = Rabu, dan seterusnya. Jika hari = 2, program langsung menjalankan kasus "Selasa".
+Switch cocok ketika kamu mencocokkan satu nilai (misalnya nomor hari, kode menu, atau status) dengan beberapa pilihan pasti.
 
-Di JavaScript, tiap case biasanya diakhiri break. Tanpa break, eksekusi terus jatuh ke case berikutnya (fall-through), dan itu sumber bug klasik. Misalnya hari = 2 tanpa break akan mencetak "Selasa" lalu juga "Rabu". Ada kasus default untuk menangani nilai yang tidak cocok dengan kasus mana pun.
+Analogi: remote televisi. Kamu menekan 7, dan layar langsung pindah ke channel 7.
 
-Python baru punya match-case sejak versi 3.10 dan tidak mengalami fall-through. Sebelum itu orang memakai if/elif.
+Contoh di JavaScript: mengubah nomor hari menjadi nama hari.
+
+  const hari = 2;
+  switch (hari) {
+    case 1: console.log("Senin"); break;
+    case 2: console.log("Selasa"); break;
+    case 3: console.log("Rabu"); break;
+  }
+
+Dengan hari = 2, yang tercetak adalah "Selasa".
+
+## 2. break dan fall-through
+
+Di JavaScript, setelah menemukan kasus yang cocok, program terus "jatuh" ke kasus di bawahnya sampai bertemu break. Ini disebut fall-through.
+
+Analogi: air yang mengalir menuruni tangga. Kalau tidak ada pintu (break) di tiap anak tangga, air terus mengalir ke bawah.
+
+Contoh: kode di atas tanpa break. Untuk hari = 2, program mencetak "Selasa" lalu terus mencetak "Rabu". Kamu mengira hanya satu hasil, padahal ada dua. Itulah sumber bug klasik.
+
+Fall-through sesekali sengaja dipakai untuk menggabungkan kasus, misalnya "case 6" dan "case 7" sama-sama mencetak "Akhir pekan".
+
+## 3. default: kasus lainnya
+
+Default menangani nilai yang tidak cocok dengan kasus mana pun.
+
+Analogi: pilihan "Lainnya" di formulir survei.
+
+Contoh: kalau hari = 9, tidak ada case yang cocok, sehingga blok default yang berjalan dan mencetak "Hari tidak valid". Tanpa default, program diam saja dan kamu tidak tahu ada input yang salah.
+
+## 4. Di Python: match-case dan alternatifnya
+
+Python baru punya match-case sejak versi 3.10, dan tidak mengalami fall-through.
+
+Analogi: papan direktori di lobi gedung. Kamu mencari nama perusahaan di daftar, lalu langsung tahu lantainya tanpa menyusuri tiap lantai.
+
+Contoh:
+  perintah = "stop"
+  match perintah:
+      case "start" | "run":
+          print("Mulai")
+      case "stop":
+          print("Berhenti")
+      case _:
+          print("Perintah tidak dikenal")
+
+Tanda | berarti "atau", dan _ berfungsi sebagai default. Untuk Python lama, gunakan if dan elif, atau dictionary sebagai tabel pencocokan.
+
+## 5. Kapan memakai switch, kapan if?
+
+Pakai switch untuk mencocokkan satu nilai pasti dengan banyak pilihan (nomor hari, kode menu). Pakai if untuk rentang atau syarat gabungan. Misalnya "umur 17 sampai 25" tidak cocok untuk switch karena itu rentang, bukan nilai pasti.
+
+Analogi: memilih alat. Kunci pas (switch) pas untuk baut yang ukurannya pasti, sedangkan tang serbaguna (if) lebih cocok untuk berbagai situasi.
+
+Contoh: "tampilkan nama hari dari nomor 1 sampai 7" cocok memakai switch karena nilainya pasti. Sedangkan "diskon 10% untuk belanja 100 ribu sampai 500 ribu" memakai if karena berupa rentang:
+  if total >= 100000 and total <= 500000:
+      diskon = 0.10
+
+Hati-hati: dua kesalahan yang sering terjadi, yaitu lupa break di JavaScript, dan tidak menyediakan default sehingga nilai yang tak terduga lolos tanpa terdeteksi.
+
+## Ringkasnya
+
+Switch mengarahkan satu nilai ke kasus yang cocok. Ingat break di JavaScript, siapkan default, dan pakai if kalau yang dibandingkan berupa rentang atau syarat gabungan.
 :: syntax
 ```javascript
 switch (value) {
@@ -498,19 +963,68 @@ Switch cocok untuk banyak pilihan diskret.
 :: definition
 Kata Inggris: for = untuk, while = selama, do = lakukan. Loop (perulangan) berasal dari kata "loop" yang berarti lingkaran atau putaran: struktur yang mengulang sebuah blok kode beberapa kali.
 :: explanation
-Bayangkan kamu disuruh menulis "Aku akan rajin belajar" sebanyak 100 kali. Menulisnya satu per satu itu melelahkan; dengan loop kamu cukup berkata "tulis kalimat ini 100 kali".
+Bayangkan kamu dihukum menulis "Aku akan rajin belajar" sebanyak 100 kali. Menulisnya satu per satu itu melelahkan, dan kalau jumlahnya diubah jadi 500, kamu harus menulis lebih banyak lagi. Dengan loop, kamu cukup berkata "ulangi 100 kali", dan komputer yang mengerjakannya tanpa lelah. Loop (perulangan) adalah salah satu alat paling berguna dalam pemrograman.
 
-Tiga jenis utama:
-For: dipakai ketika jumlah pengulangan sudah diketahui atau ada kumpulan data untuk dilewati. Contoh: for i dari 1 sampai 5 mencetak 1, 2, 3, 4, 5.
-While: dipakai ketika berhenti bergantung pada kondisi. Contoh: selama saldo masih lebih dari 0, terus kurangi saldo.
-Do-while (hanya di JavaScript): seperti while, tetapi isi dijalankan minimal satu kali dulu baru kondisi diperiksa. Cocok untuk "tampilkan menu, lalu ulangi selama pengguna belum memilih keluar".
+## 1. for: jumlah ulangan sudah jelas
 
-Contoh: menjumlahkan 1 sampai 5.
-total = 0
-untuk i dari 1 sampai 5: total = total + i
-Hasil total = 15.
+For dipakai saat kamu tahu berapa kali mengulang, atau saat ada kumpulan data yang mau dilewati satu per satu.
 
-Waspadai infinite loop, yaitu loop yang kondisinya tidak pernah menjadi salah (misalnya lupa mengubah variabel penghitung), sehingga program tidak pernah selesai. Python tidak punya do-while; polanya memakai while True lalu break.
+Analogi: berlari mengelilingi lapangan tiga putaran. Jumlah putarannya sudah ditentukan sejak awal.
+
+Contoh:
+  for i in range(1, 6):
+      print(i)
+
+Hasilnya 1, 2, 3, 4, 5. Perhatikan range(1, 6) berhenti SEBELUM 6. Untuk mengulang tiap elemen list:
+
+  for buah in ["apel", "jeruk"]:
+      print(buah)
+
+## 2. while: selama syarat masih benar
+
+While mengulang selama kondisinya benar, dan kamu tidak perlu tahu jumlah ulangannya di awal.
+
+Analogi: mengisi bak mandi. Kamu terus mengisi selama bak belum penuh, tanpa tahu persis berapa ember yang dibutuhkan.
+
+Contoh:
+  saldo = 100000
+  while saldo > 0:
+      saldo = saldo - 25000
+      print(saldo)
+
+Hasilnya 75000, 50000, 25000, 0. Setelah saldo menjadi 0, kondisi saldo > 0 salah dan loop berhenti. Loop berjalan empat kali.
+
+## 3. do-while (di JavaScript)
+
+Do-while mirip while, tetapi isi loop dijalankan minimal satu kali dulu, baru kondisi diperiksa. Python tidak punya do-while.
+
+Analogi: mencicipi masakan. Kamu pasti mencicipi sekali dulu, baru memutuskan perlu menambah garam atau tidak.
+
+Contoh: menampilkan menu sampai pengguna memilih keluar. Menu pasti ditampilkan minimal sekali.
+
+  let pilihan;
+  do {
+    pilihan = tampilkanMenu();
+  } while (pilihan !== "keluar");
+
+## 4. Tiga bagian dalam sebuah loop
+
+Loop yang benar biasanya punya tiga hal: titik awal, syarat berhenti, dan langkah perubahan.
+
+Analogi: lintasan lari. Ada garis start (titik awal), garis finis (syarat berhenti), dan langkah kaki yang membawamu maju (perubahan setiap putaran).
+
+Contoh di JavaScript:
+  for (let i = 1; i <= 3; i++) {
+    console.log(i);
+  }
+
+Di sini i = 1 adalah titik awal, i <= 3 adalah syarat, dan i++ adalah langkah (tambah 1 setiap putaran). Kalau salah satu hilang atau salah, loop bisa tidak berjalan atau tidak pernah berhenti.
+
+Hati-hati: infinite loop terjadi ketika kondisi tidak pernah menjadi salah, biasanya karena lupa mengubah variabel kondisi. Misalnya while saldo > 0 tanpa baris yang mengurangi saldo. Kesalahan lain adalah off-by-one, misalnya range(1, 5) hanya menghasilkan 1 sampai 4, bukan 1 sampai 5.
+
+## Ringkasnya
+
+Gunakan for saat jumlah ulangan jelas atau ada kumpulan data, while saat berhenti bergantung kondisi, dan do-while saat isi harus jalan minimal sekali. Pastikan selalu ada langkah yang membuat kondisi akhirnya menjadi salah.
 :: syntax
 ```javascript
 for (let i = 0; i < 3; i++) {}
@@ -556,14 +1070,71 @@ Pilih jenis loop sesuai cara kamu tahu kapan harus berhenti.
 :: definition
 "Nested" berarti bersarang, seperti sarang burung yang berada di dalam sarang lain. Nested loop adalah perulangan yang berada di dalam perulangan lain.
 :: explanation
-Analogi paling mudah adalah jam. Jarum menit berputar 60 kali untuk setiap satu putaran jarum jam. Loop luar seperti jarum jam, loop dalam seperti jarum menit: loop dalam harus selesai penuh dulu sebelum loop luar maju satu langkah.
+Lihat jam dinding. Jarum menit berputar 60 kali untuk setiap satu putaran jarum jam. Jarum menit selesai berputar penuh dulu, baru jarum jam maju satu langkah. Nested loop (loop bersarang) bekerja persis begitu: ada loop di dalam loop, dan loop yang di dalam harus selesai dulu sebelum loop luar maju ke langkah berikutnya.
 
-Contoh: mencetak tabel perkalian kecil.
-Untuk i dari 1 sampai 3:
-  Untuk j dari 1 sampai 3: cetak i x j
-Urutan jalannya: i = 1 dengan j = 1, 2, 3; lalu i = 2 dengan j = 1, 2, 3; lalu i = 3 dengan j = 1, 2, 3. Total ada 3 x 3 = 9 langkah.
+## 1. Loop di dalam loop
 
-Nested loop berguna untuk data dua dimensi seperti tabel, grid, papan catur, atau membandingkan setiap pasangan elemen. Tetapi hati-hati dengan biayanya: jika kedua loop berjalan n kali, total kerjanya n x n, atau O(n^2). Untuk n = 1.000 itu sudah 1.000.000 langkah. Kalau datamu besar, pertimbangkan cara lain agar tidak perlu loop bersarang.
+Setiap kali loop luar berputar satu kali, loop dalam berputar penuh dari awal sampai akhir.
+
+Analogi: petugas kebersihan di hotel. Ia mengecek lantai 1 sampai lantai 3 (loop luar), dan di setiap lantai ia mengecek kamar 1 sampai kamar 4 (loop dalam). Di lantai 1 ia memeriksa keempat kamar dulu, baru naik ke lantai 2.
+
+Contoh: tabel perkalian 3 x 3.
+
+  for i in range(1, 4):
+      for j in range(1, 4):
+          print(i, "x", j, "=", i * j)
+
+Urutan jalannya: i = 1 dengan j = 1, 2, 3 (hasil 1, 2, 3). Lalu i = 2 dengan j = 1, 2, 3 (hasil 2, 4, 6). Lalu i = 3 dengan j = 1, 2, 3 (hasil 3, 6, 9). Total ada 3 x 3 = 9 baris keluaran.
+
+## 2. Mencetak pola
+
+Nested loop sering dipakai untuk menggambar pola. Biasanya loop luar mewakili baris, dan loop dalam mewakili isi tiap baris.
+
+Analogi: menyusun kursi di aula. Tiap baris punya jumlah kursi tertentu. Kamu menyusun baris demi baris, dan di dalam tiap baris kursi demi kursi.
+
+Contoh: segitiga bintang.
+
+  for baris in range(1, 4):
+      print("*" * baris)
+
+Hasilnya:
+
+  *
+  **
+  ***
+
+Di sini kita memakai trik "*" * baris untuk mengulang bintang. Kalau kamu mau menulis dengan loop dalam secara eksplisit, loop dalam mencetak satu bintang sebanyak nomor baris, lalu pindah ke baris baru.
+
+## 3. Data dua dimensi: grid dan tabel
+
+Banyak data berbentuk tabel dengan baris dan kolom, misalnya papan catur, lembar Excel, atau denah tempat duduk. Untuk menelusurinya, kamu butuh loop untuk baris dan loop untuk kolom.
+
+Analogi: membaca jadwal pelajaran. Kamu membaca baris hari Senin dari kiri ke kanan, lalu pindah ke baris Selasa, dan seterusnya.
+
+Contoh: menjumlahkan semua angka di sebuah grid.
+
+  grid = [[1, 2], [3, 4]]
+  total = 0
+  for baris in grid:
+      for nilai in baris:
+          total += nilai
+  print(total)    # 10
+
+Loop luar mengambil satu baris ([1, 2], lalu [3, 4]). Loop dalam mengambil tiap angka di baris itu.
+
+## 4. Berapa banyak kerja yang terjadi?
+
+Kalau loop luar berjalan n kali dan loop dalam juga n kali, total langkahnya n x n. Untuk data kecil tidak terasa, tetapi untuk data besar bisa lambat.
+
+Analogi: jabat tangan di pesta. Kalau tiap tamu bersalaman dengan semua tamu lain, jumlah salaman melonjak jauh lebih cepat daripada jumlah tamunya.
+
+Contoh: dengan n = 1.000, kerjanya 1.000 x 1.000 = 1.000.000 langkah. Untuk n = 100.000, jadi 10 miliar langkah, dan program terasa membeku. Itulah mengapa nanti kamu belajar notasi Big O, termasuk O(n^2) untuk kasus seperti ini.
+
+Hati-hati: dua kesalahan umum. Pertama, memakai nama variabel yang sama (misalnya i) pada loop luar dan dalam sehingga nilainya saling menimpa. Pakai nama yang beda dan bermakna seperti baris dan kolom. Kedua, mengira break di loop dalam menghentikan semuanya; padahal ia hanya menghentikan loop dalam.
+
+## Ringkasnya
+
+Loop bersarang cocok untuk tabel, grid, dan pola. Loop dalam selesai penuh untuk setiap putaran loop luar, sehingga total langkahnya perkalian keduanya. Hati-hati dengan biayanya pada data besar.
 :: syntax
 ```python
 for i in range(2):
@@ -604,13 +1175,79 @@ Berguna untuk grid dan pasangan elemen, tetapi perhatikan kompleksitas.
 :: definition
 Break berarti memutus atau mematahkan, continue berarti melanjutkan. Break menghentikan loop sepenuhnya, sedangkan continue melewati sisa isi loop pada putaran ini lalu lanjut ke putaran berikutnya.
 :: explanation
-Bayangkan kamu mencari kunci di dalam laci yang berisi 10 benda, satu per satu. Begitu kunci ketemu, kamu berhenti mencari. Itulah break. Sekarang bayangkan kamu memeriksa laci itu, tetapi setiap melihat kertas kosong kamu langsung abaikan dan ambil benda berikutnya. Itulah continue.
+Bayangkan kamu mencari kunci motor di laci yang berisi sepuluh benda. Kamu memeriksa satu per satu, dan begitu kunci ketemu, kamu berhenti mencari. Kamu tidak akan memeriksa benda sisanya, bukan? Atau bayangkan kamu mengurutkan tumpukan struk, dan setiap kali menemui struk kosong, kamu langsung meletakkannya dan lanjut ke struk berikutnya. Dua kebiasaan itu adalah break dan continue, alat untuk mengendalikan jalannya loop.
 
-Contoh break: mencari angka genap pertama di daftar [3, 7, 8, 5, 10]. Setelah menemukan 8, kita break. Angka 5 dan 10 tidak perlu diperiksa lagi, sehingga lebih efisien.
+## 1. break: berhenti total
 
-Contoh continue: menjumlahkan hanya angka positif dari [4, -2, 6, -1]. Setiap menemui angka negatif, kita continue (lewati). Hasilnya 4 + 6 = 10.
+Break menghentikan loop saat itu juga, dan program lanjut ke baris setelah loop.
 
-Continue membuat kode lebih datar karena tidak perlu if bersarang. Satu hal penting: break dan continue hanya memengaruhi loop terdalam tempat mereka berada. Kalau ada nested loop, break di loop dalam tidak menghentikan loop luar.
+Analogi: begitu kunci ditemukan, berhenti mencari. Tidak ada gunanya memeriksa sisanya.
+
+Contoh: mencari nama "Budi" di sebuah daftar.
+
+  users = ["ani", "budi", "citra", "dedi"]
+  for u in users:
+      if u == "budi":
+          print("ditemukan")
+          break
+
+Loop hanya berjalan dua putaran: "ani" (bukan), lalu "budi" (ketemu, break). "citra" dan "dedi" tidak pernah diperiksa. Pada daftar dengan jutaan data, penghematannya sangat terasa.
+
+## 2. continue: lewati yang ini
+
+Continue melewati sisa isi loop pada putaran saat ini, lalu langsung lanjut ke putaran berikutnya. Loop-nya sendiri tidak berhenti.
+
+Analogi: memilah struk. Kalau struknya kosong, kamu abaikan dan ambil struk berikutnya, bukan berhenti memilah.
+
+Contoh: menjumlahkan hanya angka positif.
+
+  angka = [4, -2, 6, -1]
+  total = 0
+  for n in angka:
+      if n < 0:
+          continue
+      total += n
+  print(total)    # 10
+
+Angka -2 dan -1 dilewati karena memicu continue. Yang dijumlahkan hanya 4 dan 6, jadi hasilnya 10. Dengan continue kodenya lebih datar, karena kamu tidak perlu membungkus semua perhitungan di dalam if yang panjang.
+
+## 3. Di dalam loop bersarang
+
+Pada nested loop, break dan continue hanya memengaruhi loop yang paling dalam, yaitu tempat mereka berada.
+
+Analogi: keluar dari sebuah kamar tidak berarti keluar dari gedung. Kamu baru pindah ke kamar berikutnya.
+
+Contoh: mencari angka 5 di sebuah grid.
+
+  grid = [[1, 2], [5, 4], [7, 8]]
+  for baris in grid:
+      for n in baris:
+          if n == 5:
+              break
+
+Break hanya menghentikan loop dalam pada baris kedua. Loop luar tetap lanjut ke baris ketiga. Kalau kamu ingin berhenti total, biasanya cukup memakai function dan return, atau variabel penanda.
+
+## 4. Kapan lebih baik memakai kondisi loop?
+
+Kalau alasan berhenti sebenarnya adalah kondisi loop itu sendiri, tulis di kondisi, bukan dengan break. Contoh: while saldo > 0 lebih jelas daripada while True dengan if di dalamnya. Pakai break untuk keadaan khusus seperti "sudah ketemu".
+
+Analogi: pintu otomatis di lift. Normalnya pintu menutup sendiri saat waktunya habis (kondisi loop). Tombol darurat (break) dipakai untuk keadaan khusus, bukan untuk hal yang bisa diatur lewat jadwal biasa.
+
+Contoh: dua versi yang hasilnya sama, tetapi yang kedua lebih mudah dibaca.
+
+  while True:
+      if saldo <= 0:
+          break
+      saldo -= 25000
+
+  while saldo > 0:
+      saldo -= 25000
+
+Hati-hati: dua kesalahan yang sering terjadi. Pertama, mengira break keluar dari semua loop bersarang. Kedua, memakai continue di dalam while sebelum variabel penghitung ditambah. Karena baris penambah terlewati, kondisinya tidak pernah berubah, dan loop berjalan selamanya.
+
+## Ringkasnya
+
+Break menghentikan loop, continue melewati satu putaran. Keduanya hanya berlaku pada loop terdalam. Pakai untuk menghemat kerja dan merapikan kode, tetapi pastikan variabel penghitung tetap berubah.
 :: syntax
 ```python
 for x in range(5):
@@ -662,13 +1299,66 @@ Break untuk berhenti, continue untuk melewati.
 :: definition
 "Function" berasal dari bahasa Latin "functio" yang berarti pelaksanaan atau penunaian tugas. Function adalah blok kode bernama yang mengerjakan satu tugas tertentu dan dapat dipanggil berulang kali.
 :: explanation
-Bayangkan mesin pembuat kopi. Kamu tidak perlu tahu cara kerja di dalamnya; cukup tekan tombol dan kopi keluar. Function juga begitu: tulis langkah-langkahnya sekali, beri nama, lalu pakai kapan saja dengan menyebut namanya.
+Pernahkah kamu memakai mesin pembuat kopi? Kamu tidak perlu tahu cara kerja pompa dan pemanasnya. Kamu cukup menekan tombol, dan kopi keluar. Function adalah "mesin kopi" di dunia kode: sebuah blok instruksi yang diberi nama, ditulis sekali, lalu bisa dipakai berulang kali hanya dengan memanggil namanya.
 
-Manfaat function: menghindari penulisan kode yang sama berulang, memecah masalah besar menjadi bagian kecil yang mudah dipahami, dan memudahkan perbaikan karena kalau ada kesalahan cukup diperbaiki di satu tempat.
+## 1. Membuat dan memanggil function
 
-Contoh: tanpa function, kamu menulis rumus luas persegi panjang (panjang x lebar) di 10 tempat. Dengan function luas_persegi_panjang, rumusnya hanya ada di satu tempat dan dipakai di 10 tempat itu. Jika ternyata rumusnya perlu diubah, kamu mengubahnya sekali saja.
+Ada dua langkah: mendefinisikan function (menulis resepnya) dan memanggilnya (memasaknya). Menulis function saja belum menjalankannya.
 
-Aturan emas: satu function mengerjakan satu hal, dan namanya menjelaskan hal itu (hitung_total, bukan proses). Dengan begitu kodemu terbaca hampir seperti kalimat.
+Analogi: resep di buku masakan. Menulis resep tidak membuat makanannya jadi. Makanan baru jadi saat kamu memasaknya, dan kamu bisa memasaknya kapan saja.
+
+Contoh:
+  def sapa():
+      print("Halo!")
+
+  sapa()
+  sapa()
+
+Hasilnya "Halo!" tercetak dua kali, karena function dipanggil dua kali. Kata def (Python) atau function (JavaScript) menandai definisi.
+
+## 2. Kenapa memakai function?
+
+Alasan utamanya: kamu tidak mengulang kode yang sama, dan perbaikan cukup dilakukan di satu tempat.
+
+Analogi: nomor resep di restoran. Semua pelayan memakai resep nasi goreng yang sama. Kalau resepnya diperbaiki, semua cabang otomatis ikut.
+
+Contoh: rumus luas persegi panjang dipakai di sepuluh tempat. Tanpa function, kamu menulis panjang * lebar sepuluh kali. Dengan function luas(panjang, lebar), rumusnya hanya ada satu. Kalau ternyata satuan harus diubah, kamu mengubahnya sekali.
+
+## 3. Satu function, satu tugas
+
+Function yang baik mengerjakan satu hal dan namanya menjelaskan hal itu.
+
+Analogi: karyawan spesialis. Ada petugas kasir, ada koki, ada pengantar makanan. Kalau satu orang mengerjakan semuanya sekaligus, ia kewalahan, dan kalau ada yang salah, sulit dicari penyebabnya.
+
+Contoh: nama hitung_total jelas artinya, sedangkan nama proses_semua membuat orang bertanya-tanya. Kalau function-mu butuh kata "dan" untuk menjelaskannya (misalnya "hitung total dan kirim email"), itu tanda sebaiknya dipecah dua.
+
+## 4. Nama function berupa kata kerja
+
+Beri nama berupa kata kerja yang menjelaskan tugasnya: hitungTotal, formatRupiah, cekUmur.
+
+Analogi: tombol di remote televisi. "Volume naik" dan "ganti channel" langsung jelas fungsinya, sedangkan tombol berlabel "tombol 3" membuatmu harus mencoba dulu.
+
+Contoh di JavaScript:
+  function formatRupiah(n) {
+    return "Rp" + n.toLocaleString("id-ID");
+  }
+  console.log(formatRupiah(1500000));   // Rp1.500.000
+
+Siapa pun yang membaca console.log(formatRupiah(1500000)) langsung paham tujuannya, tanpa harus membaca isinya.
+
+## 5. Function memanggil function lain
+
+Function boleh dipakai di dalam function lain. Dengan begitu kamu menyusun program besar dari potongan kecil yang sudah teruji.
+
+Analogi: dapur restoran. Koki membuat nasi goreng dengan memakai pekerjaan "memotong bawang" yang juga dipakai di menu lain. Pekerjaan besar tersusun dari pekerjaan-pekerjaan kecil.
+
+Contoh: hitung_total bisa memanggil hitung_diskon untuk setiap barang. Dan hitung_diskon sendiri bisa dipakai di tempat lain, misalnya di halaman struk.
+
+Hati-hati: dua kesalahan umum. Pertama, lupa tanda kurung saat memanggil. Menulis sapa saja tidak menjalankan function; kamu harus menulis sapa(). Kedua, mencetak hasil di dalam function padahal pemanggil butuh nilai kembaliannya (lihat materi berikutnya tentang return).
+
+## Ringkasnya
+
+Function adalah blok kode bernama yang ditulis sekali dan dipanggil berkali-kali. Buat satu function untuk satu tugas, beri nama kata kerja yang jelas, dan jangan lupa memanggilnya dengan tanda kurung.
 :: syntax
 ```python
 def greet():
@@ -715,16 +1405,80 @@ Bungkus logika berulang dalam function dengan nama yang jelas.
 :: definition
 "Parameter" berasal dari bahasa Yunani "para" (di samping) dan "metron" (ukuran), yaitu nilai pelengkap yang menentukan cara kerja sesuatu. "Return" berarti kembali. Parameter adalah masukan yang diterima function; return value adalah hasil yang dikirim kembali ke pemanggil.
 :: explanation
-Function itu seperti warung makan. Parameter adalah pesananmu (misalnya "nasi goreng, pedas"). Return value adalah piring yang diantar kembali kepadamu. Pesanan berbeda menghasilkan piring berbeda.
+Bayangkan kamu makan di warung. Kamu menyebutkan pesananmu ("nasi goreng, pedas"), dapur memasaknya, lalu pelayan mengantar piring ke mejamu. Function bekerja dengan pola yang sama. Pesananmu adalah parameter (masukan), dan piring yang diantar kembali adalah return value (hasil). Dengan keduanya, sebuah function jadi fleksibel: pesanan berbeda menghasilkan piring berbeda.
 
-Dua istilah yang sering tertukar: parameter adalah nama yang tertulis saat function dibuat, sedangkan argumen adalah nilai nyata yang diberikan saat function dipanggil.
+## 1. Parameter: bahan masukan
 
-Contoh: function tambah(a, b) mengembalikan a + b.
-tambah(2, 3) mengembalikan 5.
-tambah(10, 7) mengembalikan 17.
-Di sini a dan b adalah parameter; 2 dan 3 adalah argumen.
+Parameter adalah variabel di dalam kurung saat function dibuat. Ia menampung data yang dikirim saat function dipanggil.
 
-Parameter bisa diberi nilai default, misalnya salam(nama, sapaan = "Halo"), sehingga kalau sapaan tidak diisi, dipakai "Halo". Perlu dipahami juga bahwa return mengakhiri function seketika: baris setelah return tidak pernah dijalankan. Dan function yang tidak punya return mengembalikan None (Python) atau undefined (JavaScript), jadi kalau hasilnya kosong, cek apakah kamu lupa menulis return.
+Analogi: kolom di formulir. Formulir tersedia dengan kolom "nama" dan "umur" yang masih kosong, sampai seseorang mengisinya.
+
+Contoh:
+  def tambah(a, b):
+      return a + b
+
+Di sini a dan b adalah parameter. Function ini belum tahu angkanya, ia hanya tahu cara menjumlahkan dua nilai.
+
+## 2. Argumen: isian yang sebenarnya
+
+Argumen adalah nilai nyata yang kamu berikan saat memanggil function.
+
+Analogi: kalau parameter adalah formulir kosong, argumen adalah isian yang kamu tulis di formulir itu.
+
+Contoh:
+  print(tambah(2, 3))     # 5
+  print(tambah(10, 7))    # 17
+
+Angka 2 dan 3 adalah argumen pada panggilan pertama. Urutan penting: argumen pertama masuk ke parameter pertama (a = 2, b = 3).
+
+## 3. Return: mengirim hasil keluar
+
+Return mengirim sebuah nilai kembali ke tempat function dipanggil, lalu mengakhiri function saat itu juga.
+
+Analogi: pelayan mengantar piring ke mejamu. Kamu bisa memakan, membawa pulang, atau memotretnya. Bandingkan dengan print, yang seperti pelayan berteriak "nasi goreng sudah jadi!" ke seluruh warung, tetapi kamu tidak pernah menerima piringnya.
+
+Contoh:
+  def kuadrat(n):
+      return n * n
+
+  total = kuadrat(3) + kuadrat(4)
+  print(total)    # 25
+
+Hasil kuadrat(3) adalah 9 dan kuadrat(4) adalah 16, dijumlahkan menjadi 25. Hasil itu bisa dipakai lagi karena function mengembalikannya. Kalau function hanya mencetak dengan print, nilainya hilang dan tidak bisa diolah lagi.
+
+## 4. Nilai default
+
+Parameter boleh diberi nilai bawaan, yang dipakai bila pemanggil tidak memberikan argumen.
+
+Analogi: memesan nasi goreng tanpa menyebut tingkat pedas. Dapur otomatis memakai tingkat pedas standar, dan kamu hanya perlu bicara kalau mau yang lain.
+
+Contoh:
+  def salam(nama, sapaan="Halo"):
+      return sapaan + ", " + nama
+
+  print(salam("Budi"))            # Halo, Budi
+  print(salam("Budi", "Selamat pagi"))   # Selamat pagi, Budi
+
+## 5. Mengembalikan lebih dari satu nilai
+
+Di Python, kamu bisa mengembalikan beberapa nilai sekaligus, lalu menampungnya dalam beberapa variabel.
+
+Analogi: kasir yang menyerahkan struk dan kembalian sekaligus. Dua hal diserahkan dalam satu kali serah terima.
+
+Contoh:
+  def min_max(values):
+      return min(values), max(values)
+
+  rendah, tinggi = min_max([4, 9, 1])
+  print(rendah, tinggi)    # 1 9
+
+Di JavaScript, caranya mengembalikan array atau object, lalu dibongkar dengan destructuring.
+
+Hati-hati: tiga kesalahan klasik. Pertama, lupa return sehingga hasilnya None (Python) atau undefined (JavaScript). Kedua, menulis kode setelah return, padahal baris itu tidak pernah dijalankan. Ketiga, memakai list kosong sebagai nilai default di Python (def f(x, items=[])), karena list itu dipakai bersama oleh semua pemanggilan.
+
+## Ringkasnya
+
+Parameter adalah wadah masukan, argumen adalah nilai yang dikirim, dan return adalah hasil yang dikembalikan. Gunakan return (bukan sekadar print) bila hasilnya perlu dipakai lagi.
 :: syntax
 ```python
 def power(base, exp=2):
@@ -767,13 +1521,97 @@ Parameter membuat function fleksibel; return membuat hasilnya bisa digunakan lag
 :: definition
 "Scope" berasal dari bahasa Yunani "skopos" yang berarti sasaran atau jangkauan. Dalam pemrograman, scope adalah jangkauan area kode tempat sebuah nama (variabel atau function) dapat dikenali dan dipakai.
 :: explanation
-Bayangkan sebuah rumah. Barang di kamarmu hanya bisa dipakai di kamarmu (itu variabel lokal). Barang di ruang tamu bisa dipakai siapa saja di rumah (itu variabel global). Scope menentukan "ruangan" mana yang bisa melihat sebuah variabel.
+Bayangkan sebuah rumah. Kamar tidurmu punya barang pribadi yang hanya kamu pakai. Ruang tamu punya barang yang boleh dipakai semua penghuni. Scope adalah aturan tentang "ruangan" mana yang bisa melihat sebuah variabel. Memahaminya mencegah banyak bug aneh, misalnya nilai yang tiba-tiba berubah tanpa kamu sadari.
 
-Variabel lokal dibuat di dalam function dan hilang begitu function selesai. Variabel global dibuat di luar function dan terlihat di mana-mana.
+## 1. Variabel lokal: barang di kamar pribadi
 
-Contoh: function hitung() membuat variabel hasil = 10. Di luar function, memanggil hasil menghasilkan error karena hasil hanya hidup di dalam hitung().
+Variabel lokal dibuat di dalam function dan hanya bisa dipakai di dalam function itu. Begitu function selesai, variabelnya hilang.
 
-Kenapa tidak semua dibuat global saja? Karena kalau semua bagian program bisa mengubah variabel yang sama, bug menjadi sulit dilacak: kamu tidak tahu siapa yang mengubahnya. Aturan sehat: buat variabel selokal mungkin. Di JavaScript, let dan const punya block scope, artinya hanya hidup di dalam kurung kurawal { } tempat mereka dibuat, misalnya di dalam sebuah if atau for.
+Analogi: barang di kamar pribadi. Tamu yang duduk di ruang tamu tidak bisa melihat isinya.
+
+Contoh:
+  def hitung():
+      hasil = 10
+      print(hasil)
+
+  hitung()       # 10
+  print(hasil)   # NameError: name 'hasil' is not defined
+
+Variabel hasil hanya hidup di dalam hitung(). Di luar function, namanya tidak dikenal, sehingga muncul error.
+
+## 2. Variabel global: barang di ruang tamu
+
+Variabel global dibuat di luar function dan bisa dibaca dari mana saja.
+
+Analogi: remote televisi di ruang tamu. Semua orang bisa memakainya, tetapi karena semua bisa mengubah saluran, kadang terjadi rebutan.
+
+Contoh:
+  PPN = 0.11
+
+  def harga_akhir(harga):
+      return harga + harga * PPN
+
+  print(harga_akhir(100000))    # 111000.0
+
+Membaca konstanta global seperti PPN itu aman. Yang berbahaya adalah variabel global yang sering berubah, karena kamu tidak tahu siapa yang mengubahnya.
+
+## 3. Nama yang sama di ruangan berbeda
+
+Kamu boleh punya variabel lokal dengan nama yang sama seperti variabel global. Keduanya terpisah.
+
+Analogi: dua orang bernama Budi di dua kelas yang berbeda. Guru yang memanggil "Budi" di kelas A tidak membangunkan Budi di kelas B.
+
+Contoh:
+  x = 10
+
+  def ubah():
+      x = 5
+      print(x)     # 5
+
+  ubah()
+  print(x)         # 10
+
+Penugasan x = 5 di dalam function membuat variabel lokal baru, sedangkan x global tetap 10.
+
+## 4. Block scope di JavaScript
+
+Di JavaScript, let dan const hanya hidup di dalam kurung kurawal { } tempat mereka dibuat, misalnya di dalam if atau for. Ini disebut block scope. Sedangkan var hanya mengenal scope function.
+
+Analogi: sekat ruangan kantor. let dan const memakai sekat per ruang rapat (blok), sedangkan var hanya mengenal sekat per lantai (function). Akibatnya isi satu ruang rapat bisa "terdengar" sampai ke seluruh lantai.
+
+Contoh:
+  if (true) {
+    let a = 1;
+    var b = 2;
+  }
+  console.log(b);   // 2
+  console.log(a);   // ReferenceError
+
+Variabel b "bocor" keluar dari blok, sedangkan a tidak. Itulah salah satu alasan let dan const lebih aman daripada var.
+
+## 5. Kenapa lokal lebih baik?
+
+Semakin kecil jangkauan sebuah variabel, semakin sedikit tempat yang bisa mengubahnya, sehingga semakin mudah melacak bug. Pedomannya: buat variabel sekecil dan selokal mungkin, dan kirimkan data lewat parameter serta return.
+
+Analogi: dokumen penting yang disimpan di brankas pribadi dibandingkan ditempel di papan pengumuman. Makin sedikit orang yang punya akses, makin kecil kemungkinan isinya rusak atau bocor.
+
+Contoh: dua cara menambah total.
+
+  # kurang baik: bergantung pada variabel global
+  total = 0
+  def tambah(n):
+      global total
+      total += n
+
+  # lebih baik: data lewat parameter, hasil lewat return
+  def tambah(total, n):
+      return total + n
+
+Hati-hati: jangan bergantung pada variabel global yang berubah-ubah, dan jangan mengira var punya block scope. Kalau muncul NameError atau ReferenceError, periksa dulu apakah variabelnya ada di "ruangan" yang kamu akses.
+
+## Ringkasnya
+
+Scope menentukan di mana sebuah variabel bisa dipakai. Variabel lokal hanya hidup di dalam function atau blok, variabel global terlihat di mana-mana. Pilih lokal sebisa mungkin.
 :: syntax
 ```javascript
 { let inside = 1; }
@@ -822,18 +1660,62 @@ Jaga scope sekecil mungkin.
 :: definition
 "Rekursi" berasal dari bahasa Latin "recurrere" yang berarti berlari kembali. Rekursi adalah teknik ketika sebuah function memanggil dirinya sendiri untuk menyelesaikan versi masalah yang lebih kecil.
 :: explanation
-Bayangkan dua cermin yang saling berhadapan: bayangan di dalam bayangan di dalam bayangan. Rekursi mirip itu, tetapi harus ada titik berhenti supaya tidak berlangsung selamanya. Atau bayangkan boneka matryoshka: untuk menghitung jumlah boneka, buka satu boneka lalu hitung isi di dalamnya dengan cara yang sama, sampai ketemu boneka terkecil yang kosong.
+Pernah melihat boneka matryoshka dari Rusia? Satu boneka besar berisi boneka yang sedikit lebih kecil, yang berisi boneka lebih kecil lagi, begitu terus sampai boneka terkecil yang tidak berisi apa-apa. Untuk menghitung jumlah bonekanya, kamu membuka satu boneka, lalu menghitung isinya dengan cara yang sama. Rekursi adalah teknik pemecahan masalah seperti itu: sebuah function memanggil dirinya sendiri untuk menyelesaikan versi yang lebih kecil dari masalah yang sama.
 
-Setiap function rekursif wajib punya dua bagian. Base case: kondisi berhenti, kasus paling sederhana yang jawabannya sudah pasti. Recursive case: memanggil diri sendiri dengan masalah yang lebih kecil sehingga mendekati base case.
+## 1. Dua syarat wajib
 
-Contoh: faktorial 4 (4! = 4 x 3 x 2 x 1).
-faktorial(4) = 4 x faktorial(3)
-faktorial(3) = 3 x faktorial(2)
-faktorial(2) = 2 x faktorial(1)
-faktorial(1) = 1 (base case)
-Lalu hasilnya dikembalikan ke atas: 2 x 1 = 2, 3 x 2 = 6, 4 x 6 = 24.
+Setiap function rekursif butuh dua bagian. Base case adalah kondisi berhenti, yaitu kasus paling sederhana yang jawabannya sudah pasti. Recursive case adalah bagian yang memanggil dirinya sendiri dengan masalah yang lebih kecil.
 
-Tanpa base case, function memanggil dirinya terus sampai memori habis (stack overflow). Setiap panggilan juga memakai ruang di call stack, jadi rekursi yang terlalu dalam bisa boros memori.
+Analogi: pada matryoshka, boneka terkecil yang tidak berisi apa-apa adalah base case. Membuka boneka lalu melihat isinya adalah recursive case.
+
+Contoh: hitung mundur.
+
+  def hitung_mundur(n):
+      if n == 0:
+          print("Selesai")
+          return
+      print(n)
+      hitung_mundur(n - 1)
+
+  hitung_mundur(3)
+
+Hasilnya 3, 2, 1, lalu "Selesai". Setiap panggilan mengurangi n satu angka, sehingga makin dekat ke base case (n == 0).
+
+## 2. Faktorial langkah demi langkah
+
+Faktorial n (ditulis n!) adalah hasil kali 1 sampai n. Contoh 4! = 4 x 3 x 2 x 1 = 24. Perhatikan bahwa 4! = 4 x 3!, jadi faktorial bisa didefinisikan dengan dirinya sendiri.
+
+Analogi: antre mengambil nomor. Untuk tahu aku antrean ke berapa, aku bertanya ke orang di depanku "kamu nomor berapa?". Ia bertanya ke orang di depannya, begitu seterusnya sampai orang pertama menjawab "1". Jawaban lalu diteruskan ke belakang, dan tiap orang menambah satu.
+
+Contoh:
+  def faktorial(n):
+      if n <= 1:
+          return 1
+      return n * faktorial(n - 1)
+
+Menghitung faktorial(4) berjalan begini. Turun: faktorial(4) butuh faktorial(3), yang butuh faktorial(2), yang butuh faktorial(1). Faktorial(1) langsung menjawab 1 (base case). Naik: faktorial(2) = 2 x 1 = 2, faktorial(3) = 3 x 2 = 6, faktorial(4) = 4 x 6 = 24.
+
+## 3. Call stack: tumpukan yang menunggu
+
+Setiap pemanggilan function disimpan di call stack, yaitu tumpukan catatan "aku masih menunggu jawaban dari panggilan di bawahku".
+
+Analogi: tumpukan piring. Piring paling atas dipakai dulu, baru piring di bawahnya. Pada faktorial(4), panggilan terakhir (faktorial(1)) selesai lebih dulu, lalu hasilnya "naik" melayani panggilan di bawahnya satu per satu.
+
+Contoh: untuk faktorial(4), tumpukan paling tinggi berisi empat panggilan sekaligus. Kalau kamu memanggil faktorial(100000) tanpa trik khusus, tumpukannya terlalu tinggi dan program berhenti dengan error stack overflow.
+
+## 4. Rekursi atau loop?
+
+Banyak masalah bisa diselesaikan dengan keduanya. Menjumlahkan 1 sampai n, misalnya, bisa dengan loop sederhana. Tetapi rekursi bersinar saat data berbentuk bersarang atau bercabang.
+
+Analogi: folder di dalam folder di dalam folder. Untuk menghitung semua file, kamu menghitung file di folder ini, lalu melakukan hal yang sama di tiap sub-folder. Menulisnya dengan loop biasa jauh lebih rumit, sedangkan dengan rekursi cukup beberapa baris.
+
+Contoh: meratakan list bersarang [1, [2, [3, 4]]] menjadi [1, 2, 3, 4]. Untuk tiap elemen, kalau ia list, ratakan dulu isinya (memanggil diri sendiri); kalau bukan, ambil apa adanya.
+
+Hati-hati: dua jebakan umum. Pertama, lupa base case, sehingga function memanggil dirinya selamanya hingga stack overflow. Kedua, menghitung hal yang sama berulang kali, misalnya Fibonacci naif yang menghitung fib(3) berkali-kali. Masalah itu nanti diselesaikan dengan memoization pada materi dynamic programming.
+
+## Ringkasnya
+
+Rekursi memecah masalah menjadi versi yang lebih kecil dengan memanggil function itu sendiri. Pastikan ada base case, dan pastikan setiap panggilan makin dekat ke sana. Gunakan untuk data bersarang atau bercabang.
 :: syntax
 ```python
 def f(n):
@@ -879,16 +1761,77 @@ Tentukan base case, lalu percayakan sisanya pada pemanggilan yang lebih kecil.
 :: definition
 Error berarti kesalahan, handling berarti penanganan. Error handling adalah cara menangkap dan merespons kegagalan saat program berjalan agar program tidak berhenti mendadak tanpa penjelasan.
 :: explanation
-Bayangkan kamu mengemudi dan ban bocor. Kamu tidak menabrak pohon; kamu menepi, mengganti ban, lalu lanjut. Error handling memberi program kemampuan serupa: saat sesuatu gagal, program menepi dan memutuskan langkah berikutnya.
+Bayangkan kamu mengemudi, lalu ban belakang bocor. Kamu tidak menabrak pohon dan menyerah. Kamu menepi, mengganti ban, lalu melanjutkan perjalanan. Error handling memberi program kemampuan yang sama: ketika ada yang salah, program tidak langsung mati, tetapi menanganinya dengan tenang.
 
-Kegagalan itu normal, bukan pengecualian langka. Pengguna mengetik huruf padahal diminta angka, file tidak ditemukan, atau koneksi internet putus. Di Python dipakai try dan except; di JavaScript dipakai try dan catch.
+## 1. Tiga jenis kesalahan
 
-Contoh: membagi dua angka.
-Coba: hasil = 10 / pembagi
-Jika terjadi pembagian dengan nol: tampilkan "Pembagi tidak boleh nol".
-Tanpa penanganan, program langsung berhenti dengan pesan error yang membingungkan pengguna. Dengan penanganan, pengguna dapat pesan yang jelas dan program tetap berjalan.
+Tidak semua error sama. Memahami jenisnya membantumu tahu harus mencari di mana.
 
-Tips: tangkap hanya error yang memang bisa kamu tangani, jangan menelan semua error diam-diam, dan tulis pesan yang membantu (apa yang salah dan apa yang bisa dilakukan). Kalau semua error ditelan tanpa pesan, bug akan bersembunyi dan sulit ditemukan.
+Analogi: memasak. Salah ketik resep (kalimatnya tidak terbaca) itu syntax error. Resepnya terbaca, tetapi takaran garamnya salah sehingga rasanya tidak enak, itu logic error. Resepnya benar, tetapi di tengah memasak ternyata gas habis, itu runtime error.
+
+Contoh:
+  print("Halo"          # syntax error: kurung tidak ditutup
+  rata = total * jumlah # logic error: seharusnya dibagi, hasilnya salah tanpa pesan error
+  int("abc")            # runtime error: ValueError
+
+Syntax error ketahuan sebelum program jalan. Logic error paling licin karena program jalan normal tetapi hasilnya salah. Runtime error terjadi saat program berjalan, dan inilah yang bisa kita tangani dengan try dan except.
+
+## 2. try dan except (JavaScript: try dan catch)
+
+Letakkan kode yang berisiko di dalam try. Kalau terjadi error, program lompat ke except (catch) dan menjalankan penanganannya, bukan crash.
+
+Analogi: jaring pengaman di bawah pemain akrobat. Kalau terpeleset, ia jatuh ke jaring, bukan ke lantai.
+
+Contoh:
+  try:
+      angka = int(input())
+      print("Angkamu:", angka)
+  except ValueError:
+      print("Itu bukan angka")
+
+Jika pengguna mengetik "abc", program mencetak "Itu bukan angka" dan tetap berjalan. Tanpa try, program berhenti dengan pesan error yang membingungkan.
+
+## 3. Tangkap error yang spesifik
+
+Python punya banyak jenis error, misalnya ValueError (nilai salah), ZeroDivisionError (bagi nol), KeyError (key tidak ada), dan FileNotFoundError (file tidak ada). Tangkap jenis yang memang kamu antisipasi.
+
+Analogi: dokter yang memberi obat sesuai penyakitnya. Obat "untuk semua penyakit" (except kosong) justru bisa menutupi gejala penting yang seharusnya diperiksa.
+
+Contoh:
+  try:
+      hasil = 10 / pembagi
+  except ZeroDivisionError:
+      print("Pembagi tidak boleh nol")
+
+Kenapa spesifik? Kalau kamu menangkap semua error dengan except kosong, bug lain yang tidak kamu duga ikut tertelan tanpa suara dan sangat sulit ditemukan. Di JavaScript, objek error biasanya berisi pesan yang bisa dibaca lewat e.message.
+
+## 4. finally: selalu dijalankan
+
+Blok finally dijalankan apa pun yang terjadi, baik ada error maupun tidak. Cocok untuk membersihkan sumber daya.
+
+Analogi: mematikan kompor setelah selesai memasak. Apa pun hasil masakannya, berhasil atau gosong, kompor harus dimatikan.
+
+Contoh: membuka file lalu menutupnya. Walau saat membaca terjadi error, file tetap ditutup di finally (atau lebih ringkas lewat with di Python).
+
+## 5. Melempar error sendiri
+
+Kamu juga bisa sengaja membuat error ketika data tidak masuk akal. Di Python pakai raise, di JavaScript pakai throw.
+
+Analogi: satpam yang menolak tamu dengan alasan jelas, misalnya "Maaf, kartu akses Anda belum berlaku", bukan sekadar menutup pintu tanpa penjelasan.
+
+Contoh:
+  def set_umur(umur):
+      if umur < 0:
+          raise ValueError("Umur tidak boleh negatif")
+      return umur
+
+Pemanggil lalu bisa menangkapnya dengan try dan except, dan mendapat pesan yang jelas tentang apa yang salah.
+
+Hati-hati: tiga kebiasaan buruk. Pertama, except kosong yang menelan semua error tanpa jejak. Kedua, memakai error untuk alur normal, padahal if biasa lebih sederhana. Ketiga, pesan error yang tidak membantu. Tulis pesan yang menjelaskan apa yang salah dan apa yang bisa dilakukan.
+
+## Ringkasnya
+
+Error tidak bisa dihindari, tetapi bisa ditangani. Gunakan try dan except untuk kegagalan yang masuk akal, tangkap jenis error yang spesifik, bersihkan sumber daya dengan finally, dan lempar error dengan pesan yang jelas bila data tidak valid.
 :: syntax
 ```python
 try:

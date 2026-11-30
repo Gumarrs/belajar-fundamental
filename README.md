@@ -17,6 +17,8 @@ Platform belajar programming interaktif, **local-first** dan tanpa backend: tida
   - **Mock Interview** kini punya pilihan jenis soal: Coding, SQL, Teori, atau Campuran. Jumlah soal sampai 20 dan durasi sampai 120 menit. Mode ujian menyembunyikan hint dan solusi; soal teori dibahas di akhir sesi.
   - Semua solusi coding diverifikasi dengan menjalankan JavaScript (Node) dan Python lalu membandingkan hasilnya satu sama lain; semua solusi SQL dijalankan pada seed database. Tes baru ada di `tests/core.test.ts`.
 
+- **Penjelasan course Fundamentals ditulis ulang** agar lebih santai dan mudah dipelajari: tiap materi dibagi menjadi sub-bagian bernomor, dan setiap sub-bagian punya analogi serta contoh sendiri (75 sub-bagian di 17 materi), ditutup kotak "Hati-hati" dan "Ringkasnya". Halaman materi mendukung sub-judul (`## ...`) dan kotak "Hati-hati" (`app/pages/learn/[course]/[lesson].vue`). Semua hasil pada contoh kode sudah diuji dengan menjalankannya di Python dan Node.
+
 ## Status verifikasi (baca dulu)
 
 Project ini dibuat di lingkungan **tanpa akses ke registry npm**, sehingga `npm install`, `nuxt build`, dan tampilan di browser **belum pernah dijalankan**.

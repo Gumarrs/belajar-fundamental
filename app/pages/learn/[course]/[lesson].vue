@@ -54,14 +54,18 @@ const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
         <div>
           <p class="label">Explanation</p>
           <div class="mt-1 space-y-3 text-sm leading-relaxed">
-            <p
-              v-for="(para, i) in paragraphs" :key="i"
-              class="whitespace-pre-wrap"
-              :class="[
-                /^(Contoh|Analogi)/.test(para) && 'rounded-lg border-l-4 border-brand bg-slate-50 px-3 py-2',
-                /\n {2,}/.test(para) && 'overflow-x-auto font-mono text-[13px]'
-              ]"
-            >{{ para }}</p>
+            <template v-for="(para, i) in paragraphs" :key="i">
+              <h3 v-if="para.startsWith('## ')" class="pt-3 text-base font-semibold">{{ para.slice(3) }}</h3>
+              <p
+                v-else
+                class="whitespace-pre-wrap"
+                :class="[
+                  /^(Contoh|Analogi)/.test(para) && 'rounded-lg border-l-4 border-brand bg-slate-50 px-3 py-2',
+                  /^(Hati-hati|Ingat|Tips)/.test(para) && 'rounded-lg border-l-4 border-amber-500 bg-amber-50 px-3 py-2',
+                  /\n {2,}/.test(para) && 'overflow-x-auto font-mono text-[13px]'
+                ]"
+              >{{ para }}</p>
+            </template>
           </div>
         </div>
       </section>
