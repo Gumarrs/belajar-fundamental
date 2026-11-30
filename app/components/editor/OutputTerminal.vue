@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '@xterm/xterm/css/xterm.css'
+import { useTheme } from '~/composables/useTheme'
 
 const props = defineProps<{ output: string; error?: string | null }>()
 const el = ref<HTMLDivElement>()

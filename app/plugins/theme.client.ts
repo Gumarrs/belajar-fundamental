@@ -1,5 +1,7 @@
 // Sinkronkan tema saat aplikasi dimulai, dan ikuti perubahan tema sistem
 // selama pengguna belum memilih tema sendiri.
+import { applyTheme, useTheme } from '~/composables/useTheme'
+
 export default defineNuxtPlugin(() => {
   const { theme } = useTheme()
   applyTheme(theme.value)

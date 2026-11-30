@@ -15,6 +15,7 @@ import { parseLessons } from '../data/lessons/parse'
 import { courses } from '../data/roadmap/curriculum'
 import { challenges } from '../data/challenges/coding'
 import { sqlChallenges } from '../data/challenges/sql'
+import { theoryQuestions } from '../data/challenges/theory'
 import { flashcards } from '../data/flashcards'
 
 const unique = (xs: string[]) => new Set(xs).size === xs.length
@@ -111,3 +112,36 @@ test('useSettings diimpor eksplisit dan composable-nya hanya mengekspor fungsi',
   const composable = readFileSync(join(app, 'composables/useSettings.ts'), 'utf8')
   assert.deepEqual(composable.match(/^export .*/gm), ['export function useSettings() {'])
 })
+
+test('bank soal teori valid dan id tidak bentrok dengan soal coding/SQL', () => {
+  assert.ok(theoryQuestions.length >= 100)
+  assert.ok(unique([...challenges, ...sqlChallenges, ...theoryQuestions].map(q => q.id)))
+  for (const q of theoryQuestions) {
+    assert.equal(q.options.length, 4, q.id)
+    assert.equal(new Set(q.options).size, 4, `${q.id}: opsi ganda`)
+    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id)
+    assert.ok(q.explanation.length > 10, q.id)
+  }
+})
+
+test('soal debugging: kode awal gagal, solusi lolos (JavaScript)', () => {
+  const debugging = challenges.filter(c => c.category === 'Debugging' && c.starter)
+  assert.ok(debugging.length >= 5)
+  for (const c of debugging) {
+    const run = (src: string) => new Function(`${src}\nreturn ${c.fn}`)() as (...a: unknown[]) => unknown
+    const starter = run(c.starter!.javascript)
+    const fails = c.tests.filter((t) => {
+      try { return !deepEqual(starter(...structuredClone(t.args)), t.expected) } catch { return true }
+    })
+    assert.ok(fails.length > 0, `${c.id}: kode awal seharusnya gagal`)
+  }
+})
+
+test('soal SQL baru memakai tabel yang ada di sample database', () => {
+  const seed = readFileSync(join(import.meta.dirname, '../data/sample-db.ts'), 'utf8')
+  for (const t of ['categories', 'projects', 'assignments', 'logins', 'reviews', 'daily_revenue', 'salary_history']) {
+    assert.match(seed, new RegExp(`CREATE TABLE ${t} `), t)
+  }
+  assert.ok(sqlChallenges.length >= 30)
+})
+

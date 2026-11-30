@@ -10,6 +10,13 @@ Platform belajar programming interaktif, **local-first** dan tanpa backend: tida
 
 - **Materi diperdalam**: seluruh 117 materi kini punya *Definition* (asal kata/arti harfiah + pengertian) dan *Explanation* (bahasa sederhana, analogi, contoh nyata). Explanation boleh berisi beberapa paragraf yang dipisah baris kosong; paragraf berawalan "Contoh" atau "Analogi" tampil sebagai kotak sorotan, dan paragraf berindentasi tampil dengan font mono (lihat `app/pages/learn/[course]/[lesson].vue`). Bagian materi lain tidak diubah.
 
+- **Bank soal diperluas untuk mock interview**:
+  - 107 soal coding baru yang sering keluar di tes kerja (array, hash map, two pointers, sliding window, stack, linked list, tree, graph, backtracking, dynamic programming, greedy, design seperti LRU Cache dan Trie), masing-masing dengan solusi JavaScript dan Python serta 5-8 test case termasuk kasus tepi. Ada juga 6 soal *debugging* baru dengan kode awal yang sengaja bermasalah.
+  - 30 soal SQL kompleks baru (window function, CTE, recursive CTE, gaps and islands, pivot, median, running total, moving average, dll.) memakai 7 tabel tambahan di sample database: `categories`, `projects`, `assignments`, `logins`, `reviews`, `daily_revenue`, `salary_history`. Tabel lama tidak diubah.
+  - 139 soal teori pilihan ganda (`data/challenges/theory.ts`): JavaScript, Python, OOP & desain, struktur data & algoritma, SQL & database, serta web & engineering. 30 di antaranya adalah soal "apa output kode ini?" yang jawabannya sudah diverifikasi dengan menjalankan kodenya.
+  - **Mock Interview** kini punya pilihan jenis soal: Coding, SQL, Teori, atau Campuran. Jumlah soal sampai 20 dan durasi sampai 120 menit. Mode ujian menyembunyikan hint dan solusi; soal teori dibahas di akhir sesi.
+  - Semua solusi coding diverifikasi dengan menjalankan JavaScript (Node) dan Python lalu membandingkan hasilnya satu sama lain; semua solusi SQL dijalankan pada seed database. Tes baru ada di `tests/core.test.ts`.
+
 ## Status verifikasi (baca dulu)
 
 Project ini dibuat di lingkungan **tanpa akses ke registry npm**, sehingga `npm install`, `nuxt build`, dan tampilan di browser **belum pernah dijalankan**.
@@ -52,7 +59,7 @@ Atau lewat CLI: `npx vercel` lalu `npx vercel --prod`.
 | Dashboard | Progress, materi dan soal selesai, continue learning, daily challenge, aktivitas |
 | Learning | 9 course, 139 topik, **117 materi tertulis**, quiz, bookmark, progress |
 | Playground | Monaco, Python (Pyodide), JavaScript (Web Worker), SQL (sql.js), input, output xterm, history |
-| Challenges | 26 soal coding (JavaScript dan Python) + 6 soal SQL; Accepted / Wrong Answer / Runtime Error |
+| Challenges | 133 soal coding (JavaScript dan Python, termasuk 21 Hard dan 7 soal debugging) + 36 soal SQL; Accepted / Wrong Answer / Runtime Error |
 | Visualizer | Array, Dynamic Array, Linked List, Stack, Queue, Binary Tree, BST, Heap, Graph, 5 algoritma sorting |
 | SQL Playground | Sample database (departments, employees, products, customers, orders) dan explorer |
 | Personal | Progress, flashcards (Leitner), mistake notebook, history, settings, export/import JSON |

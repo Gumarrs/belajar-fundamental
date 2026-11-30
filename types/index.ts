@@ -62,6 +62,19 @@ export interface SqlChallenge {
   ordered: boolean
 }
 
+/** Soal teori pilihan ganda. `code` opsional untuk soal "apa output kode ini?". */
+export interface TheoryQuestion {
+  id: string
+  topic: string
+  difficulty: Difficulty
+  question: string
+  options: string[]
+  answer: number
+  explanation: string
+  code?: string
+  lang?: 'javascript' | 'python'
+}
+
 export interface SqlResult { columns: string[]; values: unknown[][] }
 export interface TableInfo { name: string; rows: number; columns: { name: string; type: string; pk: boolean }[] }
 

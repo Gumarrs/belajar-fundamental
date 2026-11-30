@@ -5,7 +5,8 @@ import { SqlSession } from '~~/lib/runner/client'
 import { deepEqual } from '~~/lib/utils/compare'
 import type { SqlChallenge, SqlResult, Verdict } from '~~/types'
 
-const props = defineProps<{ challenge: SqlChallenge }>()
+const props = defineProps<{ challenge: SqlChallenge; exam?: boolean }>()
+const emit = defineEmits<{ verdict: [Verdict] }>()
 const code = ref('-- tulis query di sini\n')
 const results = ref<SqlResult[]>([])
 const verdict = ref<Verdict | null>(null)
@@ -49,6 +50,7 @@ async function submit() {
     passed: verdict.value === 'Accepted' ? 1 : 0, total: 1, createdAt: Date.now()
   })
   await logActivity('challenge', `${props.challenge.title}: ${verdict.value}`)
+  emit('verdict', verdict.value)
   running.value = false
 }
 </script>
@@ -58,9 +60,11 @@ async function submit() {
     <section class="card space-y-3 text-sm">
       <DifficultyBadge :level="challenge.difficulty" />
       <p>{{ challenge.description }}</p>
-      <p class="text-muted">Tabel: departments, employees, products, customers, orders. Struktur kolom bisa dilihat di SQL Playground. Nilai dan urutan kolom harus sesuai deskripsi.</p>
-      <details><summary class="cursor-pointer font-medium">Hint</summary><p class="mt-2">{{ challenge.hint }}</p></details>
-      <details><summary class="cursor-pointer font-medium">Solution</summary><pre class="code-block mt-2">{{ challenge.solution }}</pre></details>
+      <p class="text-muted">Tabel: departments, employees, products, customers, orders, categories, projects, assignments, logins, reviews, daily_revenue, salary_history. Struktur kolom bisa dilihat di SQL Playground. Nilai dan urutan kolom harus sesuai deskripsi.</p>
+      <template v-if="!exam">
+        <details><summary class="cursor-pointer font-medium">Hint</summary><p class="mt-2">{{ challenge.hint }}</p></details>
+        <details><summary class="cursor-pointer font-medium">Solution</summary><pre class="code-block mt-2">{{ challenge.solution }}</pre></details>
+      </template>
     </section>
     <CodeEditor v-model="code" language="sql" height="220px" @run="submit" />
     <div class="flex items-center gap-3">
