@@ -14,11 +14,13 @@
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
 }
 
 /* Catatan: Tailwind v4 tidak bisa @apply class buatan sendiri, jadi gaya dasar dibagi lewat selector gabungan. */
 @layer components {
-  .card, .card-link { @apply rounded-xl border border-line bg-surface p-5; }
+  .card, .card-link { @apply rounded-2xl border border-line bg-surface p-5; box-shadow: var(--shadow-card); }
   .card-link { @apply block transition-colors; }
   .card-link:hover { @apply border-brand; }
 
@@ -40,6 +42,41 @@ body {
   .table td { @apply border-b border-line px-3 py-1.5 font-mono text-xs whitespace-nowrap; }
 }
 
+
+/* ==========================================================================
+   Desain dashboard (sidebar gelap melayang, kartu lembut, hero)
+   ========================================================================== */
+@layer components {
+  .glass { @apply border border-line text-ink; background: var(--glass-bg); backdrop-filter: blur(10px); box-shadow: var(--shadow-card); }
+  .side-panel { background: linear-gradient(180deg, #14275A 0%, #0E1B42 100%); box-shadow: 0 20px 50px -20px rgb(15 30 80 / .7); }
+  .hero { background: var(--hero-bg); box-shadow: var(--shadow-card); min-height: 18rem; }
+  .cta { @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-900; background: #FBBF24; box-shadow: 0 10px 20px -10px rgb(245 158 11 / .8); transition: transform .15s ease, box-shadow .15s ease; }
+  .cta:hover { transform: translateY(-2px); }
+  .cta-sm { @apply px-4 py-2; }
+  .icon-chip { @apply flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand; }
+  .pill { @apply inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold; }
+  .pill-on { @apply bg-blue-600 text-white; }
+  .pill-ok { @apply bg-green-50 text-green-700; }
+  .pill-idle { @apply bg-slate-100 text-muted; }
+  .path-step { @apply relative flex h-full flex-col items-center gap-2 rounded-2xl border border-line bg-surface px-3 pb-4 pt-6; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .path-step:hover { transform: translateY(-3px); border-color: var(--c-brand); box-shadow: 0 12px 24px -14px rgb(37 99 235 / .5); }
+  .path-step.is-active { border-color: color-mix(in srgb, var(--c-brand) 45%, transparent); }
+  .step-num { @apply absolute left-1/2 top-0 flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-bold; }
+  .lesson-row { @apply flex items-center gap-4 rounded-2xl border border-line bg-surface p-3; transition: border-color .2s ease, transform .2s ease; }
+  .lesson-row:hover { border-color: var(--c-brand); transform: translateX(3px); }
+  .lesson-thumb { @apply flex size-16 shrink-0 items-center justify-center rounded-xl; background: linear-gradient(135deg, #3B82F6, #1E40AF); }
+  .dark-card { @apply rounded-3xl text-white; background: linear-gradient(145deg, #15307A 0%, #0D1B45 100%); box-shadow: 0 18px 40px -20px rgb(15 30 90 / .8); }
+  .mini-stat { @apply flex flex-col items-center gap-0.5 rounded-2xl bg-white/10 px-2 py-3; }
+  .mini-stat b { @apply text-xl font-extrabold tabular-nums; }
+  .mini-stat span { @apply text-[11px] text-slate-300; }
+}
+.ring-fill { transition: stroke-dashoffset 1s cubic-bezier(.22, 1, .36, 1); }
+.bar { transition: height .8s cubic-bezier(.22, 1, .36, 1); }
+.side-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .2) transparent; }
+.side-panel nav a:hover { transform: none; }
+html.dark .glass kbd, html.dark kbd { background: #1E293B; }
+html.dark .lesson-row:hover, html.dark .path-step:hover { border-color: var(--c-brand); }
+
 /* ==========================================================================
    Tema (terang / gelap)
    Warna kustom (bg-surface, text-ink, dst.) membaca variabel di bawah lewat tailwind.config.ts.
@@ -53,6 +90,10 @@ body {
   --c-line: #E2E8F0;
   --c-brand: #2563EB;
   --c-ok: #16A34A;
+  --bg-grad: radial-gradient(900px 500px at 85% -5%, #D6E6FF 0%, transparent 60%), radial-gradient(700px 500px at 0% 100%, #E3EEFF 0%, transparent 60%), linear-gradient(160deg, #EEF4FF 0%, #F8FAFF 45%, #E8F0FF 100%);
+  --shadow-card: 0 10px 30px -14px rgb(30 64 130 / .22);
+  --glass-bg: rgb(255 255 255 / .72);
+  --hero-bg: linear-gradient(120deg, #E4EEFF 0%, #CFE0FF 55%, #B9D3FF 100%);
 }
 
 html.dark {
@@ -64,6 +105,10 @@ html.dark {
   --c-line: #243049;
   --c-brand: #60A5FA;
   --c-ok: #4ADE80;
+  --bg-grad: radial-gradient(900px 500px at 85% -5%, #12254D 0%, transparent 60%), linear-gradient(160deg, #0B1120 0%, #0D1730 100%);
+  --shadow-card: 0 10px 30px -14px rgb(0 0 0 / .6);
+  --glass-bg: rgb(17 26 46 / .75);
+  --hero-bg: linear-gradient(120deg, #13264F 0%, #17306B 55%, #1C3E8C 100%);
   --ui-primary: #60A5FA;
   --ui-text-muted: #94A3B8;
 
