@@ -4,6 +4,11 @@ Platform belajar programming interaktif, **local-first** dan tanpa backend: tida
 
 ## Perubahan terbaru
 
+- **2 course baru** (dari modul "System Problem Solving, AI Engineering & Cost Control F&B"):
+  - `system-problem-solving` — *System Problem Solving & AI Engineering*: 22 materi (framework troubleshooting, metrics, kasus interview, memakai AI secara bertanggung jawab, system design, idempotency, cloud cost, interview bank).
+  - `cost-control` — *Cost Control F&B*: 19 materi (margin ideal/expected/actual, COGS, UOM & recipe, stok, waste, cost driver, variance, finding, kamus biaya, EVM, ROI/NPV/IRR, BEP, GMROI, case study, checklist 10 hari).
+  - Materi ada di `content/system-problem-solving/lessons.txt` dan `content/cost-control/lessons.txt`, topiknya di `data/roadmap/curriculum.ts`, plus 22 flashcard baru (deck "System & AI" dan "Cost Control"). Semua blok Python di materi sudah dijalankan tanpa error. Istilah/threshold Cost Control berasal dari catatan internal Jus Antara untuk belajar; definisi resmi mengikuti Finance dan SOP.
+
 - **Nama** aplikasi menjadi *Belajar Bareng Kak Agus* (judul tab, sidebar, header, nama file backup). Nama database lokal (`codepath-academy`) sengaja **tidak diubah** agar progress pengguna yang sudah ada tidak hilang.
 - **Dark mode**: tombol bulan/matahari di header. Pilihan disimpan di `localStorage` (`bbka-theme`); pertama kali mengikuti tema sistem. Warna ada di `app/assets/css/main.css` (`:root` dan `html.dark`); logika di `app/composables/useTheme.ts`. Monaco dan terminal xterm ikut berganti tema.
 - **Animasi & interaksi**: transisi halaman, kartu muncul berurutan, hover kartu/tombol, progress bar dan angka statistik yang menghitung naik, flashcard membalik 3D, quiz (benar *pop*, salah *shake*), verdict challenge, node visualizer yang muncul dan bergeser halus. Semua dimatikan otomatis bila sistem memakai *reduce motion*.
@@ -59,7 +64,7 @@ Atau lewat CLI: `npx vercel` lalu `npx vercel --prod`.
 | Area | Isi |
 |---|---|
 | Dashboard | Progress, materi dan soal selesai, continue learning, daily challenge, aktivitas |
-| Learning | 9 course, 139 topik, **117 materi tertulis**, quiz, bookmark, progress |
+| Learning | 11 course, 180 topik, **158 materi tertulis**, quiz, bookmark, progress |
 | Playground | Monaco, Python (Pyodide), JavaScript (Web Worker), SQL (sql.js), input, output xterm, history |
 | Challenges | 133 soal coding (JavaScript dan Python, termasuk 21 Hard dan 7 soal debugging) + 36 soal SQL; Accepted / Wrong Answer / Runtime Error |
 | Visualizer | Array, Dynamic Array, Linked List, Stack, Queue, Binary Tree, BST, Heap, Graph, 5 algoritma sorting |

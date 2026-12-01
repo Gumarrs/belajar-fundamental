@@ -1,0 +1,1647 @@
+=== cost-control-erp-data-analyst-dan-deep-dive | Cost Control ERP Data Analyst dan Deep Dive
+:: definition
+"Cost" berarti biaya dan "control" berarti pengendalian. Cost Control adalah pengendalian biaya agar biaya tetap terkendali dan margin tetap bagus. ERP (Enterprise Resource Planning) adalah sistem yang mengintegrasikan aktivitas dan data bisnis. Data Analyst, menurut catatan pertemuan Jus Antara, adalah kerangka pengelolaan seluruh aktivitas Cost Control. Deep Dive adalah analisa mendalam untuk mencari penyebab atau faktor utama pada aspek Cost Control.
+:: explanation
+Banyak orang mengira Cost Control itu cuma memeriksa angka di laporan. Padahal pekerjaan utamanya adalah memastikan data, proses, dan tindakan saling terhubung. Angka yang janggal hanyalah pintu masuk; tugas sebenarnya adalah menemukan kenapa angka itu janggal dan memastikan perbaikannya jalan.
+
+## 1. Cost Control: menjaga biaya demi margin
+
+Tujuan Cost Control sederhana: biaya terkendali supaya margin bagus. Bukan sekadar menekan biaya, tetapi memastikan biaya yang keluar sesuai standar dan bisa dijelaskan.
+
+Analogi: Cost Control mirip pemeriksa kesehatan keluarga. Ia tidak hanya menimbang berat badan (angka), tetapi juga menanyakan pola makan (proses) dan menyarankan perubahan kebiasaan (tindakan).
+
+Contoh: stok alpukat di sebuah store menyusut lebih banyak dari biasanya. Orang Cost Control tidak berhenti di "stok kurang", tetapi menelusuri resep, pencatatan, dan proses di dapur.
+
+## 2. ERP, Data Analyst, dan Deep Dive
+
+ERP mengumpulkan data dari banyak aktivitas (penjualan, stok, pembelian) dalam satu sistem. Data Analyst, sesuai catatan pembelajaran, adalah kerangka kerja yang mengelola seluruh aktivitas Cost Control. Deep Dive dipakai ketika ada angka yang perlu dicari penyebab utamanya.
+
+Analogi: ERP adalah gudang arsip yang rapi, Data Analyst adalah jadwal kerja si pemeriksa, Deep Dive adalah saat ia membuka satu berkas dan membacanya sampai tuntas.
+
+Contoh: ERP menunjukkan variance alpukat besar di Store A. Deep Dive dilakukan pada Store A: cek recipe, UOM, stok opname, transfer, lalu proses.
+
+## 3. Tiga pertanyaan dasar
+
+Hampir semua pekerjaan Cost Control bisa dipandu tiga pertanyaan: (1) Apa yang seharusnya terjadi? Standar, recipe, ideal. (2) Apa yang benar-benar terjadi? Transaksi, stok, proses, waste, aktual. (3) Mengapa ada selisih dan tindakan apa yang diperlukan? Analisis, finding, follow-up.
+
+Analogi: seperti navigasi. Kamu perlu tahu rute yang direncanakan, posisi sekarang, lalu alasan kenapa melenceng dan cara kembali.
+
+Contoh: seharusnya 18 kg alpukat terpakai (recipe), ternyata 20 kg terpakai (stok), lalu cari kenapa 2 kg itu selisih.
+
+## 4. Roadmap 5 level
+
+Urutan belajar: (1) Fundamental, (2) Operational dan Data, (3) Cost dan Margin, (4) Analysis, (5) Strategic Cost Control. Pola berpikir sepanjang jalan: PROBLEM, DATA, HYPOTHESIS, TEST, ROOT CAUSE, ACTION, MEASURE.
+
+Hati-hati: istilah dalam catatan ini berasal dari catatan pertemuan Jus Antara untuk belajar. Definisi resmi mengikuti Finance, sistem, dan SOP perusahaan.
+
+Ringkasnya: Cost Control = pengendalian biaya untuk menjaga margin; kerjanya menghubungkan data, proses, dan tindakan.
+:: syntax
+```text
+Cost Control = pengendalian biaya -> margin terjaga
+Tiga pertanyaan:
+  1. Seharusnya? (standar, recipe, ideal)
+  2. Sebenarnya? (transaksi, stok, proses, waste, aktual)
+  3. Mengapa selisih & tindakan? (analisis, finding, follow-up)
+Pola: PROBLEM -> DATA -> HYPOTHESIS -> TEST -> ROOT CAUSE -> ACTION -> MEASURE
+```
+:: example
+```python
+# Ilustrasi: tiga pertanyaan dasar pada satu bahan
+seharusnya = 18.0   # kg, dari recipe x sold (ilustrasi)
+sebenarnya = 20.0   # kg, dari stok (ilustrasi)
+selisih = sebenarnya - seharusnya
+print('Seharusnya:', seharusnya, 'kg')
+print('Sebenarnya:', sebenarnya, 'kg')
+print('Selisih:', selisih, 'kg -> perlu dicari penyebabnya (deep dive)')
+```
+:: practical
+```python
+levels = [
+    (1, 'Fundamental', 'Cost Control, ERP, Data Analyst, Deep Dive'),
+    (2, 'Operational & Data', 'UOM, Recipe, stok, IN/TI/TO, Daily SO, Kitchen SO, Process, Waste, Rendemen'),
+    (3, 'Cost & Margin', 'COGS, Ideal/Expected/Actual Margin, Cost Driver'),
+    (4, 'Analysis', 'Variance Usage, Penyusutan, Root Cause, Finding, Corrective Action'),
+    (5, 'Strategic', 'P&L, Forecasting, KPI, Deep Dive, Business Impact'),
+]
+for no, nama, fokus in levels:
+    print(f'Level {no} - {nama}: {fokus}')
+```
+:: mistakes
+- Menganggap Cost Control hanya memeriksa angka tanpa menelusuri proses
+- Berhenti pada symptom (stok kurang) tanpa Deep Dive
+- Menganggap definisi catatan sebagai standar universal, bukan mengikuti Finance dan SOP
+:: exercise
+Tulis tiga pertanyaan dasar Cost Control untuk kasus: pemakaian melon di Store B lebih tinggi dari standar. Isi tiap pertanyaan dengan data apa yang kamu butuhkan.
+:: solution
+```text
+1. Seharusnya: recipe melon x qty sold menu melon, dikonversi ke UOM yang sama.
+2. Sebenarnya: stok awal + IN + TI - TO - stok akhir untuk melon di Store B.
+3. Mengapa selisih: cek UOM, recipe, process/rendemen, waste, stok opname; buat finding + tindakan.
+```
+:: quiz
+? Apa tujuan utama Cost Control?
+- Menaikkan harga jual
+* Mengendalikan biaya agar margin tetap bagus
+- Mengurangi jumlah menu
+- Menghapus semua waste dari laporan
+> Cost Control adalah pengendalian biaya untuk menjaga margin.
+? Pertanyaan "Mengapa ada selisih dan tindakan apa yang diperlukan?" termasuk bagian dari...
+* Tiga pertanyaan dasar Cost Control
+- Rumus COGS
+- Daftar UOM
+- Konversi satuan
+> Itu pertanyaan ketiga: analisis, finding, dan follow-up.
+:: summary
+Cost Control menjaga margin lewat pengendalian biaya. ERP menyatukan data, Data Analyst adalah kerangka kerja, Deep Dive mencari penyebab utama. Panduan: seharusnya, sebenarnya, mengapa selisih.
+=== margin-ideal-expected-dan-actual | Margin Ideal Expected dan Actual
+:: definition
+"Margin" berarti tepi atau selisih; dalam bisnis berarti keuntungan, yaitu bagian sales yang tersisa setelah biaya tertentu dikurangkan. Ada tiga jenis margin yang dibedakan: Ideal (teoretis berdasarkan standar recipe), Expected (realistis setelah margin erosion normal), dan Actual (realisasi dari data Finance/P&L).
+:: explanation
+Satu kata "margin" bisa berarti banyak hal. Karena itu Cost Control selalu menanyakan: margin yang mana, dihitung dari apa, untuk periode apa? Pastikan definisi yang dipakai (gross, contribution, atau net) sesuai laporan.
+
+## 1. Tiga jenis margin
+
+Ideal Margin adalah margin teoretis dari standar resep. Contoh: recipe alpukat memakai SKM, buah alpukat, gula sesuai takaran standar. Expected Margin adalah margin yang realistis dan diharapkan tercapai setelah mempertimbangkan margin erosion normal. Actual Margin adalah hasil aktual periode atau store berdasarkan data Finance/P&L.
+
+Analogi: nilai ujian. Ideal itu nilai kalau semua soal dijawab sempurna, expected itu nilai yang wajar kamu targetkan, actual itu nilai yang tertulis di rapor.
+
+Contoh (ilustrasi): Ideal 59%, Expected 53%, Actual 51%.
+
+## 2. Margin erosion
+
+Margin Erosion adalah pengikisan margin dari Ideal akibat komponen biaya atau kondisi tertentu. Sebagian erosion itu normal (itulah yang membuat Expected lebih rendah dari Ideal).
+
+Analogi: es batu di gelas jus yang sedikit mencair: sedikit mencair wajar, tetapi kalau cepat habis, ada yang salah.
+
+Contoh: Ideal 59% dan Cost Drivers 8% dengan Actual 51% (catatan meeting). Periksa apakah angka 8% itu total erosion yang dapat dikurangkan langsung dari margin, serta apakah denominator dan periodenya konsisten.
+
+## 3. Percentage point vs persen relatif
+
+Jangan keliru. Jika expected 53% dan actual 51%, selisihnya 2 percentage points (pp). Selisih relatif terhadap expected adalah 2/53 = sekitar 3,77%. Di laporan, tulis jenis gap yang dipakai.
+
+Analogi: harga naik dari Rp50.000 ke Rp52.000 itu naik Rp2.000 atau 4%; dua cara menyebut hal yang sama dengan skala berbeda.
+
+Contoh: actual 54% dengan expected 53% terlihat lebih baik, tetapi bisa juga tanda prosedur, pencatatan, recipe, atau usage yang tidak sesuai. Validasi data dan SOP tetap penting.
+
+Hati-hati: angka pada contoh adalah ilustrasi dari catatan internal. Definisi margin dan threshold mengikuti Finance dan SOP.
+
+Ringkasnya: Ideal = standar teoretis, Expected = realistis, Actual = hasil Finance. Gap dibaca dalam pp, dan margin yang lebih tinggi dari ekspektasi pun perlu divalidasi.
+:: syntax
+```text
+Ideal Margin    = margin teoretis (standar recipe)
+Expected Margin = margin realistis setelah erosion normal
+Actual Margin   = margin aktual (Finance/P&L)
+Gap (pp)        = Expected - Actual
+Gap relatif %   = (Expected - Actual) / Expected x 100%
+```
+:: example
+```python
+ideal, expected, actual = 59, 53, 51   # persen, ilustrasi
+gap_pp = expected - actual
+gap_rel = gap_pp / expected * 100
+print('Gap:', gap_pp, 'percentage points')
+print('Gap relatif:', round(gap_rel, 2), '% dari expected')
+print('Erosion ideal -> actual:', ideal - actual, 'pp')
+```
+:: practical
+```python
+# Kasus: Actual lebih tinggi dari Expected
+expected, actual = 53, 54
+selisih = actual - expected
+if selisih > 0:
+    print(f'Actual lebih tinggi {selisih} pp dari expected.')
+    print('Jangan langsung senang: validasi recipe, pencatatan, usage, dan SOP.')
+```
+:: mistakes
+- Menyebut selisih 2 pp sebagai 2% tanpa menjelaskan basisnya
+- Menganggap Actual yang lebih tinggi pasti berarti prosesnya sehat
+- Memakai definisi margin yang berbeda (gross, contribution, net) tanpa menyebutnya
+:: exercise
+Ideal 60%, Expected 54%, Actual 51%. Hitung gap Expected ke Actual dalam pp dan persen relatif (dua desimal), serta total erosion dari Ideal.
+:: solution
+```python
+ideal, expected, actual = 60, 54, 51
+print(expected - actual)                              # 3 pp
+print(round((expected - actual) / expected * 100, 2)) # 5.56 %
+print(ideal - actual)                                 # 9 pp
+```
+:: quiz
+? Expected 53% dan Actual 51%. Berapa selisihnya?
+- 2 persen relatif saja
+* 2 percentage points (sekitar 3,77% relatif terhadap expected)
+- 4 percentage points
+- 53 percentage points
+> Selisihnya 2 pp; relatif terhadap expected 2/53 = sekitar 3,77%.
+? Actual Margin lebih tinggi dari Expected. Apa sikap yang tepat?
+- Pasti prosesnya bagus
+- Abaikan karena menguntungkan
+- Langsung ubah recipe
+* Validasi data, recipe, usage, dan SOP
+> Margin yang tampak tinggi belum otomatis membuktikan proses sehat.
+:: summary
+Ideal, Expected, dan Actual Margin punya makna berbeda. Margin erosion adalah pengikisan dari Ideal. Bedakan percentage point dari persen relatif dan selalu validasi data.
+=== cogs-dan-gross-margin | COGS dan Gross Margin
+:: definition
+COGS adalah singkatan Cost of Goods Sold, yaitu harga pokok penjualan: biaya bahan atau produk yang terkait dengan penjualan. Gross Margin adalah bagian dari Net Sales yang tersisa setelah COGS, biasanya dinyatakan dalam persen.
+:: explanation
+Kalau kamu menjual jus seharga Rp20.000 dan bahan-bahannya menghabiskan Rp8.000, sisanya adalah keuntungan kotor. Menghitungnya untuk seluruh penjualan satu periode adalah inti analisis COGS dan margin.
+
+## 1. Rumus inti
+
+COGS % = COGS dibagi Net Sales dikali 100%. Gross Margin % = 100% dikurangi COGS %. Gross Profit = Net Sales dikurangi COGS.
+
+Analogi: kue bolu seharga 100 satuan; 41 satuan habis untuk bahan, sisa 59 satuan adalah gross profit.
+
+Contoh: Net Sales Rp100 juta, COGS Rp41 juta. COGS % = 41%. Gross Profit = Rp59 juta. Gross Margin = 59%.
+
+## 2. Rumus catatan meeting
+
+Catatan meeting menuliskan: COGS/Net Sales + Budget Marketing minus Potongan Online sebagai perhitungan COGS, dan 1 minus COGS untuk mendapatkan margin. Detail komponen dan perlakuan marketing atau potongan online harus mengikuti definisi Finance serta basis angka internal yang berlaku.
+
+Analogi: resep tiap dapur bisa beda; pakai resep yang disepakati.
+
+Contoh (ilustrasi): COGS 41%, budget marketing 2%, potongan online 1% menghasilkan 42% menurut rumus catatan; margin = 58%. Angka ini hanya ilustrasi.
+
+## 3. Denominator harus sama
+
+Jangan mencampur komponen dengan denominator yang berbeda. Jika COGS dibagi Net Sales, marketing juga harus dinyatakan terhadap Net Sales yang sama dan periode yang sama.
+
+Analogi: membandingkan tinggi badan dalam cm dengan inci tanpa konversi.
+
+Contoh: marketing Rp2 juta dibagi sales gross, sedangkan COGS dibagi net sales: hasilnya tidak bisa langsung dijumlahkan.
+
+Hati-hati: Gross Margin bukan Net Margin. Gross Margin hanya mengurangi COGS.
+
+Ringkasnya: COGS % = COGS / Net Sales; Gross Margin % = 100% - COGS %; Gross Profit = Net Sales - COGS; jaga denominator dan definisi Finance.
+:: syntax
+```text
+COGS %       = COGS / Net Sales x 100%
+Gross Margin = 100% - COGS %
+Gross Profit = Net Sales - COGS
+Catatan meeting: COGS/Net Sales + Budget Marketing - Potongan Online
+  (ikuti definisi Finance dan basis angka internal)
+```
+:: example
+```python
+net_sales = 100_000_000   # Rp, ilustrasi
+cogs = 41_000_000
+cogs_pct = cogs / net_sales * 100
+gross_profit = net_sales - cogs
+gross_margin = 100 - cogs_pct
+print('COGS %:', cogs_pct)
+print('Gross Profit:', gross_profit)
+print('Gross Margin %:', gross_margin)
+```
+:: practical
+```python
+# Rumus catatan meeting, ilustrasi (definisi final ikut Finance)
+cogs_pct = 41.0
+budget_marketing_pct = 2.0
+potongan_online_pct = 1.0
+cogs_catatan = cogs_pct + budget_marketing_pct - potongan_online_pct
+margin = 100 - cogs_catatan
+print('COGS versi catatan:', cogs_catatan)
+print('Margin:', margin)
+```
+:: mistakes
+- Menyebut Gross Margin sebagai Net Margin
+- Menjumlahkan komponen yang denominatornya berbeda
+- Memakai rumus catatan tanpa konfirmasi definisi Finance
+:: exercise
+Net Sales Rp250 juta, COGS Rp105 juta. Hitung COGS %, Gross Profit, dan Gross Margin %.
+:: solution
+```python
+net_sales, cogs = 250_000_000, 105_000_000
+print(cogs / net_sales * 100)   # 42.0
+print(net_sales - cogs)         # 145000000
+print(100 - cogs / net_sales * 100)  # 58.0
+```
+:: quiz
+? Rumus Gross Profit?
+- COGS dikurangi Net Sales
+* Net Sales dikurangi COGS
+- Net Sales dibagi COGS
+- COGS dikali 100%
+> Gross Profit = Net Sales - COGS.
+? Net Sales Rp100 juta, COGS Rp41 juta. Gross Margin?
+- 41%
+- 49%
+- 64%
+* 59%
+> 100% - 41% = 59%.
+:: summary
+COGS adalah biaya pokok penjualan. COGS % = COGS/Net Sales, Gross Margin = 100% - COGS %, Gross Profit = Net Sales - COGS. Ikuti definisi Finance untuk marketing dan potongan online.
+=== uom-dan-recipe | UOM dan Recipe
+:: definition
+UOM adalah singkatan Unit of Measurement, yaitu satuan pengukuran seperti kg, gram, liter, ml, dan pcs. Recipe adalah standar bahan dan takaran: jumlah bahan yang dibutuhkan untuk menghasilkan satu menu.
+:: explanation
+Hampir semua kesalahan hitung di Cost Control berawal dari dua hal: satuan yang tidak cocok dan resep yang tidak jelas. Karena itu dua istilah ini dipelajari paling awal.
+
+## 1. UOM: satuan yang konsisten
+
+Konversi harus konsisten. Stok bisa dicatat dalam kg, sedangkan recipe dalam gram. Kalau tidak dikonversi, hasilnya bisa salah seribu kali.
+
+Analogi: membayar Rp5 padahal maksudnya Rp5.000.
+
+Contoh: 1 kg = 1.000 g. Alpukat 150 g per gelas sama dengan 0,15 kg.
+
+## 2. Recipe: standar bahan dan takaran
+
+Recipe menentukan berapa bahan untuk satu menu. Dari sinilah Ideal Margin dan expected usage dihitung. Versi recipe harus jelas, karena perubahan recipe mengubah standar.
+
+Analogi: resep kue ibu. Beda takaran gula, beda rasa dan biaya.
+
+Contoh (ilustrasi): Jus Alpukat: alpukat 150 g, SKM 30 g, gula 10 g, meses 10 g.
+
+## 3. Kaitan UOM dan recipe
+
+Jika recipe memakai gram, sedangkan pembelian memakai kg, harus ada konversi tetap. Bahan cair seperti air kelapa 200 ml juga perlu UOM jelas (ml atau liter).
+
+Analogi: satu mata uang untuk menghitung seluruh belanja.
+
+Contoh: air kelapa 200 ml per gelas; 5 liter = 5.000 ml mencukupi 25 gelas.
+
+Hati-hati: angka recipe di sini ilustrasi. Pakailah recipe resmi dan SOP perusahaan.
+
+Ringkasnya: UOM harus konsisten, recipe harus jelas versinya, dan keduanya jadi fondasi seluruh perhitungan.
+:: syntax
+```text
+UOM    : kg, gram, liter, ml, pcs (konversi konsisten)
+Recipe : bahan + takaran untuk 1 menu
+Konversi: 1 kg = 1000 g ; 1 liter = 1000 ml
+```
+:: example
+```python
+konversi_ke_gram = {'kg': 1000, 'g': 1}
+def ke_gram(jumlah, uom):
+    return jumlah * konversi_ke_gram[uom]
+
+print(ke_gram(2, 'kg'))    # 2000
+print(ke_gram(150, 'g'))   # 150
+```
+:: practical
+```python
+# Recipe Jus Alpukat (ilustrasi), semua dalam gram
+recipe = {'alpukat': 150, 'skm': 30, 'gula': 10, 'meses': 10}
+print('Total bahan per gelas:', sum(recipe.values()), 'g')
+for bahan, gram in recipe.items():
+    print(bahan, gram, 'g =', gram / 1000, 'kg')
+```
+:: mistakes
+- Membandingkan stok kg dengan recipe gram tanpa konversi
+- Memakai recipe versi lama
+- Mengabaikan UOM bahan cair dan pcs
+:: exercise
+Recipe jus melon: melon 200 g. Berapa kg melon untuk 40 gelas?
+:: solution
+```python
+print(200 * 40 / 1000)   # 8.0 kg
+```
+:: quiz
+? Apa kepanjangan UOM?
+* Unit of Measurement
+- Usage of Material
+- Unit of Margin
+- Update of Menu
+> UOM = Unit of Measurement.
+? Stok dalam kg dan recipe dalam gram. Yang harus dilakukan?
+- Dibiarkan
+- Mengalikan dengan 10
+- Menjumlah saja
+* Konversi ke satuan yang sama dulu
+> Konversi harus konsisten.
+:: summary
+UOM adalah satuan ukur, recipe adalah standar bahan dan takaran. Konversi dan versi recipe harus konsisten.
+=== sold-item-dan-expected-usage | Sold Item dan Expected Usage
+:: definition
+Sold Item adalah menu atau produk yang terjual. Expected Usage adalah pemakaian standar yang diharapkan, dihitung dari recipe dikali jumlah sold, dengan konversi UOM.
+:: explanation
+Setelah tahu recipe, langkah berikutnya: berapa bahan yang seharusnya habis kalau menu terjual sekian porsi? Jawabannya adalah expected usage, patokan untuk dibandingkan dengan pemakaian aktual.
+
+## 1. Sold Item
+
+Qty sold dan mapping item harus benar. Menu yang salah dipetakan ke recipe lain membuat expected usage salah.
+
+Analogi: struk belanja yang salah catat barang.
+
+Contoh: 120 gelas Jus Alpukat terjual hari ini.
+
+## 2. Expected Usage
+
+Expected usage = recipe x jumlah sold, dengan konversi UOM. Contoh: alpukat 150 g x 120 gelas = 18.000 g = 18 kg.
+
+Analogi: membeli 120 telur untuk 120 porsi yang masing-masing butuh satu butir.
+
+Contoh (ilustrasi): SKM 30 g x 120 = 3.600 g = 3,6 kg.
+
+## 3. Menggabungkan beberapa menu
+
+Satu bahan dipakai banyak menu. Jumlahkan expected usage dari seluruh menu yang memakai bahan itu.
+
+Analogi: total belanja sayur untuk banyak masakan.
+
+Contoh: alpukat dipakai Jus Alpukat dan Alpukat Kopi; jumlahkan keduanya.
+
+Hati-hati: recipe dan qty di sini ilustrasi; pakai recipe, mapping, dan UOM resmi.
+
+Ringkasnya: expected usage = recipe x sold (UOM sama); jumlahkan semua menu pengguna bahan.
+:: syntax
+```text
+Expected Usage = Recipe per porsi x Qty Sold   (UOM dikonversi)
+```
+:: example
+```python
+recipe_g = {'alpukat': 150, 'skm': 30}
+sold = 120
+for bahan, g in recipe_g.items():
+    print(bahan, g * sold / 1000, 'kg')
+# alpukat 18.0 kg, skm 3.6 kg
+```
+:: practical
+```python
+menus = {
+    'Jus Alpukat': {'sold': 120, 'alpukat_g': 150},
+    'Alpukat Kopi': {'sold': 40, 'alpukat_g': 100},
+}
+total_g = sum(m['sold'] * m['alpukat_g'] for m in menus.values())
+print('Expected usage alpukat:', total_g / 1000, 'kg')   # 22.0
+```
+:: mistakes
+- Salah mapping menu ke recipe
+- Lupa konversi gram ke kg
+- Hanya menghitung satu menu padahal bahan dipakai beberapa menu
+:: exercise
+Jus mangga memakai 180 g mangga; terjual 75 gelas. Berapa kg expected usage?
+:: solution
+```python
+print(180 * 75 / 1000)   # 13.5 kg
+```
+:: quiz
+? Rumus expected usage?
+- Stok awal dikurangi stok akhir
+* Recipe x jumlah sold dengan konversi UOM
+- Net Sales dikurangi COGS
+- Waste dibagi input
+> Expected usage = recipe x sold.
+? Alpukat 150 g x 120 gelas = ?
+- 1,8 kg
+- 180 kg
+* 18 kg
+- 1.800 kg
+> 18.000 g = 18 kg.
+:: summary
+Expected usage = recipe x sold (UOM konsisten). Ia menjadi patokan pembanding pemakaian aktual.
+=== stok-dan-inventory-movement | Stok dan Inventory Movement
+:: definition
+Inventory movement adalah pergerakan stok: stok awal, barang masuk (IN), transfer masuk (TI), transfer keluar (TO), dan stok akhir. Daily SO adalah stock opname harian; Kitchen SO adalah stock opname di area kitchen.
+:: explanation
+Pemakaian aktual tidak selalu bisa dilihat langsung; ia dihitung dari pergerakan stok. Itulah gunanya rumus inventory movement.
+
+## 1. Rumus pemakaian
+
+Stok Awal + IN + TI - TO - Stok Akhir = Pemakaian (usage). Sesuaikan definisi transaksi dan SOP internal.
+
+Analogi: saldo tabungan: awal ditambah setor, dikurangi tarik, sisanya terpakai.
+
+Contoh (ilustrasi): stok awal 10 kg, IN 20 kg, TI 2 kg, TO 1 kg, stok akhir 11 kg: usage = 10 + 20 + 2 - 1 - 11 = 20 kg.
+
+## 2. IN, TI, TO
+
+IN adalah barang masuk (penerimaan dan dokumen pendukung). TI adalah barang pindahan yang diterima. TO adalah barang pindahan yang dikirim.
+
+Analogi: pintu masuk, pintu pindahan masuk, dan pintu pindahan keluar gudang.
+
+Contoh: store menerima 2 kg alpukat dari store lain: itu TI; kirim 1 kg: TO.
+
+## 3. Daily SO dan Kitchen SO
+
+Daily SO memeriksa stok awal, stok akhir, dan movement. Kitchen SO memvalidasi area kitchen sesuai SOP.
+
+Analogi: menghitung uang kas di akhir hari.
+
+Contoh: stok akhir hasil SO 11 kg dipakai sebagai stok akhir rumus.
+
+Hati-hati: waktu pencatatan dan adjustment memengaruhi hasil. Ikuti SOP Jus Antara.
+
+Ringkasnya: usage = awal + IN + TI - TO - akhir; SO menjaga akurasi stok.
+:: syntax
+```text
+Usage = Stok Awal + IN + TI - TO - Stok Akhir
+IN = barang masuk, TI = transfer masuk, TO = transfer keluar
+```
+:: example
+```python
+awal, IN, TI, TO, akhir = 10, 20, 2, 1, 11   # kg, ilustrasi
+usage = awal + IN + TI - TO - akhir
+print('Usage aktual:', usage, 'kg')   # 20
+```
+:: practical
+```python
+expected = 18.0   # kg dari recipe x sold (ilustrasi)
+actual = 10 + 20 + 2 - 1 - 11
+variance = actual - expected
+print('Variance:', variance, 'kg')       # 2.0
+print('Dalam rupiah:', variance * 40000) # 80000.0 (harga ilustrasi Rp40.000/kg)
+```
+:: mistakes
+- Lupa menambahkan TI atau mengurangkan TO
+- Memakai stok akhir yang belum di-SO
+- Mengabaikan adjustment dan SOP
+:: exercise
+Stok awal 15 kg, IN 25, TI 0, TO 3, stok akhir 14. Hitung usage.
+:: solution
+```python
+print(15 + 25 + 0 - 3 - 14)   # 23
+```
+:: quiz
+? Rumus usage?
+- Awal + IN - TI + TO - Akhir
+* Awal + IN + TI - TO - Akhir
+- Awal - IN - TI + TO + Akhir
+- IN dibagi Akhir
+> Usage = Awal + IN + TI - TO - Akhir.
+? Apa itu TO?
+- Transfer masuk
+- Stok akhir
+* Transfer keluar
+- Barang masuk dari supplier
+> TO = Transfer Out.
+:: summary
+Pemakaian aktual dihitung dari pergerakan stok. Daily SO dan Kitchen SO menjaga akurasi.
+=== process-rendemen-dan-waste | Process Rendemen dan Waste
+:: definition
+Process adalah pencatatan bahan yang diproses (misalnya mengupas, memotong) beserta hasilnya. Rendemen (yield) adalah perbandingan hasil bersih terhadap bahan awal. Waste adalah bahan terbuang.
+:: explanation
+Tidak semua bahan yang dibeli menjadi isi gelas: kulit, biji, dan sisa potongan hilang. Process, rendemen, dan waste membantu membedakan penyusutan normal dari penyimpangan.
+
+## 1. Process
+
+Input process dan hasil process dicatat. Hasilnya dibandingkan dengan standar.
+
+Analogi: menimbang jeruk sebelum dan sesudah diperas.
+
+Contoh (ilustrasi): melon utuh 10 kg diproses menjadi daging melon bersih 6,5 kg.
+
+## 2. Rendemen
+
+Rendemen = output bersih dibagi input bahan dikali 100%. Contoh: 6,5 / 10 x 100% = 65%.
+
+Analogi: dari 10 buah menghasilkan 6,5 buah yang layak jual.
+
+Contoh: jika standar 65% tetapi aktual 55%, ada penyimpangan yang perlu ditelusuri.
+
+## 3. Waste
+
+Waste dicatat dengan qty, alasan, dan evidence/foto sesuai SOP. Waste normal dibedakan dari abnormal.
+
+Analogi: sampah dapur biasa vs makanan yang basi karena lupa disimpan.
+
+Contoh: 0,4 kg melon terbuang karena busuk, tercatat dengan foto.
+
+Hati-hati: rendemen dan waste bergantung pada UOM dan definisi SOP.
+
+Ringkasnya: rendemen = output/input x 100%; waste harus dicatat lengkap.
+:: syntax
+```text
+Rendemen = Output bersih / Input bahan x 100%
+Waste    = qty + alasan + evidence (sesuai SOP)
+```
+:: example
+```python
+input_kg, output_kg = 10.0, 6.5   # ilustrasi
+print('Rendemen:', output_kg / input_kg * 100, '%')   # 65.0
+```
+:: practical
+```python
+standar, aktual = 65.0, 55.0
+selisih = standar - aktual
+print('Rendemen aktual', aktual, '% vs standar', standar, '%')
+print('Selisih', selisih, 'pp -> cek proses, pisau, SOP, waste')
+```
+:: mistakes
+- Menganggap penyusutan normal selalu penyimpangan
+- Waste tanpa alasan dan evidence
+- Mencampur satuan input dan output
+:: exercise
+Mangga 8 kg menghasilkan 5,2 kg daging. Hitung rendemen.
+:: solution
+```python
+print(5.2 / 8 * 100)   # 65.0
+```
+:: quiz
+? Rumus rendemen?
+- Input dibagi output
+* Output bersih dibagi input x 100%
+- Waste dikali input
+- Usage dikurangi stok
+> Rendemen = output bersih / input x 100%.
+? Waste harus dicatat dengan...
+- Hanya qty
+- Hanya foto
+* Qty, alasan, evidence sesuai SOP
+- Tidak perlu dicatat
+> Waste memerlukan qty, alasan, evidence.
+:: summary
+Process mencatat bahan yang diolah, rendemen mengukur hasil bersih, waste harus tercatat lengkap.
+=== alur-data-operasional | Alur Data Operasional
+:: definition
+Alur data operasional adalah urutan pemahaman analitis dari recipe sampai KPI: Recipe, Sold Item, Expected Usage, Daily SO, IN/TI/TO, Process, Waste, Actual Usage, Variance, Cost Overrun/Cost Driver, Margin, KPI.
+:: explanation
+Setelah mempelajari tiap istilah, saatnya menyambungkannya menjadi satu alur.
+
+## 1. Alur lengkap
+
+Recipe, Sold Item, Expected Usage, Daily SO, IN/TI/TO, Process, Waste, Actual Usage, Variance, Cost Overrun/Cost Driver, Margin, KPI.
+
+Analogi: jalur air dari sumber ke keran; kalau macet di satu titik, aliran terganggu.
+
+Contoh: variance alpukat 2 kg ditelusuri mundur ke proses dan recipe.
+
+## 2. Urutan analitis vs SOP
+
+Urutan ini alur pemahaman analitis. Input dan timing pencatatan dapat berbeda sesuai SOP Jus Antara.
+
+Analogi: peta jalan umum, tetapi rute nyata bisa beda.
+
+Contoh: Daily SO bisa dilakukan pagi atau malam sesuai SOP.
+
+## 3. Roadmap 5 level
+
+Fundamental, Operational dan Data, Cost dan Margin, Analysis, Strategic Cost Control.
+
+Analogi: tangga lima anak tangga.
+
+Contoh: level 2 menghasilkan paham alur barang dan data dari Store sampai analisis.
+
+Hati-hati: jangan melompat; data yang salah di awal merusak seluruh analisis.
+
+Ringkasnya: kuasai alur dari recipe ke KPI, sesuaikan dengan SOP.
+:: syntax
+```text
+Recipe -> Sold Item -> Expected Usage -> Daily SO -> IN/TI/TO -> Process
+-> Waste -> Actual Usage -> Variance -> Cost Overrun/Cost Driver -> Margin -> KPI
+```
+:: example
+```python
+alur = ['Recipe', 'Sold Item', 'Expected Usage', 'Daily SO', 'IN/TI/TO',
+        'Process', 'Waste', 'Actual Usage', 'Variance',
+        'Cost Overrun/Cost Driver', 'Margin', 'KPI']
+print(' -> '.join(alur))
+```
+:: practical
+```python
+recipe_g, sold = 150, 120
+expected = recipe_g * sold / 1000          # 18.0 kg
+actual = 10 + 20 + 2 - 1 - 11              # 20 kg
+variance = actual - expected               # 2.0 kg
+harga = 40000                              # Rp/kg, ilustrasi
+print('Expected', expected, 'Actual', actual, 'Variance', variance)
+print('Dampak', variance * harga)          # 80000.0
+```
+:: mistakes
+- Melompat ke margin tanpa validasi data
+- Menganggap urutan analitis sama dengan urutan SOP
+- Tidak menelusuri variance ke penyebab
+:: exercise
+Urutkan: Variance, Recipe, Margin, Expected Usage, Actual Usage.
+:: solution
+```text
+Recipe -> Expected Usage -> Actual Usage -> Variance -> Margin
+```
+:: quiz
+? Setelah Actual Usage, langkah analitis berikutnya?
+- Recipe
+- Sold Item
+* Variance
+- Daily SO
+> Actual Usage dibandingkan expected menghasilkan variance.
+? Urutan alur adalah...
+- Selalu sama dengan SOP
+* Alur pemahaman analitis; timing bisa beda sesuai SOP
+- Tidak penting
+- Hanya untuk Finance
+> Sesuaikan dengan SOP.
+:: summary
+Alur: recipe sampai KPI. Urutan adalah kerangka analitis, timing ikut SOP.
+
+=== cost-driver | Cost Driver
+:: definition
+"Cost" berarti biaya dan "driver" berarti pengemudi atau penggerak. Cost Driver adalah faktor utama yang menyebabkan biaya berubah. Dalam catatan Jus Antara, ada empat kelompok Cost Driver: Cost Overrun, Complement Gap, Packaging Cost, dan Variable Cost.
+:: explanation
+Kalau margin turun, pertanyaan pertama bukan "siapa yang salah?", melainkan "biaya apa yang bergerak?". Cost Driver membantu kita memecah penurunan margin menjadi potongan-potongan yang bisa dikejar satu per satu.
+
+## 1. Empat kelompok Cost Driver
+
+Analisis dilakukan dengan nilai rupiah dan persentase, serta selalu memeriksa Sales Mix. Empat kelompoknya:
+
+  Cost Overrun    = bahan utama: alpukat, melon, mangga, tahu walik, bakso, cireng.
+                    Usage aktual atau biaya melebihi standar.
+  Complement Gap  = bahan pendukung: SKM, gula, cheese, meses.
+                    Selisih usage atau kebutuhan complement.
+  Packaging Cost  = paper cup, bowl, box, tray, food pack.
+  Variable Cost   = biaya yang berubah mengikuti aktivitas: water gallon,
+                    frozen oil, frying oil, butter (sesuai klasifikasi internal).
+
+Analogi: bayangkan pengeluaran bulanan rumah tangga. Ada belanja utama (beras, lauk), pelengkap (garam, gula), kemasan (plastik), dan biaya yang naik-turun mengikuti aktivitas (listrik saat sering masak). Setiap kelompok punya penyebab dan cara kontrol yang berbeda.
+
+Contoh: jus alpukat butuh 150 g alpukat per gelas. Kalau pemakaian aktual rata-rata 170 g, itu Cost Overrun pada bahan utama. Kalau SKM yang dituang terlalu banyak, itu Complement Gap.
+
+## 2. Contoh hitungan: Ideal 59%, Driver 8%, Actual 51%
+
+Contoh dari catatan: Ideal Margin 59%, Cost Drivers 8%, Actual Margin 51%. Hitungannya pas: 59 - 8 = 51. Tetapi sebelum puas, periksa tiga hal: apakah driver 8% adalah total erosion yang memang bisa dikurangkan langsung dari margin, apakah denominator dan periodenya konsisten, dan apakah Sales Mix ikut berpengaruh.
+
+Analogi: menimbang badan dua kali dengan timbangan berbeda. Selisihnya bisa karena berat badan benar-benar berubah, atau karena timbangannya beda. Periksa alatnya dulu.
+
+Contoh: kalau driver dihitung dari Net Sales bulan ini tetapi margin dari periode lain, angka 8% tidak bisa langsung dikurangkan.
+
+Hati-hati: jangan mencampur komponen dengan denominator berbeda. Ringkasnya: pecah erosion ke empat driver, lalu validasi basisnya.
+:: syntax
+```text
+Actual Margin = Ideal Margin - total erosion (driver)
+Driver % = nilai driver (Rp) / Net Sales (Rp) x 100%
+Syarat: periode, denominator, dan definisi driver sama.
+```
+:: example
+```python
+ideal, driver, actual = 59, 8, 51
+print("Selisih ideal - driver:", ideal - driver)
+print("Cocok dengan actual?", ideal - driver == actual)
+```
+:: practical
+```python
+net_sales = 100_000_000
+drivers = {
+    "Cost Overrun": 3_000_000,
+    "Complement Gap": 1_500_000,
+    "Packaging Cost": 2_000_000,
+    "Variable Cost": 1_500_000,
+}
+total = sum(drivers.values())
+for k, v in drivers.items():
+    print(f"{k}: Rp{v:,} = {v / net_sales * 100:.1f}%")
+print(f"Total: {total / net_sales * 100:.1f}%")
+```
+:: mistakes
+- Langsung menyalahkan staff sebelum data driver divalidasi
+- Mengurangkan driver dengan denominator atau periode berbeda dari margin
+- Mengabaikan Sales Mix padahal bisa mengubah margin
+- Mencampur klasifikasi bahan utama, complement, dan variable cost
+:: exercise
+Net Sales Rp200 juta. Cost Overrun Rp6 juta, Complement Gap Rp2 juta, Packaging Rp4 juta, Variable Rp2 juta. Berapa total driver dalam persen, dan driver mana yang terbesar?
+:: solution
+```python
+net_sales = 200
+d = {"Cost Overrun": 6, "Complement Gap": 2, "Packaging": 4, "Variable": 2}
+print(sum(d.values()) / net_sales * 100, max(d, key=d.get))
+```
+:: quiz
+? Bahan seperti SKM, gula, cheese, dan meses termasuk kelompok apa?
+- Cost Overrun
+* Complement Gap
+- Packaging Cost
+- Variable Cost
+> Bahan pendukung (complement) masuk Complement Gap.
+? Ideal Margin 59%, driver 8%, actual 51%. Apa yang harus diperiksa sebelum puas?
+- Tidak ada, angkanya sudah cocok
+- Hanya nama staff yang bertugas
+* Apakah denominator, periode, dan Sales Mix konsisten
+- Hanya harga jual menu
+> Angka yang pas belum tentu benar jika basisnya berbeda.
+:: summary
+Cost Driver memecah erosion margin menjadi empat kelompok: Cost Overrun, Complement Gap, Packaging, Variable. Validasi basis hitung dan Sales Mix.
+
+=== variance-usage-dan-penyusutan | Variance Usage dan Penyusutan
+:: definition
+"Variance" berarti selisih atau penyimpangan. Variance Usage adalah selisih pemakaian aktual dibanding pemakaian seharusnya atau standar. Penyusutan adalah penurunan berat, volume, atau yield bahan sebelum dan sesudah proses.
+:: explanation
+Variance itu alarm, bukan vonis. Ia memberi tahu ada yang berbeda antara rencana dan kenyataan, tugas kita mencari tahu kenapa.
+
+## 1. Menghitung Variance Usage
+
+Variance harus dihitung pada basis yang konsisten: item, periode, UOM, recipe, sales, dan stock movement. Rumusnya Actual usage dikurangi Expected usage. Tentukan juga convention sign, misalnya positif berarti boros.
+
+Analogi: isi bensin. Standar mobilmu 10 km per liter, tetapi bulan ini hanya 8. Selisihnya itu variance, penyebabnya baru dicari kemudian.
+
+Contoh: expected usage melon 20 kg, actual 22 kg. Variance = 22 - 20 = +2 kg, atau 10% dari expected.
+
+## 2. Penyusutan normal vs penyimpangan
+
+Penyusutan normal harus dibedakan dari penyimpangan. Bandingkan yield dengan standar, proses, dan evidence (foto, catatan proses).
+
+Analogi: menjemur pakaian basah. Beratnya turun dan itu normal. Kalau turun terlalu banyak, ada yang tidak beres.
+
+Contoh: buah dikupas sebagian kulitnya terbuang. Itu normal selama yield sesuai standar.
+
+## 3. Framework ketika menemukan variance
+
+  1. Validasi data: tanggal, UOM, menu, qty sold, recipe, stok, transaksi.
+  2. Hitung selisih: expected usage vs actual usage.
+  3. Kelompokkan penyebab: input/UOM, recipe, proses/rendemen,
+     waste, transfer, stock opname, SOP.
+  4. Deep Dive: cari penyebab utama, bukan berhenti di symptom.
+  5. Buat Finding: deskripsi, store, tanggal, sheet/modul, evidence, PIC, due date.
+  6. Tetapkan corrective action dan follow-up; status clear, not clear,
+     adjustment, atau to be confirm sesuai SOP.
+  7. Evaluasi apakah tindakan memperbaiki variance dan margin.
+
+## 4. Indikator internal dalam catatan
+
+Buah potong/frozen: variance di bawah 1 kg; 1 kg atau lebih menjadi finding. Buah peras 500 g, kurma 50 g, air kelapa 200 ml, daging kelapa 100 g per 0,1 kg. Cemilan tidak boleh minus; SKM Putih Pouch/Kaleng perlu perhatian Cost Overrun.
+
+Hati-hati: angka tersebut adalah catatan standar atau indikator internal yang perlu dikonfirmasi terhadap SOP terbaru, definisi variance, dan basis UOM. Ringkasnya: validasi data dulu, hitung, kelompokkan, deep dive, lalu finding.
+:: syntax
+```text
+Variance usage = Actual usage - Expected usage
+Variance %     = Variance / Expected usage x 100%
+Yield %        = output bersih / input bahan x 100%
+```
+:: example
+```python
+expected, actual = 20, 22
+var = actual - expected
+print("Variance:", var, "kg")
+print("Variance %:", var / expected * 100)
+```
+:: practical
+```python
+# Indikator internal (contoh): buah potong, >= 1 kg jadi finding
+items = {"melon": (20, 22), "mangga": (15, 15.4), "semangka": (30, 29.8)}
+for name, (exp, act) in items.items():
+    var = act - exp
+    status = "FINDING" if var >= 1 else "pantau"
+    print(f"{name}: variance {var:+.1f} kg -> {status}")
+```
+:: mistakes
+- Menghitung variance tanpa menyamakan UOM
+- Berhenti di symptom tanpa deep dive
+- Menganggap semua penyusutan sebagai penyimpangan
+- Memakai angka indikator internal tanpa konfirmasi SOP terbaru
+:: exercise
+Expected usage mangga 40 kg, actual 43,5 kg. Hitung variance, persentasenya, dan apakah masuk finding menurut indikator 1 kg.
+:: solution
+```python
+exp, act = 40, 43.5
+v = act - exp
+print(v, v / exp * 100, v >= 1)
+```
+:: quiz
+? Rumus Variance Usage?
+- Expected - Actual selalu
+* Actual usage - Expected usage (tentukan convention sign)
+- Stok awal + IN
+- Sales - COGS
+> Selisih aktual terhadap standar, dengan sign yang disepakati.
+? Langkah pertama saat menemukan variance?
+* Validasi data: tanggal, UOM, menu, qty sold, recipe, stok, transaksi
+- Langsung memberi sanksi
+- Mengubah recipe
+- Membuat target baru
+> Data yang salah menghasilkan variance palsu.
+:: summary
+Variance usage = actual - expected pada basis konsisten. Bedakan penyusutan normal dari penyimpangan dan ikuti framework tujuh langkah.
+
+=== finding-dan-corrective-action | Finding dan Corrective Action
+:: definition
+"Finding" berarti temuan, dan "corrective action" berarti tindakan korektif. Finding adalah dokumentasi masalah atau variance beserta evidence, PIC, dan due date. Corrective action adalah langkah untuk memperbaiki penyebabnya.
+:: explanation
+Menemukan masalah belum cukup. Masalah baru selesai ketika ada tindakan yang dikerjakan dan hasilnya terukur.
+
+## 1. Isi Finding yang baik
+
+Finding yang baik memuat: deskripsi, store, tanggal, sheet atau modul, evidence, PIC, dan due date. Tanpa evidence, finding hanya opini.
+
+Analogi: laporan ke dokter. "Saya sakit" kurang berguna dibanding "demam 38,5 derajat sejak Senin, disertai batuk".
+
+Contoh: "Store A, 3 Nov, sheet Usage, melon variance +2 kg, evidence: stok opname dan foto waste, PIC: store PIC, due: Jumat."
+
+## 2. Root cause bukan symptom
+
+Root cause adalah penyebab fundamental yang evidence-nya mendukung. Symptom adalah gejala. "Melon boros" adalah symptom; "potongan tidak sesuai SOP karena pisau dan training" bisa menjadi root cause jika terbukti.
+
+Analogi: lantai basah. Mengepel itu mitigasi, memperbaiki pipa bocor itu corrective action.
+
+Contoh: variance melon turun setelah staff dilatih memotong sesuai SOP. Itu bukti tindakan memperbaiki penyebab.
+
+## 3. Status follow-up
+
+Status mengikuti SOP: clear, not clear, adjustment, atau to be confirm. Setelah action, evaluasi apakah variance dan margin membaik.
+
+  Data -> Variance -> Deep Dive -> Finding -> Corrective Action
+       -> Follow-up -> Evaluasi variance dan margin
+
+Hati-hati: jangan menetapkan target numerik arbitrer seolah standar perusahaan. Ringkasnya: finding lengkap, action terukur, follow-up konsisten.
+:: syntax
+```text
+Finding: deskripsi | store | tanggal | sheet/modul | evidence | PIC | due date
+Corrective action: langkah | PIC | deadline | KPI/validasi
+Status: clear / not clear / adjustment / to be confirm
+```
+:: example
+```python
+finding = {
+    "deskripsi": "Melon variance +2 kg",
+    "store": "A",
+    "tanggal": "2026-11-03",
+    "evidence": "stok opname + foto waste",
+    "pic": "store PIC",
+    "due": "Jumat",
+}
+missing = [k for k in ("deskripsi", "store", "tanggal", "evidence", "pic", "due") if not finding.get(k)]
+print("Lengkap" if not missing else f"Kurang: {missing}")
+```
+:: practical
+```python
+def check(finding):
+    required = ["deskripsi", "store", "tanggal", "sheet", "evidence", "pic", "due"]
+    return [k for k in required if not finding.get(k)]
+
+f = {"deskripsi": "Packaging naik", "store": "B", "tanggal": "2026-11-05", "pic": "CC"}
+print("Field yang belum diisi:", check(f))
+```
+:: mistakes
+- Finding tanpa evidence, PIC, atau due date
+- Menulis symptom sebagai root cause
+- Corrective action tanpa follow-up dan evaluasi
+- Menetapkan target numerik tanpa baseline dan SOP
+:: exercise
+Tulis finding untuk waste kentang goreng di Store C: apa saja field yang harus ada?
+:: solution
+```text
+Deskripsi: waste kentang goreng naik
+Store: C | Tanggal | Sheet/modul: Waste
+Evidence: log waste + foto | PIC: kitchen lead | Due date: 3-7 hari
+```
+:: quiz
+? Apa beda symptom dan root cause?
+- Tidak ada bedanya
+* Symptom adalah gejala; root cause adalah penyebab fundamental yang didukung evidence
+- Root cause adalah nama staff
+- Symptom selalu lebih penting
+> Perbaikan harus menyasar root cause.
+? Apa langkah setelah corrective action dijalankan?
+- Selesai, tidak perlu apa-apa
+- Mengganti PIC
+* Follow-up dan evaluasi apakah variance dan margin membaik
+- Menaikkan harga
+> Efektivitas tindakan harus diukur.
+:: summary
+Finding berisi evidence, PIC, due date. Corrective action menyasar root cause, lalu follow-up dan evaluasi.
+
+=== sales-mix-dan-threshold-gap | Sales Mix dan Threshold Gap
+:: definition
+"Sales Mix" berarti komposisi penjualan, yaitu proporsi unit atau revenue tiap produk dibanding total. "Threshold gap" adalah batas selisih Expected Margin dengan Actual Margin yang menentukan tindakan.
+:: explanation
+Dua hal sering luput saat membaca margin: komposisi produk yang terjual dan cara membaca selisih persen.
+
+## 1. Faktor yang memengaruhi Actual Margin
+
+Margin Product adalah margin tiap menu. Base Product adalah produk dasar analisis, definisinya mengikuti terminologi internal. Sales Mix adalah komposisi penjualan yang bisa mengubah blended margin meski margin tiap menu tidak berubah.
+
+Analogi: nilai rata-rata rapor. Nilai tiap mata pelajaran tetap, tetapi kalau bobot mata pelajaran berubah, rata-ratanya ikut berubah.
+
+Contoh: menu X margin 70% dan menu Y margin 40%. Kalau lebih banyak Y terjual, blended margin turun walau margin X dan Y sama.
+
+## 2. Threshold catatan meeting
+
+  Gap 2%         = masih wajar; tetap pantau dan validasi konteks.
+  Gap 3%         = perlu investigasi.
+  Gap 4% atau >  = tindakan segera sesuai SOP.
+
+Analogi: lampu lalu lintas hijau, kuning, merah.
+
+Contoh: expected 53%, actual 50%. Gap 3 percentage points, maka perlu investigasi.
+
+Hati-hati: threshold ini catatan internal untuk pembelajaran, bukan standar universal industri. Konfirmasi periode, arah selisih, denominator, dan SOP. Jangan keliru antara 2 percentage points dan 2% relatif. Expected 53% dan actual 51% selisihnya 2 pp; relatif terhadap expected 2/53 = 3,77%. Ringkasnya: sebutkan jenis gap yang dipakai.
+:: syntax
+```text
+Gap (pp)   = Expected Margin % - Actual Margin %
+Gap relatif = Gap pp / Expected Margin % x 100%
+Blended margin = jumlah (share sales x margin menu)
+```
+:: example
+```python
+expected, actual = 53, 51
+gap_pp = expected - actual
+print("Gap:", gap_pp, "pp")
+print("Relatif:", round(gap_pp / expected * 100, 2), "%")
+```
+:: practical
+```python
+def blended(mix):
+    return sum(share * margin for share, margin in mix)
+
+before = [(0.5, 0.70), (0.5, 0.40)]
+after = [(0.3, 0.70), (0.7, 0.40)]
+print("Blended sebelum:", round(blended(before) * 100, 1), "%")
+print("Blended sesudah:", round(blended(after) * 100, 1), "%")
+
+def action(gap):
+    if gap >= 4: return "tindakan segera sesuai SOP"
+    if gap >= 3: return "perlu investigasi"
+    if gap >= 2: return "wajar, pantau"
+    return "di bawah threshold"
+print(action(3))
+```
+:: mistakes
+- Menyamakan 2 percentage points dengan 2% relatif
+- Mengira margin turun pasti karena operasional, padahal Sales Mix bisa berubah
+- Menganggap threshold 2/3/4% standar industri
+- Tidak menyebut arah selisih (actual lebih rendah atau lebih tinggi)
+:: exercise
+Sales Mix berubah dari 50:50 menjadi 30:70 untuk menu margin 70% dan 40%. Berapa blended margin sebelum dan sesudah?
+:: solution
+```python
+print(0.5*70 + 0.5*40, 0.3*70 + 0.7*40)
+```
+:: quiz
+? Expected 53%, actual 51%. Berapa selisih relatif terhadap expected?
+- 2%
+* Sekitar 3,77%
+- 4%
+- 51%
+> 2/53 x 100% sekitar 3,77%; selisih 2 adalah percentage points.
+? Apa itu threshold 2/3/4% dalam modul?
+- Standar industri resmi
+* Catatan internal untuk pembelajaran yang perlu dikonfirmasi SOP
+- Aturan pajak
+- Rumus COGS
+> Konfirmasi periode, basis, dan SOP sebelum menerapkan.
+:: summary
+Sales Mix mengubah blended margin. Gap 2/3/4 adalah catatan internal; bedakan percentage point dan persen relatif.
+
+=== profit-and-loss-forecasting-dan-kpi | Profit and Loss Forecasting dan KPI
+:: definition
+P&L (Profit and Loss) adalah laporan laba rugi. Forecasting adalah estimasi kondisi ke depan berdasarkan data historis, tren, dan asumsi. KPI (Key Performance Indicator) adalah indikator kinerja utama untuk memantau hasil.
+:: explanation
+Level strategis berarti naik dari angka harian ke gambaran besar: tren, risiko, dan rekomendasi untuk bisnis.
+
+## 1. P&L, Forecasting, KPI
+
+P&L memperlihatkan pendapatan, biaya, dan hasil laba atau rugi. Forecasting memperkirakan masa depan dengan asumsi yang dinyatakan terang-terangan. KPI mengukur apakah kita menuju arah yang benar, misalnya waste %, variance, dan Actual Margin.
+
+Analogi: perjalanan mobil. P&L adalah odometer dan catatan perjalanan, forecasting adalah estimasi waktu tiba, KPI adalah indikator di dasbor.
+
+Contoh: Actual Margin tiga bulan terakhir 55%, 54%, 52%. Tren turun, jadi forecast bulan depan perlu skenario konservatif.
+
+## 2. Pola strategis
+
+  Data -> Validasi -> Analisis -> Root Cause -> Dampak bisnis
+       -> Rekomendasi -> Monitoring
+
+Contoh alur: Actual Margin turun, cek P&L dan tren, identifikasi store/menu/driver, deep dive, ukur dampak, rekomendasikan perbaikan, pantau hasil.
+
+Analogi: dokter yang tidak hanya melihat suhu, tetapi menelusuri penyebab dan memantau pemulihan.
+
+Contoh dampak: margin turun 1 pp pada Net Sales Rp1 miliar berarti gross profit turun sekitar Rp10 juta.
+
+Hati-hati: forecast bukan kepastian, dan KPI tanpa baseline tidak berarti. Ringkasnya: baca tren, hitung dampak rupiah, rekomendasikan, pantau.
+:: syntax
+```text
+Profit = Pendapatan - Biaya
+Dampak margin (Rp) = Net Sales x perubahan margin (pp) / 100
+Forecast = data historis + tren + asumsi yang dinyatakan
+```
+:: example
+```python
+net_sales = 1_000_000_000
+drop_pp = 1
+print("Dampak:", net_sales * drop_pp / 100)
+```
+:: practical
+```python
+margins = [55, 54, 52]
+trend = (margins[-1] - margins[0]) / (len(margins) - 1)
+print("Rata-rata perubahan per bulan:", trend, "pp")
+print("Skenario bulan depan jika tren berlanjut:", margins[-1] + trend)
+```
+:: mistakes
+- Menyajikan forecast tanpa asumsi
+- Memantau KPI tanpa baseline
+- Berhenti pada penurunan margin tanpa menghitung dampak rupiah
+- Tidak ada monitoring setelah rekomendasi
+:: exercise
+Net Sales Rp2 miliar, margin turun 1,5 pp. Berapa dampak gross profit?
+:: solution
+```python
+print(2_000_000_000 * 1.5 / 100)
+```
+:: quiz
+? Apa fungsi KPI?
+- Menggantikan P&L
+* Indikator kinerja utama untuk memantau hasil
+- Rumus pajak
+- Daftar menu
+> KPI dipakai memantau kemajuan terhadap tujuan.
+? Mana urutan pola strategis yang benar?
+- Rekomendasi, data, analisis
+* Data, validasi, analisis, root cause, dampak, rekomendasi, monitoring
+- Monitoring, data, rekomendasi
+- Root cause, forecast, data
+> Dimulai dari data, diakhiri dengan monitoring.
+:: summary
+P&L = laba rugi, Forecast = estimasi dengan asumsi, KPI = indikator kinerja. Pola: data sampai monitoring.
+
+=== kamus-biaya-dan-produksi | Kamus Biaya dan Produksi
+:: definition
+Kamus adalah daftar istilah beserta artinya. Kamus biaya dan produksi memperluas singkatan yang sering muncul di Cost Control: kepanjangan, makna praktis, dan contoh. Definisi resmi Finance, sistem, dan SOP perusahaan tetap menjadi acuan jika ada perbedaan.
+:: explanation
+Banyak singkatan membuat pemula bingung. Gunakan kamus ini sebagai peta, lalu cocokkan dengan definisi perusahaan.
+
+## 1. Biaya, margin, dan produksi
+
+Format: SINGKATAN = kepanjangan: makna; contoh.
+
+  COGS  = Cost of Goods Sold: harga pokok penjualan; Sales Rp100 jt, COGS Rp41 jt -> 41%.
+  COGM  = Cost of Goods Manufactured: biaya barang yang diproduksi; analisis bahan, tenaga, overhead.
+  COGMH = Cost of Goods Manufactured and Held (sesuai catatan): barang diproduksi tetapi masih
+          dalam persediaan; perlu konfirmasi definisi internal, istilah tidak universal.
+  OPEX  = Operating Expenditure: biaya operasional sehari-hari; klasifikasi akun mengikuti Finance.
+  CAPEX = Capital Expenditure: pengeluaran modal/investasi; pembelian aset jangka panjang.
+  FOH   = Factory Overhead: overhead produksi; klasifikasi internal dapat berbeda.
+  O/H   = Overhead: biaya tidak langsung; tidak mudah ditelusuri ke satu produk.
+  APC   = Actual Production Cost: biaya produksi aktual; bandingkan dengan standar/budget.
+  TPC   = Total Production Cost: total biaya produksi sesuai definisi perusahaan.
+  TC    = Total Cost: total biaya dalam scope tertentu.
+  DTC   = Direct Total Cost: total biaya langsung yang dapat ditelusuri ke objek biaya.
+  IDC   = Indirect Cost: biaya pendukung yang dialokasikan.
+  MRO   = Maintenance, Repair & Operations: pengadaan spare part dan kebutuhan maintenance.
+  SG&A  = Selling, General & Administrative Expenses: biaya sales, kantor, administrasi.
+  AC    = Actual Cost: biaya yang benar-benar terjadi/tercatat.
+  GM    = Gross Margin: sales dikurangi COGS; rasio gross profit terhadap sales.
+  NM    = Net Margin: laba bersih dibagi revenue sesuai definisi laporan.
+  UOM   = Unit of Measurement: satuan pengukuran; kg, g, liter, ml, pcs.
+  ABC   = Activity-Based Costing: alokasi biaya berdasarkan aktivitas.
+  ABS   = Activity-Based System (sesuai daftar): validasi definisi, bisa khusus organisasi.
+
+Analogi: kamus bahasa daerah. Kata yang sama bisa punya nuansa berbeda di tiap daerah.
+
+Contoh: Sales Rp100 jt dan COGS Rp41 jt, maka COGS 41% dan GM 59%.
+
+## 2. Istilah operasional tambahan
+
+  WIP            = Work in Progress: barang/pekerjaan dalam proses, belum selesai.
+  P&L            = Profit and Loss: laporan laba rugi.
+  Variance       = selisih aktual dengan standar, plan, budget, atau expected.
+  Root Cause     = akar penyebab: penyebab fundamental yang evidence-nya mendukung.
+  Finding        = temuan: dokumentasi masalah, evidence, PIC, due date.
+  Corrective Action = tindakan korektif: langkah memperbaiki penyebab.
+  Forecast       = perkiraan: estimasi masa depan berdasar data dan asumsi.
+  Sales Mix      = komposisi penjualan: proporsi unit/revenue tiap produk.
+  Yield/Rendemen = output/input: persentase hasil bersih dari bahan sebelum proses.
+  Waste          = produk terbuang: kuantitas yang tidak menjadi output jual.
+
+Contoh: bahan 10 kg menghasilkan 8 kg bersih, yield 80%.
+
+Hati-hati: COGMH dan ABS adalah istilah dari daftar catatan dan tidak universal. Ringkasnya: kamus untuk belajar, definisi final ikut Finance dan SOP.
+:: syntax
+```text
+SINGKATAN = kepanjangan: makna; contoh
+COGS % = COGS / Net Sales x 100%
+Gross Margin % = 100% - COGS %
+```
+:: example
+```python
+net_sales, cogs = 100, 41
+cogs_pct = cogs / net_sales * 100
+print("COGS %:", cogs_pct)
+print("Gross profit:", net_sales - cogs)
+print("GM %:", 100 - cogs_pct)
+```
+:: practical
+```python
+kamus = {
+    "COGS": "Cost of Goods Sold",
+    "CAPEX": "Capital Expenditure",
+    "OPEX": "Operating Expenditure",
+    "SG&A": "Selling, General & Administrative Expenses",
+}
+for k in ("COGS", "OPEX", "XYZ"):
+    print(k, "=", kamus.get(k, "tidak ada di daftar; cek Finance/SOP"))
+```
+:: mistakes
+- Menganggap semua singkatan berlaku universal di semua perusahaan
+- Menyamakan OPEX dan CAPEX
+- Mencampur biaya langsung dan tidak langsung tanpa alokasi
+- Tidak memeriksa definisi COGMH dan ABS ke Finance
+:: exercise
+Pembelian equipment Rp50 juta untuk dipakai bertahun-tahun: CAPEX atau OPEX? Mengapa?
+:: solution
+```text
+CAPEX: pembelian aset yang memberi manfaat jangka panjang.
+Biaya operasional harian (bahan, listrik) adalah OPEX.
+```
+:: quiz
+? SG&A kepanjangannya?
+- Sales Gross and Assets
+* Selling, General & Administrative Expenses
+- Stock, Goods and Accounts
+- Standard Gross Average
+> SG&A mencakup biaya sales, kantor, dan administrasi.
+? Mengapa COGMH dan ABS perlu dikonfirmasi?
+- Karena rumus pajak
+* Istilah dari daftar catatan, tidak universal, bisa khusus organisasi
+- Karena sama dengan COGS
+- Karena tidak dipakai di mana pun
+> Validasi definisi ke Finance dan SOP.
+:: summary
+Kamus memetakan singkatan biaya dan produksi. Gunakan sebagai peta; definisi final ikut Finance dan SOP.
+
+=== anggaran-dan-evm | Anggaran dan EVM
+:: definition
+"Budget" berarti anggaran. EVM (Earned Value Management) adalah metode kontrol biaya dan jadwal proyek dengan membandingkan nilai pekerjaan yang selesai (Earned Value) dengan biaya aktual dan rencana.
+:: explanation
+Bagian ini tentang anggaran, selisih, dan kinerja biaya, yang lebih sering dipakai di project control.
+
+## 1. Istilah anggaran dan kinerja
+
+  BAC  = Budget at Completion: total anggaran sampai selesai; budget Rp500 jt.
+  EAC  = Estimate at Completion: estimasi total biaya saat selesai; forecast Rp550 jt.
+  ETC  = Estimate to Complete: biaya yang masih diperlukan; perlu Rp200 jt lagi.
+  EV   = Earned Value: nilai budgeted pekerjaan yang selesai; setara budget Rp100 jt.
+  PV   = Planned Value: nilai budgeted pekerjaan yang seharusnya selesai; rencana Rp120 jt.
+  AC   = Actual Cost: biaya aktual.
+  CV   = Cost Variance: EV - AC.
+  CPI  = Cost Performance Index: EV / AC.
+  KPI  = Key Performance Indicator: waste %, variance, actual margin.
+  KPP  = Key Performance Parameter: parameter target/monitoring dalam framework tertentu.
+  POC  = Percentage of Completion: proyek selesai 60% menurut metode yang ditetapkan.
+
+Analogi: renovasi rumah. BAC anggaran awal, EV pekerjaan yang benar-benar selesai, AC uang yang sudah keluar.
+
+## 2. Rumus dan contoh
+
+CV = EV - AC. CV positif berarti biaya aktual lebih rendah dari nilai earned (menguntungkan menurut metrik). CV negatif berarti biaya lebih tinggi dari nilai earned. CPI = EV / AC; CPI lebih dari 1 berarti efisien, kurang dari 1 berarti biaya lebih besar dari nilai yang diperoleh.
+
+Contoh: EV Rp100 juta, AC Rp110 juta. CV = 100 - 110 = -Rp10 juta. CPI = 100/110 = 0,91, artinya kurang efisien.
+
+Hati-hati: EVM lebih umum di project control, tidak otomatis menjadi metrik daily F&B. Ringkasnya: CV selisih, CPI rasio, keduanya dari EV dan AC.
+:: syntax
+```text
+CV  = EV - AC
+CPI = EV / AC
+CPI > 1 efisien; CPI < 1 kurang efisien
+```
+:: example
+```python
+ev, ac = 100, 110
+print("CV:", ev - ac, "juta")
+print("CPI:", round(ev / ac, 2))
+```
+:: practical
+```python
+def evm(ev, ac):
+    cv, cpi = ev - ac, ev / ac
+    status = "efisien" if cpi > 1 else "kurang efisien" if cpi < 1 else "tepat"
+    return cv, round(cpi, 2), status
+
+print(evm(100, 110))
+print(evm(120, 100))
+```
+:: mistakes
+- Menganggap EVM otomatis metrik harian F&B
+- Menukar EV dan AC saat menghitung CV
+- Salah membaca CPI di bawah 1 sebagai baik
+- Memakai POC tanpa metode yang disepakati
+:: exercise
+EV Rp80 juta, AC Rp70 juta. Hitung CV dan CPI, lalu interpretasikan.
+:: solution
+```python
+ev, ac = 80, 70
+print(ev - ac, round(ev / ac, 2))  # 10 dan 1.14: efisien
+```
+:: quiz
+? Rumus CPI?
+- AC / EV
+* EV / AC
+- EV - AC
+- PV / EV
+> CPI = Earned Value dibagi Actual Cost.
+? EV Rp100 jt dan AC Rp110 jt. Berapa CV dan CPI?
+- CV +10, CPI 1,1
+* CV -10, CPI 0,91
+- CV 0, CPI 1
+- CV -10, CPI 1,1
+> CV = 100 - 110 = -10; CPI = 100/110 sekitar 0,91.
+:: summary
+CV = EV - AC dan CPI = EV / AC. EVM untuk project control, bukan otomatis metrik harian F&B.
+
+=== roi-roe-npv-dan-irr | ROI ROE NPV dan IRR
+:: definition
+Empat metrik keuangan untuk menilai investasi: ROI (Return on Investment), ROE (Return on Equity), NPV (Net Present Value), dan IRR (Internal Rate of Return). Rumus di sini adalah rumus umum edukasi, bukan pengganti kebijakan Finance atau nasihat investasi.
+:: explanation
+Mau membuka outlet baru atau beli mesin? Empat angka ini membantu menilai apakah uang yang dikeluarkan sepadan.
+
+## 1. ROI dan ROE
+
+ROI = keuntungan bersih dibagi investasi dikali 100%. Investasi Rp100.000.000, keuntungan bersih Rp20.000.000, ROI = 20%. ROI sederhana belum memperhitungkan time value of money; pastikan keuntungan, biaya, dan periode konsisten.
+
+ROE = laba dibanding modal sendiri. Net income Rp30.000.000 dan average equity Rp150.000.000, ROE = 20%. ROE mengukur profit terhadap modal pemegang saham, bukan total asset.
+
+Analogi: menabung. ROI seperti bunga atas uang yang kamu taruh.
+
+Contoh: modal Rp100 jt jadi untung Rp20 jt dalam setahun, ROI 20%.
+
+## 2. NPV dan IRR
+
+NPV = jumlah cash flow yang didiskon dikurangi investasi awal. NPV positif berarti ada nilai tambah pada discount rate yang digunakan. Investasi awal Rp100 jt; kas masuk Rp60 jt di akhir tahun 1 dan Rp60 jt di akhir tahun 2; discount rate 10%. NPV = -100 + 60/1,1 + 60/1,1^2, sekitar Rp4,13 juta.
+
+IRR adalah discount rate yang membuat NPV sama dengan nol. Untuk arus -100, +60, +60, IRR sekitar 13,1%. Jika hurdle rate 10%, IRR berada di atasnya, tetapi keputusan tetap mempertimbangkan risiko dan asumsi cash flow.
+
+Analogi: uang hari ini lebih berharga daripada uang tahun depan, seperti Rp100 ribu sekarang bisa dipakai langsung.
+
+Contoh: IRR 13,1% lebih besar dari hurdle 10%, sinyal positif, bukan jaminan.
+
+Hati-hati: edukasi, bukan nasihat investasi. Ringkasnya: ROI dan ROE sederhana, NPV dan IRR memakai nilai waktu uang.
+:: syntax
+```text
+ROI = Net gain / Investasi x 100%
+ROE = Net income / Average equity x 100%
+NPV = jumlah CFt/(1+r)^t - investasi awal
+IRR = r yang membuat NPV = 0
+```
+:: example
+```python
+print("ROI:", 20_000_000 / 100_000_000 * 100, "%")
+print("ROE:", 30_000_000 / 150_000_000 * 100, "%")
+npv = -100 + 60 / 1.1 + 60 / 1.1**2
+print("NPV (juta):", round(npv, 2))
+```
+:: practical
+```python
+def npv(rate, flows):
+    return sum(cf / (1 + rate) ** t for t, cf in enumerate(flows))
+
+def irr(flows, lo=0.0, hi=1.0):
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if npv(mid, flows) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return mid
+
+flows = [-100, 60, 60]
+print("NPV 10%:", round(npv(0.10, flows), 2))
+print("IRR:", round(irr(flows) * 100, 1), "%")
+```
+:: mistakes
+- Menganggap ROI sudah memperhitungkan time value of money
+- Memakai total asset, bukan equity, untuk ROE
+- Membandingkan IRR tanpa hurdle rate dan risiko
+- Menganggap rumus modul sebagai nasihat investasi
+:: exercise
+Investasi Rp50 jt, kas masuk Rp30 jt di tahun 1 dan Rp30 jt di tahun 2, discount rate 10%. Hitung NPV.
+:: solution
+```python
+print(round(-50 + 30 / 1.1 + 30 / 1.1**2, 2))
+```
+:: quiz
+? Apa arti IRR?
+- Laba per bulan
+* Discount rate yang membuat NPV sama dengan nol
+- Total biaya
+- Rasio stok
+> IRR adalah tingkat diskon saat NPV = 0.
+? Net income Rp30 jt dan average equity Rp150 jt. Berapa ROE?
+- 5%
+- 50%
+* 20%
+- 120%
+> 30/150 x 100% = 20%.
+:: summary
+ROI 20%, ROE 20%, NPV sekitar Rp4,13 jt, IRR sekitar 13,1% pada contoh. Ini rumus edukasi, bukan nasihat investasi.
+
+=== bep-dan-gmroi | BEP dan GMROI
+:: definition
+BEP (Break-Even Point) adalah titik impas, yaitu saat revenue menutup total biaya. GMROI (Gross Margin Return on Investment) mengukur gross margin relatif terhadap investasi persediaan rata-rata. Juga dibahas EBIT, EBITDA, FCF, EVA, LCC, dan VFM.
+:: explanation
+BEP menjawab "berapa yang harus terjual agar tidak rugi?", GMROI menjawab "seberapa produktif uang yang tertanam di stok?".
+
+## 1. BEP
+
+Fixed cost Rp30 juta, harga jual Rp50.000 per unit, variable cost Rp30.000 per unit. Contribution per unit = 50.000 - 30.000 = Rp20.000. BEP unit = 30.000.000 / 20.000 = 1.500 unit. BEP sales = 1.500 x Rp50.000 = Rp75 juta. Asumsi harga dan mix harus konsisten.
+
+Analogi: warung harus menjual cukup banyak gelas hanya untuk menutup sewa, baru sesudahnya untung.
+
+Contoh: jual 1.600 unit berarti 100 unit di atas BEP, tiap unit menyumbang Rp20.000 profit.
+
+## 2. GMROI
+
+GMROI = gross margin dollars dibagi average inventory cost. Gross margin Rp120 jt dan average inventory cost Rp40 jt, GMROI = 3,0: setiap Rp1 investasi inventory rata-rata menghasilkan Rp3 gross margin dalam periode analisis. Periode harus disebut.
+
+Analogi: modal Rp1 di rak menghasilkan Rp3 margin selama periode.
+
+## 3. Istilah pelengkap
+
+  EBIT   = Earnings Before Interest and Taxes: operating profit; EBIT Rp40 jt.
+  EBITDA = EBIT + depreciation dan amortization: EBIT 40 + D&A 10 = EBITDA 50 jt (tanpa adjustment lain).
+  FCF    = operating cash flow - capital expenditure (definisi bisa bervariasi).
+  EVA    = NOPAT - (invested capital x WACC), dalam kerangka umum.
+  LCC    = Life Cycle Costing: harga mesin + energi + maintenance + downtime + disposal.
+  VFM    = Value for Money: apakah biaya sepadan dengan hasil.
+
+Contoh LCC, mesin 4 tahun:
+  Mesin A: beli 20 + maintenance 4/th (16) + energi 6/th (24) = 60 jt.
+  Mesin B: beli 30 + maintenance 2/th (8) + energi 3/th (12) = 50 jt.
+
+Mesin B lebih murah Rp10 juta total, meski harga beli lebih tinggi. Keputusan lengkap juga melihat downtime, capacity, warranty, useful life, residual value, dan risiko.
+
+Hati-hati: mesin termurah di awal tidak selalu terbaik. Ringkasnya: BEP untuk batas impas, GMROI untuk produktivitas stok, LCC untuk total biaya kepemilikan.
+:: syntax
+```text
+BEP unit  = Fixed cost / (Harga - Variable cost per unit)
+BEP sales = BEP unit x Harga
+GMROI     = Gross margin / Average inventory cost
+EBITDA    = EBIT + D&A
+```
+:: example
+```python
+fixed, price, var = 30_000_000, 50_000, 30_000
+contrib = price - var
+bep = fixed / contrib
+print("BEP unit:", bep, "| BEP sales:", bep * price)
+print("GMROI:", 120 / 40)
+print("EBITDA:", 40 + 10)
+```
+:: practical
+```python
+def tco(price, maint, energy, years):
+    return price + maint * years + energy * years
+
+a = tco(20, 4, 6, 4)
+b = tco(30, 2, 3, 4)
+print("Mesin A:", a, "jt | Mesin B:", b, "jt")
+print("Lebih murah:", "B" if b < a else "A", "selisih", abs(a - b), "jt")
+```
+:: mistakes
+- Menghitung BEP tanpa memisahkan fixed dan variable cost
+- Menyebut GMROI tanpa horizon periode
+- Memilih mesin hanya dari harga beli
+- Menganggap EBITDA sama dengan kas
+:: exercise
+Fixed cost Rp12 juta, harga Rp40.000, variable Rp25.000. Berapa BEP unit dan BEP sales?
+:: solution
+```python
+bep = 12_000_000 / (40_000 - 25_000)
+print(bep, bep * 40_000)  # 800 unit, 32 juta
+```
+:: quiz
+? Fixed Rp30 jt, harga Rp50.000, variable Rp30.000. BEP unit?
+- 600
+- 1.000
+* 1.500
+- 3.000
+> 30.000.000 / 20.000 = 1.500 unit.
+? GMROI 3,0 berarti apa?
+* Setiap Rp1 rata-rata inventory menghasilkan Rp3 gross margin pada periode analisis
+- Margin 3%
+- Stok habis 3 kali
+- Biaya naik 3 kali
+> Rasio gross margin terhadap average inventory cost.
+:: summary
+BEP 1.500 unit atau Rp75 jt; GMROI 3,0; LCC mesin B Rp50 jt lebih murah dari A Rp60 jt pada ilustrasi 4 tahun.
+
+=== case-study-margin-turun-waste-naik | Case Study Margin Turun Waste Naik
+:: definition
+Case study adalah studi kasus: latihan menerapkan konsep pada situasi nyata. Calculation lab melatih hitungan, final case melatih berpikir lengkap dari masalah sampai action plan.
+:: explanation
+Di sini semua konsep dipakai bersama: margin, variance, driver, dan corrective action.
+
+## 1. Calculation lab
+
+Store comparison. A: Sales 100, COGS 41, GM 59%. B: Sales 150, COGS 72, Gross Profit 78, GM 52%. C: Sales 120, COGS 60, GP 60, GM 50%. A margin tertinggi, B gross profit terbesar, C margin terendah. Investigasi tidak hanya dari margin: lihat volume, product mix, trend, variance, financial impact, controllability.
+
+Sales naik, margin turun. P1: Sales 100, COGS 41, GM 59%. P2: 130 dan 58,5, GM 55%. P3: 160 dan 73,6, GM 54%. Sales tumbuh tetapi margin menurun; hitung impact per driver.
+
+Ideal 59%, Expected 53%, Actual 51%: gap 2 pp, relatif 2/53 = 3,77%.
+
+Analogi: omzet warung naik tapi untung tipis. Ramai belum tentu untung.
+
+## 2. Final case
+
+Skenario: sales naik 15%, Actual Margin turun 4 pp, waste naik 25%, packaging cost naik 12%, Store A variance usage tertinggi, stock accuracy menurun, customer complaint soal portion meningkat.
+
+Task 1 Problem statement: "Dalam periode X, sales tumbuh 15%, namun actual margin turun 4 pp; waste naik 25%, packaging cost 12%, stock accuracy menurun, dan Store A memiliki usage variance tertinggi. Root cause belum diketahui."
+
+Task 2 Fakta vs hipotesis: waste naik 25% (hipotesis: preparation, expired, overproduction, handling); packaging naik 12% (harga vendor, usage, product mix, substitusi, recording); Store A variance tertinggi (UOM, stock opname, transfer, recipe, process, SOP); complaint portion (porsi tidak konsisten, ekspektasi, recipe, service).
+
+Task 3 Data: store, tanggal, menu, sales units, net sales, price/promo; recipe version dan expected usage; actual usage, stok awal/akhir, IN/TI/TO, adjustment; waste log dan evidence; packaging purchase, price, usage, vendor, UOM; stock opname dan variance history; complaint, shift, staff/proses; periode dan store pembanding.
+
+Task 4 Root cause: prioritaskan Store A berdasarkan variance dan business impact. Validasi data, hitung expected vs actual, klasifikasikan ke recipe/UOM, stock movement, process/yield, waste, packaging, sales mix, atau SOP. Complaint portion tidak otomatis membuktikan staff salah.
+
+Task 5 Prompt AI analyst: "Kamu berperan sebagai analyst yang membantu investigasi, bukan membuat kesimpulan tanpa evidence. Analisis data yang saya berikan. Pisahkan facts, hypotheses, dan missing data. Cari store/menu/periode dengan variance dan financial impact tertinggi. Periksa UOM, recipe, stock movement, waste, packaging, dan sales mix. Tampilkan calculation, asumsi, evidence yang mendukung/menolak, serta langkah investigasi. Jangan mengarang data. Berikan rekomendasi berdasarkan confidence dan dampak. Jangan ubah data source."
+
+Task 6 Corrective action:
+
+  Audit Store A: UOM, stock, recipe, IN/TI/TO | CC + store PIC | minggu ini | variance tervalidasi
+  Waste deep dive: reason, process, yield, evidence | CC + kitchen/store | 3-7 hari | waste rate turun
+  Packaging reconciliation: purchase vs usage vs sales | CC + procurement/store | minggu ini | cost per sold item
+  Portion consistency check + refresh SOP | Ops/store trainer | minggu ini | portion compliance
+  Monitor margin dan variance | CC | weekly | actual vs expected margin
+
+Hati-hati: target numerik harus dari baseline, SOP, dan periode yang disepakati, jangan arbitrer seolah standar perusahaan. Ringkasnya: problem, fakta vs hipotesis, data, root cause, AI, action.
+:: syntax
+```text
+Problem -> Fakta vs Hipotesis -> Data -> Root cause
+        -> Prompt AI -> Corrective action (PIC, deadline, KPI)
+```
+:: example
+```python
+stores = {"A": (100, 41), "B": (150, 72), "C": (120, 60)}
+for n, (sales, cogs) in stores.items():
+    gp = sales - cogs
+    print(f"Store {n}: GP {gp} jt, GM {gp / sales * 100:.0f}%")
+```
+:: practical
+```python
+periods = {"P1": (100, 41), "P2": (130, 58.5), "P3": (160, 73.6)}
+for p, (sales, cogs) in periods.items():
+    print(p, f"GM {(sales - cogs) / sales * 100:.0f}%")
+
+a = {"Mesin A": 20 + 4 * 4 + 6 * 4, "Mesin B": 30 + 2 * 4 + 3 * 4}
+print(a)
+print("Gap pp:", 53 - 51, "| relatif:", round(2 / 53 * 100, 2), "%")
+```
+:: mistakes
+- Menyimpulkan dari margin saja tanpa melihat volume dan financial impact
+- Menganggap complaint portion pasti karena staff
+- Menetapkan target numerik arbitrer
+- Meminta AI menyimpulkan tanpa evidence dan data lengkap
+:: exercise
+Tulis problem statement untuk kasus: sales +10%, margin -2 pp, packaging +8%. Sertakan satu hipotesis yang perlu diuji.
+:: solution
+```text
+Dalam periode X, sales naik 10% namun actual margin turun 2 pp dan
+packaging cost naik 8%. Root cause belum diketahui.
+Hipotesis: usage packaging per sold item naik; uji dengan purchase vs usage vs sales.
+```
+:: quiz
+? Store mana yang punya margin terendah pada contoh?
+- A (59%)
+- B (52%)
+* C (50%)
+- Semua sama
+> C: 60/120 = 50%.
+? Mengapa complaint portion tidak otomatis membuktikan staff bersalah?
+- Karena complaint selalu salah
+* Bisa karena recipe, ekspektasi, atau proses, jadi perlu evidence
+- Karena staff selalu benar
+- Karena tidak ada hubungan dengan margin
+> Pisahkan fakta dari hipotesis sebelum menyimpulkan.
+:: summary
+Final case: problem statement, fakta vs hipotesis, data, root cause, prompt AI analyst, dan corrective action dengan target dari baseline.
+
+=== interview-bank-dan-checklist-10-hari | Interview Bank dan Checklist 10 Hari
+:: definition
+Interview bank adalah kumpulan pertanyaan latihan wawancara. Bersama rubrik, checklist belajar, dan formula quick reference, ini membantu menguji apakah kamu benar-benar paham Cost Control.
+:: explanation
+Hafal jawaban saja tidak cukup. Penilai ingin melihat cara berpikirmu: evidence, trade-off, dan dampak bisnis.
+
+## 1. Pertanyaan interview Cost Control
+
+  1. Jelaskan Ideal Margin, Expected Margin, dan Actual Margin.
+  2. Bagaimana margin erosion dapat terjadi? Berikan contoh.
+  3. Jika Actual Margin 4 pp di bawah Expected Margin, bagaimana investigasinya?
+  4. Apa beda Cost Overrun, Complement Gap, Packaging Cost, dan Variable Cost?
+  5. Bagaimana menghitung expected usage dari recipe dan sold item?
+  6. Jelaskan Stock Awal + IN + TI - TO - Stock Akhir.
+  7. Apa yang harus divalidasi sebelum menyatakan variance sebagai finding?
+  8. Bagaimana membedakan waste normal dan abnormal?
+  9. Sales meningkat tetapi margin turun. Apa kemungkinan penyebabnya?
+  10. Apa pengaruh Sales Mix terhadap blended margin?
+  11. Apa yang harus ada di finding yang baik?
+  12. Bagaimana memastikan corrective action berjalan?
+  13. Bagaimana menentukan store yang diprioritaskan untuk deep dive?
+
+Analogi: wawancara seperti ujian praktik mengemudi, bukan hanya hafal rambu.
+
+## 2. Rubrik penilaian
+
+  Dimensi          1 Beginner      3 Competent         5 Strong
+  Problem framing  symptom kabur   scope dan metric    problem, impact, constraint jelas
+  Data reasoning   menebak         pakai evidence      validasi, triangulasi, uncertainty
+  Root cause       berhenti symptom beberapa diuji     dibuktikan, faktor kontribusi
+  AI usage         prompt generik  context cukup       workflow, guardrails, verify, review
+  Impact           tidak dibahas   impact dikenali     trade-off, risk, cost, customer
+  Action           saran umum      action dan PIC      prioritas, timeline, KPI, follow-up
+
+## 3. Checklist belajar 10 hari
+
+  Hari 1  Cost Control, ERP, Data Analyst, Deep Dive -> jelaskan tujuan CC.
+  Hari 2  UOM, conversion, recipe -> contoh recipe dan conversion.
+  Hari 3  Sold Item, Expected Usage -> hitung expected usage.
+  Hari 4  Daily SO, Kitchen SO, IN/TI/TO -> latihan stock movement.
+  Hari 5  Process, rendemen, waste -> hitung yield dan waste.
+  Hari 6  COGS, Ideal/Expected/Actual Margin -> hitung COGS dan margin.
+  Hari 7  Cost Overrun, Complement, Variable, Packaging -> klasifikasi case.
+  Hari 8  Variance Usage dan shrinkage -> variance calculation.
+  Hari 9  Finding, root cause, action -> tulis finding.
+  Hari 10 P&L, forecasting, KPI, impact -> rekomendasi bisnis singkat.
+
+## 4. Kalimat inti dan formula quick reference
+
+Cost Control adalah pengendalian biaya untuk menjaga margin. Saya memahami standar (recipe/ideal), membaca realisasi (data operasional/actual), menganalisis variance serta cost driver sampai menemukan root cause, lalu memastikan tindakan korektif dan monitoring berjalan.
+
+  COGS %         = COGS / Net Sales x 100%
+  Gross Margin % = 100% - COGS %
+  Gross Profit   = Net Sales - COGS
+  Usage          = Opening + IN + TI - TO - Closing
+  Yield          = output bersih / input bahan x 100%
+  Variance usage = Actual usage - Expected usage
+  ROI            = Net gain / investment x 100%
+  ROE            = Net income / average equity x 100%
+  BEP units      = Fixed cost / contribution per unit
+  BEP sales      = BEP units x selling price
+  CV = EV - AC;  CPI = EV / AC
+  NPV            = jumlah CFt/(1+r)^t - initial investment
+  FCF            = Operating cash flow - CapEx
+  GMROI          = Gross margin dollars / average inventory cost
+  EAC / ETC      = estimasi total biaya saat selesai / sisa biaya
+
+Hati-hati: istilah bisa spesifik organisasi, rumus tergantung definisi kolom, UOM, periode, dan SOP. Rumus keuangan di modul adalah edukasi, bukan nasihat investasi. Bedakan margin rate dan percentage-point gap. Actual Margin yang terlihat baik belum tentu prosedurnya baik; validasi recipe, data, stock movement, dan SOP. Ringkasnya: berlatih 10 hari, jawab dengan evidence.
+:: syntax
+```text
+Jawaban interview: konteks -> data yang dicek -> hipotesis -> uji
+                   -> root cause -> action (PIC, KPI) -> monitoring
+```
+:: example
+```python
+opening, in_, ti, to, closing = 100, 50, 10, 5, 90
+usage = opening + in_ + ti - to - closing
+print("Usage:", usage)
+print("Variance vs expected 60:", usage - 60)
+```
+:: practical
+```python
+hari = {1: "Cost Control, ERP, Data Analyst, Deep Dive", 6: "COGS dan margin", 10: "P&L, forecasting, KPI"}
+for h, t in hari.items():
+    print(f"Hari {h}: {t}")
+```
+:: mistakes
+- Menghafal jawaban tanpa menjelaskan evidence
+- Menyebut rumus tanpa menyebut basis, periode, dan UOM
+- Menganggap Actual Margin tinggi pasti berarti SOP baik
+- Tidak menyebut PIC, KPI, dan monitoring pada action
+:: exercise
+Jawab singkat pertanyaan 3: Actual Margin 4 pp di bawah Expected, bagaimana investigasinya?
+:: solution
+```text
+Validasi data (periode, UOM, sales, recipe, stok). Hitung expected vs actual usage.
+Kelompokkan ke driver, deep dive, buat finding dengan evidence, PIC, due date.
+Tetapkan corrective action, pantau KPI, evaluasi margin.
+```
+:: quiz
+? Opening 100, IN 50, TI 10, TO 5, Closing 90. Berapa usage?
+- 55
+- 65
+* 65 (100+50+10-5-90 = 65)
+- 75
+> Usage = Opening + IN + TI - TO - Closing = 65.
+? Rumus BEP units?
+- Fixed cost x price
+* Fixed cost / contribution per unit
+- Variable cost / price
+- Sales - COGS
+> Contribution per unit = price - variable cost.
+:: summary
+Latihan interview dengan evidence, ikuti checklist 10 hari, dan gunakan quick reference dengan memperhatikan definisi, UOM, periode, dan SOP.

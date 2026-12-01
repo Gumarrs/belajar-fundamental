@@ -120,5 +120,137 @@ export const flashcards: Flashcard[] = [
     "deck": "DSA & Big O",
     "front": "Struktur untuk BFS?",
     "back": "Queue."
+  },
+  {
+      "id": "sys-1",
+      "deck": "System & AI",
+      "front": "Urutan pola berpikir system problem solving?",
+      "back": "PROBLEM → DATA → HYPOTHESIS → TEST → ROOT CAUSE → ACTION → MEASURE."
+  },
+  {
+      "id": "sys-2",
+      "deck": "System & AI",
+      "front": "Beda symptom dan root cause?",
+      "back": "Symptom adalah gejala yang terlihat; root cause adalah penyebab utama yang terbukti dengan evidence."
+  },
+  {
+      "id": "sys-3",
+      "deck": "System & AI",
+      "front": "Kenapa P95/P99 lebih informatif daripada rata-rata latency?",
+      "back": "Rata-rata menyembunyikan tail latency; P95/P99 menunjukkan pengalaman request yang paling lambat."
+  },
+  {
+      "id": "sys-4",
+      "deck": "System & AI",
+      "front": "API lambat, CPU rendah, DB connection pool hampir penuh. Dugaan awal?",
+      "back": "Request menunggu koneksi/DB/lock/network; periksa active/idle connections, slow query, transaksi panjang, leak."
+  },
+  {
+      "id": "sys-5",
+      "deck": "System & AI",
+      "front": "Apakah menaikkan pool size langsung solusi?",
+      "back": "Tidak. Tanpa tahu kapasitas DB, itu bisa memperburuk bottleneck."
+  },
+  {
+      "id": "sys-6",
+      "deck": "System & AI",
+      "front": "Queue masuk 1.000/menit, worker 700/menit. Apa artinya?",
+      "back": "Backlog bertambah 300/menit karena throughput consumer lebih rendah dari producer."
+  },
+  {
+      "id": "sys-7",
+      "deck": "System & AI",
+      "front": "Langkah mitigate vs corrective?",
+      "back": "Mitigate mengurangi dampak segera (cache, fallback, rollback); corrective memperbaiki penyebabnya."
+  },
+  {
+      "id": "sys-8",
+      "deck": "System & AI",
+      "front": "Apa yang harus diberikan ke AI saat investigasi?",
+      "back": "Context, problem, expected, actual, evidence, dan constraints (mis. jangan ubah file, jangan deploy)."
+  },
+  {
+      "id": "sys-9",
+      "deck": "System & AI",
+      "front": "Kapan berhenti prompting dan ubah pendekatan?",
+      "back": "Saat AI mengulang solusi tanpa evidence baru, context tidak lengkap, atau tidak ada reproducible case."
+  },
+  {
+      "id": "sys-10",
+      "deck": "System & AI",
+      "front": "Kenapa timeout pembayaran tidak berarti transaksi gagal?",
+      "back": "Server mungkin sudah memproses tetapi response tidak sampai; gunakan idempotency key dan reconciliation."
+  },
+  {
+      "id": "cc-1",
+      "deck": "Cost Control",
+      "front": "Apa itu Cost Control?",
+      "back": "Pengendalian biaya agar biaya terkendali dan margin tetap bagus."
+  },
+  {
+      "id": "cc-2",
+      "deck": "Cost Control",
+      "front": "Rumus COGS %?",
+      "back": "COGS ÷ Net Sales × 100%."
+  },
+  {
+      "id": "cc-3",
+      "deck": "Cost Control",
+      "front": "Rumus Gross Margin dan Gross Profit?",
+      "back": "Gross Margin % = 100% − COGS %; Gross Profit = Net Sales − COGS."
+  },
+  {
+      "id": "cc-4",
+      "deck": "Cost Control",
+      "front": "Beda Ideal, Expected, dan Actual Margin?",
+      "back": "Ideal: sesuai standar recipe; Expected: realistis setelah erosion normal; Actual: realisasi dari Finance/P&L."
+  },
+  {
+      "id": "cc-5",
+      "deck": "Cost Control",
+      "front": "Rumus pemakaian stok (usage)?",
+      "back": "Stok Awal + IN + TI − TO − Stok Akhir."
+  },
+  {
+      "id": "cc-6",
+      "deck": "Cost Control",
+      "front": "Empat kelompok Cost Driver?",
+      "back": "Cost Overrun, Complement Gap, Packaging Cost, Variable Cost."
+  },
+  {
+      "id": "cc-7",
+      "deck": "Cost Control",
+      "front": "Beda 2 percentage points dan 2% relatif?",
+      "back": "Expected 53% vs actual 51% = 2 pp; relatifnya 2/53 ≈ 3,77%."
+  },
+  {
+      "id": "cc-8",
+      "deck": "Cost Control",
+      "front": "Rumus Variance Usage?",
+      "back": "Actual usage − Expected usage (tentukan konvensi tanda)."
+  },
+  {
+      "id": "cc-9",
+      "deck": "Cost Control",
+      "front": "Rumus Yield/Rendemen?",
+      "back": "Output bersih ÷ input bahan × 100%."
+  },
+  {
+      "id": "cc-10",
+      "deck": "Cost Control",
+      "front": "Rumus CPI dan artinya?",
+      "back": "CPI = EV ÷ AC. CPI > 1 efisien; < 1 biaya lebih besar dari nilai yang diperoleh."
+  },
+  {
+      "id": "cc-11",
+      "deck": "Cost Control",
+      "front": "Rumus BEP unit?",
+      "back": "Fixed cost ÷ (harga jual − variable cost per unit)."
+  },
+  {
+      "id": "cc-12",
+      "deck": "Cost Control",
+      "front": "Rumus GMROI?",
+      "back": "Gross margin dollars ÷ average inventory cost (sebutkan periodenya)."
   }
 ]

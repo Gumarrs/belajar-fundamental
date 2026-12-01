@@ -1,0 +1,1981 @@
+=== pergeseran-cara-kerja-engineer | Pergeseran Cara Kerja Engineer
+:: definition
+"Engineer" berasal dari kata Latin "ingenium" yang berarti kecerdikan, dan "pergeseran" berarti perpindahan titik berat. Pergeseran cara kerja engineer adalah perubahan nilai seorang engineer dari sekadar menulis syntax menjadi memahami sistem, merumuskan masalah, membaca evidence, mengarahkan AI, dan menjaga kualitas solusi.
+:: explanation
+Dulu, kemampuan engineer sering dinilai dari seberapa cepat ia menulis syntax, membuat function, memahami sorting, memilih algoritma, dan menguasai bahasa pemrograman. Semua itu tetap penting. Bedanya, kini AI bisa membantu menyelesaikan banyak detail implementasi, sehingga yang makin terlihat adalah kemampuan memahami sistem dan menjaga kualitas hasilnya.
+
+## 1. Dari syntax ke system context
+
+Dulu fokusnya pada syntax dan function. Kini fokusnya pada problem definition dan system context: masalah apa sebenarnya yang ingin diselesaikan, dan di mana ia berada di dalam sistem.
+
+Analogi: pemain piano yang hebat menekan tuts dengan cepat. Tetapi kalau ada alat yang bisa memainkan nada otomatis, yang dibutuhkan adalah komposer yang tahu lagu apa yang ingin dibuat.
+
+Contoh: saat diminta "buat endpoint baru", engineer yang kuat bertanya dulu: siapa pemakainya, berapa trafiknya, data apa yang disentuh, dan apa dampaknya ke komponen lain.
+
+## 2. Enam pergeseran utama
+
+Tabel di bawah menunjukkan pergeseran fokus:
+
+  Dulu sering berfokus pada      Kini perlu semakin kuat pada
+  Syntax dan function            Problem definition dan system context
+  Menulis kode dari awal         Memahami existing code dan mengarahkan perubahan
+  Mencari jawaban teknis         Mencari penyebab dari symptom
+  Menyelesaikan satu task        Memahami impact ke sistem lain
+  Menghasilkan code              Memastikan correctness, reliability, security, maintainability
+  Menggunakan tool               Memilih tool, konteks, workflow, dan validasi AI
+
+Analogi: dokter zaman sekarang punya alat pemindai canggih. Nilainya bukan lagi di menghitung manual, tetapi di membaca hasil pindai dan memutuskan tindakan.
+
+Contoh: di baris "Mencari jawaban teknis" menjadi "Mencari penyebab dari symptom", pertanyaan "bagaimana menulis query?" bergeser menjadi "mengapa query ini jadi bottleneck ketika traffic naik?".
+
+## 3. Inti perubahan
+
+AI mengurangi sebagian beban implementasi, tetapi tidak menghapus tanggung jawab engineer. Tanggung jawab berpindah semakin kuat ke pemahaman problem, keputusan, verifikasi, dan dampak sistem.
+
+Analogi: GPS menunjukkan rute, tetapi pengemudi tetap bertanggung jawab kalau mobil masuk sungai karena menuruti petunjuk begitu saja.
+
+Contoh: AI menghasilkan 200 baris kode yang lolos compile. Engineer tetap yang menjawab: apakah logikanya benar, aman, dan tidak merusak bagian lain?
+
+Hati-hati: jangan menyimpulkan bahwa syntax tidak penting lagi. Tanpa dasar teknis, kamu tidak bisa menilai apakah jawaban AI benar.
+
+Ringkasnya: nilai engineer bergeser dari menulis kode ke memahami masalah, memverifikasi, dan menanggung dampak.
+:: syntax
+```text
+DULU : syntax -> function -> kode dari awal -> selesai
+KINI : problem -> system context -> evidence -> AI membantu -> verifikasi -> dampak
+```
+:: example
+```python
+shifts = {
+    "Syntax dan function": "Problem definition dan system context",
+    "Menulis kode dari awal": "Memahami existing code dan mengarahkan perubahan",
+    "Mencari jawaban teknis": "Mencari penyebab dari symptom",
+}
+for lama, baru in shifts.items():
+    print(f"{lama} -> {baru}")
+```
+:: practical
+```python
+# Ukur apakah AI benar-benar membantu: jangan hanya hitung kode yang dihasilkan.
+perubahan_ai = 20
+perlu_diperbaiki_ulang = 5
+rework_rate = perlu_diperbaiki_ulang / perubahan_ai * 100
+print(f"rework rate: {rework_rate:.0f}%")
+```
+:: mistakes
+- Menganggap AI menghapus tanggung jawab engineer
+- Menganggap syntax dan dasar algoritma tidak lagi penting
+- Menerima kode yang lolos compile tanpa memeriksa logika dan dampak
+- Menilai produktivitas hanya dari jumlah baris kode
+:: exercise
+Ubah pertanyaan level syntax "Bagaimana memperbaiki error?" menjadi pertanyaan level sistem.
+:: solution
+```text
+Apa root cause error ini, apa scope dampaknya, apa mitigasinya,
+dan bagaimana mencegah recurrence?
+```
+:: quiz
+? Apa yang berpindah semakin kuat ke engineer ketika AI membantu implementasi?
+- Kecepatan mengetik syntax
+- Menghafal API
+* Pemahaman problem, keputusan, verifikasi, dan dampak sistem
+- Jumlah baris kode yang dihasilkan
+> Tanggung jawab tidak hilang, tetapi berpindah ke pemahaman, keputusan, dan verifikasi.
+? Mana pergeseran yang benar?
+- Mencari penyebab menjadi mencari jawaban teknis
+* Menyelesaikan satu task menjadi memahami impact ke sistem lain
+- Memilih tool menjadi menghindari tool
+- Memahami sistem menjadi menulis kode dari awal
+> Impact ke sistem lain makin penting dibanding satu task terisolasi.
+:: summary
+AI mengurangi beban implementasi, bukan tanggung jawab. Nilai engineer ada pada problem definition, evidence, verifikasi, dan dampak sistem.
+
+=== system-level-problem-solving | System Level Problem Solving
+:: definition
+"System" berasal dari bahasa Yunani "systema", artinya kumpulan bagian yang tersusun menjadi satu kesatuan. System-level problem solving adalah pendekatan memecahkan masalah dengan melihat aplikasi sebagai kumpulan komponen yang saling berinteraksi.
+:: explanation
+Bug atau performa buruk tidak selalu berasal dari satu function. Penyebab bisa berada pada jaringan, database, cache, concurrency, konfigurasi, external API, queue, deployment, data quality, atau interaksi antar komponen.
+
+## 1. Dari pertanyaan syntax ke pertanyaan system
+
+Perhatikan pergeseran pertanyaannya:
+
+  Level syntax                    Level system
+  Bagaimana menulis query?        Mengapa query menyebabkan bottleneck ketika traffic naik?
+  Bagaimana membuat API?          Mengapa API latency meningkat meskipun database cepat?
+  Bagaimana menambahkan cache?    Apakah cache memperbaiki latency tanpa stale data atau biaya berlebihan?
+  Bagaimana memperbaiki error?    Apa root cause, scope dampak, mitigasi, dan pencegahan recurrence?
+
+Analogi: pertanyaan syntax seperti "bagaimana memasang ban?", pertanyaan system seperti "mengapa mobil ini boros bensin di tanjakan?".
+
+Contoh: "bagaimana menambah cache?" hanya menghasilkan kode. "Apakah cache aman?" memaksamu memikirkan TTL, data basi, memori, dan biaya.
+
+## 2. Komponen sistem yang perlu dikenali
+
+Supaya bisa menelusuri masalah, kenali bagian-bagiannya:
+
+  Frontend/client    : browser, mobile, request, rendering, state
+  API/application    : business logic, validation, auth, orchestration
+  Database           : query, index, locks, transaction, connection pool
+  Cache              : TTL, invalidation, cache hit/miss, stale data
+  Queue/worker       : asynchronous jobs, backlog, retries, dead-letter
+  Network            : DNS, TLS, latency, packet loss, routing
+  External services  : payment, identity, notification, provider APIs
+  Infrastructure     : CPU, memory, disk, container, autoscaling
+  Observability      : logs, metrics, traces, alert, dashboard
+  Deployment         : release, config, migration, rollback
+
+Analogi: seperti tubuh manusia. Sakit kepala bisa berasal dari mata, tekanan darah, atau kurang tidur, bukan hanya dari kepala.
+
+Contoh: halaman checkout lambat. Penyebabnya bisa di browser, API, database, atau payment provider. Tanpa peta komponen kamu menebak.
+
+Hati-hati: jangan langsung menyalahkan komponen yang paling kamu kuasai.
+
+Ringkasnya: lihat sistem sebagai jaringan komponen, lalu tanyakan di mana waktu, error, atau biaya sebenarnya muncul.
+:: syntax
+```text
+Symptom -> komponen mana yang terlibat? -> data/metric apa yang membuktikan?
+```
+:: example
+```python
+komponen = ["frontend", "api", "database", "cache", "queue", "network",
+            "external", "infrastructure", "observability", "deployment"]
+print(len(komponen), "komponen yang perlu dikenali")
+for k in komponen:
+    print("-", k)
+```
+:: practical
+```python
+# Waktu request per komponen (ms) dari trace fiktif: komponen mana yang dominan?
+trace = {"app": 120, "database": 40, "cache": 5, "external_api": 1700, "network": 135}
+total = sum(trace.values())
+for nama, ms in sorted(trace.items(), key=lambda x: -x[1]):
+    print(f"{nama:13s} {ms:5d} ms  {ms / total * 100:5.1f}%")
+```
+:: mistakes
+- Langsung menyalahkan satu function tanpa melihat komponen lain
+- Menganggap masalah performa pasti ada di database
+- Tidak mengenali komponen yang dilewati sebuah request
+- Mengubah kode padahal penyebabnya konfigurasi atau data
+:: exercise
+Sebutkan tiga komponen berbeda yang bisa menjadi penyebab "API lambat".
+:: solution
+```text
+Database (query/lock/connection pool), external service (timeout provider),
+cache (hit rate rendah) - dan masih banyak lagi, misalnya network atau queue.
+```
+:: quiz
+? Bug performa buruk selalu berasal dari...
+- Satu function saja
+- Database saja
+* Bisa dari banyak komponen atau interaksi antar komponen
+- Browser saja
+> Penyebab bisa tersebar di jaringan, database, cache, queue, konfigurasi, dan lain-lain.
+? Pertanyaan mana yang berada di level system?
+- Bagaimana menulis query?
+- Bagaimana membuat API?
+* Apakah cache memperbaiki latency tanpa stale data atau biaya berlebihan?
+- Di mana tombol deploy?
+> Pertanyaan system mempertimbangkan trade-off lintas komponen.
+:: summary
+System-level problem solving melihat aplikasi sebagai komponen yang saling berinteraksi, dan mencari penyebab di seluruh komponen itu.
+
+=== framework-define-sampai-prevent | Framework Define sampai Prevent
+:: definition
+"Framework" berarti kerangka kerja. Framework Define sampai Prevent adalah urutan langkah sistematis untuk menangani masalah: Define, Scope, Collect evidence, Hypothesize, Test, Root cause, Mitigate, Correct, Validate, Prevent.
+:: explanation
+Kerangka ini membuat kamu tidak menebak. Pola besar yang dipakai di seluruh modul: PROBLEM, DATA, HYPOTHESIS, TEST, ROOT CAUSE, ACTION, MEASURE. Mulai dari mendefinisikan masalah, validasi data, susun hipotesis, uji satu per satu, temukan akar penyebab, tetapkan tindakan, lalu ukur apakah tindakan memperbaiki hasil.
+
+## 1. Sepuluh langkah
+
+  Define           Tulis masalah dalam bentuk yang terukur. Hindari symptom yang terlalu luas.
+  Scope            Kapan mulai, siapa terdampak, endpoint, store, versi, region, komponen terkait.
+  Collect evidence Ambil metrics, logs, traces, query, perubahan release, transaksi, data pembanding.
+  Hypothesize      Buat beberapa penyebab yang masuk akal. Jangan langsung mengunci satu dugaan.
+  Test             Uji hipotesis dengan evidence atau eksperimen yang aman dan terisolasi.
+  Root cause       Bedakan akar penyebab dari symptom dan faktor kontributor.
+  Mitigate         Kurangi dampak segera jika layanan terganggu; jangan menunggu analisis sempurna.
+  Correct          Perbaiki penyebab dengan perubahan terukur dan review risiko.
+  Validate         Pastikan perbaikan berhasil melalui metrics, test, dan feedback.
+  Prevent          Tambahkan monitoring, test, runbook, atau perubahan proses.
+
+Analogi: pemadam kebakaran. Pertama pastikan lokasi dan skala api (define, scope), padamkan dulu (mitigate), baru selidiki penyebab dan pasang alarm asap (prevent).
+
+Contoh: "Aplikasi lambat" menjadi "Sejak pukul 09.10, P95 endpoint /checkout naik dari 400 ms ke 2 detik untuk semua user".
+
+## 2. Mitigasi tidak menunggu analisis sempurna
+
+Kalau layanan sedang terganggu, kurangi dampak dulu (misal rollback atau fallback), lalu cari root cause dengan tenang.
+
+Analogi: menutup keran bocor dulu sebelum mencari pipa yang retak.
+
+Contoh: setelah release, error melonjak. Rollback dulu, lalu bandingkan perubahan di release.
+
+Hati-hati: jangan melompat dari Define langsung ke Correct. Perbaikan tanpa evidence sering memperbaiki hal yang salah.
+
+Ringkasnya: define, scope, kumpulkan evidence, uji hipotesis, mitigasi, perbaiki, validasi, lalu cegah.
+:: syntax
+```text
+PROBLEM -> DATA -> HYPOTHESIS -> TEST -> ROOT CAUSE -> ACTION -> MEASURE
+Define > Scope > Collect evidence > Hypothesize > Test > Root cause
+      > Mitigate > Correct > Validate > Prevent
+```
+:: example
+```python
+steps = ["Define", "Scope", "Collect evidence", "Hypothesize", "Test",
+         "Root cause", "Mitigate", "Correct", "Validate", "Prevent"]
+for i, s in enumerate(steps, 1):
+    print(i, s)
+```
+:: practical
+```python
+# Problem statement yang terukur
+masalah = {
+    "metric": "P95 latency /checkout",
+    "sebelum_ms": 400,
+    "sesudah_ms": 2000,
+    "mulai": "09:10",
+    "scope": "semua user",
+}
+kenaikan = masalah["sesudah_ms"] / masalah["sebelum_ms"]
+print(f"{masalah['metric']} naik {kenaikan:.0f}x sejak {masalah['mulai']} ({masalah['scope']})")
+```
+:: mistakes
+- Menulis masalah terlalu luas seperti "sistem lambat"
+- Langsung mengunci satu hipotesis
+- Menunggu analisis sempurna sebelum melakukan mitigasi
+- Berhenti setelah perbaikan tanpa validasi dan pencegahan
+:: exercise
+Ubah "aplikasi error" menjadi problem statement yang terukur dengan scope.
+:: solution
+```text
+Sejak 14:05, error rate endpoint /login naik dari 0,5% menjadi 12%
+untuk user mobile versi 3.2 di semua region.
+```
+:: quiz
+? Apa yang dilakukan jika layanan sedang terganggu berat?
+- Menunggu analisis sempurna
+* Mitigasi dulu untuk mengurangi dampak
+- Mematikan monitoring
+- Menghapus log
+> Mitigasi tidak menunggu analisis sempurna.
+? Langkah Prevent berisi...
+- Menebak penyebab
+- Menulis problem statement
+* Monitoring, test, runbook, atau perubahan proses
+- Rollback
+> Prevent mencegah kejadian berulang.
+:: summary
+Gunakan urutan Define, Scope, Evidence, Hypothesize, Test, Root cause, Mitigate, Correct, Validate, Prevent. Jangan menebak.
+
+=== symptom-hypothesis-evidence-root-cause | Symptom Hypothesis Evidence Root Cause
+:: definition
+Symptom artinya gejala, hypothesis artinya dugaan, evidence artinya bukti, root cause artinya akar penyebab. Keempatnya sering tercampur padahal berbeda: symptom adalah yang terlihat, hypothesis perlu diuji, evidence mendukung atau menolak dugaan, root cause adalah penyebab utama yang terbukti.
+:: explanation
+Membedakan istilah ini mencegah kamu menyimpulkan terlalu cepat.
+
+## 1. Tabel perbedaan
+
+  Istilah           Penjelasan                          Contoh
+  Symptom           Gejala yang terlihat                API response 2 detik
+  Hypothesis        Dugaan yang perlu diuji             API menunggu external service
+  Evidence          Data yang mendukung/menolak dugaan  Trace menunjukkan 1,7 detik di provider
+  Root cause        Penyebab utama yang terbukti        Timeout dan retry policy provider tidak memadai
+  Mitigation        Pengurangan dampak sementara        Cache atau fallback response
+  Corrective action Perbaikan penyebab                  Timeout, retry limit, circuit breaker
+
+Analogi: demam adalah symptom. "Mungkin flu" adalah hipotesis. Hasil tes lab adalah evidence. Virus penyebabnya adalah root cause. Obat penurun panas adalah mitigasi, sedangkan antivirus adalah corrective action.
+
+Contoh: API response 2 detik (symptom). Dugaan: menunggu external service (hypothesis). Trace menunjukkan 1,7 detik di provider (evidence). Penyebab: timeout dan retry policy tidak memadai (root cause).
+
+## 2. Menguji lebih dari satu hipotesis
+
+Buat beberapa hipotesis lalu uji satu per satu. Evidence bisa menolak hipotesismu, dan itu kemajuan.
+
+Analogi: detektif yang menyingkirkan tersangka satu per satu.
+
+Contoh: dugaan "database lambat" ditolak karena query hanya 20 ms. Dugaan "external service lambat" didukung trace.
+
+Hati-hati: symptom bukan root cause. Cache sebagai mitigasi tidak memperbaiki provider yang lambat.
+
+Ringkasnya: symptom diamati, hipotesis diuji dengan evidence, root cause harus terbukti.
+:: syntax
+```text
+Symptom -> Hypothesis (beberapa) -> Evidence -> Root cause -> Mitigation + Corrective action
+```
+:: example
+```python
+bukti = {"db_ms": 20, "provider_ms": 1700, "total_ms": 2000}
+hipotesis = {
+    "database lambat": bukti["db_ms"] > 500,
+    "provider lambat": bukti["provider_ms"] > 500,
+}
+for nama, didukung in hipotesis.items():
+    print(f"{nama}: {'didukung' if didukung else 'ditolak'} evidence")
+```
+:: practical
+```python
+# Sisa waktu yang belum dijelaskan evidence
+total, db, provider = 2000, 20, 1700
+sisa = total - db - provider
+print("belum dijelaskan:", sisa, "ms")
+```
+:: mistakes
+- Menganggap symptom sama dengan root cause
+- Menganggap mitigasi sebagai perbaikan permanen
+- Menyimpulkan tanpa evidence
+- Hanya menguji satu hipotesis
+:: exercise
+Klasifikasikan: "Timeout dan retry policy provider tidak memadai" (symptom, evidence, atau root cause?).
+:: solution
+```text
+Root cause (penyebab utama yang terbukti). Cache/fallback = mitigation.
+```
+:: quiz
+? Trace menunjukkan 1,7 detik di provider. Itu disebut...
+- Symptom
+- Hypothesis
+* Evidence
+- Corrective action
+> Data yang mendukung atau menolak dugaan disebut evidence.
+? Cache atau fallback response termasuk...
+* Mitigation
+- Root cause
+- Symptom
+- Evidence
+> Cache hanya mengurangi dampak sementara.
+:: summary
+Pisahkan symptom, hypothesis, evidence, root cause, mitigation, dan corrective action agar tidak menyimpulkan terlalu cepat.
+
+
+=== metrics-utama-dan-cara-membacanya | Metrics Utama dan Cara Membacanya
+:: definition
+"Metric" berasal dari kata "metrik" yang berarti ukuran. Metrics adalah angka yang diukur terus-menerus dari sebuah sistem, misalnya latency, error rate, atau CPU, supaya kondisi sistem bisa dibaca dengan objektif.
+:: explanation
+Metrics adalah mata engineer. Tanpa metrics kamu hanya punya perasaan "kok lambat ya".
+
+## 1. Sembilan metric utama
+
+  Metric          Apa yang ditunjukkan            Pertanyaan investigasi
+  Latency         Waktu request sampai response   P50/P95/P99? Komponen mana yang lambat?
+  Throughput      Jumlah request/job per waktu    Traffic meningkat atau processing menurun?
+  Error rate      Proporsi request gagal          Error dari app, dependency, timeout, atau data?
+  CPU             Pemakaian processor             CPU-bound, loop, concurrency, atau workload?
+  Memory          Pemakaian memori                Leak, cache terlalu besar, heap growth?
+  DB connections  Koneksi aktif/available         Leak, slow query, pool terlalu kecil?
+  Queue depth     Backlog pekerjaan               Producer lebih cepat dari consumer?
+  Cache hit rate  Keberhasilan cache              Key, TTL, invalidation, traffic pattern?
+  Cost/request    Biaya relatif volume request    Resource tidak efisien atau traffic tidak sehat?
+
+Analogi: dashboard mobil. Speedometer, bensin, suhu mesin: masing-masing menjawab pertanyaan yang berbeda.
+
+Contoh: latency naik tetapi throughput turun dan queue depth naik. Tiga angka ini bersama menceritakan antrean yang menumpuk.
+
+## 2. Membaca metric dengan benar
+
+Jangan membaca satu metric sendirian. Bandingkan dengan periode normal, dan lihat bagian ekor (P95/P99), bukan hanya rata-rata.
+
+Analogi: nilai rata-rata kelas 80 tidak memberi tahu bahwa ada dua murid yang gagal total.
+
+Contoh: cache hit rate = hit / (hit + miss). Dari 900 hit dan 100 miss, hit rate 90%.
+
+Hati-hati: rata-rata dapat menyembunyikan tail latency, dan satu metric tanpa pembanding mudah menyesatkan.
+
+Ringkasnya: kenali tiap metric, pasangkan dengan pertanyaan investigasi, dan bandingkan dengan kondisi normal.
+:: syntax
+```text
+metric -> apa yang ditunjukkan -> pertanyaan investigasi -> bandingkan dengan normal
+```
+:: example
+```python
+hit, miss = 900, 100
+print("cache hit rate:", hit / (hit + miss) * 100, "%")
+gagal, total = 30, 1000
+print("error rate:", gagal / total * 100, "%")
+```
+:: practical
+```python
+# Cost per request
+biaya_rp = 21_000_000
+request = 7_000_000
+print("cost per request: Rp", round(biaya_rp / request, 2))
+```
+:: mistakes
+- Hanya melihat rata-rata
+- Membaca satu metric tanpa pembanding periode normal
+- Menganggap CPU rendah berarti sistem sehat
+- Tidak memasukkan cost per request ke pemantauan
+:: exercise
+Hitung error rate jika 45 dari 1.500 request gagal.
+:: solution
+```python
+print(45 / 1500 * 100)  # 3.0 persen
+```
+:: quiz
+? Metric apa yang menunjukkan backlog pekerjaan?
+- Cache hit rate
+* Queue depth
+- Memory
+- Cost per request
+> Queue depth menunjukkan backlog.
+? Cache hit rate dihitung dari...
+- hit saja
+* hit / (hit + miss)
+- miss / hit
+- CPU
+> Persentase keberhasilan cache terhadap seluruh akses.
+:: summary
+Kenali sembilan metric utama dan pertanyaan investigasinya; selalu bandingkan dengan kondisi normal.
+
+=== troubleshooting-latency | Troubleshooting Latency
+:: definition
+"Latency" berarti keterlambatan, yaitu waktu dari request dikirim sampai response diterima. Troubleshooting latency adalah proses sistematis mencari bagian mana yang membuat request lambat.
+:: explanation
+Latency tinggi sangat sering dikeluhkan, tetapi penyebabnya beragam. Gunakan urutan langkah, bukan tebakan.
+
+## 1. Delapan langkah
+
+  1. Tentukan waktu dan scope: sejak kapan, semua user atau sebagian, endpoint dan region mana.
+  2. Bandingkan P50, P95, P99. Average dapat menyembunyikan tail latency.
+  3. Periksa perubahan terakhir: release, config, dependency, traffic, schema, feature flag.
+  4. Gunakan tracing untuk memecah waktu: app, DB, network, cache, external API.
+  5. Periksa resource: CPU, memory, connections, queue, disk, network.
+  6. Bandingkan dengan periode normal dan request yang berhasil.
+  7. Buat hipotesis dan uji dengan evidence.
+  8. Mitigasi, lalu perbaiki root cause dan monitor hasilnya.
+
+Analogi: perjalanan pulang kantor yang lambat. Kamu cek jam berapa, rute mana, ada perubahan jalan atau tidak, lalu bagian mana yang macet.
+
+Contoh: P50 = 100 ms tetapi P99 = 4 detik. Sebagian kecil user sangat lambat. Rata-rata tidak memperlihatkannya.
+
+## 2. Mengapa percentile penting
+
+P95 artinya 95% request lebih cepat dari angka itu. P99 menggambarkan pengalaman 1% terburuk.
+
+Analogi: restoran dengan waktu saji rata-rata 10 menit tetapi 1 dari 20 tamu menunggu satu jam.
+
+Contoh: kode di bawah membandingkan rata-rata dengan P95 dan P99.
+
+Hati-hati: jangan mengambil kesimpulan dari rata-rata saja, dan jangan lupa membandingkan dengan periode normal.
+
+Ringkasnya: tentukan scope, lihat percentile, cari perubahan terakhir, pecah waktu dengan tracing, uji hipotesis.
+:: syntax
+```text
+scope -> percentile -> perubahan terakhir -> tracing -> resource -> pembanding -> hipotesis -> mitigasi+fix
+```
+:: example
+```python
+def percentile(data, p):
+    s = sorted(data)
+    idx = max(0, min(len(s) - 1, round(p / 100 * len(s)) - 1))
+    return s[idx]
+
+lat = [100] * 95 + [4000] * 5
+print("rata-rata:", sum(lat) / len(lat))
+print("P50:", percentile(lat, 50))
+print("P95:", percentile(lat, 95))
+print("P99:", percentile(lat, 99))
+```
+:: practical
+```python
+# Pecah waktu request dari trace fiktif
+trace = {"app": 150, "db": 40, "cache": 10, "external_api": 1700, "network": 100}
+for k, v in trace.items():
+    print(f"{k:13s} {v / sum(trace.values()) * 100:5.1f}%")
+```
+:: mistakes
+- Hanya melihat average
+- Tidak menentukan scope sebelum menyelidiki
+- Mengabaikan perubahan terakhir seperti release atau feature flag
+- Langsung menambah server tanpa tracing
+:: exercise
+Mengapa P99 lebih informatif daripada average untuk keluhan "kadang lambat"?
+:: solution
+```text
+Average menyembunyikan tail latency. P99 menunjukkan pengalaman 1% request
+terburuk, tempat keluhan "kadang lambat" biasanya muncul.
+```
+:: quiz
+? Langkah awal troubleshooting latency adalah...
+* Menentukan waktu dan scope
+- Menambah server
+- Restart database
+- Mengganti bahasa pemrograman
+> Scope mempersempit pencarian.
+? Mengapa average bisa menyesatkan?
+- Karena selalu salah hitung
+* Dapat menyembunyikan tail latency
+- Karena tidak berupa angka
+- Karena hanya untuk CPU
+> Sebagian kecil request yang sangat lambat tidak terlihat di rata-rata.
+:: summary
+Troubleshooting latency: scope, percentile, perubahan terakhir, tracing, resource, pembanding, hipotesis, lalu mitigasi dan perbaikan.
+
+=== kasus-api-lambat-cpu-rendah | Kasus API Lambat CPU Rendah
+:: definition
+Ini kasus interview klasik: API response latency meningkat, tetapi CPU server hanya 20%. "CPU rendah" artinya prosesor tidak sibuk, tetapi request bisa saja menunggu hal lain, seperti koneksi database.
+:: explanation
+Situation: API response latency meningkat, CPU server hanya 20%, database connection pool hampir penuh, dan request banyak menunggu.
+
+## 1. Apa yang mungkin terjadi?
+
+CPU rendah tidak berarti sistem sehat. Request dapat menunggu database, lock, network, external service, atau koneksi pool.
+
+Analogi: kasir yang menganggur karena semua troli menunggu mesin kartu. Kasirnya (CPU) santai, tetapi antrean panjang.
+
+Contoh: pool berisi 20 koneksi dan semuanya dipegang query lambat. Request ke-21 menunggu walaupun CPU 20%.
+
+## 2. Metric apa yang diperiksa pertama?
+
+Periksa active/idle connections, wait time, query duration, transaction duration, timeout, pool saturation, dan tracing. Bandingkan pola koneksi dengan traffic.
+
+## 3. Connection leak vs koneksi tertahan slow query
+
+Jika koneksi terus bertambah dan tidak kembali, selidiki leak atau lifecycle koneksi. Jika koneksi aktif lama, telusuri slow query, lock, atau transaksi panjang.
+
+Analogi: leak seperti pinjam buku tapi tidak pernah dikembalikan. Slow query seperti membaca buku super lama sebelum mengembalikannya.
+
+## 4. Apakah menaikkan pool size solusinya?
+
+Tidak otomatis. Menaikkan pool tanpa tahu kapasitas DB dapat memperburuk bottleneck.
+
+## 5. Kerangka jawaban yang baik
+
+Contoh jawaban: "CPU rendah tidak berarti sistem sehat. Request dapat menunggu database, lock, network, external service, atau koneksi pool. Saya akan memeriksa active/idle connections, wait time, query duration, transaction duration, timeout, pool saturation, dan tracing. Saya akan membandingkan pola koneksi dengan traffic. Jika koneksi terus bertambah dan tidak kembali, saya investigasi leak atau lifecycle koneksi. Jika koneksi aktif lama, saya telusuri slow query, lock, atau transaksi panjang. Saya tidak akan menaikkan pool tanpa mengetahui kapasitas DB karena hal itu dapat memperburuk bottleneck."
+
+## 6. Bagaimana AI membantu?
+
+AI bisa membantu merangkum log, menyusun hipotesis, dan menyarankan query diagnosis. Keputusan tetap pada evidence dari sistemmu.
+
+Hati-hati: jangan langsung menjawab "naikkan pool size".
+
+Ringkasnya: CPU rendah plus pool penuh berarti request menunggu; cari penyebab tertahannya koneksi.
+:: syntax
+```text
+CPU rendah + pool hampir penuh + request menunggu
+-> cek active/idle, wait time, query/transaction duration -> leak atau slow query?
+```
+:: example
+```python
+pool_size = 20
+aktif = 20
+menunggu = 35
+print("pool saturation:", aktif / pool_size * 100, "%")
+print("request menunggu koneksi:", menunggu)
+```
+:: practical
+```python
+# Little's law: koneksi terpakai = rate x durasi
+rate_per_detik = 50
+durasi_normal = 0.1
+durasi_lambat = 0.8
+print("koneksi dibutuhkan normal:", rate_per_detik * durasi_normal)
+print("koneksi dibutuhkan saat query lambat:", rate_per_detik * durasi_lambat)
+```
+:: mistakes
+- Menganggap CPU rendah berarti sistem sehat
+- Langsung menaikkan pool size tanpa mengetahui kapasitas DB
+- Tidak membedakan connection leak dari slow query
+- Tidak melihat tracing dan wait time
+:: exercise
+Mengapa menaikkan pool size dapat memperburuk keadaan?
+:: solution
+```text
+Lebih banyak koneksi berarti lebih banyak beban ke database yang mungkin
+sudah menjadi bottleneck, sehingga semua query bisa makin lambat.
+```
+:: quiz
+? CPU hanya 20% tetapi API lambat dan pool hampir penuh. Dugaan yang masuk akal?
+- Server terlalu cepat
+* Request menunggu koneksi database
+- CPU rusak
+- Frontend bermasalah pasti
+> Pool saturation membuat request menunggu walaupun CPU rendah.
+? Koneksi terus bertambah dan tidak kembali. Yang diselidiki?
+- Cache hit rate
+* Leak atau lifecycle koneksi
+- Warna UI
+- DNS saja
+> Pola itu khas connection leak.
+:: summary
+CPU rendah tidak berarti sehat. Periksa pool saturation, wait time, dan durasi query; jangan menaikkan pool tanpa tahu kapasitas DB.
+
+=== kasus-database-cepat-api-lambat | Kasus Database Cepat API Lambat
+:: definition
+Kasus ini: query database selesai 20 ms, tetapi total API response 2 detik. Artinya sebagian besar waktu ada di tempat lain selain eksekusi query.
+:: explanation
+Situation: query database selesai dalam 20 ms, tetapi total API response 2 detik.
+
+## 1. Ke mana perginya waktu?
+
+Kemungkinan waktu berada di middleware, authentication, serialization, N+1 queries, network, external service, lock di aplikasi, queue wait, atau proses lain.
+
+Analogi: kamu tiba di bandara hanya 20 menit dari rumah, tetapi total perjalanan 2 jam karena antre check-in, imigrasi, dan boarding.
+
+Contoh: satu query cepat, tetapi dipanggil 100 kali (N+1) sehingga total waktu besar.
+
+## 2. Gunakan tracing, bukan menebak
+
+Gunakan distributed tracing dan breakdown latency. Lihat span per komponen untuk menemukan sisa waktu.
+
+Contoh: total 2000 ms, DB 20 ms, middleware 30 ms. Sisa 1950 ms perlu dijelaskan oleh evidence lain.
+
+## 3. Kerangka jawaban yang baik
+
+"Query 20 ms hanya satu bagian dari latency. Saya akan memecah waktu request dengan distributed tracing: middleware, auth, serialization, jumlah query (N+1), network, external service, lock, dan queue wait. Saya tidak menebak; saya cari span terbesar, buat hipotesis, lalu uji."
+
+Hati-hati: jangan berhenti pada "database sudah cepat, berarti bukan masalah backend".
+
+Ringkasnya: DB cepat tidak menjamin API cepat; pecah latency dengan tracing.
+:: syntax
+```text
+total 2000 ms - DB 20 ms = 1980 ms belum dijelaskan -> tracing per span
+```
+:: example
+```python
+total_ms = 2000
+db_ms = 20
+print("waktu di luar DB:", total_ms - db_ms, "ms")
+```
+:: practical
+```python
+# N+1: query kecil tapi jumlahnya banyak
+per_query_ms = 20
+jumlah_query = 100
+print("total waktu DB akibat N+1:", per_query_ms * jumlah_query, "ms")
+print("jika 1 query batch:", per_query_ms, "ms")
+```
+:: mistakes
+- Berhenti menyelidiki karena query cepat
+- Mengabaikan N+1 queries
+- Tidak memakai distributed tracing
+- Menyimpulkan tanpa breakdown latency
+:: exercise
+Sebutkan tiga tempat selain database tempat waktu 2 detik bisa hilang.
+:: solution
+```text
+Middleware/authentication, serialization, external service (juga network,
+lock aplikasi, atau queue wait).
+```
+:: quiz
+? Query 20 ms tetapi API 2 detik. Alat yang paling tepat?
+- Menebak
+* Distributed tracing dan breakdown latency
+- Menghapus index
+- Menambah RAM
+> Tracing memecah waktu per komponen.
+? Apa itu N+1 queries?
+- Satu query lambat
+* Banyak query kecil yang diulang sehingga total besar
+- Query tanpa index
+- Jenis cache
+> N+1 membuat banyak round trip walaupun tiap query cepat.
+:: summary
+Database cepat tidak berarti API cepat. Pecah latency dengan tracing dan cari sisa waktu berdasarkan evidence.
+
+=== kasus-cpu-spike-setelah-deployment | Kasus CPU Spike Setelah Deployment
+:: definition
+"Spike" berarti lonjakan tajam. Kasus ini: CPU naik drastis (mis. dari 30% menjadi 95%) setelah deployment. Pertanyaannya apakah perlu rollback dan bagaimana membuktikan penyebabnya.
+:: explanation
+Kejadian yang berkorelasi dengan release adalah petunjuk kuat, tetapi tetap perlu dibuktikan.
+
+## 1. Langkah investigasi
+
+  - Bandingkan release sebelumnya dan release baru.
+  - Periksa traffic, endpoint, error, CPU per process/container, memory, dan thread/worker.
+  - Cari perubahan algoritma, loop, serialization, query pattern, logging, atau dependency.
+  - Jika dampak luas dan mitigasi aman, pertimbangkan rollback berdasarkan prosedur.
+  - Gunakan profiler, flame graph, diff, dan test untuk mengisolasi penyebab.
+  - Setelah perbaikan, validasi CPU dan latency serta tambahkan regression test.
+
+Analogi: mobil mendadak boros bensin setelah servis. Kamu periksa apa yang diganti saat servis, dan bila parah, kembalikan ke kondisi sebelumnya sambil mencari sebabnya.
+
+Contoh: release menambah logging JSON mendetail di setiap request, dan serialisasi log memakan CPU.
+
+## 2. Rollback atau tidak?
+
+Rollback adalah mitigasi. Jika dampak luas dan rollback aman sesuai prosedur, rollback dulu. Root cause dicari setelahnya.
+
+## 3. Kerangka jawaban yang baik
+
+"CPU 30% ke 95% setelah deployment: saya bandingkan release, cek traffic dan endpoint, lalu CPU per container. Jika dampak luas dan rollback aman, saya rollback sesuai prosedur sebagai mitigasi. Root cause saya isolasi dengan profiler/flame graph dan diff. Setelah fix saya validasi CPU dan latency lalu tambahkan regression test."
+
+Hati-hati: jangan menyimpulkan penyebab dari waktu kejadian saja. Pastikan traffic tidak ikut berubah.
+
+Ringkasnya: bandingkan release, mitigasi dengan rollback bila aman, isolasi dengan profiler, validasi, dan tambah regression test.
+:: syntax
+```text
+release baru vs lama -> traffic/endpoint/CPU per container -> rollback (mitigasi)
+-> profiler/flame graph -> fix -> validasi -> regression test
+```
+:: example
+```python
+sebelum, sesudah = 30, 95
+print("kenaikan CPU:", sesudah - sebelum, "poin persentase")
+print("kali lipat:", round(sesudah / sebelum, 2))
+```
+:: practical
+```python
+# CPU per request: apakah naik karena traffic atau karena kode?
+req_lama, cpu_lama = 1000, 30
+req_baru, cpu_baru = 1000, 95
+print("cpu per 100 request lama:", cpu_lama / req_lama * 100)
+print("cpu per 100 request baru:", cpu_baru / req_baru * 100)
+```
+:: mistakes
+- Menyimpulkan hanya dari waktu kejadian
+- Menunda rollback padahal dampak luas dan rollback aman
+- Tidak memakai profiler atau flame graph
+- Tidak menambahkan regression test setelah perbaikan
+:: exercise
+Bagaimana membedakan lonjakan CPU karena traffic dari karena kode baru?
+:: solution
+```text
+Hitung CPU per request (atau per endpoint) dan bandingkan dengan release
+lama pada traffic yang setara. Jika per request naik, kode yang berubah.
+```
+:: quiz
+? Dampak luas, rollback aman sesuai prosedur. Apa yang dilakukan?
+* Pertimbangkan rollback sebagai mitigasi
+- Menunggu seminggu
+- Mematikan alert
+- Menambah fitur baru
+> Rollback adalah mitigasi cepat.
+? Alat untuk mengisolasi fungsi yang memakan CPU?
+- Spreadsheet
+- Email
+* Profiler dan flame graph
+- Backup
+> Flame graph memperlihatkan di mana CPU dipakai.
+:: summary
+CPU spike setelah deployment: bandingkan release, mitigasi dengan rollback bila aman, isolasi dengan profiler, validasi, dan regression test.
+
+=== kasus-data-tidak-konsisten | Kasus Data Tidak Konsisten
+:: definition
+"Inconsistent data" berarti data yang seharusnya sama tampil berbeda di tempat atau waktu berbeda. Kasusnya: dua user melihat saldo berbeda pada account yang sama.
+:: explanation
+Situation: dua user melihat saldo berbeda pada account yang sama.
+
+## 1. Jangan langsung menuduh database corruption
+
+Banyak penyebab yang jauh lebih umum daripada kerusakan database.
+
+Analogi: dua papan pengumuman menampilkan jadwal berbeda. Mungkin salah satunya belum diperbarui, bukan jadwalnya yang rusak.
+
+## 2. Daftar yang diperiksa
+
+  - Cache key dan TTL
+  - Data replication lag
+  - Transaksi belum commit
+  - Isolation level
+  - Query filter
+  - Timezone
+  - Authorization scope
+  - Apakah kedua UI membaca source yang sama
+
+Contoh: user A membaca dari replica yang tertinggal 5 detik, user B dari primary. Saldo berbeda sementara.
+
+## 3. Source of truth dan timestamp
+
+Tentukan source of truth, lalu bandingkan trace dan timestamp data.
+
+## 4. Kerangka jawaban yang baik
+
+"Saya tidak langsung menyimpulkan database corruption. Saya periksa cache key, replication lag, transaksi belum commit, isolation level, query filter, timezone, authorization scope, dan apakah kedua UI membaca source yang sama. Saya tentukan source of truth lalu bandingkan trace dan timestamp."
+
+Hati-hati: jangan memperbaiki data manual sebelum tahu mekanismenya.
+
+Ringkasnya: data berbeda sering berasal dari cache, replica, atau perbedaan query, bukan korupsi.
+:: syntax
+```text
+dua nilai berbeda -> tentukan source of truth -> bandingkan sumber, cache, replica, timestamp
+```
+:: example
+```python
+primary = {"saldo": 1_000_000, "ts": 100}
+replica = {"saldo": 900_000, "ts": 95}
+print("replica tertinggal:", primary["ts"] - replica["ts"], "detik")
+print("saldo sama?", primary["saldo"] == replica["saldo"])
+```
+:: practical
+```python
+# Cache TTL: berapa lama data basi bisa tampil?
+ttl = 60
+update_pada = 10
+cache_dibuat = 5
+basi_sampai = cache_dibuat + ttl
+print("data lama masih tampil sampai detik", basi_sampai, "- selisih", basi_sampai - update_pada, "detik setelah update")
+```
+:: mistakes
+- Langsung menyimpulkan database corruption
+- Memperbaiki data manual sebelum memahami penyebab
+- Tidak menentukan source of truth
+- Mengabaikan timezone dan authorization scope
+:: exercise
+Sebutkan tiga penyebab dua user melihat nilai berbeda tanpa ada data rusak.
+:: solution
+```text
+Cache dengan TTL berbeda, replication lag antar replica, dan query filter
+atau authorization scope yang berbeda.
+```
+:: quiz
+? Dua user melihat saldo berbeda. Langkah yang tepat?
+- Langsung menghapus database
+* Periksa cache, replication lag, transaksi, dan source of truth
+- Menyalahkan user
+- Mengabaikan
+> Penyebab umum tidak melibatkan korupsi.
+? Apa itu source of truth?
+* Sumber data yang dianggap benar sebagai pembanding
+- Cache terbaru
+- Tampilan UI
+- Log error
+> Pembanding diperlukan untuk menilai mana nilai yang salah.
+:: summary
+Data tidak konsisten: periksa cache, replika, transaksi, query, timezone, dan authorization scope sebelum menyebut korupsi.
+
+=== kasus-queue-backlog | Kasus Queue Backlog
+:: definition
+"Queue" berarti antrean dan "backlog" berarti tumpukan pekerjaan yang belum selesai. Kasusnya: queue menerima 1.000 job per menit, tetapi worker hanya menyelesaikan 700, sehingga backlog terus meningkat.
+:: explanation
+Situation: queue menerima 1.000 jobs per menit, worker hanya menyelesaikan 700. Backlog terus meningkat.
+
+## 1. Mengapa backlog tumbuh
+
+Queue bertumbuh karena throughput consumer lebih rendah dari producer. Selisihnya 300 job per menit.
+
+Analogi: bak mandi dengan keran masuk 10 liter/menit dan lubang buang 7 liter/menit. Airnya naik terus.
+
+## 2. Yang dicari
+
+Cari processing time, retry rate, job size, worker capacity, downstream bottleneck, DB contention, dan job distribution.
+
+Contoh: sebagian job berukuran sangat besar dan menahan worker, atau retry terus-menerus memenuhi antrean.
+
+## 3. Menambah worker: kapan membantu?
+
+Menambah worker dapat membantu jika CPU atau worker capacity menjadi bottleneck. Tetapi jika DB atau external service sudah jenuh, penambahan worker dapat memperburuk kondisi.
+
+## 4. Kerangka jawaban yang baik
+
+"Backlog tumbuh 300 job per menit karena consumer lebih lambat dari producer. Saya periksa processing time, retry rate, job size, kapasitas worker, downstream bottleneck, DB contention, dan distribusi job. Saya menambah worker hanya jika bottleneck ada pada worker; bila DB atau external service sudah jenuh, menambah worker memperburuk."
+
+Hati-hati: backlog yang tumbuh juga memperpanjang waktu tunggu job, bukan hanya jumlahnya.
+
+Ringkasnya: bandingkan laju masuk dan keluar, cari bottleneck sebenarnya sebelum menambah worker.
+:: syntax
+```text
+backlog(t) = backlog(0) + (masuk - diproses) x t
+```
+:: example
+```python
+masuk, diproses = 1000, 700
+selisih = masuk - diproses
+for menit in (1, 10, 60):
+    print(f"setelah {menit} menit backlog +{selisih * menit} job")
+```
+:: practical
+```python
+# Berapa worker agar seimbang jika 1 worker = 70 job/menit?
+per_worker = 700 / 10
+butuh = 1000 / per_worker
+print("butuh minimal", round(butuh, 2), "worker setara")
+# Waktu menghabiskan backlog 18.000 job jika kapasitas 1.100/menit
+backlog, kapasitas = 18000, 1100
+print("menit habis:", round(backlog / (kapasitas - 1000), 1))
+```
+:: mistakes
+- Langsung menambah worker tanpa mengetahui bottleneck
+- Mengabaikan retry rate dan job size
+- Tidak memeriksa DB atau external service yang jenuh
+- Hanya melihat jumlah backlog, bukan laju pertumbuhannya
+:: exercise
+Jika masuk 1.000/menit dan diproses 700/menit, berapa backlog setelah 30 menit?
+:: solution
+```python
+print((1000 - 700) * 30)  # 9000 job
+```
+:: quiz
+? Mengapa backlog tumbuh?
+- Karena queue rusak
+* Throughput consumer lebih rendah dari producer
+- Karena CPU terlalu dingin
+- Karena cache penuh
+> Laju masuk lebih besar dari laju diproses.
+? Kapan menambah worker dapat memperburuk?
+* Ketika DB atau external service downstream sudah jenuh
+- Ketika worker kurang
+- Ketika CPU worker 100%
+- Tidak pernah
+> Worker tambahan menambah tekanan pada bottleneck downstream.
+:: summary
+Backlog tumbuh bila consumer lebih lambat dari producer. Temukan bottleneck sebelum menambah worker.
+
+=== kasus-system-green-user-mengeluh | Kasus System Green User Mengeluh
+:: definition
+"Green" berarti dashboard menunjukkan semua indikator sehat. Kasusnya: monitoring hijau, tetapi user mengeluh. Ada blind spot antara apa yang diukur dan pengalaman user sebenarnya.
+:: explanation
+Dashboard hijau hanya berarti indikator yang kamu ukur sehat, bukan seluruh pengalaman user.
+
+## 1. Mengapa bisa terjadi
+
+Monitoring mungkin hanya memeriksa uptime dan CPU, bukan pengalaman user.
+
+Analogi: lampu indikator "mesin menyala" hijau, tetapi AC mobil mati. Penumpang tetap mengeluh.
+
+Contoh: server hidup (uptime 100%), tetapi tombol bayar gagal di aplikasi Android versi tertentu.
+
+## 2. Perbaikan monitoring
+
+  - Tambahkan synthetic monitoring dan real-user monitoring bila sesuai.
+  - Pantau success rate bisnis, latency end-to-end, checkout completion, login success, dan error yang relevan.
+  - Validasi complaint berdasarkan waktu, user segment, device, region, dan flow.
+
+Analogi: bukan hanya mengecek listrik gedung menyala, tetapi juga mencoba naik lift.
+
+Contoh: success rate checkout turun dari 98% ke 85% hanya di satu region, padahal CPU normal.
+
+Hati-hati: jangan menganggap complaint salah karena dashboard hijau. Validasi dengan data.
+
+Ringkasnya: ukur pengalaman user dan hasil bisnis, bukan hanya kesehatan server.
+:: syntax
+```text
+dashboard hijau + complaint -> segmentasi (waktu, segment, device, region, flow) -> metric bisnis
+```
+:: example
+```python
+sukses, total = 850, 1000
+print("success rate checkout:", sukses / total * 100, "%")
+```
+:: practical
+```python
+# Segmentasi complaint: tampak jelas hanya pada satu region
+data = {"jakarta": (980, 1000), "surabaya": (970, 1000), "medan": (600, 1000)}
+for region, (ok, total) in data.items():
+    print(region, f"{ok / total * 100:.0f}%")
+```
+:: mistakes
+- Menganggap monitoring hijau berarti semua user baik-baik saja
+- Hanya memantau uptime dan CPU
+- Tidak menyegmentasi complaint berdasarkan device dan region
+- Menolak complaint tanpa validasi
+:: exercise
+Sebutkan tiga metric bisnis yang perlu dipantau selain uptime dan CPU.
+:: solution
+```text
+Checkout completion, login success rate, dan latency end-to-end.
+```
+:: quiz
+? Monitoring hijau tetapi user mengeluh. Yang paling mungkin?
+- User salah semua
+* Monitoring hanya mengukur uptime/CPU, bukan pengalaman user
+- Server mati
+- Internet putus selamanya
+> Ada blind spot pada apa yang diukur.
+? Apa itu synthetic monitoring?
+* Simulasi alur user secara berkala untuk memeriksa fungsi
+- Menghapus log
+- Mengganti server
+- Backup data
+> Ia memeriksa fungsi end-to-end secara aktif.
+:: summary
+Dashboard hijau bukan jaminan pengalaman baik. Tambahkan synthetic dan real-user monitoring serta metric bisnis.
+
+=== kasus-lebih-cepat-tapi-lebih-mahal | Kasus Lebih Cepat tapi Lebih Mahal
+:: definition
+"Trade-off" berarti pertukaran: memperoleh satu keuntungan dengan mengorbankan hal lain. Kasus ini: aggressive caching mengurangi latency 60%, tetapi memory usage tiga kali lipat dan cloud cost meningkat. Apakah optimasi berhasil?
+:: explanation
+Optimization tidak otomatis berhasil jika biaya, reliability, atau data correctness menjadi buruk.
+
+## 1. Evaluasi dengan banyak sudut
+
+Evaluasi cost per request, cache hit rate, TTL, memory pressure, eviction, stale data, correctness, dan trade-off.
+
+Analogi: membeli mobil sport yang ngebut tetapi bensinnya tiga kali lipat dan sering mogok.
+
+Contoh: latency turun 60%, tetapi memory tripled sehingga perlu instance lebih besar. Jika user tidak menyadari bedanya, biaya tambahan sulit dibenarkan.
+
+## 2. Pertanyaan yang diajukan
+
+  - Berapa cost per request sebelum dan sesudah?
+  - Berapa cache hit rate? Jika rendah, cache memakai memori tanpa banyak manfaat.
+  - Apakah ada eviction berlebihan atau memory pressure?
+  - Apakah ada stale data yang merusak correctness?
+  - Apakah latency target sudah tercapai (cukup cepat)?
+
+## 3. Kerangka jawaban yang baik
+
+"Belum tentu sukses. Latency turun 60% tetapi memory tiga kali lipat dan cost naik. Saya hitung cost per request, cache hit rate, TTL, eviction, dan stale data. Jika manfaat bisnis tidak sebanding biaya atau correctness terganggu, saya sesuaikan cache (TTL, ukuran, hanya key yang bernilai)."
+
+Hati-hati: jangan merayakan satu metric yang membaik sambil mengabaikan metric lain yang memburuk.
+
+Ringkasnya: optimasi dinilai dari latency, biaya, reliability, dan correctness sekaligus.
+:: syntax
+```text
+cost per request = total biaya / jumlah request
+optimasi sukses = target latency tercapai AND biaya wajar AND correctness aman
+```
+:: example
+```python
+latency_lama = 500
+latency_baru = latency_lama * (1 - 0.60)
+print("latency baru:", latency_baru, "ms")
+mem_lama = 4
+print("memory baru:", mem_lama * 3, "GB")
+```
+:: practical
+```python
+# Bandingkan cost per request (angka fiktif)
+req = 10_000_000
+biaya_lama, biaya_baru = 10_000_000, 16_000_000
+cpr_lama, cpr_baru = biaya_lama / req, biaya_baru / req
+print("cost/request lama:", cpr_lama, " baru:", cpr_baru)
+print("kenaikan biaya:", (cpr_baru / cpr_lama - 1) * 100, "%")
+```
+:: mistakes
+- Hanya melihat latency dan mengabaikan biaya
+- Tidak memeriksa stale data dan correctness
+- Tidak menghitung cache hit rate dan eviction
+- Menganggap optimasi selalu berhasil
+:: exercise
+Latency turun 60% tetapi cost naik 60%. Apa saja yang kamu cek sebelum menyatakan berhasil?
+:: solution
+```text
+Apakah target latency tercapai, cost per request, cache hit rate, TTL,
+memory pressure/eviction, serta stale data dan correctness.
+```
+:: quiz
+? Optimasi dianggap berhasil jika...
+- Satu metric membaik
+* Latency, biaya, reliability, dan correctness seimbang
+- Memory naik
+- Tidak ada yang diukur
+> Optimasi harus dinilai dari sisi trade-off.
+? Cache hit rate rendah dengan memory besar berarti...
+- Cache efektif
+* Memori banyak terpakai tanpa banyak manfaat
+- Latency pasti turun
+- Biaya turun
+> Cache yang jarang kena menghabiskan sumber daya.
+:: summary
+Optimasi harus dievaluasi pada latency, cost per request, memory, stale data, dan correctness; trade-off menentukan keberhasilan.
+
+
+=== memakai-ai-di-codebase-baru | Memakai AI di Codebase Baru
+:: definition
+"Codebase" berarti kumpulan kode sumber sebuah proyek, dan "unfamiliar codebase" adalah codebase yang belum kamu kenal. Memakai AI di codebase baru berarti menjadikan AI sebagai partner untuk memahami, menyelidiki, dan mengubah kode secara bertahap, dengan alur yang jelas: orientasi, scope, investigasi, plan, implement, review, test, dokumentasi.
+:: explanation
+Bayangkan hari pertamamu di kantor baru, lalu kamu diberi gedung besar tanpa peta. Kamu tidak akan langsung membongkar dinding, kan? Kamu pasti keliling dulu, tanya letak ruangan, baru mulai bekerja. AI di codebase baru juga begitu: kenalan dulu, ubah belakangan.
+
+## 1. Orientasi dan scope dulu, kode belakangan
+
+Langkah pertama adalah meminta AI menjelaskan struktur folder, entry point, komponen, dependency, dan alur data. Jangan minta perubahan apa pun pada tahap ini. Setelah paham peta, berikan scope: error, log, expected behavior, actual behavior, langkah reproduksi, dan batas perubahan.
+
+Analogi: seperti minta denah gedung sebelum minta dipindahkan meja. Denah tidak merusak apa pun.
+
+Contoh: "Jelaskan folder src/, di mana request masuk, dan modul mana yang menyentuh tabel orders. Jangan ubah file apa pun."
+
+## 2. Investigasi, plan, lalu implement kecil
+
+Pada investigasi, minta beberapa hipotesis, file yang relevan, evidence yang mendukung atau menolak, dan langkah verifikasi. Lalu minta rencana perubahan kecil: risiko, file yang akan disentuh, dan test yang diperlukan. Barulah implementasi, satu perubahan terukur dalam satu waktu. Hindari perubahan besar tanpa checkpoint.
+
+Analogi: renovasi rumah per ruangan. Kalau semua ruangan dibongkar sekaligus, kamu tidak tahu mana yang bikin atap bocor.
+
+Contoh: rencana "ubah timeout di client pembayaran dari 30 detik ke 5 detik" jauh lebih aman daripada "rapikan seluruh modul pembayaran".
+
+## 3. Review, test, dokumentasi
+
+Setelah implementasi, periksa diff, business logic, security, edge case, dependency, dan side effect. Jalankan test relevan, regression test, lint atau type check, dan manual verification bila perlu. Terakhir, catat root cause, perubahan, validasi, risiko, dan langkah rollback.
+
+Hati-hati: AI bisa terdengar yakin padahal salah. Verifikasi selalu pakai kode, log, atau test, bukan perasaan.
+
+Ringkasnya: orientasi, scope, investigasi, plan, implement, review, test, dokumentasi. Satu langkah kecil dalam satu waktu.
+:: syntax
+```text
+1 Orientasi    -> jelaskan struktur, entry point, dependency, alur data (tanpa ubah)
+2 Scope        -> error, log, expected, actual, langkah reproduksi, batas perubahan
+3 Investigasi  -> hipotesis, file relevan, evidence mendukung/menolak, cara verifikasi
+4 Plan         -> perubahan kecil, risiko, file yang disentuh, test yang perlu
+5 Implement    -> satu perubahan terukur
+6 Review       -> diff, business logic, security, edge case, side effect
+7 Test         -> test relevan, regression, lint/type check
+8 Document     -> root cause, perubahan, validasi, risiko, rollback
+```
+:: example
+```python
+# Penjaga scope: apakah AI menyentuh file di luar rencana?
+planned = {"src/payment/client.py", "tests/test_payment_client.py"}
+changed = {"src/payment/client.py", "tests/test_payment_client.py", "src/auth/session.py"}
+
+unrelated = sorted(changed - planned)
+if unrelated:
+    print("Perubahan di luar rencana:", unrelated)
+else:
+    print("Scope aman")
+```
+:: practical
+```python
+# Checklist langkah workflow: mana yang belum dikerjakan?
+steps = ["orientasi", "scope", "investigasi", "plan",
+         "implement", "review", "test", "dokumentasi"]
+done = {"orientasi", "scope", "investigasi", "plan", "implement"}
+
+pending = [s for s in steps if s not in done]
+print("Belum selesai:", pending)
+print("Boleh merge?", not pending)
+```
+:: mistakes
+- Langsung meminta AI mengubah kode sebelum paham struktur proyek
+- Memberi tugas besar tanpa checkpoint sehingga diff sulit direview
+- Tidak menyertakan log, expected behavior, dan langkah reproduksi
+- Melewatkan test dan dokumentasi karena merasa "sudah jelas"
+:: exercise
+Tulis kode yang menerima daftar file rencana dan daftar file yang berubah, lalu mencetak file yang berubah tetapi tidak ada di rencana.
+:: solution
+```python
+def out_of_scope(planned, changed):
+    return sorted(set(changed) - set(planned))
+
+print(out_of_scope(["a.py"], ["a.py", "b.py"]))
+```
+:: quiz
+? Apa yang sebaiknya diminta pada tahap orientasi di codebase baru?
+- Langsung menulis fitur baru
+- Menghapus kode yang tampak tidak terpakai
+* Penjelasan struktur folder, entry point, dependency, dan alur data tanpa perubahan
+- Deploy ke production
+> Orientasi bertujuan memahami peta dulu, belum mengubah apa pun.
+? Mengapa implementasi dibuat satu perubahan terukur?
+- Supaya AI bekerja lebih cepat
+* Supaya mudah direview, diuji, dan dipastikan mana yang berhasil
+- Supaya tidak perlu test
+- Supaya dokumentasi tidak diperlukan
+> Perubahan kecil memudahkan review dan isolasi penyebab jika muncul masalah.
+:: summary
+Di codebase baru: orientasi, scope, investigasi, plan, implement kecil, review, test, dokumentasi.
+
+=== prompt-template-untuk-troubleshooting | Prompt Template untuk Troubleshooting
+:: definition
+"Prompt" berarti instruksi atau masukan yang kita berikan ke AI, dan "template" berarti cetakan yang bisa dipakai ulang. Prompt template untuk troubleshooting adalah kerangka tetap untuk menjelaskan masalah sistem kepada AI: context, problem, expected, actual, evidence, dan constraints.
+:: explanation
+Kalau kamu ke dokter dan hanya bilang "saya sakit", dokter harus menebak. Kalau kamu bilang kapan mulai, di mana sakitnya, hasil tes, dan obat yang sudah diminum, diagnosisnya jauh lebih tepat. Prompt template adalah formulir anamnesis untuk AI.
+
+## 1. Enam komponen
+
+Context berisi arsitektur, komponen, dan versi. Problem berisi symptom, waktu, dan scope. Expected adalah perilaku normal, Actual adalah perilaku sekarang. Evidence berisi log, metric, trace, error. Constraints berisi batas: batas akses, jangan ubah file, jangan deploy.
+
+Analogi: laporan kerusakan mobil ke bengkel. Merek dan tahun (context), bunyi aneh sejak kemarin (problem), seharusnya senyap (expected), berbunyi saat belok (actual), foto dashboard (evidence), jangan bongkar mesin dulu (constraints).
+
+Contoh: "Context: API order v2.3, Postgres, Redis. Problem: p95 naik dari 300 ms ke 2 detik sejak 14.00 di endpoint /checkout."
+
+## 2. Permintaan kepada AI
+
+Setelah enam komponen, tulis tugasnya. Template di PDF meminta tujuh hal: ringkas problem, bedakan fakta dan asumsi, susun hipotesis berdasarkan kemungkinan dan evidence, tentukan data tambahan, buat langkah investigasi paling aman, jangan menyimpulkan tanpa evidence, dan jangan mengubah apa pun sebelum plan disetujui.
+
+Analogi: kamu menyuruh asisten riset, bukan menyuruhnya memutuskan sendiri.
+
+Contoh: AI menjawab "kemungkinan 1: connection pool penuh (didukung metric active=95/100); kemungkinan 2: query lambat (belum ada evidence, perlu slow query log)". Itu jawaban yang memisahkan fakta dan dugaan.
+
+Hati-hati: jangan memasukkan data sensitif ke prompt. Redact dulu dan ikuti policy perusahaan.
+
+Ringkasnya: lengkapi enam komponen, minta tujuh hal, dan tahan perubahan sampai plan disetujui.
+:: syntax
+```text
+Prompt investigasi
+Context: [arsitektur/komponen/versi].
+Problem: [symptom, waktu, scope].
+Expected: [perilaku normal].
+Actual: [perilaku sekarang].
+Evidence: [log, metric, trace, error].
+Constraints: [batas akses, jangan ubah file, jangan deploy].
+
+Tolong: (1) ringkas problem, (2) bedakan fakta dan asumsi, (3) susun
+hipotesis berdasarkan kemungkinan dan evidence, (4) tentukan data
+tambahan, (5) buat langkah investigasi paling aman, (6) jangan membuat
+kesimpulan tanpa evidence, (7) jangan melakukan perubahan sebelum saya
+menyetujui plan.
+```
+:: example
+```python
+TEMPLATE = """Context: {context}
+Problem: {problem}
+Expected: {expected}
+Actual: {actual}
+Evidence: {evidence}
+Constraints: {constraints}
+
+Tolong ringkas problem, bedakan fakta dan asumsi, susun hipotesis,
+dan jangan ubah apa pun sebelum plan saya setujui."""
+
+data = {
+    "context": "API order v2.3, Postgres, Redis",
+    "problem": "p95 naik 300 ms -> 2 s sejak 14.00 di /checkout",
+    "expected": "p95 di bawah 500 ms",
+    "actual": "p95 2 s, CPU 20%",
+    "evidence": "pool aktif 95/100, error timeout 3%",
+    "constraints": "read-only, jangan deploy",
+}
+print(TEMPLATE.format(**data))
+```
+:: practical
+```python
+REQUIRED = ["context", "problem", "expected", "actual", "evidence", "constraints"]
+
+def missing_fields(prompt_data):
+    return [k for k in REQUIRED if not prompt_data.get(k, "").strip()]
+
+draft = {"context": "API v2", "problem": "lambat", "expected": "",
+         "actual": "2 detik", "evidence": "", "constraints": "read-only"}
+print(missing_fields(draft))
+```
+:: mistakes
+- Hanya menulis "API lambat, tolong perbaiki" tanpa evidence
+- Tidak menulis constraints sehingga AI mengusulkan deploy atau ubah file
+- Menyalin log berisi data pelanggan tanpa redact
+- Menerima kesimpulan AI yang tidak punya evidence
+:: exercise
+Lengkapi fungsi yang mengembalikan nama field template yang masih kosong, lalu uji pada draft yang evidence-nya kosong.
+:: solution
+```python
+def missing(d, keys=("context", "problem", "expected", "actual", "evidence", "constraints")):
+    return [k for k in keys if not d.get(k, "").strip()]
+
+print(missing({"context": "x", "problem": "y", "expected": "z",
+               "actual": "w", "evidence": "", "constraints": "c"}))
+```
+:: quiz
+? Komponen mana yang berisi log, metric, trace, dan error?
+- Context
+- Constraints
+* Evidence
+- Expected
+> Evidence adalah data pendukung berupa log, metric, trace, dan error.
+? Apa tujuan kalimat "jangan melakukan perubahan sebelum saya menyetujui plan"?
+- Mempercepat deployment
+- Mengurangi jumlah hipotesis
+- Menghapus kebutuhan review
+* Menjaga agar AI tidak mengubah sistem sebelum rencana dan risikonya disetujui
+> Constraint ini menjaga kendali ada pada manusia.
+:: summary
+Template investigasi: Context, Problem, Expected, Actual, Evidence, Constraints, lalu tujuh permintaan, termasuk tidak ada perubahan sebelum plan disetujui.
+
+=== prompt-template-untuk-perubahan-kode | Prompt Template untuk Perubahan Kode
+:: definition
+"Implementasi" berarti mewujudkan rencana menjadi kode yang berjalan. Prompt template untuk perubahan kode adalah kerangka instruksi agar AI menjelaskan root cause, pendekatan, risiko, dan test plan lebih dulu, menunggu persetujuan, lalu mengerjakan perubahan terbatas dan melaporkan hasilnya.
+:: explanation
+Tukang yang baik menjelaskan rencana kerjanya sebelum memukul dinding. Kamu ingin AI berperilaku seperti itu, bukan seperti tukang yang langsung membongkar.
+
+## 1. Sebelum coding
+
+Template implementasi meminta: problem yang diperbaiki, expected behavior, current behavior, batasan (scope, compatibility, security, performance). Lalu AI diminta menjelaskan root cause atau hipotesis, file yang akan diubah, pendekatan, risiko, dan test plan, kemudian menunggu persetujuan.
+
+Analogi: kontraktor menunjukkan gambar kerja dan estimasi risiko sebelum pekerjaan dimulai.
+
+Contoh: "Perbaiki duplicate charge. Expected: satu order satu charge. Current: retry membuat dua charge. Batasan: tidak mengubah skema API publik."
+
+## 2. Setelah coding
+
+Setelah implementasi, minta ringkasan perubahan, diff penting, test yang dijalankan, hasil test, dan risiko yang belum selesai. Larang mengubah bagian unrelated.
+
+Analogi: laporan serah terima proyek, bukan sekadar "sudah beres".
+
+Contoh: AI melaporkan "mengubah 2 file, menambah 3 test, semua lolos; risiko: belum diuji dengan beban tinggi".
+
+Hati-hati: jika AI mengubah file di luar rencana, minta penjelasan atau batalkan perubahan itu.
+
+Ringkasnya: jelaskan dulu, setujui, kerjakan terbatas, laporkan lengkap.
+:: syntax
+```text
+Prompt implementasi
+Saya ingin memperbaiki [problem].
+Expected behavior: [jelaskan]. Current behavior: [jelaskan].
+Batasan: [scope, compatibility, security, performance].
+Sebelum coding, jelaskan root cause/hipotesis, file yang akan diubah,
+pendekatan, risiko, dan test plan. Tunggu persetujuan.
+Setelah implementasi, tampilkan ringkasan perubahan, diff penting,
+test yang dijalankan, hasil test, dan risiko yang belum selesai.
+Jangan mengubah bagian unrelated.
+```
+:: example
+```python
+# Contoh bug kecil yang akan diperbaiki lewat prompt implementasi:
+# pembulatan diskon membuat total negatif.
+def apply_discount(total, discount):
+    return total - discount          # bug: discount bisa lebih besar dari total
+
+def apply_discount_fixed(total, discount):
+    return max(0, total - discount)
+
+print(apply_discount(10000, 15000))
+print(apply_discount_fixed(10000, 15000))
+```
+:: practical
+```python
+# Test plan yang menguji perilaku, bukan hanya happy path
+def apply_discount_fixed(total, discount):
+    return max(0, total - discount)
+
+cases = [(10000, 2000, 8000), (10000, 10000, 0), (10000, 15000, 0), (0, 500, 0)]
+for total, disc, expected in cases:
+    got = apply_discount_fixed(total, disc)
+    print(total, disc, got, "OK" if got == expected else "GAGAL")
+```
+:: mistakes
+- Menyuruh AI "perbaiki" tanpa expected behavior dan batasan
+- Tidak meminta test plan sebelum implementasi
+- Membiarkan AI mengubah file yang tidak berhubungan
+- Menerima laporan "sudah selesai" tanpa hasil test dan risiko sisa
+:: exercise
+Tulis prompt implementasi singkat untuk memperbaiki bug "retry membuat dua charge", lengkap dengan expected, current, dan batasan.
+:: solution
+```text
+Saya ingin memperbaiki duplicate charge saat retry.
+Expected behavior: satu order hanya menghasilkan satu charge.
+Current behavior: retry setelah timeout membuat charge kedua.
+Batasan: skema API publik tidak berubah, tanpa library baru.
+Sebelum coding, jelaskan root cause, file yang diubah, pendekatan,
+risiko, dan test plan. Tunggu persetujuan. Jangan ubah bagian unrelated.
+```
+:: quiz
+? Apa yang diminta dari AI sebelum coding?
+- Langsung kode lengkap
+* Root cause atau hipotesis, file yang diubah, pendekatan, risiko, dan test plan
+- Daftar semua file di proyek
+- Estimasi gaji engineer
+> Penjelasan dan persetujuan mendahului implementasi.
+? Apa isi laporan yang baik setelah implementasi?
+- Hanya kalimat "selesai"
+- Hanya kode lengkap
+* Ringkasan perubahan, diff penting, test dan hasilnya, serta risiko yang belum selesai
+- Hanya hasil lint
+> Laporan lengkap memudahkan review dan keputusan merge.
+:: summary
+Prompt implementasi: jelaskan dulu dan tunggu persetujuan, lalu lapor perubahan, diff, test, dan risiko; jangan ubah bagian unrelated.
+
+=== mengevaluasi-jawaban-ai | Mengevaluasi Jawaban AI
+:: definition
+"Evaluasi" berarti menilai mutu sesuatu berdasarkan kriteria. Mengevaluasi jawaban AI berarti memeriksa solusi dari AI menurut dimensi tertentu (correctness, evidence, completeness, security, performance, maintainability, tests, scope, communication) serta mengenali kapan prompting perlu dihentikan dan pendekatan diganti.
+:: explanation
+Jawaban AI itu seperti hasil kerja anak magang yang cepat dan percaya diri: sering bagus, kadang keliru. Sebagai reviewer, kamu butuh daftar periksa agar tidak hanya terkesan oleh kefasihannya.
+
+## 1. Sembilan dimensi evaluasi
+
+Correctness: sesuai requirement dan business logic? Evidence: klaim didukung kode, log, metric, atau dokumentasi? Completeness: edge case, error path, failure mode dipertimbangkan? Security: auth, authorization, secrets, input validation, data exposure aman? Performance: ada query tambahan, loop, memori, latency, atau biaya? Maintainability: mudah dipahami dan konsisten dengan codebase? Tests: menguji behavior, bukan hanya happy path? Scope: file tak relevan diubah? Communication: AI mengakui ketidakpastian dan kebutuhan data tambahan?
+
+Analogi: pemeriksaan kendaraan, bukan cuma melihat catnya mengilap.
+
+Contoh: AI menyarankan menaikkan pool size ke 500. Evidence mana yang menunjukkan pool memang bottleneck, dan apakah database sanggup 500 koneksi? Jika tidak ada jawaban, dimensi evidence dan performance belum lolos.
+
+## 2. Kapan berhenti prompting
+
+Ubah pendekatan bila AI mengulang solusi yang sama tanpa evidence baru, context terlalu luas atau tidak lengkap, problem belum didefinisikan jelas, tidak ada reproducible case, AI membuat asumsi soal environment atau business logic, atau kamu perlu membaca source, log, metric, dokumentasi, atau bertanya ke domain expert.
+
+Analogi: GPS yang terus menyuruh putar balik di jalan yang sama. Berhenti dan lihat peta sendiri.
+
+Contoh: setelah 30 menit AI terus mengusulkan "tambah index" tanpa query plan. Saatnya ambil EXPLAIN dan slow query log, lalu beri data itu kepadanya.
+
+Hati-hati: jangan mengukur kualitas dari panjang atau kepercayaan diri jawaban.
+
+Ringkasnya: nilai lewat sembilan dimensi, dan berhenti prompting bila tidak ada evidence baru.
+:: syntax
+```text
+Dimensi       | Pertanyaan evaluasi
+Correctness   | Sesuai requirement dan business logic?
+Evidence      | Klaim didukung code, log, metric, dokumentasi?
+Completeness  | Edge case, error path, failure mode?
+Security      | Auth, authorization, secrets, validation, data exposure?
+Performance   | Query tambahan, loop, memory, latency, cost?
+Maintainability | Mudah dipahami dan konsisten?
+Tests         | Menguji behavior, bukan hanya happy path?
+Scope         | Mengubah file yang tidak relevan?
+Communication | Mengakui uncertainty dan butuh data tambahan?
+```
+:: example
+```python
+DIMENSIONS = ["correctness", "evidence", "completeness", "security",
+              "performance", "maintainability", "tests", "scope", "communication"]
+
+review = {"correctness": True, "evidence": False, "completeness": True,
+          "security": True, "performance": False, "maintainability": True,
+          "tests": True, "scope": True, "communication": True}
+
+failed = [d for d in DIMENSIONS if not review[d]]
+print("Belum lolos:", failed)
+print("Skor:", f"{len(DIMENSIONS) - len(failed)}/{len(DIMENSIONS)}")
+```
+:: practical
+```python
+# Deteksi AI mengulang jawaban tanpa evidence baru
+answers = [
+    {"saran": "tambah index", "evidence_baru": False},
+    {"saran": "tambah index", "evidence_baru": False},
+    {"saran": "tambah index", "evidence_baru": False},
+]
+
+def should_stop(history, limit=3):
+    stale = [a for a in history if not a["evidence_baru"]]
+    same = len({a["saran"] for a in history}) == 1
+    return len(stale) >= limit and same
+
+print(should_stop(answers))
+```
+:: mistakes
+- Menilai jawaban dari kefasihan dan kepercayaan dirinya
+- Hanya menguji happy path
+- Terus mengulang prompt yang sama berharap hasil berbeda
+- Tidak memeriksa apakah AI mengubah file yang tidak relevan
+:: exercise
+Buat fungsi yang menerima dict hasil review sembilan dimensi dan mengembalikan daftar dimensi yang False.
+:: solution
+```python
+def failed_dimensions(review):
+    return [k for k, ok in review.items() if not ok]
+
+print(failed_dimensions({"security": True, "tests": False}))
+```
+:: quiz
+? Kapan sebaiknya berhenti prompting dan mengubah pendekatan?
+- Saat jawaban AI panjang
+- Saat AI menyebut istilah teknis
+* Saat AI mengulang solusi yang sama tanpa evidence baru
+- Saat test lolos
+> Tanpa evidence baru, prompt tambahan jarang membantu; kumpulkan data atau tanya domain expert.
+? Dimensi mana yang memeriksa apakah test menguji lebih dari happy path?
+- Scope
+- Communication
+- Evidence
+* Tests
+> Dimensi Tests menanyakan apakah test menguji behavior dan bukan hanya happy path.
+:: summary
+Evaluasi AI lewat sembilan dimensi, dan ganti pendekatan saat prompting tidak menghasilkan evidence baru.
+
+=== risiko-ai-assisted-engineering | Risiko AI-assisted Engineering
+:: definition
+"Risiko" berarti kemungkinan terjadinya hal yang merugikan, dan "control" berarti langkah pengendalian untuk menguranginya. Risiko AI-assisted engineering adalah potensi masalah saat AI dipakai membantu rekayasa perangkat lunak, beserta kontrol yang dipasang agar manfaatnya tidak berubah menjadi insiden.
+:: explanation
+Pisau dapur membuat memasak lebih cepat, tetapi kamu tetap memegangnya dengan benar. AI juga alat tajam: cepat, namun perlu pengaman.
+
+## 1. Delapan risiko dan kontrolnya
+
+Hallucinated APIs atau config: AI menyebut fungsi atau opsi yang tidak ada. Kontrol: verifikasi dokumentasi resmi dan runtime. Unreviewed changes: kontrol review diff dan test setiap perubahan. Sensitive data leakage: redact data, ikuti policy perusahaan, gunakan tool yang disetujui. Overengineering: tetapkan scope dan acceptance criteria. Security flaw: review auth, input, permission, secrets, dependency. Regression: regression test, staging, feature flag, rollback. False productivity: ukur rework, bug, review time, incident, dan cycle time.
+
+Analogi: sabuk pengaman. Tidak mencegah kamu menyetir, tetapi mengurangi akibat kesalahan.
+
+Contoh: AI menyarankan opsi config "max_retries_forever". Jangan langsung pakai; cek dokumentasi versi yang kamu jalankan, lalu uji di staging.
+
+## 2. Menjaga produktivitas tetap nyata
+
+Menulis kode 3 kali lebih cepat tidak berarti selesai lebih cepat bila review dan perbaikan bug memakan waktu lebih lama. Karena itu ukur rework, bug, review time, incident, dan cycle time, bukan hanya baris kode.
+
+Analogi: pelari yang cepat di kilometer pertama tetapi pingsan di kilometer lima belum tentu lebih cepat sampai finis.
+
+Contoh: tim mengirim 10 PR per minggu menjadi 20, tetapi bug produksi naik dari 2 menjadi 8. Produktivitas semu.
+
+Hati-hati: pekerjaan yang berdampak besar dan butuh penilaian, seperti keputusan keamanan dan perubahan data produksi, tidak boleh diserahkan sepenuhnya ke AI.
+
+Ringkasnya: setiap risiko punya kontrol, dan kamu tetap bertanggung jawab atas hasil akhirnya.
+:: syntax
+```text
+Risk                      | Control
+Hallucinated APIs/config  | Verifikasi dokumentasi resmi dan runtime
+Unreviewed changes        | Review diff dan test setiap perubahan
+Sensitive data leakage    | Redact data, ikuti policy, tool yang disetujui
+Overengineering           | Tetapkan scope dan acceptance criteria
+Security flaw             | Review auth, input, permission, secrets, dependency
+Regression                | Regression test, staging, feature flag, rollback
+False productivity        | Ukur rework, bug, review time, incident, cycle time
+```
+:: example
+```python
+CONTROLS = {
+    "hallucinated apis/config": "verifikasi dokumentasi resmi dan runtime",
+    "unreviewed changes": "review diff dan test setiap perubahan",
+    "sensitive data leakage": "redact data dan gunakan tool yang disetujui",
+    "overengineering": "tetapkan scope dan acceptance criteria",
+    "security flaw": "review auth, input, permission, secrets, dependency",
+    "regression": "regression test, staging, feature flag, rollback",
+    "false productivity": "ukur rework, bug, review time, incident, cycle time",
+}
+
+for risk in ["regression", "sensitive data leakage"]:
+    print(risk, "->", CONTROLS[risk])
+```
+:: practical
+```python
+# Produktivitas semu: bandingkan sebelum dan sesudah memakai AI
+before = {"pr": 10, "bug": 2, "rework_jam": 4}
+after = {"pr": 20, "bug": 8, "rework_jam": 18}
+
+bug_per_pr_before = before["bug"] / before["pr"]
+bug_per_pr_after = after["bug"] / after["pr"]
+print("bug per PR sebelum:", bug_per_pr_before)
+print("bug per PR sesudah:", bug_per_pr_after)
+print("Output naik, kualitas turun?", after["pr"] > before["pr"] and bug_per_pr_after > bug_per_pr_before)
+```
+:: mistakes
+- Menempelkan data pelanggan atau secret ke tool AI yang tidak disetujui
+- Memakai nama API atau opsi config dari AI tanpa membaca dokumentasi
+- Mengukur produktivitas hanya dari jumlah kode atau PR
+- Menggabungkan perubahan AI tanpa regression test
+:: exercise
+Hitung bug per PR sebelum dan sesudah jika PR naik dari 10 ke 20 dan bug naik dari 2 ke 8, lalu tentukan apakah kualitas turun.
+:: solution
+```python
+print(2 / 10, 8 / 20, 8 / 20 > 2 / 10)
+```
+:: quiz
+? Kontrol yang tepat untuk risiko hallucinated APIs/config adalah...
+- Menambah jumlah prompt
+* Verifikasi dokumentasi resmi dan runtime
+- Menghapus test
+- Memperbesar scope
+> API yang disarankan AI harus dicek ke dokumentasi dan dijalankan.
+? Mengapa false productivity berbahaya?
+- Karena AI selalu salah
+* Karena output yang naik bisa menutupi rework, bug, dan incident yang juga naik
+- Karena PR tidak boleh banyak
+- Karena review tidak diperlukan
+> Produktivitas harus diukur dengan rework, bug, review time, incident, dan cycle time.
+:: summary
+Pasang kontrol untuk tiap risiko AI: verifikasi, review, redact, scope, security review, regression test, dan ukur produktivitas dengan benar.
+
+=== system-design-100-000-concurrent-users | System Design 100.000 Concurrent Users
+:: definition
+"Concurrent users" berarti pengguna yang aktif pada saat bersamaan, dan "system design" berarti perancangan arsitektur sistem. System design 100.000 concurrent users adalah latihan merancang sistem yang tetap melayani 100 ribu pengguna aktif sekaligus, dimulai dari requirement dan angka, bukan dari kalimat "tambah server".
+:: explanation
+Kalau ditanya "bagaimana melayani 100.000 orang di restoran?", jawaban "tambah meja" belum cukup. Kamu perlu tahu menunya, jam sibuk, dan kapasitas dapur. Begitu juga dengan sistem.
+
+## 1. Mulai dari requirement
+
+Tanyakan jenis traffic, peak concurrency, latency target, rasio read/write, ukuran data, availability, consistency, security, dan budget. Baru jelaskan arsitektur dan trade-off.
+
+Analogi: arsitek bertanya jumlah penghuni dan anggaran sebelum menggambar.
+
+Contoh: toko online 100 ribu user aktif, tiap user rata-rata satu request per 20 detik, latency target 200 ms, 90% baca.
+
+## 2. Blok bangunan
+
+Stateless app instance dan load balancing; autoscaling berdasarkan metric yang relevan; cache untuk data yang sesuai beserta strategi invalidation; database scaling lewat query dan index, read replica, dan partitioning sesuai evidence; queue untuk pekerjaan asynchronous; rate limiting, backpressure, dan graceful degradation; monitoring, tracing, alerting, dan SLO; security, authentication, authorization, dan abuse protection; failure handling, backup, recovery, dan rollback; cost model dan load testing.
+
+Analogi: dapur restoran dengan beberapa koki identik (stateless), pelayan yang membatasi antrean (rate limit), dan etalase makanan siap saji (cache).
+
+Contoh: tombol "Pesan" mengirim pekerjaan email ke queue sehingga request checkout tidak menunggu email.
+
+## 3. Hitung dulu kapasitasnya
+
+Hitungan kasar membantu menentukan jumlah instance dan koneksi database. Di contoh kode, semua angka adalah asumsi yang harus diganti dengan hasil load testing nyata.
+
+Hati-hati: hitungan di atas kertas bukan jaminan. Validasi dengan load test dan pantau saat berjalan.
+
+Ringkasnya: requirement dulu, lalu blok bangunan, lalu angka, lalu validasi dengan load test.
+:: syntax
+```text
+Requirement -> Traffic model -> Kapasitas
+ -> App stateless + load balancer + autoscaling
+ -> Cache (+ invalidation)
+ -> Database: query/index -> read replica -> partitioning
+ -> Queue untuk pekerjaan async
+ -> Rate limit, backpressure, graceful degradation
+ -> Monitoring, tracing, alerting, SLO
+ -> Security, failure handling, backup, rollback
+ -> Cost model + load test
+```
+:: example
+```python
+import math
+
+# ASUMSI (ganti dengan data nyata)
+users = 100_000
+seconds_between_requests = 20      # rata-rata tiap user
+peak_factor = 2                    # puncak = 2x rata-rata
+per_instance_rps = 500             # kapasitas maksimum satu instance
+target_utilization = 0.6           # jangan dijalankan penuh
+latency_s = 0.1                    # rata-rata 100 ms
+
+avg_rps = users / seconds_between_requests
+peak_rps = avg_rps * peak_factor
+usable = per_instance_rps * target_utilization
+instances = math.ceil(peak_rps / usable)
+in_flight = peak_rps * latency_s   # Hukum Little: L = lambda x W
+
+print("rata-rata rps:", avg_rps)
+print("peak rps:", peak_rps)
+print("instance:", instances)
+print("request berjalan bersamaan:", in_flight)
+```
+:: practical
+```python
+import math
+
+peak_rps = 10_000
+instances = 34
+read_ratio = 0.9
+cache_hit = 0.8
+pool_per_instance = 10
+
+reads = peak_rps * read_ratio
+db_reads = reads * (1 - cache_hit)
+db_writes = peak_rps * (1 - read_ratio)
+print("DB read rps:", round(db_reads))
+print("DB write rps:", round(db_writes))
+print("DB total rps:", round(db_reads + db_writes))
+
+# Jika satu dari 3 zona boleh mati, kapasitas sisa harus tetap cukup
+instances_ha = math.ceil(instances * 3 / 2)
+print("instance dengan toleransi 1 zona:", instances_ha)
+print("koneksi DB tanpa pooler:", instances_ha * pool_per_instance)
+```
+:: mistakes
+- Menjawab "tambah server" tanpa menanyakan requirement
+- Menyimpan session di memori satu instance sehingga app tidak stateless
+- Memakai cache tanpa strategi invalidation
+- Tidak menghitung jumlah koneksi database ketika instance bertambah
+:: exercise
+Jika rata-rata tiap user mengirim request per 10 detik dan peak factor 2, berapa peak rps untuk 100.000 user, dan berapa instance dengan kapasitas efektif 300 rps?
+:: solution
+```python
+import math
+peak = 100_000 / 10 * 2
+print(peak, math.ceil(peak / 300))
+```
+:: quiz
+? Apa langkah awal yang benar pada pertanyaan system design 100.000 concurrent users?
+- Langsung menambah server
+- Memilih database paling populer
+* Menanyakan requirement: traffic, peak, latency, read/write ratio, availability, consistency, security, budget
+- Menulis kode API
+> Requirement dan trade-off mendahului arsitektur.
+? Mengapa instance bertambah bisa menjadi masalah bagi database?
+- Karena database tidak butuh koneksi
+* Karena total koneksi bertambah dan bisa melampaui kapasitas database
+- Karena cache otomatis penuh
+- Karena load balancer berhenti bekerja
+> Jumlah koneksi mengikuti jumlah instance dikali pool, sehingga perlu dihitung dan dikendalikan.
+:: summary
+Mulai dari requirement, rancang blok bangunan, hitung kapasitas dengan asumsi eksplisit, dan validasi dengan load test.
+
+=== transaction-reliability-dan-idempotency | Transaction Reliability dan Idempotency
+:: definition
+"Idempotent" berasal dari "idem" (sama) dan "potent" (berdaya): operasi yang jika dijalankan berkali-kali dengan input sama hasil akhirnya sama seperti sekali. Transaction reliability adalah kemampuan sistem menjaga transaksi tetap benar walau ada retry, timeout, dan kegagalan sebagian.
+:: explanation
+Bayangkan menekan tombol lift berkali-kali. Lift tidak datang berkali-kali; ia hanya tahu "ada yang memanggil". Itulah idempotensi.
+
+## 1. Timeout bukan berarti gagal
+
+Payment request bisa diulang karena network timeout. Server mungkin sudah memproses pembayaran tetapi response tidak sampai. Jangan menganggap timeout berarti transaksi gagal.
+
+Analogi: kamu mengirim paket lewat kurir, lalu telepon konfirmasinya putus. Paket mungkin sudah sampai.
+
+Contoh: klien menekan "Bayar", timeout, lalu mencoba lagi. Tanpa perlindungan, pelanggan dicharge dua kali.
+
+## 2. Perangkat pengaman
+
+Idempotency key: pengenal unik request sehingga retry dikenali. Transaction boundary: operasi yang harus berhasil atau gagal bersama. Unique constraint: database menolak data ganda. Status machine: transisi status yang valid (pending, paid, failed). Reconciliation: pencocokan data internal dengan data provider. Audit trail: jejak perubahan. Retry policy: batas dan jeda retry. Event delivery: pengiriman event yang aman dari duplikasi. Partial failure handling: menangani kondisi sebagian langkah berhasil.
+
+Analogi: nomor resi. Dengan resi yang sama, kamu tahu paketnya satu.
+
+Contoh: key "order-123-pay-1" dikirim ulang; server mengembalikan hasil pertama, bukan membuat charge baru.
+
+Hati-hati: idempotency key harus dibuat sekali per niat pembayaran, bukan baru setiap retry.
+
+Ringkasnya: anggap timeout sebagai "tidak tahu", lindungi dengan key, constraint, status, dan rekonsiliasi.
+:: syntax
+```text
+Client      : buat idempotency_key sekali per niat pembayaran
+Server      : cari key -> ada? kembalikan hasil lama
+                       -> tidak? proses, simpan hasil dengan key (unique)
+Status      : pending -> paid | failed   (transisi lain ditolak)
+Retry       : batas jumlah, backoff, hanya untuk operasi aman
+Reconcile   : cocokkan data internal dengan provider secara berkala
+Audit       : catat siapa, kapan, apa yang berubah
+```
+:: example
+```python
+class Gateway:
+    def __init__(self):
+        self.charges = []
+
+    def charge(self, order, amount):
+        self.charges.append((order, amount))
+        return "ok"
+
+gw = Gateway()
+# Percobaan 1: server memproses, tetapi response hilang (timeout)
+gw.charge("order-1", 50000)
+# Klien tidak tahu, lalu mengulang tanpa idempotency key
+gw.charge("order-1", 50000)
+print("jumlah charge tanpa key:", len(gw.charges))
+```
+:: practical
+```python
+class SafeGateway:
+    def __init__(self):
+        self.charges = []
+        self.results = {}
+
+    def charge(self, key, order, amount):
+        if key in self.results:
+            return self.results[key]
+        self.charges.append((order, amount))
+        self.results[key] = "ok"
+        return "ok"
+
+gw = SafeGateway()
+key = "order-1-pay-1"
+gw.charge(key, "order-1", 50000)   # response hilang
+gw.charge(key, "order-1", 50000)   # retry dengan key sama
+print("jumlah charge dengan key:", len(gw.charges))
+```
+:: mistakes
+- Menganggap timeout berarti transaksi gagal lalu langsung mengulang tanpa pengaman
+- Membuat idempotency key baru pada setiap retry
+- Tidak memasang unique constraint di database
+- Tidak melakukan rekonsiliasi dengan provider pembayaran
+:: exercise
+Modifikasi simulasi agar retry tiga kali dengan key yang sama tetap menghasilkan satu charge.
+:: solution
+```python
+results, charges = {}, []
+def charge(key, order, amount):
+    if key not in results:
+        charges.append((order, amount))
+        results[key] = "ok"
+    return results[key]
+
+for _ in range(3):
+    charge("k1", "order-1", 50000)
+print(len(charges))
+```
+:: quiz
+? Payment request timeout. Apa yang benar?
+- Transaksi pasti gagal
+* Server mungkin sudah memproses, tetapi response tidak sampai
+- Transaksi pasti berhasil
+- Tidak perlu dicek
+> Timeout hanya berarti hasil tidak diketahui.
+? Fungsi idempotency key adalah...
+- Mengenkripsi pembayaran
+* Mengenali retry dari request yang sama sehingga tidak diproses dua kali
+- Mempercepat database
+- Menghapus audit trail
+> Key unik memungkinkan server mengembalikan hasil yang sama untuk retry.
+:: summary
+Timeout berarti tidak tahu; lindungi transaksi dengan idempotency key, unique constraint, status machine, rekonsiliasi, dan audit trail.
+
+=== kasus-cloud-cost-naik | Kasus Cloud Cost Naik
+:: definition
+"Cloud cost" berarti biaya layanan komputasi awan (server, database, penyimpanan, jaringan). Kasus cloud cost naik adalah latihan menyelidiki mengapa biaya bertambah jauh lebih cepat daripada pertumbuhan pengguna, lalu merekomendasikan perbaikan tanpa merusak reliability.
+:: explanation
+Tagihan listrik rumah naik dua kali lipat padahal penghuninya sama. Kamu tidak akan langsung mencabut semua kabel; kamu cari alat apa yang boros.
+
+## 1. Soal kasusnya
+
+Cloud spending naik Rp10 juta, Rp14 juta, lalu Rp21 juta dalam tiga bulan, sementara user hanya naik 10%. Bandingkan cost per user, cost per request, resource utilization, storage growth, egress, logs, cache, database, idle resources, third-party services, dan deployment changes. Buat hipotesis, validasi, dan rekomendasi yang tidak merusak reliability.
+
+Analogi: bandingkan harga per porsi, bukan hanya total tagihan restoran.
+
+Contoh: biaya naik 110% tetapi user naik 10%, berarti cost per user hampir dua kali lipat. Itu sinyal ada inefisiensi.
+
+## 2. Hipotesis dan validasi
+
+Hipotesis yang masuk akal: log berlebihan, resource idle, storage atau egress tumbuh, cache atau database terlalu besar, layanan pihak ketiga, atau perubahan deployment. Validasi dengan billing per layanan, tag, utilization, dan perbandingan sebelum dan sesudah deployment.
+
+Analogi: membuka rincian tagihan telepon untuk melihat panggilan mana yang mahal.
+
+Contoh: biaya log melonjak setelah release yang mengaktifkan debug logging. Rekomendasi: turunkan level log dan atur retensi, bukan matikan monitoring.
+
+Hati-hati: memangkas kapasitas tanpa evidence bisa menurunkan reliability. Pastikan rekomendasi diuji dan memiliki rollback.
+
+Ringkasnya: hitung cost per unit, cari penyebab dengan evidence, rekomendasikan penghematan yang aman.
+:: syntax
+```text
+Cost per user    = total cost / jumlah user
+Cost per request = total cost / jumlah request
+Cek: utilization, storage growth, egress, logs, cache, database,
+     idle resources, third-party, deployment changes
+Rekomendasi      = hipotesis tervalidasi + dampak + risiko + rollback
+```
+:: example
+```python
+costs = [10_000_000, 14_000_000, 21_000_000]   # Rp per bulan
+users = [10_000, 10_500, 11_000]               # ASUMSI: user naik 10% dalam tiga bulan
+
+for month, (c, u) in enumerate(zip(costs, users), start=1):
+    print(f"bulan {month}: cost/user = Rp{c / u:,.0f}")
+
+print("kenaikan biaya:", f"{(costs[-1] / costs[0] - 1) * 100:.0f}%")
+print("kenaikan user :", f"{(users[-1] / users[0] - 1) * 100:.0f}%")
+```
+:: practical
+```python
+costs = [10_000_000, 14_000_000, 21_000_000]
+for i in range(1, len(costs)):
+    growth = (costs[i] / costs[i - 1] - 1) * 100
+    print(f"bulan {i} ke {i + 1}: +{growth:.0f}%")
+
+# Seandainya biaya hanya ikut user (+10%):
+expected = costs[0] * 1.10
+print("biaya wajar jika ikut user:", f"Rp{expected:,.0f}")
+print("selisih tidak terjelaskan:", f"Rp{costs[-1] - expected:,.0f}")
+```
+:: mistakes
+- Memangkas server tanpa evidence lalu merusak reliability
+- Hanya melihat total tagihan, bukan cost per user atau per request
+- Mengabaikan log, egress, storage, dan resource idle
+- Tidak memeriksa perubahan deployment yang bertepatan dengan kenaikan biaya
+:: exercise
+Jika biaya naik dari Rp8 juta ke Rp12 juta sementara user naik dari 8.000 ke 8.400, hitung cost per user awal dan akhir.
+:: solution
+```python
+print(8_000_000 / 8_000, 12_000_000 / 8_400)
+```
+:: quiz
+? Biaya naik 110% sementara user naik 10%. Metrik apa yang paling cepat menunjukkan masalah?
+- Jumlah server saja
+* Cost per user
+- Jumlah developer
+- Ukuran repository
+> Cost per user membandingkan biaya dengan pertumbuhan pengguna.
+? Rekomendasi penghematan yang baik harus...
+- Memotong semua resource
+* Berbasis evidence, menjelaskan dampak dan risiko, dan tidak merusak reliability
+- Mematikan monitoring
+- Menunda analisis
+> Penghematan yang aman memiliki evidence, dampak, risiko, dan rollback.
+:: summary
+Bandingkan cost per user dan per request, validasi hipotesis dengan data billing, lalu rekomendasikan penghematan yang menjaga reliability.
+
+=== interview-bank-dan-checklist-system-dan-ai | Interview Bank dan Checklist System dan AI
+:: definition
+"Interview bank" berarti kumpulan pertanyaan latihan wawancara, dan "checklist" berarti daftar periksa kemampuan. Materi ini merangkum pertanyaan troubleshooting dan AI utilization, rubrik penilaian, checklist belajar, dan kalimat inti untuk diingat.
+:: explanation
+Latihan wawancara itu seperti latihan menembak: makin sering mencoba dengan umpan balik, makin tepat. Jawabanmu dinilai dari cara berpikir, evidence, dan dampak, bukan hafalan.
+
+## 1. Pertanyaan System Troubleshooting
+
+Gunakan pola: problem, scope, evidence, hipotesis, uji, mitigasi, root cause, validasi, pencegahan.
+
+Analogi: dokter jaga IGD yang memeriksa sistematis, bukan menebak.
+
+Contoh: untuk "API latency tinggi, CPU rendah", mulailah dari scope, P50/P95/P99, lalu connection pool dan trace.
+
+## 2. Rubrik penilaian
+
+Enam dimensi dinilai skala 1 (beginner), 3 (competent), 5 (strong). Problem framing: dari symptom kabur ke problem, impact, dan constraints terdefinisi. Data reasoning: dari menebak ke validasi data, triangulasi, dan uncertainty. Root cause: dari berhenti di symptom ke penyebab dibuktikan dan faktor kontribusi dibedakan. AI usage: dari prompt generik ke workflow, guardrails, verify, review. Technical/business impact: dari tidak dibahas ke trade-off, risiko, biaya, dan customer impact terukur. Action: dari saran umum ke prioritas, timeline, KPI, dan follow-up.
+
+Analogi: rapor dengan enam mata pelajaran.
+
+Contoh: jawaban "mungkin databasenya" berskor 1; jawaban yang menyebut metric, hipotesis berurutan, dan mitigasi berskor 3 hingga 5.
+
+## 3. Checklist dan kalimat inti
+
+Checklist belajar System dan AI ada pada bagian syntax. Kalimat inti: "AI membantu mempercepat eksplorasi, analisis, dan implementasi. Saya tetap bertanggung jawab memahami problem, memvalidasi evidence, menguji output, menilai risiko, dan memastikan perubahan benar-benar menyelesaikan masalah sistem."
+
+Hati-hati: jangan menghafal jawaban. Interviewer menilai alasan dan evidence-mu.
+
+Ringkasnya: latihan pertanyaan, nilai diri dengan rubrik, dan ingat tanggung jawabmu.
+:: syntax
+```text
+SYSTEM TROUBLESHOOTING
+1. API latency tinggi, CPU rendah, database connections hampir penuh. Langkah investigasi?
+2. Database query hanya 20 ms tetapi API response 2 detik. Cara menemukan sisa latency?
+3. CPU naik dari 30% ke 95% setelah deployment. Rollback? Jelaskan evidence dan decision.
+4. Dua user melihat balance berbeda pada account sama. Kemungkinan penyebab?
+5. Monitoring green, tetapi complaint meningkat. Apa blind spot?
+6. Cache membuat app 60% lebih cepat tetapi memory tripled. Optimization sukses?
+7. Queue menerima 1.000 jobs/min, worker memproses 700. Diagnosis dan solusi?
+8. Cloud cost naik tiga bulan, user hanya naik 10%. Data apa yang dikumpulkan?
+9. Bagaimana merancang payment retry agar tidak duplicate transaction?
+10. Jika fix mengubah 20 file, bagaimana menentukan scope review?
+11. Apa yang kamu monitor setelah incident selesai?
+
+AI UTILIZATION
+1. Ceritakan masalah kompleks yang kamu selesaikan dengan AI. Bagian mana yang tetap butuh keputusanmu?
+2. AI pernah memberi solusi yang tampak benar tetapi salah. Bagaimana kamu tahu?
+3. Bagaimana menentukan context yang perlu diberikan?
+4. Bagaimana memahami unfamiliar codebase dengan bantuan AI?
+5. Pernah menolak output AI? Alasannya?
+6. Bagaimana mencegah AI mengubah file unrelated?
+7. Bagaimana mengukur produktivitas AI tanpa mengabaikan rework dan quality?
+8. Bagaimana mengelola task besar agar context tidak hilang?
+9. Jika AI mengubah 20 file, bagaimana review?
+10. Jika AI gagal menemukan root cause setelah 30 menit, langkah berikutnya?
+11. Bagaimana menjaga data sensitif saat memakai AI?
+12. Apa pekerjaan yang tidak boleh diserahkan sepenuhnya kepada AI?
+13. Bagaimana mengarahkan AI membuat test yang menemukan bug, bukan sekadar test pass?
+
+CHECKLIST BELAJAR SYSTEM DAN AI
+- Saya dapat menjelaskan symptom vs root cause.
+- Saya dapat menentukan scope incident.
+- Saya tahu metrics/logs/traces yang dibutuhkan.
+- Saya membuat hypothesis yang dapat diuji.
+- Saya tidak menyimpulkan tanpa evidence.
+- Saya memahami trade-offs dan risiko.
+- Saya dapat memberikan context AI yang relevan.
+- Saya memeriksa diff, tests, security, performance, dan side effects.
+- Saya tahu kapan berhenti prompting dan mencari evidence lain.
+- Saya menyampaikan impact, action, owner, dan monitoring.
+```
+:: example
+```python
+# Penilaian diri dengan rubrik enam dimensi (skala 1, 3, atau 5)
+scores = {
+    "problem framing": 3,
+    "data reasoning": 3,
+    "root cause": 1,
+    "ai usage": 3,
+    "technical/business impact": 1,
+    "action": 3,
+}
+average = sum(scores.values()) / len(scores)
+weakest = [k for k, v in scores.items() if v == min(scores.values())]
+print("rata-rata:", round(average, 2))
+print("prioritas latihan:", weakest)
+```
+:: practical
+```python
+# Pelacak checklist belajar
+checklist = {
+    "jelaskan symptom vs root cause": True,
+    "tentukan scope incident": True,
+    "tahu metrics/logs/traces": False,
+    "hypothesis dapat diuji": True,
+    "tidak menyimpulkan tanpa evidence": False,
+}
+done = sum(checklist.values())
+print(f"selesai {done}/{len(checklist)}")
+print("belum:", [k for k, v in checklist.items() if not v])
+```
+:: mistakes
+- Menghafal jawaban alih-alih menjelaskan alasan dan evidence
+- Menjawab tanpa menyebut impact, action, owner, dan monitoring
+- Tidak membedakan fakta dan hipotesis saat menjawab
+- Melewatkan peran keputusan manusia saat menjawab soal AI
+:: exercise
+Pilih satu pertanyaan troubleshooting dan tulis jawaban dengan urutan: scope, evidence, hipotesis, uji, mitigasi, validasi, pencegahan.
+:: solution
+```text
+Soal: Queue menerima 1.000 jobs/min, worker memproses 700.
+Scope: sejak kapan, queue mana, job type apa.
+Evidence: queue depth, processing time, retry rate, kapasitas worker.
+Hipotesis: worker kurang, downstream lambat, job besar, lock di DB.
+Uji: bandingkan throughput tiap job type, cek bottleneck downstream.
+Mitigasi: tambah worker bila CPU/worker menjadi bottleneck; jika DB sudah penuh, tahan penambahan.
+Validasi: backlog turun, throughput stabil di atas 1.000/min.
+Pencegahan: alert queue depth, load test, kapasitas terencana.
+```
+:: quiz
+? Apa yang paling dinilai dalam jawaban interview troubleshooting?
+- Kecepatan menghafal
+* Cara berpikir: evidence, hipotesis, trade-off, dan dampak
+- Jumlah istilah teknis
+- Panjang jawaban
+> Interviewer menilai penalaran dan dasar keputusan.
+? Apa inti kalimat "tanggung jawab" untuk penggunaan AI?
+- AI bertanggung jawab atas hasil
+* Engineer tetap memahami problem, memvalidasi evidence, menguji output, menilai risiko, dan memastikan perubahan menyelesaikan masalah
+- Review tidak lagi diperlukan
+- Cukup percaya jawaban pertama AI
+> AI mempercepat pekerjaan, tetapi tanggung jawab ada pada engineer.
+:: summary
+Latih pertanyaan troubleshooting dan AI, nilai diri dengan rubrik enam dimensi, centang checklist, dan ingat bahwa tanggung jawab akhir tetap pada engineer.

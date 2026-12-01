@@ -86,5 +86,25 @@ export const courses: Course[] = [
       mod('Strategi', 'Problem Solving Framework; Debugging; Edge Cases; Optimization'),
       mod('Interview', 'Coding Interview Strategy; Timed Test')
     ]
+  },
+  {
+    id: 'system-problem-solving', title: 'System Problem Solving & AI Engineering', level: 'Intermediate', icon: 'i-lucide-activity',
+    description: 'Berpikir level sistem: troubleshooting dengan evidence, memakai AI secara bertanggung jawab, dan menjawab interview.',
+    modules: [
+      mod('Fondasi', 'Pergeseran Cara Kerja Engineer; System Level Problem Solving; Framework Define sampai Prevent; Symptom Hypothesis Evidence Root Cause'),
+      mod('Troubleshooting', 'Metrics Utama dan Cara Membacanya; Troubleshooting Latency; Kasus API Lambat CPU Rendah; Kasus Database Cepat API Lambat; Kasus CPU Spike Setelah Deployment; Kasus Data Tidak Konsisten; Kasus Queue Backlog; Kasus System Green User Mengeluh; Kasus Lebih Cepat tapi Lebih Mahal'),
+      mod('AI Engineering', 'Memakai AI di Codebase Baru; Prompt Template untuk Troubleshooting; Prompt Template untuk Perubahan Kode; Mengevaluasi Jawaban AI; Risiko AI-assisted Engineering'),
+      mod('Desain dan Biaya', 'System Design 100.000 Concurrent Users; Transaction Reliability dan Idempotency; Kasus Cloud Cost Naik; Interview Bank dan Checklist System dan AI')
+    ]
+  },
+  {
+    id: 'cost-control', title: 'Cost Control F&B', level: 'Intermediate', icon: 'i-lucide-calculator',
+    description: 'Dari recipe dan stok sampai margin, variance, finding, corrective action, dan rumus keuangan untuk analisis bisnis F&B.',
+    modules: [
+      mod('Fundamental', 'Cost Control ERP Data Analyst dan Deep Dive; Margin Ideal Expected dan Actual; COGS dan Gross Margin'),
+      mod('Operasional dan Data', 'UOM dan Recipe; Sold Item dan Expected Usage; Stok dan Inventory Movement; Process Rendemen dan Waste; Alur Data Operasional'),
+      mod('Analisis', 'Cost Driver; Variance Usage dan Penyusutan; Finding dan Corrective Action; Sales Mix dan Threshold Gap'),
+      mod('Strategis dan Keuangan', 'Profit and Loss Forecasting dan KPI; Kamus Biaya dan Produksi; Anggaran dan EVM; ROI ROE NPV dan IRR; BEP dan GMROI; Case Study Margin Turun Waste Naik; Interview Bank dan Checklist 10 Hari')
+    ]
   }
 ]
