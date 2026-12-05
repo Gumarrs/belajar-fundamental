@@ -705,3 +705,564 @@ print(c.value)
 > Python mengoper instance sebagai argumen pertama.
 :: summary
 Objek menyatukan state dan perilaku.
+
+=== classes | Classes
+:: definition
+"Class" berarti golongan atau kelas, yaitu cetakan. Di Python, class adalah cetakan untuk membuat objek yang punya data (atribut) dan perilaku (method) yang sama bentuknya.
+:: explanation
+Bayangkan cetakan kue. Cetakannya satu, tetapi kue yang dihasilkan bisa banyak, masing-masing dengan isi berbeda. Class adalah cetakannya, objek adalah kuenya.
+
+## 1. Membuat class dan objek
+
+Class ditulis dengan kata kunci class. Objek dibuat dengan memanggil nama class seperti memanggil fungsi.
+
+Analogi: formulir pendaftaran kosong adalah class; formulir yang sudah kamu isi adalah objek.
+
+Contoh: class Kucing, lalu objek Kucing("Mimi") dan Kucing("Tom") adalah dua kucing berbeda dari cetakan yang sama.
+
+## 2. __init__ dan self
+
+Method __init__ dipanggil otomatis saat objek dibuat, dipakai untuk mengisi data awal. Parameter pertama setiap method adalah self, yaitu objek yang sedang dipakai.
+
+Analogi: self itu seperti kata "aku". Saat Mimi berkata "namaku Mimi", kata "aku" menunjuk Mimi, bukan Tom.
+
+Contoh: self.nama = nama menyimpan nama ke objek itu sendiri.
+
+## 3. Atribut instance dan atribut class
+
+Atribut instance dimiliki satu objek (dibuat lewat self). Atribut class dimiliki bersama oleh semua objek.
+
+Analogi: nama tiap siswa berbeda (instance), tetapi nama sekolahnya sama untuk semua (class).
+
+Contoh: Kucing.jenis = "mamalia" dibagi semua kucing, sedangkan nama berbeda tiap kucing.
+
+Hati-hati: jika atribut class berisi list atau dict, semua objek berbagi benda yang sama. Ubahan dari satu objek terlihat di semua objek.
+
+Ringkasnya: class = cetakan, objek = hasil cetakan, __init__ mengisi data awal, self menunjuk objek itu sendiri.
+:: syntax
+```python
+class NamaClass:
+    atribut_class = 1
+
+    def __init__(self, parameter):
+        self.atribut = parameter
+
+    def method(self):
+        return self.atribut
+
+obj = NamaClass(5)
+```
+:: example
+```python
+class Kucing:
+    jenis = "mamalia"
+
+    def __init__(self, nama):
+        self.nama = nama
+
+    def bicara(self):
+        return f"{self.nama}: meong"
+
+a = Kucing("Mimi")
+b = Kucing("Tom")
+print(a.bicara())
+print(b.bicara())
+print(a.jenis, b.jenis)
+```
+:: practical
+```python
+class Rekening:
+    def __init__(self, saldo=0):
+        self.saldo = saldo
+
+    def setor(self, jumlah):
+        self.saldo += jumlah
+
+    def tarik(self, jumlah):
+        if jumlah > self.saldo:
+            raise ValueError("saldo tidak cukup")
+        self.saldo -= jumlah
+
+r = Rekening(100)
+r.setor(50)
+r.tarik(30)
+print(r.saldo)
+```
+:: mistakes
+- Lupa menulis self sebagai parameter pertama method
+- Lupa self. saat mengakses atribut sehingga yang dibuat hanya variabel lokal
+- Memakai list atau dict sebagai atribut class sehingga dibagi semua objek
+:: exercise
+Buat class Persegi dengan sisi, dan method luas() yang mengembalikan sisi * sisi.
+:: solution
+```python
+class Persegi:
+    def __init__(self, sisi):
+        self.sisi = sisi
+
+    def luas(self):
+        return self.sisi * self.sisi
+
+print(Persegi(4).luas())
+```
+:: quiz
+? Apa fungsi __init__?
+- Menghapus objek
+* Mengisi data awal saat objek dibuat
+- Mengimpor modul
+- Mengubah class menjadi fungsi
+> __init__ dipanggil otomatis ketika objek dibuat.
+? Parameter self menunjuk ke...
+- Class induk
+- Modul saat ini
+- Fungsi lain
+* Objek yang sedang memanggil method
+> self adalah objek itu sendiri.
+:: summary
+Class adalah cetakan; objek dibuat dari class dengan data awal lewat __init__ dan self.
+=== inheritance | Inheritance
+:: definition
+"Inheritance" berarti pewarisan. Dalam OOP, inheritance memungkinkan class baru (anak) mewarisi atribut dan method dari class lain (induk), lalu menambah atau mengubahnya.
+:: explanation
+Seperti anak yang mewarisi warna mata orang tuanya, class anak otomatis punya semua yang dimiliki class induk. Kamu tidak perlu menulis ulang kode yang sama.
+
+## 1. Mewarisi class
+
+Tulis nama class induk dalam tanda kurung setelah nama class anak.
+
+Analogi: smartphone adalah telepon. Semua kemampuan telepon biasa (menelepon) ikut dimiliki, lalu ditambah kamera dan internet.
+
+Contoh: class Anjing(Hewan) otomatis punya semua method milik Hewan.
+
+## 2. Override dan super()
+
+Anak bisa menulis ulang method induk (override). Fungsi super() memanggil versi milik induk, berguna agar tidak menulis ulang bagian yang sama.
+
+Analogi: resep turun-temurun. Kamu pakai resep dasar nenek (super), lalu menambah sambal sendiri.
+
+Contoh: Anjing.__init__ memanggil super().__init__(nama) untuk mengisi nama, lalu menambah atribut ras.
+
+## 3. isinstance dan issubclass
+
+isinstance(obj, Kelas) memeriksa apakah objek adalah turunan suatu kelas. issubclass memeriksa hubungan antar class.
+
+Hati-hati: inheritance berarti "adalah sebuah" (anjing adalah hewan). Jangan mewarisi hanya untuk memakai ulang kode kalau hubungannya "memiliki sebuah" (mobil punya mesin); untuk itu pakai komposisi.
+
+Ringkasnya: anak mewarisi induk, boleh override, dan super() memanggil versi induk.
+:: syntax
+```python
+class Induk:
+    def halo(self):
+        return "induk"
+
+class Anak(Induk):
+    def halo(self):
+        return super().halo() + " + anak"
+```
+:: example
+```python
+class Hewan:
+    def __init__(self, nama):
+        self.nama = nama
+
+    def bicara(self):
+        return "..."
+
+class Anjing(Hewan):
+    def __init__(self, nama, ras):
+        super().__init__(nama)
+        self.ras = ras
+
+    def bicara(self):
+        return "guk"
+
+d = Anjing("Rex", "Husky")
+print(d.nama, d.ras, d.bicara())
+print(isinstance(d, Hewan), issubclass(Anjing, Hewan))
+```
+:: practical
+```python
+class Karyawan:
+    def __init__(self, nama, gaji):
+        self.nama = nama
+        self.gaji = gaji
+
+    def total(self):
+        return self.gaji
+
+class Manajer(Karyawan):
+    def __init__(self, nama, gaji, bonus):
+        super().__init__(nama, gaji)
+        self.bonus = bonus
+
+    def total(self):
+        return super().total() + self.bonus
+
+print(Manajer("Sari", 10, 3).total())
+```
+:: mistakes
+- Lupa memanggil super().__init__ sehingga atribut induk tidak terisi
+- Memakai inheritance padahal hubungannya "memiliki sebuah"
+- Membuat rantai pewarisan terlalu dalam sehingga sulit dilacak
+:: exercise
+Buat class Bentuk dengan method nama() yang mengembalikan "bentuk", lalu class Lingkaran yang meng-override nama() menjadi "lingkaran".
+:: solution
+```python
+class Bentuk:
+    def nama(self):
+        return "bentuk"
+
+class Lingkaran(Bentuk):
+    def nama(self):
+        return "lingkaran"
+
+print(Bentuk().nama(), Lingkaran().nama())
+```
+:: quiz
+? Fungsi super() dipakai untuk...
+- Membuat class baru
+* Memanggil method milik class induk
+- Menghapus method induk
+- Mengimpor class
+> super() mengakses versi induk dari sebuah method.
+? Kapan inheritance tepat dipakai?
+- Ketika dua class kebetulan punya kode mirip
+- Ketika class A memiliki objek B
+* Ketika hubungannya "adalah sebuah"
+- Selalu, agar kode lebih pendek
+> Inheritance menyatakan hubungan is-a.
+:: summary
+Inheritance membuat class anak mewarisi induk; override mengubah perilaku dan super() memanggil versi induk.
+=== encapsulation | Encapsulation
+:: definition
+"Encapsulation" berarti pengemasan (dari "capsule", kapsul). Dalam OOP, encapsulation menyatukan data dan method dalam satu class serta membatasi akses langsung ke data agar hanya lewat jalur yang aman.
+:: explanation
+Remote TV punya tombol, kamu tidak perlu menyentuh rangkaian di dalamnya. Tombol adalah antarmuka, isi di dalamnya terlindungi.
+
+## 1. Konvensi akses di Python
+
+Python tidak punya kata kunci private yang ketat. Nama berawalan satu garis bawah (_x) berarti "internal, jangan dipakai dari luar". Nama berawalan dua garis bawah (__x) memicu name mangling sehingga lebih sulit diakses dari luar.
+
+Analogi: papan "Khusus Staf" di pintu. Tidak ada gembok, tetapi semua sepakat tidak masuk.
+
+Contoh: self._saldo dan self.__pin.
+
+## 2. Property: getter dan setter
+
+Dekorator @property membuat method terlihat seperti atribut, sehingga nilai bisa divalidasi saat dibaca atau diubah tanpa mengubah cara pemakaian.
+
+Analogi: petugas loket. Kamu tidak mengambil uang sendiri dari laci, petugas memeriksa dulu.
+
+Contoh: setter saldo menolak nilai negatif.
+
+Hati-hati: garis bawah ganda bukan keamanan sejati, hanya perlindungan dari bentrok nama. Orang yang ngotot tetap bisa mengaksesnya lewat _NamaClass__x.
+
+Ringkasnya: sembunyikan detail, sediakan jalur aman lewat method atau property.
+:: syntax
+```python
+class A:
+    def __init__(self):
+        self._x = 0
+
+    @property
+    def x(self):
+        return self._x
+
+    @x.setter
+    def x(self, nilai):
+        self._x = nilai
+```
+:: example
+```python
+class Rekening:
+    def __init__(self, saldo):
+        self._saldo = saldo
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    @saldo.setter
+    def saldo(self, nilai):
+        if nilai < 0:
+            raise ValueError("saldo tidak boleh negatif")
+        self._saldo = nilai
+
+r = Rekening(100)
+r.saldo = 150
+print(r.saldo)
+try:
+    r.saldo = -5
+except ValueError as e:
+    print(e)
+```
+:: practical
+```python
+class Pin:
+    def __init__(self, pin):
+        self.__pin = pin
+
+    def cek(self, coba):
+        return coba == self.__pin
+
+p = Pin("1234")
+print(p.cek("1234"), p.cek("0000"))
+print(hasattr(p, "__pin"))
+```
+:: mistakes
+- Menganggap garis bawah ganda sebagai keamanan sejati
+- Membuat getter dan setter untuk setiap atribut padahal tidak ada validasi
+- Mengubah atribut internal dari luar class
+:: exercise
+Buat class Suhu dengan property celsius yang menolak nilai di bawah -273.15.
+:: solution
+```python
+class Suhu:
+    def __init__(self, c):
+        self.celsius = c
+
+    @property
+    def celsius(self):
+        return self._c
+
+    @celsius.setter
+    def celsius(self, nilai):
+        if nilai < -273.15:
+            raise ValueError("terlalu dingin")
+        self._c = nilai
+
+print(Suhu(25).celsius)
+```
+:: quiz
+? Apa arti awalan satu garis bawah (_x)?
+- Atribut dikunci oleh Python
+* Konvensi bahwa atribut itu internal
+- Atribut dihapus otomatis
+- Atribut menjadi konstanta
+> Hanya konvensi, bukan larangan.
+? Manfaat @property?
+- Membuat program lebih cepat
+- Menghapus atribut
+* Memvalidasi nilai tanpa mengubah cara pemakaian
+- Mengubah class menjadi fungsi
+> Property terlihat seperti atribut tetapi menjalankan kode.
+:: summary
+Encapsulation membungkus data dan membatasi aksesnya; di Python lewat konvensi garis bawah dan property.
+=== polymorphism | Polymorphism
+:: definition
+"Poly" berarti banyak dan "morph" berarti bentuk. Polymorphism berarti satu antarmuka (nama method yang sama) bisa berperilaku berbeda tergantung objek yang memanggilnya.
+:: explanation
+Tombol "putar" di remote bisa memutar musik, video, atau radio. Tombolnya sama, hasilnya menyesuaikan perangkat.
+
+## 1. Method yang sama, perilaku berbeda
+
+Beberapa class menyediakan method bernama sama. Kode pemanggil cukup memanggil nama itu tanpa peduli class aslinya.
+
+Analogi: guru bilang "silakan berkarya". Pelukis melukis, penyanyi bernyanyi.
+
+Contoh: Kucing.bicara() mengembalikan "meong", Anjing.bicara() mengembalikan "guk".
+
+## 2. Duck typing
+
+Python tidak memeriksa tipe, tetapi apakah objek punya method yang dibutuhkan. Kalau berjalan seperti bebek dan bersuara seperti bebek, ia diperlakukan sebagai bebek.
+
+Contoh: fungsi len() bekerja untuk string, list, dan dict karena semuanya punya __len__.
+
+## 3. Operator overloading
+
+Method khusus seperti __add__ dan __str__ membuat operator dan fungsi bawaan bekerja untuk class buatanmu.
+
+Hati-hati: polymorphism tidak harus lewat inheritance di Python. Yang penting nama dan arti method konsisten.
+
+Ringkasnya: antarmuka sama, perilaku menyesuaikan objek.
+:: syntax
+```python
+for objek in daftar:
+    objek.bicara()
+
+class Titik:
+    def __add__(self, lain):
+        ...
+```
+:: example
+```python
+class Kucing:
+    def bicara(self):
+        return "meong"
+
+class Anjing:
+    def bicara(self):
+        return "guk"
+
+for h in [Kucing(), Anjing()]:
+    print(h.bicara())
+
+print(len("abc"), len([1, 2]), len({"a": 1}))
+```
+:: practical
+```python
+class Vektor:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __add__(self, lain):
+        return Vektor(self.x + lain.x, self.y + lain.y)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+print(Vektor(1, 2) + Vektor(3, 4))
+```
+:: mistakes
+- Mengira polymorphism wajib memakai inheritance
+- Memberi nama method sama dengan arti yang berbeda-beda
+- Memeriksa tipe dengan banyak if isinstance padahal cukup memanggil method
+:: exercise
+Buat class Persegi dan Lingkaran, masing-masing dengan method luas(). Hitung total luas keduanya lewat satu loop.
+:: solution
+```python
+class Persegi:
+    def __init__(self, s):
+        self.s = s
+
+    def luas(self):
+        return self.s * self.s
+
+class Lingkaran:
+    def __init__(self, r):
+        self.r = r
+
+    def luas(self):
+        return 3 * self.r * self.r
+
+print(sum(b.luas() for b in [Persegi(2), Lingkaran(1)]))
+```
+:: quiz
+? Apa inti polymorphism?
+- Satu class punya banyak atribut
+* Antarmuka sama, perilaku berbeda per objek
+- Class tidak boleh diwarisi
+- Data disembunyikan
+> Pemanggil tidak peduli class aslinya.
+? Duck typing berarti...
+- Python memeriksa tipe dengan ketat
+- Class harus mewarisi class Duck
+* Yang penting objek punya method yang dibutuhkan
+- Method harus diawali garis bawah
+> Python memeriksa kemampuan, bukan tipe.
+:: summary
+Polymorphism memungkinkan satu pemanggilan bekerja pada banyak jenis objek.
+=== abstraction | Abstraction
+:: definition
+"Abstraction" berarti penyederhanaan dengan menyembunyikan detail yang tidak perlu dan menampilkan yang penting. Di Python, abstraction sering diwujudkan lewat abstract class yang menentukan kontrak tanpa isi lengkap.
+:: explanation
+Saat mengemudi, kamu memakai setir dan pedal tanpa harus tahu cara kerja mesin.
+
+## 1. Abstract class
+
+Abstract class tidak boleh dibuat objeknya langsung. Ia menjadi kerangka untuk class turunan. Di Python pakai modul abc: turunkan ABC dan tandai method dengan @abstractmethod.
+
+Analogi: denah rumah. Kamu tidak bisa tinggal di denah, tetapi semua rumah mengikutinya.
+
+Contoh: class Bentuk punya method abstrak luas().
+
+## 2. Kontrak untuk turunan
+
+Class turunan wajib mengisi semua method abstrak. Kalau ada yang tertinggal, Python menolak membuat objeknya.
+
+Contoh: Persegi harus menulis luas() sendiri.
+
+## 3. Abstraction vs encapsulation
+
+Encapsulation menyembunyikan data. Abstraction menyembunyikan kerumitan dan hanya menampilkan apa yang bisa dilakukan.
+
+Hati-hati: abstract class tanpa turunan konkret tidak berguna. Jangan membuat abstraksi sebelum ada kebutuhan nyata.
+
+Ringkasnya: abstraction menetapkan kontrak; turunan yang melengkapi detailnya.
+:: syntax
+```python
+from abc import ABC, abstractmethod
+
+class Dasar(ABC):
+    @abstractmethod
+    def kerja(self):
+        pass
+```
+:: example
+```python
+from abc import ABC, abstractmethod
+
+class Bentuk(ABC):
+    @abstractmethod
+    def luas(self):
+        pass
+
+class Persegi(Bentuk):
+    def __init__(self, s):
+        self.s = s
+
+    def luas(self):
+        return self.s ** 2
+
+print(Persegi(3).luas())
+try:
+    Bentuk()
+except TypeError:
+    print("tidak bisa dibuat langsung")
+```
+:: practical
+```python
+from abc import ABC, abstractmethod
+
+class Pembayaran(ABC):
+    @abstractmethod
+    def bayar(self, jumlah):
+        pass
+
+class Tunai(Pembayaran):
+    def bayar(self, jumlah):
+        return f"tunai {jumlah}"
+
+class Kartu(Pembayaran):
+    def bayar(self, jumlah):
+        return f"kartu {jumlah}"
+
+for p in (Tunai(), Kartu()):
+    print(p.bayar(50))
+```
+:: mistakes
+- Mencoba membuat objek dari abstract class
+- Lupa mengimplementasikan semua method abstrak di class turunan
+- Membuat abstraksi berlapis padahal belum dibutuhkan
+:: exercise
+Buat abstract class Hewan dengan method abstrak suara(), dan class Sapi yang mengembalikan "moo".
+:: solution
+```python
+from abc import ABC, abstractmethod
+
+class Hewan(ABC):
+    @abstractmethod
+    def suara(self):
+        pass
+
+class Sapi(Hewan):
+    def suara(self):
+        return "moo"
+
+print(Sapi().suara())
+```
+:: quiz
+? Apa yang terjadi jika kita membuat objek dari abstract class?
+- Berhasil seperti biasa
+* TypeError
+- Objek kosong dibuat
+- Program berhenti diam-diam
+> Abstract class tidak bisa diinstansiasi.
+? Abstraction berfokus pada...
+* Apa yang bisa dilakukan, bukan bagaimana caranya
+- Mempercepat program
+- Menghapus kode lama
+- Menyembunyikan variabel global
+> Detail disembunyikan, kontrak ditampilkan.
+:: summary
+Abstraction menyederhanakan lewat kontrak; abstract class memaksa turunan melengkapi method.

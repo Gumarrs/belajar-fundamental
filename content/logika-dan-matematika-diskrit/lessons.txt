@@ -1,0 +1,737 @@
+=== logika-proposisi | Logika Proposisi
+:: definition
+"Logika" berasal dari bahasa Yunani "logos", akal atau kata. Logika proposisi (propositional logic) mempelajari pernyataan yang bernilai benar atau salah dan cara menggabungkannya dengan operator logika.
+:: explanation
+Setiap program, aturan hukum, dan pembuktian matematika bertumpu pada logika. Kabar baiknya, dasarnya sederhana: pernyataan, operator, dan tabel kebenaran.
+
+## 1. Pernyataan (proposisi)
+
+Proposisi adalah kalimat yang bernilai tepat satu: benar (T) atau salah (F). "7 adalah bilangan prima" adalah proposisi (benar). "Tutup pintunya!" bukan proposisi, begitu pula "x + 1 = 5" selama x belum ditentukan.
+
+Analogi: proposisi seperti saklar lampu, hanya punya dua posisi.
+
+## 2. Operator logika
+
+Negasi ¬p (bukan p), konjungsi p ∧ q (p dan q, benar hanya jika keduanya benar), disjungsi p ∨ q (p atau q, salah hanya jika keduanya salah), implikasi p → q (jika p maka q, salah hanya bila p benar dan q salah), biimplikasi p ↔ q (benar bila nilai p dan q sama), dan XOR p ⊕ q (benar bila tepat salah satu).
+
+Contoh: "Jika hujan maka jalan basah". Bila tidak hujan, janji itu tidak dilanggar apa pun keadaan jalan, sehingga implikasinya benar. Inilah yang sering membingungkan: p salah membuat p → q otomatis benar (vacuous truth).
+
+## 3. Tabel kebenaran dan ekuivalensi
+
+Tabel kebenaran mendaftar nilai gabungan untuk semua kombinasi nilai variabel. Dua rumus ekuivalen (≡) bila tabelnya identik. Ekuivalensi penting: p → q ≡ ¬p ∨ q; kontraposisi ¬q → ¬p ≡ p → q; hukum De Morgan ¬(p ∧ q) ≡ ¬p ∨ ¬q dan ¬(p ∨ q) ≡ ¬p ∧ ¬q.
+
+Contoh: konvers q → p dan invers ¬p → ¬q tidak ekuivalen dengan p → q, tetapi ekuivalen satu sama lain.
+
+Hati-hati: tautologi adalah rumus yang selalu benar (mis. p ∨ ¬p), kontradiksi selalu salah (p ∧ ¬p). Jangan tertukar dengan kontingensi yang bergantung pada nilai variabel.
+
+Ringkasnya: proposisi bernilai T atau F, operator menggabungkannya, dan tabel kebenaran membuktikan ekuivalensi.
+:: syntax
+```text
+¬p     negasi          p ∧ q  dan          p ∨ q  atau
+p → q  implikasi       p ↔ q  biimplikasi  p ⊕ q  XOR
+p → q ≡ ¬p ∨ q ≡ ¬q → ¬p
+¬(p ∧ q) ≡ ¬p ∨ ¬q      ¬(p ∨ q) ≡ ¬p ∧ ¬q
+```
+:: example
+```python
+from itertools import product
+
+def impl(p, q):
+    return (not p) or q
+
+print("p     q     p→q")
+for p, q in product([True, False], repeat=2):
+    print(f"{p!s:5} {q!s:5} {impl(p, q)}")
+# p     q     p→q
+# True  True  True
+# True  False False
+# False True  True
+# False False True
+```
+:: practical
+```python
+from itertools import product
+
+def ekuivalen(f, g, n=2):
+    return all(f(*v) == g(*v) for v in product([True, False], repeat=n))
+
+impl = lambda p, q: (not p) or q
+print(ekuivalen(impl, lambda p, q: impl(not q, not p)))                  # True  (kontraposisi)
+print(ekuivalen(impl, lambda p, q: impl(q, p)))                          # False (konvers)
+print(ekuivalen(lambda p, q: not (p and q), lambda p, q: (not p) or (not q)))   # True (De Morgan)
+print(all(p or (not p) for p in [True, False]))                          # True  (tautologi)
+```
+:: mistakes
+- Menganggap p → q sama dengan q → p (konvers)
+- Mengira implikasi dengan p salah itu salah
+- Menyamakan "atau" matematika (inklusif) dengan "atau" sehari-hari yang sering eksklusif
+- Menulis negasi "semua" atau "dan" tanpa mengubah operatornya (De Morgan)
+:: exercise
+Buktikan dengan tabel kebenaran bahwa ¬(p ∨ q) ≡ ¬p ∧ ¬q.
+:: solution
+```python
+from itertools import product
+print(all((not (p or q)) == ((not p) and (not q)) for p, q in product([True, False], repeat=2)))   # True
+```
+:: quiz
+? Implikasi p → q bernilai salah hanya ketika...
+- p salah dan q benar
+* p benar dan q salah
+- p dan q keduanya salah
+- p dan q keduanya benar
+> Janji "jika p maka q" hanya dilanggar bila p terjadi tetapi q tidak.
+? Kontraposisi dari p → q adalah...
+- q → p
+- ¬p → ¬q
+* ¬q → ¬p
+- p ∧ ¬q
+> Kontraposisi ekuivalen dengan pernyataan asal.
+? Negasi dari p ∧ q menurut De Morgan adalah...
+- ¬p ∧ ¬q
+* ¬p ∨ ¬q
+- p ∨ q
+- ¬p → q
+> Negasi "dan" menjadi "atau" dari masing-masing negasi.
+:: summary
+Proposisi bernilai benar atau salah. Operator logika dan tabel kebenaran membantu menguji ekuivalensi, termasuk implikasi, kontraposisi, dan De Morgan.
+
+=== logika-predikat | Logika Predikat
+:: definition
+"Predikat" berasal dari bahasa Latin "praedicare", menyatakan sesuatu tentang subjek. Logika predikat memperluas logika proposisi dengan variabel, predikat, dan kuantor sehingga kita bisa berbicara tentang "semua" atau "ada" objek tertentu.
+:: explanation
+"x genap" belum bisa dinilai benar atau salah sebelum x diketahui. Logika predikat menyediakan cara untuk menyatakan pernyataan umum seperti "semua mahasiswa lulus" secara tepat.
+
+## 1. Predikat
+
+Predikat P(x) adalah kalimat dengan variabel yang menjadi proposisi setelah x diberi nilai dari domain (semesta pembicaraan). Predikat boleh punya beberapa variabel, mis. L(x, y): x lebih besar dari y.
+
+Analogi: predikat seperti formulir dengan kolom kosong. Setelah kolom diisi, jadilah pernyataan yang bisa dinilai.
+
+Contoh: P(x): "x genap" pada domain bilangan bulat. P(4) benar, P(7) salah.
+
+## 2. Kuantor universal dan eksistensial
+
+Kuantor universal ∀x P(x): untuk setiap x berlaku P(x). Kuantor eksistensial ∃x P(x): terdapat sedikitnya satu x dengan P(x). Untuk domain berhingga, ∀ mirip rangkaian "dan" dan ∃ mirip rangkaian "atau".
+
+Contoh: domain {1, ..., 10}. ∀x (x < 11) benar. ∃x (x kuadrat = 49) benar (x = 7). ∀x (x genap) salah, cukup satu contoh penyangkal (counterexample) seperti x = 3.
+
+## 3. Negasi kuantor
+
+¬∀x P(x) ≡ ∃x ¬P(x) dan ¬∃x P(x) ≡ ∀x ¬P(x). Menyangkal "semua" cukup dengan satu pengecualian, sedangkan menyangkal "ada" harus menunjukkan semuanya gagal.
+
+Contoh: negasi "semua burung bisa terbang" adalah "ada burung yang tidak bisa terbang" (penguin).
+
+## 4. Kuantor bersarang
+
+Urutan kuantor penting. ∀x ∃y (y > x) benar di bilangan bulat (selalu ada yang lebih besar). ∃y ∀x (y > x) salah (tidak ada bilangan yang lebih besar dari semuanya).
+
+Hati-hati: menukar urutan ∀ dan ∃ mengubah makna. Selalu definisikan domain sebelum menilai kebenaran.
+
+Ringkasnya: predikat menjadi proposisi setelah variabel diisi atau dikuantifikasi; negasikan kuantor dengan menukar ∀ dan ∃ lalu menegasikan predikatnya.
+:: syntax
+```text
+P(x)       predikat pada domain D
+∀x P(x)    untuk semua x ∈ D berlaku P(x)
+∃x P(x)    ada x ∈ D dengan P(x)
+¬∀x P(x) ≡ ∃x ¬P(x)
+¬∃x P(x) ≡ ∀x ¬P(x)
+```
+:: example
+```python
+D = range(1, 11)
+
+print(all(x < 11 for x in D))          # True   ∀x (x < 11)
+print(any(x * x == 49 for x in D))     # True   ∃x (x² = 49)
+print(all(x % 2 == 0 for x in D))      # False  ∀x (x genap)
+print([x for x in D if x % 2 != 0][:1])   # [1]  contoh penyangkal
+```
+:: practical
+```python
+D = range(1, 11)
+P = lambda x: x % 3 == 0
+
+# Negasi kuantor
+print((not all(P(x) for x in D)) == any(not P(x) for x in D))   # True
+print((not any(P(x) for x in D)) == all(not P(x) for x in D))   # True
+
+# Urutan kuantor
+print(all(any(y > x for y in range(1, 12)) for x in D))   # True   ∀x ∃y y > x
+print(any(all(y > x for x in D) for y in range(1, 12)))   # False  ∃y ∀x y > x
+```
+:: mistakes
+- Menyangkal "semua" dengan "tidak ada" (seharusnya "ada yang tidak")
+- Menukar urutan ∀∃ seolah tidak berpengaruh
+- Menilai predikat tanpa menyebut domain
+- Menganggap beberapa contoh yang cocok membuktikan pernyataan ∀
+:: exercise
+Domain {1, ..., 20}. Apakah ∃x (x habis dibagi 6 dan 8)? Cari x-nya dengan kode.
+:: solution
+```python
+print([x for x in range(1, 21) if x % 6 == 0 and x % 8 == 0])   # []
+print(any(x % 6 == 0 and x % 8 == 0 for x in range(1, 25)))     # True (x = 24)
+```
+:: quiz
+? Negasi dari "semua mahasiswa lulus" adalah...
+- Tidak ada mahasiswa yang lulus
+* Ada mahasiswa yang tidak lulus
+- Semua mahasiswa tidak lulus
+- Ada mahasiswa yang lulus
+> ¬∀x P(x) ≡ ∃x ¬P(x).
+? Untuk menyangkal ∀x P(x) cukup...
+* Satu contoh penyangkal
+- Seribu contoh yang cocok
+- Menyatakan domain kosong
+- Menukar kuantor
+> Satu counterexample sudah cukup untuk menyangkal pernyataan universal.
+? Di bilangan bulat, pernyataan ∃y ∀x (y > x) bernilai...
+- Benar
+* Salah
+- Tidak bermakna
+- Bergantung pada x
+> Tidak ada bilangan bulat yang lebih besar dari semua bilangan bulat.
+:: summary
+Predikat dan kuantor memungkinkan pernyataan umum dan eksistensial yang tepat. Perhatikan domain, negasi kuantor, dan urutan kuantor.
+
+=== teori-himpunan-dan-relasi | Teori Himpunan dan Relasi
+:: definition
+"Himpunan" berarti kumpulan. Teori himpunan (set theory) mempelajari kumpulan objek berbeda yang disebut anggota. Relasi adalah himpunan pasangan terurut yang menghubungkan anggota dua himpunan, dan fungsi adalah relasi khusus yang memberi tepat satu keluaran untuk setiap masukan.
+:: explanation
+Himpunan adalah bahasa dasar matematika modern: bilangan, fungsi, basis data, dan graf semuanya dapat dinyatakan dengan himpunan.
+
+## 1. Himpunan dan operasinya
+
+Himpunan ditulis dengan kurung kurawal, mis. A = {1, 2, 3}. Notasi 2 ∈ A artinya 2 anggota A. A ⊆ B artinya A himpunan bagian B. Operasi utama: gabungan A ∪ B, irisan A ∩ B, selisih A − B, dan komplemen A' (anggota semesta yang bukan A). Banyak anggota ditulis |A|, dan himpunan kuasa P(A) memiliki 2^|A| anggota.
+
+Analogi: dua grup chat. Gabungan adalah semua orang di salah satu grup, irisan adalah orang yang ada di kedua grup.
+
+Contoh: A = {1, 2, 3, 4}, B = {3, 4, 5}. A ∪ B = {1, 2, 3, 4, 5}, A ∩ B = {3, 4}, A − B = {1, 2}. Prinsip inklusi-eksklusi: |A ∪ B| = |A| + |B| − |A ∩ B| = 4 + 3 − 2 = 5.
+
+Diagram Venn:
+
+  +---------+
+  | A  +----+----+
+  | 1  | 3  | 5  |
+  | 2  | 4  | B  |
+  +----+----+----+
+
+## 2. Relasi
+
+Hasil kali Kartesius A × B adalah semua pasangan (a, b). Relasi R dari A ke B adalah himpunan bagian dari A × B. Relasi pada satu himpunan bisa bersifat refleksif (setiap a berelasi dengan dirinya), simetris (aRb mengakibatkan bRa), antisimetris, dan transitif (aRb dan bRc mengakibatkan aRc). Relasi yang refleksif, simetris, dan transitif disebut relasi ekuivalensi.
+
+Contoh: "sama dengan modulo 3" pada bilangan bulat adalah relasi ekuivalensi, sedangkan "kurang dari atau sama dengan" refleksif, antisimetris, dan transitif tetapi tidak simetris.
+
+## 3. Fungsi
+
+Fungsi f: A → B adalah relasi di mana setiap a ∈ A berelasi dengan tepat satu b ∈ B. Fungsi injektif (satu-satu) bila nilai berbeda memberi hasil berbeda, surjektif (onto) bila semua anggota B tercapai, dan bijektif bila keduanya.
+
+Hati-hati: relasi belum tentu fungsi. Relasi yang memasangkan satu masukan ke dua keluaran melanggar syarat fungsi.
+
+Ringkasnya: himpunan, relasi, dan fungsi dibangun dari pasangan dan keanggotaan; periksa sifat relasi dan jenis fungsi dengan definisi.
+:: syntax
+```text
+A ∪ B   A ∩ B   A − B   A'   |A|   P(A) berukuran 2^|A|
+|A ∪ B| = |A| + |B| − |A ∩ B|
+A × B = {(a, b) | a ∈ A, b ∈ B}
+Relasi ekuivalensi = refleksif + simetris + transitif
+f: A → B injektif, surjektif, bijektif
+```
+:: example
+```python
+A = {1, 2, 3, 4}
+B = {3, 4, 5}
+print(sorted(A | B), sorted(A & B), sorted(A - B))    # [1, 2, 3, 4, 5] [3, 4] [1, 2]
+print(len(A | B) == len(A) + len(B) - len(A & B))     # True
+
+from itertools import chain, combinations
+kuasa = list(chain.from_iterable(combinations(sorted(A), r) for r in range(len(A) + 1)))
+print(len(kuasa))                                     # 16
+```
+:: practical
+```python
+D = range(0, 7)
+R = {(a, b) for a in D for b in D if (a - b) % 3 == 0}
+
+refleksif = all((a, a) in R for a in D)
+simetris = all((b, a) in R for (a, b) in R)
+transitif = all((a, d) in R for (a, b) in R for (c, d) in R if b == c)
+print(refleksif, simetris, transitif)    # True True True
+
+f = {1: "a", 2: "b", 3: "c"}
+codomain = {"a", "b", "c", "d"}
+print(len(set(f.values())) == len(f))    # True  (injektif)
+print(set(f.values()) == codomain)       # False (tidak surjektif)
+```
+:: mistakes
+- Menyamakan himpunan bagian (⊆) dengan keanggotaan (∈)
+- Menghitung |A ∪ B| dengan menjumlahkan |A| dan |B| tanpa mengurangi irisan
+- Menganggap setiap relasi adalah fungsi
+- Menyebut fungsi bijektif hanya dengan memeriksa injektif
+:: exercise
+Dari 40 siswa, 25 suka matematika, 20 suka fisika, dan 8 suka keduanya. Berapa siswa yang tidak suka keduanya?
+:: solution
+```python
+print(40 - (25 + 20 - 8))   # 3
+```
+:: quiz
+? Banyak anggota himpunan kuasa dari himpunan berukuran 4 adalah...
+- 8
+* 16
+- 4
+- 24
+> |P(A)| = 2^|A| = 2^4 = 16.
+? Relasi yang refleksif, simetris, dan transitif disebut...
+- Fungsi
+- Urutan parsial
+* Relasi ekuivalensi
+- Bijeksi
+> Itu definisi relasi ekuivalensi.
+? Fungsi disebut injektif bila...
+- Setiap anggota kodomain tercapai
+* Masukan berbeda memberi keluaran berbeda
+- Domain sama dengan kodomain
+- Ada dua keluaran per masukan
+> Injektif berarti satu-satu.
+:: summary
+Himpunan memberi bahasa dasar. Relasi menghubungkan anggota dengan pasangan terurut, dan fungsi adalah relasi dengan satu keluaran untuk tiap masukan.
+
+=== teknik-pembuktian | Teknik Pembuktian
+:: definition
+"Bukti" adalah argumen logis yang menunjukkan bahwa suatu pernyataan matematika pasti benar berdasarkan definisi, aksioma, dan teorema yang sudah diterima. Teknik pembuktian adalah pola penalaran baku untuk menyusun argumen itu.
+:: explanation
+Menguji seratus contoh tidak membuktikan apa pun, karena contoh ke-101 bisa saja menjadi penyangkal. Bukti memberi kepastian untuk semua kasus sekaligus.
+
+## 1. Pembuktian langsung
+
+Untuk membuktikan p → q, asumsikan p lalu turunkan q langkah demi langkah.
+
+Contoh: jika n genap maka n² genap. Misal n = 2k. Maka n² = 4k² = 2(2k²), yang genap.
+
+## 2. Pembuktian dengan kontraposisi
+
+Karena p → q ≡ ¬q → ¬p, kita bisa membuktikan kontraposisinya bila lebih mudah.
+
+Contoh: jika n² genap maka n genap. Kontraposisinya: jika n ganjil maka n² ganjil. Misal n = 2k + 1, maka n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, ganjil. Terbukti.
+
+## 3. Pembuktian dengan kontradiksi
+
+Asumsikan negasi dari yang ingin dibuktikan, lalu temukan pertentangan.
+
+Contoh: √2 irasional. Andaikan √2 = a/b dengan a, b bulat tanpa faktor persekutuan. Maka a² = 2b², sehingga a genap, a = 2c, lalu b² = 2c² dan b genap juga. Padahal a dan b tidak punya faktor persekutuan, kontradiksi.
+
+## 4. Induksi matematika
+
+Untuk membuktikan P(n) bagi semua n ≥ n0: (1) basis, tunjukkan P(n0) benar; (2) langkah induksi, tunjukkan P(k) benar mengakibatkan P(k + 1) benar. Maka P(n) benar untuk semua n ≥ n0.
+
+Analogi: barisan domino. Domino pertama jatuh (basis) dan setiap domino yang jatuh menjatuhkan berikutnya (langkah), sehingga semuanya jatuh.
+
+Contoh: 1 + 2 + ... + n = n(n + 1)/2. Basis n = 1: 1 = 1·2/2. Langkah: anggap benar untuk k, maka jumlah sampai k + 1 adalah k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, sesuai rumus untuk k + 1.
+
+Hati-hati: contoh numerik bukan bukti. Pada induksi, basis wajib dicek dan langkah induksi harus berlaku untuk semua k ≥ n0.
+
+Ringkasnya: pilih teknik sesuai bentuk pernyataan: langsung, kontraposisi, kontradiksi, atau induksi untuk pernyataan bertingkat n.
+:: syntax
+```text
+Langsung   : asumsikan p, turunkan q
+Kontraposisi: buktikan ¬q → ¬p
+Kontradiksi: asumsikan ¬(klaim), temukan pertentangan
+Induksi    : basis P(n0); langkah P(k) → P(k+1)
+```
+:: example
+```python
+# Pengecekan numerik (BUKAN bukti, hanya sanity check)
+print(all(sum(range(1, n + 1)) == n * (n + 1) // 2 for n in range(1, 201)))   # True
+print(all(sum(2 * i - 1 for i in range(1, n + 1)) == n * n for n in range(1, 201)))   # True
+
+# Satu penyangkal cukup untuk membatalkan klaim: n² + n + 41 selalu prima?
+def prima(m):
+    return m > 1 and all(m % d for d in range(2, int(m ** 0.5) + 1))
+
+print(all(prima(n * n + n + 41) for n in range(0, 40)))   # True untuk n = 0..39
+print(prima(40 * 40 + 40 + 41))                            # False: n = 40 menyangkal klaim
+```
+:: practical
+```python
+# Kontraposisi di komputer: "n² genap → n genap" ekuivalen "n ganjil → n² ganjil"
+print(all((n % 2 == 1) <= (n * n % 2 == 1) for n in range(-50, 51)))   # True
+
+# Induksi: langkah dicek simbolis untuk beberapa k
+rumus = lambda n: n * (n + 1) // 2
+print(all(rumus(k) + (k + 1) == rumus(k + 1) for k in range(1, 100)))  # True
+```
+:: mistakes
+- Menganggap banyak contoh sebagai bukti
+- Lupa memeriksa kasus basis pada induksi
+- Mengasumsikan hal yang ingin dibuktikan (circular reasoning)
+- Pada kontradiksi, lupa menyatakan pertentangan yang diperoleh
+:: exercise
+Buktikan dengan induksi bahwa 1 + 3 + 5 + ... + (2n − 1) = n². Cek numerik untuk n sampai 100.
+:: solution
+```text
+Basis n = 1: 1 = 1².
+Langkah: anggap jumlah sampai k adalah k². Maka jumlah sampai k+1 adalah
+k² + (2k + 1) = (k + 1)². Terbukti untuk semua n ≥ 1.
+```
+:: quiz
+? Teknik yang cocok untuk membuktikan √2 irasional adalah...
+- Induksi
+- Pembuktian langsung dengan kalkulator
+* Kontradiksi
+- Tabel kebenaran
+> Mengandaikan √2 rasional lalu menemukan pertentangan.
+? Dua bagian wajib pada induksi matematika adalah...
+- Hipotesis dan kesimpulan
+* Basis dan langkah induksi
+- Contoh dan penyangkal
+- Definisi dan teorema
+> Basis menetapkan titik awal, langkah menjamin kelanjutannya.
+? Kontraposisi dari "jika n² genap maka n genap" adalah...
+- Jika n genap maka n² genap
+* Jika n ganjil maka n² ganjil
+- Jika n² ganjil maka n genap
+- n genap dan n² ganjil
+> Kontraposisi p → q adalah ¬q → ¬p.
+:: summary
+Bukti menjamin kebenaran untuk semua kasus. Kuasai bukti langsung, kontraposisi, kontradiksi, dan induksi.
+
+=== kombinatorika | Kombinatorika
+:: definition
+"Kombinatorika" berasal dari kata Latin "combinare", menggabungkan. Kombinatorika (combinatorics) adalah cabang matematika yang menghitung banyaknya cara menyusun atau memilih objek tanpa mendaftar semuanya satu per satu.
+:: explanation
+Berapa banyak kata sandi 4 angka? Berapa cara memilih 3 wakil dari 10 orang? Kombinatorika menjawabnya dengan rumus hitung yang rapi.
+
+## 1. Aturan pencacahan
+
+Aturan perkalian: jika tugas 1 bisa dilakukan dalam m cara dan tugas 2 dalam n cara secara berurutan, total m × n cara. Aturan penjumlahan: jika pilihan A atau B tidak bisa bersamaan, total m + n.
+
+Analogi: memilih baju dan celana. 3 baju dan 4 celana memberi 12 stel, tetapi memilih "satu dari baju atau topi" berarti menjumlahkan.
+
+Contoh: PIN 4 digit memiliki 10^4 = 10.000 kemungkinan.
+
+## 2. Permutasi
+
+Permutasi adalah susunan berurutan. n objek berbeda dapat disusun dalam n! cara. Memilih dan menyusun r dari n: P(n, r) = n!/(n − r)!. Jika ada pengulangan unsur sama, bagi dengan faktorial pengulangannya. Susunan melingkar n objek: (n − 1)!.
+
+Contoh: 5 buku di rak dapat disusun 5! = 120 cara. Memilih 3 buku untuk 3 posisi: P(5, 3) = 60. Huruf MISSISSIPPI (M 1, I 4, S 4, P 2) dapat disusun 11!/(4! 4! 2!) = 34.650 cara.
+
+## 3. Kombinasi
+
+Kombinasi adalah pilihan tanpa memperhatikan urutan: C(n, r) = n!/(r!(n − r)!). Hubungannya P(n, r) = C(n, r) × r!. Sifat: C(n, r) = C(n, n − r).
+
+Contoh: memilih 3 wakil dari 5 orang: C(5, 3) = 10. Jika jabatannya berbeda (ketua, sekretaris, bendahara), jadi permutasi: 60.
+
+Hati-hati: tanyakan "apakah urutan berpengaruh?". Jika ya, permutasi; jika tidak, kombinasi. Perhatikan pula apakah pemilihan boleh berulang.
+
+Ringkasnya: kalikan pilihan berurutan, gunakan permutasi saat urutan penting, dan kombinasi saat tidak.
+:: syntax
+```text
+Perkalian   : m × n
+n!          : jumlah susunan n objek berbeda
+P(n, r)     = n! / (n − r)!
+C(n, r)     = n! / (r! (n − r)!)
+Berulang    : n! / (n1! n2! ... nk!)
+Melingkar   : (n − 1)!
+```
+:: example
+```python
+import math
+from itertools import permutations, combinations
+
+print(10 ** 4)                          # 10000
+print(math.factorial(5))                # 120
+print(math.perm(5, 3), math.comb(5, 3)) # 60 10
+
+print(len(list(permutations(range(5), 3))))   # 60
+print(len(list(combinations(range(5), 3))))   # 10
+print(math.factorial(11) // (math.factorial(4) * math.factorial(4) * math.factorial(2)))   # 34650
+```
+:: practical
+```python
+import math
+
+# Peluang jackpot lotere 6 dari 49
+total = math.comb(49, 6)
+print(total)            # 13983816
+print(1 / total)
+
+# Jumlah himpunan bagian = jumlah semua C(n, r) = 2^n
+n = 6
+print(sum(math.comb(n, r) for r in range(n + 1)) == 2 ** n)   # True
+```
+:: mistakes
+- Memakai permutasi padahal urutan tidak penting (atau sebaliknya)
+- Lupa membagi dengan faktorial untuk unsur yang sama
+- Menjumlahkan padahal tahapnya berurutan (seharusnya mengalikan)
+- Menghitung ganda kasus yang beririsan
+:: exercise
+Berapa cara memilih panitia 4 orang dari 9 orang, dan berapa cara bila keempatnya punya jabatan berbeda?
+:: solution
+```python
+import math
+print(math.comb(9, 4), math.perm(9, 4))   # 126 3024
+```
+:: quiz
+? Banyak cara menyusun 4 orang dalam antrean adalah...
+- 4
+- 16
+* 24
+- 12
+> 4! = 24.
+? C(6, 2) bernilai...
+- 30
+* 15
+- 12
+- 8
+> 6!/(2! 4!) = 15.
+? Jika urutan tidak penting, gunakan...
+- Permutasi
+* Kombinasi
+- Aturan penjumlahan
+- Faktorial saja
+> Kombinasi mengabaikan urutan.
+:: summary
+Kombinatorika menghitung susunan dan pilihan dengan aturan perkalian, permutasi, dan kombinasi.
+
+=== teori-graf | Teori Graf
+:: definition
+"Graf" berasal dari bahasa Yunani "graphein", menulis atau menggambar. Teori graf (graph theory) mempelajari graf, yaitu struktur yang terdiri atas simpul (vertex) dan sisi (edge) yang menghubungkan pasangan simpul. Graf dipakai untuk memodelkan jaringan.
+:: explanation
+Peta jalan, pertemanan media sosial, rute internet, dan dependensi paket software semuanya graf: titik-titik dengan garis penghubung.
+
+## 1. Simpul, sisi, dan derajat
+
+Graf G = (V, E). Sisi bisa tak berarah (hubungan timbal balik) atau berarah. Derajat (degree) simpul adalah jumlah sisi yang menempel padanya. Lema jabat tangan: jumlah semua derajat = 2|E|.
+
+Analogi: simpul adalah kota, sisi adalah jalan. Derajat kota adalah jumlah jalan yang keluar dari kota itu.
+
+Contoh: graf dengan sisi A-B, A-C, B-C, C-D memiliki derajat A=2, B=2, C=3, D=1. Jumlah 8 = 2 × 4 sisi.
+
+## 2. Lintasan dan keterhubungan
+
+Lintasan (path) adalah barisan simpul yang berurutan terhubung sisi. Sirkuit (cycle) adalah lintasan yang kembali ke simpul awal. Graf terhubung jika setiap simpul dapat dicapai dari simpul lain. Pencarian lintasan terpendek pada graf tak berbobot memakai BFS (breadth-first search).
+
+Contoh: dari A ke D pada graf di atas, lintasan terpendek A-C-D memuat 2 sisi.
+
+## 3. Pohon (tree)
+
+Pohon adalah graf terhubung tanpa sirkuit. Pohon dengan n simpul memiliki tepat n − 1 sisi, dan di antara dua simpul ada tepat satu lintasan. Pohon rentang (spanning tree) menghubungkan semua simpul graf dengan jumlah sisi minimum.
+
+Analogi: struktur folder komputer adalah pohon, tanpa folder yang memuat dirinya sendiri secara melingkar.
+
+## 4. Jaringan berbobot
+
+Pada jaringan, sisi memiliki bobot (jarak, biaya, latensi). Algoritma Dijkstra mencari lintasan berbobot minimum dari satu simpul asal, asalkan semua bobot tidak negatif.
+
+Contoh: A-B 4, A-C 1, C-B 2, B-D 5, C-D 8. Jarak terpendek A ke D: A-C-B-D = 1 + 2 + 5 = 8.
+
+Hati-hati: banyak sisi tidak berarti terhubung. Dijkstra gagal bila ada bobot negatif, dan BFS hanya menghitung jumlah sisi, bukan bobot.
+
+Ringkasnya: graf memodelkan hubungan; pelajari derajat, lintasan, pohon, dan lintasan terpendek pada jaringan.
+:: syntax
+```text
+G = (V, E)
+Σ derajat = 2 |E|
+Pohon     : terhubung, tanpa sirkuit, |E| = |V| − 1
+BFS       : lintasan terpendek (tak berbobot)
+Dijkstra  : lintasan terpendek (bobot ≥ 0)
+```
+:: example
+```python
+from collections import deque
+
+G = {"A": ["B", "C"], "B": ["A", "C"], "C": ["A", "B", "D"], "D": ["C"]}
+derajat = {v: len(n) for v, n in G.items()}
+print(derajat, sum(derajat.values()) == 2 * 4)   # {'A': 2, 'B': 2, 'C': 3, 'D': 1} True
+
+def bfs(g, s, t):
+    prev = {s: None}
+    q = deque([s])
+    while q:
+        u = q.popleft()
+        for v in g[u]:
+            if v not in prev:
+                prev[v] = u
+                q.append(v)
+    path, cur = [], t
+    while cur is not None:
+        path.append(cur)
+        cur = prev[cur]
+    return path[::-1]
+
+print(bfs(G, "A", "D"))   # ['A', 'C', 'D']
+```
+:: practical
+```python
+import heapq
+
+W = {
+    "A": {"B": 4, "C": 1},
+    "B": {"A": 4, "C": 2, "D": 5},
+    "C": {"A": 1, "B": 2, "D": 8},
+    "D": {"B": 5, "C": 8},
+}
+
+def dijkstra(g, s):
+    dist = {v: float("inf") for v in g}
+    dist[s] = 0
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        for v, w in g[u].items():
+            if d + w < dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist
+
+print(dijkstra(W, "A"))   # {'A': 0, 'B': 3, 'C': 1, 'D': 8}
+
+# Pohon: n simpul → n−1 sisi
+pohon = {1: [2, 3], 2: [1, 4], 3: [1], 4: [2]}
+print(sum(len(v) for v in pohon.values()) // 2 == len(pohon) - 1)   # True
+```
+:: mistakes
+- Mengira graf dengan banyak sisi pasti terhubung
+- Memakai Dijkstra pada graf dengan bobot negatif
+- Memakai BFS untuk lintasan berbobot
+- Menyebut graf berarah dan tak berarah dengan aturan derajat yang sama
+:: exercise
+Sebuah graf punya 6 simpul dan 5 sisi serta terhubung. Apakah itu pohon? Mengapa?
+:: solution
+```text
+Ya. Graf terhubung dengan n simpul dan n − 1 sisi (6 simpul, 5 sisi)
+pasti tidak memiliki sirkuit, sehingga merupakan pohon.
+```
+:: quiz
+? Jumlah derajat semua simpul graf tak berarah sama dengan...
+- Jumlah simpul
+- Jumlah sisi
+* Dua kali jumlah sisi
+- Kuadrat jumlah sisi
+> Tiap sisi menyumbang 1 derajat pada dua ujungnya.
+? Pohon dengan 10 simpul memiliki berapa sisi?
+- 10
+* 9
+- 11
+- 8
+> Pohon dengan n simpul memiliki n − 1 sisi.
+? Algoritma yang mencari lintasan terpendek berbobot non-negatif adalah...
+- BFS
+* Dijkstra
+- Binary search
+- Quick sort
+> Dijkstra menangani bobot tak negatif; BFS hanya untuk graf tak berbobot.
+:: summary
+Graf terdiri atas simpul dan sisi. Pahami derajat, lintasan, pohon, dan jaringan berbobot beserta algoritma lintasan terpendeknya.
+
+=== aljabar-boolean-dan-rekurensi | Aljabar Boolean dan Rekurensi
+:: definition
+Aljabar Boolean dinamai dari George Boole, matematikawan abad ke-19. Aljabar Boolean adalah sistem aljabar dengan dua nilai (0 dan 1) dan operasi AND, OR, NOT yang menjadi dasar rangkaian digital. Relasi rekurensi (recurrence relation) mendefinisikan suku barisan dari suku-suku sebelumnya.
+:: explanation
+Dua topik ini tampak berbeda, tetapi keduanya inti ilmu komputer: yang pertama menjelaskan cara chip menghitung, yang kedua cara algoritma rekursif dianalisis.
+
+## 1. Operasi Boolean
+
+Variabel Boolean bernilai 0 atau 1. Operasi: AND (x · y), OR (x + y), NOT (x'). Hukum penting: identitas x + 0 = x dan x · 1 = x; komplemen x + x' = 1 dan x · x' = 0; idempoten x + x = x; De Morgan (x · y)' = x' + y' dan (x + y)' = x' · y'; absorpsi x + x·y = x.
+
+Contoh: menyederhanakan x·y + x·y' = x·(y + y') = x·1 = x.
+
+## 2. Gerbang logika (logic gates)
+
+Gerbang adalah rangkaian elektronik untuk operasi Boolean: AND, OR, NOT, NAND, NOR, XOR. NAND dan NOR bersifat universal: semua gerbang lain dapat dibuat hanya dari NAND (atau hanya NOR).
+
+Contoh: half adder menjumlahkan dua bit. Jumlah = a XOR b, bawaan (carry) = a AND b. Full adder menambahkan bit bawaan masuk, dan beberapa full adder dirangkai menjadi penjumlah multi-bit.
+
+## 3. Relasi rekurensi
+
+Relasi rekurensi menyatakan a_n dengan suku sebelumnya plus nilai awal. Contoh klasik: Fibonacci F(n) = F(n−1) + F(n−2) dengan F(0) = 0, F(1) = 1. Menara Hanoi: T(n) = 2T(n−1) + 1 dengan T(1) = 1, sehingga T(n) = 2^n − 1.
+
+Untuk rekurensi linear homogen a_n = c1·a_{n−1} + c2·a_{n−2}, bentuk persamaan karakteristik r² = c1·r + c2 dan gunakan akar-akarnya. Contoh: a_n = 3a_{n−1} − 2a_{n−2}, a_0 = 1, a_1 = 3. Persamaan r² − 3r + 2 = 0 memiliki akar 1 dan 2, dan dari nilai awal diperoleh a_n = 2^(n+1) − 1.
+
+Hati-hati: rekurensi butuh nilai awal. Rekursi naif seperti Fibonacci berulang-ulang menghitung subkasus sama, jadi gunakan memoization atau iterasi.
+
+Ringkasnya: Boolean dan gerbang logika menjadi dasar perangkat keras, sedangkan rekurensi menggambarkan pertumbuhan pada algoritma rekursif.
+:: syntax
+```text
+x + x' = 1      x · x' = 0       (x · y)' = x' + y'
+Half adder : S = a ⊕ b,  C = a · b
+NAND universal : x' = x NAND x;  x·y = (x NAND y) NAND (x NAND y)
+Fibonacci  : F(n) = F(n−1) + F(n−2),  F(0)=0, F(1)=1
+Hanoi      : T(n) = 2 T(n−1) + 1  →  2^n − 1
+```
+:: example
+```python
+from itertools import product
+
+NAND = lambda a, b: 1 - (a & b)
+NOT = lambda a: NAND(a, a)
+AND = lambda a, b: NOT(NAND(a, b))
+OR = lambda a, b: NAND(NOT(a), NOT(b))
+
+for a, b in product([0, 1], repeat=2):
+    assert NOT(a) == 1 - a and AND(a, b) == (a & b) and OR(a, b) == (a | b)
+print("NAND universal: OK")      # NAND universal: OK
+
+def half_adder(a, b):
+    return a ^ b, a & b
+
+def full_adder(a, b, cin):
+    s1, c1 = half_adder(a, b)
+    s2, c2 = half_adder(s1, cin)
+    return s2, c1 | c2
+
+print(full_adder(1, 1, 1))      # (1, 1)  artinya 1 + 1 + 1 = 11 biner
+```
+:: practical
+```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+print([fib(i) for i in range(10)])    # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+
+hanoi = lambda n: 1 if n == 1 else 2 * hanoi(n - 1) + 1
+print(all(hanoi(n) == 2 ** n - 1 for n in range(1, 21)))    # True
+
+a = [1, 3]
+for n in range(2, 10):
+    a.append(3 * a[-1] - 2 * a[-2])
+print(a == [2 ** (n + 1) - 1 for n in range(10)])           # True
+```
+:: mistakes
+- Mengira x + x = 2x pada aljabar Boolean (hasilnya x)
+- Lupa memberi nilai awal pada relasi rekurensi
+- Menghitung Fibonacci rekursif tanpa memoization untuk n besar
+- Mengira hanya AND, OR, NOT yang bisa membentuk semua gerbang; NAND saja sudah cukup
+:: exercise
+Selesaikan T(n) = 2T(n−1) + 1 dengan T(1) = 1 untuk n = 1..5 dan cocokkan dengan 2^n − 1.
+:: solution
+```python
+T = [1]
+for _ in range(4):
+    T.append(2 * T[-1] + 1)
+print(T, [2 ** n - 1 for n in range(1, 6)])   # [1, 3, 7, 15, 31] [1, 3, 7, 15, 31]
+```
+:: quiz
+? Hasil x + x · y menurut hukum absorpsi adalah...
+* x
+- y
+- x + y
+- 1
+> x + x·y = x·(1 + y) = x.
+? Gerbang yang bersifat universal adalah...
+- XOR
+- AND
+* NAND
+- OR
+> Semua gerbang lain dapat disusun hanya dari NAND.
+? Solusi T(n) = 2T(n−1) + 1 dengan T(1) = 1 adalah...
+- n²
+- 2n
+* 2^n − 1
+- n!
+> Itu jumlah langkah minimum Menara Hanoi.
+:: summary
+Aljabar Boolean dan gerbang logika menjadi dasar rangkaian digital, sedangkan relasi rekurensi menggambarkan pertumbuhan algoritma rekursif.

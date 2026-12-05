@@ -27,6 +27,8 @@ export interface Course {
   description: string
   level: 'Beginner' | 'Intermediate' | 'Advanced'
   icon: string
+  /** Kategori pembelajaran (pengelompokan di halaman roadmap). Default: 'Programming & Engineering'. */
+  category?: string
   modules: Module[]
 }
 

@@ -1,0 +1,912 @@
+=== analisis-numerik | Analisis Numerik
+:: definition
+"Analisis" berarti menguraikan dan menelaah, "numerik" berasal dari kata Latin "numerus" yang berarti angka. Analisis numerik (Numerical Analysis) adalah cabang matematika yang merancang dan menelaah metode untuk mendapatkan jawaban berupa angka secara hampiran (aproksimasi) ketika rumus eksak sulit atau mustahil didapat, sambil mengukur seberapa besar kesalahannya (galat).
+:: explanation
+Prasyarat: aljabar, fungsi, dan sedikit kalkulus (turunan dan deret). Komputer tidak pernah menghitung dengan bilangan real sempurna; ia memakai angka berhingga. Karena itu hampir semua perhitungan ilmiah di komputer adalah perhitungan numerik. Materi ini mengenalkan empat gagasan: galat, aproksimasi, metode numerik, dan penyelesaian numerik.
+
+## 1. Galat (error)
+
+Galat adalah selisih antara nilai hampiran dan nilai sebenarnya. Galat absolut = |hampiran - eksak|. Galat relatif = galat absolut dibagi |eksak|, sering dinyatakan dalam persen. Ada dua sumber utama: galat pembulatan (round-off), karena komputer menyimpan angka dengan jumlah digit terbatas, dan galat pemotongan (truncation), karena kita memotong proses tak hingga menjadi berhingga.
+
+Analogi: mengukur panjang meja dengan penggaris berskala milimeter. Kamu tidak bisa membaca lebih halus dari 1 mm (pembulatan), dan kalau kamu memutuskan berhenti mengukur setelah dua kali, itu pemotongan proses.
+
+Contoh: di komputer, 0.1 + 0.2 menghasilkan 0.30000000000000004, bukan 0.3, karena 0.1 dan 0.2 tidak bisa disimpan persis dalam biner. Karena itu membandingkan bilangan desimal dengan == sebaiknya diganti dengan toleransi.
+
+Hati-hati: galat kecil bisa membesar saat dua bilangan yang hampir sama dikurangkan (hilangnya digit signifikan).
+
+Ringkasnya: selalu ukur galat, dan bedakan galat absolut dari relatif.
+
+## 2. Aproksimasi
+
+Aproksimasi (approximation) berarti mengganti fungsi rumit dengan yang lebih sederhana. Alat paling umum adalah deret Taylor: e^x = 1 + x + x²/2! + x³/3! + ... Jika dipotong sampai suku ke-3, kita mendapat polinomial yang gampang dihitung.
+
+Analogi: peta kota mengganti kota nyata dengan garis dan titik. Tidak persis, tetapi cukup untuk menemukan jalan.
+
+Contoh: e^1 dengan Taylor sampai suku x³/6 memberi 2.6667, padahal e = 2.71828. Galat absolutnya sekitar 0.0516, atau sekitar 1.9% secara relatif. Menambah suku akan menurunkan galat.
+
+Hati-hati: Taylor akurat dekat titik pusat; makin jauh, makin buruk.
+
+Ringkasnya: aproksimasi menukar sedikit ketelitian dengan kemudahan hitung.
+
+## 3. Metode numerik
+
+Metode numerik adalah resep langkah demi langkah yang menghasilkan hampiran yang makin baik. Contohnya mencari akar f(x) = 0. Metode bagi dua (bisection) mengurung akar di selang [a, b] lalu membaginya dua berulang kali; pasti konvergen tetapi lambat. Metode Newton memakai turunan: x_baru = x - f(x)/f'(x); sangat cepat bila tebakan awal baik.
+
+Analogi: bisection seperti menebak angka 1 sampai 100 dengan selalu bertanya "lebih besar dari tengah?". Newton seperti pemain golf yang memperbaiki arah pukulan berdasarkan kemiringan.
+
+Contoh: mencari √2 dengan Newton pada f(x) = x² - 2 dari tebakan 1: 1.5, 1.41667, 1.414216, 1.4142136. Hanya empat langkah sudah akurat sampai sembilan digit.
+
+Hati-hati: Newton bisa gagal jika f'(x) mendekati nol atau tebakan awal jauh.
+
+Ringkasnya: pilih metode sesuai kebutuhan, aman dan lambat atau cepat tetapi bersyarat.
+
+## 4. Penyelesaian numerik
+
+Penyelesaian numerik adalah jawaban berupa angka dari masalah seperti integral, persamaan, atau sistem linear. Untuk integral, aturan trapesium membagi area menjadi trapesium kecil dan menjumlahkan luasnya. Makin banyak pembagian, makin kecil galat pemotongannya.
+
+Analogi: menghitung luas tanah berkelok dengan membagi menjadi petak-petak trapesium.
+
+Contoh: integral x² dari 0 sampai 1 bernilai eksak 1/3. Trapesium dengan 4 pembagian memberi 0.34375, galat sekitar 0.0104.
+
+Hati-hati: selalu uji dengan kasus yang jawabannya diketahui, dan lihat apakah hasil stabil saat jumlah langkah diperbesar.
+
+Ringkasnya: penyelesaian numerik = hampiran terkendali, bukan tebakan.
+:: syntax
+```text
+galat absolut = |hampiran - eksak|
+galat relatif = |hampiran - eksak| / |eksak|
+Taylor: f(x) ≈ f(a) + f'(a)(x-a) + f''(a)(x-a)²/2! + ...
+Newton: x_{n+1} = x_n - f(x_n)/f'(x_n)
+Bisection: titik tengah m=(a+b)/2; pilih sisi yang tanda f-nya berubah
+Trapesium: ∫f ≈ h·[f0/2 + f1 + ... + f_{n-1} + fn/2]
+```
+:: example
+```python
+import math
+
+# galat pembulatan
+print(0.1 + 0.2)                      # 0.30000000000000004
+print(math.isclose(0.1 + 0.2, 0.3))   # True (pakai toleransi)
+
+# aproksimasi Taylor untuk e
+def taylor_e(n):
+    return sum(1 / math.factorial(k) for k in range(n + 1))
+
+hamp = taylor_e(3)
+galat = abs(math.e - hamp)
+print(hamp, galat, galat / math.e)   # 2.666..., 0.0516..., 0.0189...
+```
+:: practical
+```python
+# Newton untuk sqrt(2), bisection, dan trapesium
+x = 1.0
+for _ in range(4):
+    x = x - (x * x - 2) / (2 * x)
+    print(x)
+# 1.5, 1.4166666666666667, 1.4142156862745099, 1.4142135623746899
+
+lo, hi = 1.0, 2.0
+for _ in range(20):
+    m = (lo + hi) / 2
+    if m * m - 2 > 0:
+        hi = m
+    else:
+        lo = m
+print((lo + hi) / 2)   # sekitar 1.41421366
+
+n = 4
+h = 1 / n
+total = 0 / 2 + sum((i * h) ** 2 for i in range(1, n)) + 1 / 2
+print(h * total)       # 0.34375 (eksak 1/3)
+```
+:: mistakes
+- Membandingkan bilangan desimal dengan == padahal ada galat pembulatan
+- Mengira hampiran yang tampak bagus pasti akurat tanpa menghitung galat
+- Memakai Newton dengan tebakan awal sembarangan atau turunan nol
+- Menganggap lebih banyak digit di layar berarti lebih akurat
+:: exercise
+Hitung hampiran e^1 dengan deret Taylor sampai suku ke-5 (n = 5), lalu tentukan galat absolutnya.
+:: solution
+```python
+import math
+hamp = sum(1 / math.factorial(k) for k in range(6))
+print(hamp)                # 2.7166666666666663
+print(abs(math.e - hamp))  # 0.0016151617...
+```
+:: quiz
+? Apa beda galat pembulatan dan galat pemotongan?
+- Keduanya sama
+- Pembulatan karena memotong proses tak hingga
+* Pembulatan karena digit terbatas, pemotongan karena proses tak hingga dipotong
+- Pemotongan hanya terjadi pada bilangan bulat
+> Round-off berasal dari penyimpanan angka berhingga, truncation dari menghentikan deret atau proses.
+? Mengapa 0.1 + 0.2 bukan tepat 0.3 di komputer?
+- Komputer salah hitung
+* 0.1 dan 0.2 tidak bisa disimpan persis dalam biner
+- Python punya bug
+- Karena penjumlahan tidak komutatif
+> Pecahan desimal tertentu berulang tak hingga dalam biner sehingga hanya tersimpan hampiran.
+? Kelebihan metode bagi dua dibanding Newton?
+- Selalu lebih cepat
+* Pasti konvergen bila akar terkurung di selang dengan tanda berbeda
+- Tidak butuh fungsi
+- Hanya untuk polinomial
+> Bisection aman tetapi lambat.
+:: summary
+Analisis numerik mencari jawaban hampiran dengan galat yang terukur: pahami galat pembulatan dan pemotongan, gunakan aproksimasi seperti Taylor, pilih metode (bisection, Newton, trapesium), dan selalu uji hasilnya.
+=== persamaan-diferensial | Persamaan Diferensial
+:: definition
+"Diferensial" berasal dari kata "differentia" yang berarti perbedaan atau selisih. Persamaan diferensial (Differential Equation) adalah persamaan yang memuat sebuah fungsi dan turunannya. Jika fungsi hanya bergantung pada satu variabel bebas, disebut persamaan diferensial biasa (ODE, Ordinary Differential Equation); jika bergantung pada beberapa variabel dan memuat turunan parsial, disebut persamaan diferensial parsial (PDE, Partial Differential Equation).
+:: explanation
+Prasyarat: turunan, integral dasar, dan sedikit turunan parsial. Persamaan diferensial adalah bahasa untuk menjelaskan perubahan: pertumbuhan populasi, pendinginan kopi, getaran pegas, hingga penyebaran panas.
+
+## 1. Apa itu ODE?
+
+ODE menghubungkan nilai suatu besaran dengan laju perubahannya. Contoh paling sederhana: y' = y, artinya laju perubahan y sama dengan y sendiri. Solusinya y = C·e^x; dengan syarat awal y(0) = 1 kita dapat y = e^x. Orde persamaan adalah turunan tertinggi yang muncul. Persamaan y' + y = 0 berorde 1, sedangkan y'' + y = 0 berorde 2 dengan solusi cos x dan sin x.
+
+Analogi: saldo tabungan berbunga majemuk kontinu. Makin besar saldo, makin cepat ia bertambah.
+
+Contoh: kopi panas mendingin sesuai T' = -k(T - T_ruang). Selisih suhu dengan ruangan menyusut secara eksponensial.
+
+Hati-hati: solusi umum memuat konstanta bebas; syarat awal diperlukan untuk menentukan satu solusi tertentu.
+
+Ringkasnya: ODE = hubungan antara fungsi satu variabel dan turunannya.
+
+## 2. Menyelesaikan ODE secara numerik
+
+Tidak semua ODE punya rumus solusi. Metode Euler memperkirakan langkah berikutnya dengan garis singgung: y_{n+1} = y_n + h·f(t_n, y_n). Metode Runge-Kutta orde 4 (RK4) memakai empat kemiringan per langkah sehingga jauh lebih akurat.
+
+Analogi: Euler seperti berjalan lurus dengan mata tertutup selama satu langkah, lalu membuka mata dan mengoreksi arah. RK4 mengintip beberapa kali sebelum melangkah.
+
+Contoh: untuk y' = y, y(0) = 1, hitung y(1) dengan h = 0.1. Euler menghasilkan 1.1^10 = 2.5937, RK4 menghasilkan 2.71828 (eksak e = 2.718282).
+
+Hati-hati: langkah h yang terlalu besar membuat metode tidak stabil atau tidak akurat.
+
+Ringkasnya: kecilkan langkah atau naikkan orde metode untuk ketelitian lebih baik.
+
+## 3. Apa itu PDE?
+
+PDE melibatkan turunan terhadap beberapa variabel, misalnya waktu dan posisi. Tiga contoh klasik: persamaan panas u_t = α·u_xx (penyebaran suhu), persamaan gelombang u_tt = c²·u_xx (getaran senar), dan persamaan Laplace u_xx + u_yy = 0 (keadaan setimbang).
+
+Analogi: setetes tinta di air menyebar ke segala arah; konsentrasinya bergantung pada posisi dan waktu sekaligus.
+
+Contoh: batang dengan titik tengah panas 100 dan ujung dijaga 0. Dengan metode beda hingga (finite difference), panas perlahan merambat ke sisi: 0, 25, 50, 25, 0 pada langkah pertama dengan r = 0.25.
+
+Hati-hati: skema eksplisit untuk persamaan panas stabil jika r = α·Δt/Δx² tidak lebih dari 0.5.
+
+Ringkasnya: PDE menggambarkan fenomena yang bergantung ruang dan waktu; sering diselesaikan numerik.
+
+## 4. Klasifikasi
+
+Persamaan dapat linear atau nonlinear, berorde tertentu, homogen atau tidak. Linear berarti fungsi dan turunannya muncul berpangkat satu dan tidak dikalikan satu sama lain. Klasifikasi menentukan metode yang cocok.
+
+Ringkasnya: sebelum menyelesaikan, kenali jenis, orde, dan kelinearannya.
+:: syntax
+```text
+ODE orde 1 : y' = f(t, y),  y(t0) = y0
+Euler      : y_{n+1} = y_n + h·f(t_n, y_n)
+RK4        : k1=f(t,y); k2=f(t+h/2,y+h·k1/2); k3=f(t+h/2,y+h·k2/2); k4=f(t+h,y+h·k3)
+             y_{n+1} = y_n + (h/6)(k1+2k2+2k3+k4)
+PDE panas  : u_t = α·u_xx
+Beda hingga: u_i' = u_i + r(u_{i-1} - 2u_i + u_{i+1}),  r = α·Δt/Δx²
+```
+:: example
+```python
+import math
+
+def euler(f, y0, t0, t1, n):
+    h = (t1 - t0) / n
+    t, y = t0, y0
+    for _ in range(n):
+        y += h * f(t, y)
+        t += h
+    return y
+
+def rk4(f, y0, t0, t1, n):
+    h = (t1 - t0) / n
+    t, y = t0, y0
+    for _ in range(n):
+        k1 = f(t, y)
+        k2 = f(t + h / 2, y + h * k1 / 2)
+        k3 = f(t + h / 2, y + h * k2 / 2)
+        k4 = f(t + h, y + h * k3)
+        y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        t += h
+    return y
+
+f = lambda t, y: y
+print(euler(f, 1, 0, 1, 10))   # 2.5937424601
+print(rk4(f, 1, 0, 1, 10))     # 2.718279744135166
+print(math.e)                  # 2.718281828459045
+```
+:: practical
+```python
+# persamaan panas 1D dengan beda hingga eksplisit
+u = [0, 0, 100, 0, 0]
+r = 0.25
+for langkah in range(3):
+    u = [u[0]] + [u[i] + r * (u[i - 1] - 2 * u[i] + u[i + 1]) for i in range(1, 4)] + [u[4]]
+    print(langkah + 1, u)
+# 1 [0, 25.0, 50.0, 25.0, 0]
+# 2 [0, 25.0, 37.5, 25.0, 0]
+# 3 [0, 21.875, 31.25, 21.875, 0]
+```
+:: mistakes
+- Lupa syarat awal atau syarat batas sehingga solusi tidak tunggal
+- Memakai langkah h terlalu besar sehingga hasil menyimpang
+- Mencampur ODE dan PDE: PDE memuat turunan parsial
+- Mengira semua persamaan diferensial punya rumus solusi tertutup
+:: exercise
+Selesaikan y' = -2y, y(0) = 1 dari t = 0 sampai 1 dengan RK4 (n = 10) dan bandingkan dengan solusi eksak e^(-2).
+:: solution
+```python
+import math
+
+def rk4(f, y0, t0, t1, n):
+    h = (t1 - t0) / n
+    t, y = t0, y0
+    for _ in range(n):
+        k1 = f(t, y)
+        k2 = f(t + h / 2, y + h * k1 / 2)
+        k3 = f(t + h / 2, y + h * k2 / 2)
+        k4 = f(t + h, y + h * k3)
+        y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        t += h
+    return y
+
+hasil = rk4(lambda t, y: -2 * y, 1, 0, 1, 10)
+print(hasil, math.exp(-2))   # sangat dekat: sekitar 0.1353
+```
+:: quiz
+? Apa beda ODE dan PDE?
+- ODE untuk bilangan bulat, PDE untuk pecahan
+* ODE memuat turunan terhadap satu variabel, PDE terhadap beberapa variabel
+- PDE selalu lebih mudah
+- Tidak ada beda
+> ODE fungsi satu variabel bebas; PDE melibatkan turunan parsial.
+? Apa orde persamaan y'' + y = 0?
+- 0
+- 1
+* 2
+- 3
+> Orde adalah turunan tertinggi yaitu turunan kedua.
+? Mengapa RK4 lebih akurat dari Euler untuk langkah yang sama?
+- Karena memakai langkah lebih besar
+* Karena memakai beberapa taksiran kemiringan per langkah
+- Karena mengabaikan galat
+- Karena hanya untuk PDE
+> RK4 merata-ratakan empat kemiringan sehingga galatnya jauh lebih kecil.
+:: summary
+Persamaan diferensial menghubungkan fungsi dengan laju perubahannya. ODE untuk satu variabel, PDE untuk banyak variabel; keduanya sering diselesaikan numerik dengan Euler, RK4, atau beda hingga.
+=== optimisasi | Optimisasi
+:: definition
+"Optimum" dari bahasa Latin berarti yang terbaik. Optimisasi (Optimization) adalah ilmu mencari nilai variabel yang membuat suatu fungsi tujuan (objective function) sebesar mungkin (maksimum) atau sekecil mungkin (minimum), dengan memenuhi batasan (constraints) tertentu.
+:: explanation
+Prasyarat: aljabar, pertidaksamaan, dan turunan. Optimisasi ada di mana-mana: memilih campuran bahan agar untung terbesar, menentukan rute terpendek, atau melatih model machine learning agar galatnya minimum.
+
+## 1. Pemrograman linear (Linear Programming)
+
+Pada pemrograman linear, fungsi tujuan dan semua batasan berbentuk linear. Daerah yang memenuhi semua batasan (feasible region) membentuk poligon. Teorema dasarnya: bila ada solusi optimal, ia terjadi di salah satu titik sudut (vertex) poligon itu.
+
+Analogi: kamu punya waktu dan uang terbatas untuk membuat dua produk. Setiap batasan adalah pagar; yang terbaik selalu ada di sudut pagar.
+
+Contoh: maksimumkan Z = 3x + 2y dengan x + y ≤ 4, x + 3y ≤ 6, x ≥ 0, y ≥ 0. Titik sudut: (0,0), (4,0), (3,1), (0,2) dengan nilai Z berturut-turut 0, 12, 11, 4. Maksimum 12 di (4, 0).
+
+Hati-hati: pastikan semua batasan ditulis, termasuk x, y ≥ 0.
+
+Ringkasnya: untuk LP, periksa titik-titik sudut daerah layak.
+
+## 2. Optimisasi konveks (Convex Optimization)
+
+Fungsi f konveks jika garis lurus antara dua titik di grafiknya tidak pernah berada di bawah grafik. Contohnya f(x) = (x - 3)² + 1. Keistimewaan masalah konveks: setiap minimum lokal adalah minimum global, sehingga tidak ada jebakan.
+
+Analogi: mangkuk. Kelereng yang dilepas dari mana pun akan berhenti di dasar yang sama.
+
+Contoh: f(x) = (x - 3)² + 1 punya minimum 1 di x = 3. Turunannya f'(x) = 2(x - 3) bernilai nol di titik itu.
+
+Hati-hati: fungsi non-konveks bisa punya banyak lembah sehingga algoritma terjebak di minimum lokal.
+
+Ringkasnya: konveks berarti satu lembah, jadi aman dioptimalkan.
+
+## 3. Metode optimisasi
+
+Metode paling dasar adalah penurunan gradien (gradient descent): x_baru = x - η·f'(x), dengan η laju belajar (learning rate). Metode Newton memakai turunan kedua: x_baru = x - f'(x)/f''(x), lebih cepat tetapi lebih mahal. Untuk masalah dengan batasan dipakai pengali Lagrange atau metode simpleks.
+
+Analogi: turun gunung dalam kabut dengan selalu melangkah ke arah paling menurun.
+
+Contoh: dari x = 0, laju 0.1, pada f(x) = (x - 3)² + 1 setiap langkah memperkecil jarak ke 3 sebesar 20%. Setelah 50 langkah hasilnya praktis 3.
+
+Hati-hati: η terlalu besar membuat iterasi melompat dan tidak konvergen.
+
+Ringkasnya: pilih metode sesuai bentuk fungsi dan sifat batasannya.
+:: syntax
+```text
+Maksimumkan/Minimumkan Z = c1·x1 + c2·x2 + ...
+dengan batasan a11·x1 + a12·x2 + ... ≤ b1 ... dan x ≥ 0
+
+Konveks: f(t·a + (1-t)·b) ≤ t·f(a) + (1-t)·f(b),  0 ≤ t ≤ 1
+Gradient descent: x ← x - η·f'(x)
+Newton (1D)     : x ← x - f'(x)/f''(x)
+```
+:: example
+```python
+from itertools import combinations
+
+# LP kecil: maksimum 3x+2y dengan x+y<=4, x+3y<=6, x>=0, y>=0
+# batasan dalam bentuk a*x + b*y <= c
+batas = [(1, 1, 4), (1, 3, 6), (-1, 0, 0), (0, -1, 0)]
+titik = []
+for (a1, b1, c1), (a2, b2, c2) in combinations(batas, 2):
+    det = a1 * b2 - a2 * b1
+    if det == 0:
+        continue
+    x = (c1 * b2 - c2 * b1) / det
+    y = (a1 * c2 - a2 * c1) / det
+    if all(a * x + b * y <= c + 1e-9 for a, b, c in batas):
+        titik.append((x, y))
+
+for t in sorted(set(titik)):
+    print(t, 3 * t[0] + 2 * t[1])
+print(max(3 * x + 2 * y for x, y in titik))   # 12.0
+```
+:: practical
+```python
+# gradient descent pada fungsi konveks f(x) = (x-3)^2 + 1
+f = lambda x: (x - 3) ** 2 + 1
+df = lambda x: 2 * (x - 3)
+
+x, eta = 0.0, 0.1
+for _ in range(50):
+    x -= eta * df(x)
+print(round(x, 6), round(f(x), 6))   # 2.999957 1.0
+
+# uji konveksitas titik tengah
+a, b = -2.0, 8.0
+print(f((a + b) / 2) <= (f(a) + f(b)) / 2)   # True
+
+# laju belajar terlalu besar: divergen
+x = 0.0
+for _ in range(10):
+    x -= 1.1 * df(x)
+print(abs(x) > 3)   # True (menjauh dari 3)
+```
+:: mistakes
+- Melupakan batasan nonnegatif pada pemrograman linear
+- Mengira minimum lokal selalu minimum global pada fungsi non-konveks
+- Memilih laju belajar terlalu besar sehingga iterasi divergen
+- Hanya memeriksa satu titik sudut daerah layak
+:: exercise
+Minimumkan f(x) = (x + 2)² + 5 dengan gradient descent dari x = 4 dan laju belajar 0.2 selama 40 langkah.
+:: solution
+```python
+x = 4.0
+for _ in range(40):
+    x -= 0.2 * 2 * (x + 2)
+print(round(x, 6), round((x + 2) ** 2 + 5, 6))   # -2.0 5.0
+```
+:: quiz
+? Pada pemrograman linear, solusi optimal berada di...
+- Selalu di tengah daerah layak
+* Salah satu titik sudut daerah layak
+- Selalu di titik asal
+- Di luar daerah layak
+> Fungsi linear mencapai optimum di vertex poligon layak.
+? Keunggulan masalah konveks?
+- Tidak punya batasan
+- Selalu bernilai nol
+* Minimum lokal pasti minimum global
+- Tidak butuh algoritma
+> Bentuk mangkuk menjamin satu lembah.
+? Apa efek learning rate terlalu besar pada gradient descent?
+- Konvergen lebih cepat selalu
+* Iterasi bisa melompat dan divergen
+- Tidak berpengaruh
+- Hasil selalu eksak
+> Langkah terlalu besar melewati minimum dan menjauh.
+:: summary
+Optimisasi mencari nilai terbaik dengan batasan: LP berfokus pada titik sudut, optimisasi konveks menjamin minimum global, dan gradient descent atau Newton adalah metode iteratif yang umum.
+=== analisis-real-dan-kompleks | Analisis Real dan Kompleks
+:: definition
+"Analisis" berarti menguraikan dengan teliti. Analisis real (Real Analysis) adalah penelaahan rigor tentang bilangan real, limit, kekontinuan, dan konvergensi. Analisis kompleks (Complex Analysis) memperluasnya ke bilangan kompleks z = a + bi dengan i² = -1 dan fungsi-fungsi atasnya.
+:: explanation
+Prasyarat: kalkulus dasar (limit, turunan) dan sistem bilangan. Materi ini memberi alasan di balik kalkulus: kapan limit ada, kapan deret konvergen, dan apa yang terjadi ketika bilangan memiliki bagian imajiner.
+
+## 1. Limit (limit)
+
+Limit L dari f(x) saat x mendekati a berarti f(x) bisa dibuat sedekat mungkin ke L dengan memilih x cukup dekat ke a. Definisi rigor memakai ε dan δ: untuk setiap ε > 0 ada δ > 0 sehingga |x - a| < δ mengakibatkan |f(x) - L| < ε.
+
+Analogi: kamu menantang temanmu menebak tingkat ketelitian (ε), dan ia harus menjawab seberapa dekat posisi (δ) yang diperlukan.
+
+Contoh: limit (x² - 1)/(x - 1) saat x → 1 adalah 2 karena pembilang difaktorkan menjadi (x - 1)(x + 1).
+
+Hati-hati: limit tidak butuh f(a) terdefinisi.
+
+Ringkasnya: limit menjelaskan perilaku fungsi di dekat suatu titik.
+
+## 2. Kekontinuan (continuity)
+
+Fungsi f kontinu di a jika f(a) ada, limit di a ada, dan keduanya sama. Secara visual: grafik bisa digambar tanpa mengangkat pena. Fungsi kontinu pada selang tertutup memenuhi teorema nilai antara (intermediate value theorem), alasan mengapa bisection dalam analisis numerik bisa bekerja.
+
+Analogi: jalan tanpa lubang atau jurang.
+
+Contoh: f(x) = 1/x tidak kontinu di 0 karena tidak terdefinisi; f(x) = x² kontinu di mana-mana.
+
+Hati-hati: kontinu di setiap titik berbeda dengan kontinu seragam; detailnya dipelajari lebih lanjut.
+
+Ringkasnya: kontinu = tidak ada lompatan, lubang, atau tak hingga.
+
+## 3. Konvergensi (convergence)
+
+Barisan a_n konvergen ke L jika untuk n besar selisihnya |a_n - L| menjadi sekecil apa pun. Deret konvergen jika jumlah parsialnya konvergen. Deret 1 + 1/4 + 1/9 + ... = Σ 1/n² konvergen ke π²/6 ≈ 1.6449. Deret harmonik Σ 1/n justru divergen walau sukunya menuju nol; jumlah parsial H_1000 ≈ 7.485 dan terus bertambah tanpa batas (tetapi sangat lambat).
+
+Analogi: berjalan mendekati dinding dengan setiap langkah separuh jarak tersisa. Kamu konvergen ke dinding.
+
+Contoh: a_n = 1/n konvergen ke 0.
+
+Hati-hati: suku menuju nol belum cukup untuk menjamin deret konvergen.
+
+Ringkasnya: pelajari barisan dan jumlah parsial, jangan hanya suku.
+
+## 4. Fungsi kompleks (complex functions)
+
+Bilangan kompleks z = a + bi dapat digambar sebagai titik pada bidang, dengan modulus |z| = √(a² + b²). Rumus Euler: e^(iθ) = cos θ + i sin θ, sehingga e^(iπ) + 1 = 0. Perkalian kompleks berarti memutar dan meregangkan.
+
+Analogi: bilangan real hidup di garis; bilangan kompleks hidup di lembar kertas dengan satu dimensi tambahan.
+
+Contoh: (1 + 2i)(3 - i) = 3 - i + 6i - 2i² = 5 + 5i. Modulus 3 + 4i adalah 5. Tiga akar pangkat tiga dari 1 adalah 1, dan dua bilangan kompleks pada lingkaran satuan berjarak 120°.
+
+Hati-hati: sebuah fungsi kompleks yang terdiferensialkan (holomorfik) jauh lebih kaku daripada fungsi real yang terdiferensialkan.
+
+Ringkasnya: bilangan kompleks melengkapi aljabar dan menghubungkan eksponen dengan trigonometri.
+:: syntax
+```text
+Limit  : ∀ε>0 ∃δ>0 : 0<|x-a|<δ ⇒ |f(x)-L|<ε
+Kontinu di a : lim x→a f(x) = f(a)
+Barisan konvergen: ∀ε>0 ∃N : n>N ⇒ |a_n - L|<ε
+Kompleks: z = a + bi,  |z| = √(a²+b²),  e^(iθ) = cos θ + i·sin θ
+```
+:: example
+```python
+import cmath
+
+# konvergensi jumlah parsial
+s = 0.0
+for n in range(1, 10001):
+    s += 1 / n ** 2
+print(s)    # sekitar 1.6448340718..., menuju pi^2/6 = 1.6449340668...
+
+h = 0.0
+for n in range(1, 1001):
+    h += 1 / n
+print(round(h, 3))   # 7.485 (deret harmonik tumbuh tanpa batas)
+
+# bilangan kompleks
+print((1 + 2j) * (3 - 1j))   # (5+5j)
+print(abs(3 + 4j))            # 5.0
+```
+:: practical
+```python
+import cmath
+import math
+
+# rumus Euler: e^(i*pi) + 1 hampir 0
+print(cmath.exp(1j * math.pi) + 1)   # sangat kecil (sekitar 1.2e-16j)
+
+# akar pangkat tiga dari 1
+for k in range(3):
+    z = cmath.exp(2j * math.pi * k / 3)
+    print(round(z.real, 4), round(z.imag, 4), round(abs(z ** 3 - 1), 10))
+# 1.0 0.0 0.0 ; -0.5 0.866 0.0 ; -0.5 -0.866 0.0
+
+# limit numerik (x^2-1)/(x-1) saat x mendekati 1
+for e in (0.1, 0.001, 1e-6):
+    x = 1 + e
+    print((x * x - 1) / (x - 1))
+```
+:: mistakes
+- Menganggap limit harus sama dengan nilai fungsi di titik itu
+- Mengira deret konvergen hanya karena suku-sukunya menuju nol
+- Lupa bahwa i² = -1 sehingga salah mengalikan bilangan kompleks
+- Menganggap kontinu berarti terdiferensialkan di setiap titik
+:: exercise
+Hitung (2 + 3i)(1 - 4i) dan modulusnya.
+:: solution
+```python
+z = (2 + 3j) * (1 - 4j)
+print(z)        # (14-5j)
+print(abs(z))   # 14.866...
+```
+:: quiz
+? Fungsi f(x) = 1/x kontinu di x = 0?
+- Ya, nilainya 1
+* Tidak, karena tidak terdefinisi di 0
+- Ya, nilainya 0
+- Hanya dari kanan
+> Kontinuitas di a memerlukan f(a) ada dan sama dengan limit.
+? Deret harmonik 1 + 1/2 + 1/3 + ... bersifat...
+- Konvergen ke 1
+- Konvergen ke 2
+* Divergen
+- Konvergen ke e
+> Walau sukunya menuju nol, jumlah parsialnya tumbuh tanpa batas.
+? Berapa modulus 3 + 4i?
+- 7
+- 1
+- 25
+* 5
+> √(3² + 4²) = 5.
+:: summary
+Analisis real memeriksa limit, kekontinuan, dan konvergensi secara rigor dengan ε-δ. Analisis kompleks memperluasnya ke bilangan z = a + bi, dengan rumus Euler yang mengaitkan eksponen dan trigonometri.
+=== aljabar-abstrak-dan-teori-bilangan | Aljabar Abstrak dan Teori Bilangan
+:: definition
+"Aljabar" berasal dari al-jabr, memulihkan atau menyatukan; "abstrak" berarti dibuang dari wujud konkret. Aljabar abstrak (Abstract Algebra) mempelajari struktur dengan operasi dan aturan tertentu, yaitu grup, ring, dan field. Teori bilangan (Number Theory) mempelajari sifat bilangan bulat, khususnya bilangan prima dan kongruensi.
+:: explanation
+Prasyarat: operasi hitung, aljabar dasar, dan himpunan. Alih-alih menanyakan "berapa hasilnya?", aljabar abstrak bertanya "aturan apa yang selalu berlaku?".
+
+## 1. Grup (group)
+
+Grup adalah himpunan G dengan satu operasi yang memenuhi: tertutup, asosiatif, ada elemen identitas, dan setiap elemen punya invers. Contoh: bilangan bulat modulo 6 dengan penjumlahan (Z6, +), identitas 0, invers k adalah 6 - k.
+
+Analogi: jam dinding. Menambahkan jam selalu memberi jam lagi, ada "0" (tidak bergeser), dan setiap pergeseran bisa dibatalkan.
+
+Contoh: dalam Z5 dengan perkalian pada elemen bukan nol, 2 adalah generator: 2, 4, 3, 1 mencakup semua elemen sehingga grupnya siklik berorde 4.
+
+Hati-hati: operasi harus tertutup dan setiap elemen harus punya invers.
+
+Ringkasnya: grup = operasi dengan identitas dan invers.
+
+## 2. Ring (ring)
+
+Ring memiliki dua operasi, penjumlahan dan perkalian. Terhadap penjumlahan ia grup komutatif; perkalian asosiatif dan menyebar atas penjumlahan. Bilangan bulat adalah ring. Z6 juga ring, tetapi punya pembagi nol: 2 × 3 = 0 padahal keduanya bukan nol.
+
+Analogi: kalkulator dengan jam; mudah menjumlah dan mengalikan, tetapi pembagian tidak selalu mungkin.
+
+Contoh: dalam Z6, 2 × 3 ≡ 0 (mod 6).
+
+Hati-hati: pada ring, hukum "a·b = 0 berarti a = 0 atau b = 0" belum tentu berlaku.
+
+Ringkasnya: ring = dua operasi, tetapi belum tentu bisa dibagi.
+
+## 3. Field (field)
+
+Field adalah ring komutatif tempat setiap elemen bukan nol punya invers perkalian. Bilangan rasional, real, dan kompleks adalah field. Z_p untuk p prima juga field. Z5 field; Z6 bukan.
+
+Analogi: seperti kalkulator lengkap yang bisa melakukan keempat operasi tanpa kecuali.
+
+Contoh: dalam Z7, invers 3 adalah 5 karena 3 × 5 = 15 ≡ 1 (mod 7).
+
+Hati-hati: Z_n adalah field hanya jika n prima.
+
+Ringkasnya: field = bisa tambah, kurang, kali, bagi (kecuali nol).
+
+## 4. Bilangan prima dan kongruensi
+
+Bilangan prima adalah bilangan bulat > 1 dengan tepat dua pembagi positif: 1 dan dirinya. Teorema dasar aritmetika: setiap bilangan bulat > 1 dapat difaktorkan menjadi prima secara tunggal. Algoritma Euclid menghitung FPB (GCD). a ≡ b (mod m) berarti m membagi a - b. Teorema kecil Fermat: jika p prima dan p tidak membagi a, maka a^(p-1) ≡ 1 (mod p). Teorema sisa Tiongkok (CRT) menggabungkan beberapa kongruensi.
+
+Analogi: kongruensi seperti jam; 17 jam setelah pukul 0 sama dengan pukul 5 pada jam 12-an.
+
+Contoh: ada 15 bilangan prima di bawah 50. 2^10 = 1024 ≡ 1 (mod 11). Untuk x ≡ 2 (mod 3) dan x ≡ 3 (mod 5), solusi terkecil x = 8.
+
+Hati-hati: invers modular hanya ada jika a dan m koprima (FPB = 1).
+
+Ringkasnya: kongruensi adalah aritmetika jam yang menjadi dasar kriptografi.
+:: syntax
+```text
+Grup  : (G, ∘): tertutup, asosiatif, identitas e, invers a⁻¹
+Ring  : (R, +, ×): (R,+) grup komutatif; × asosiatif; distributif
+Field : ring komutatif dengan invers perkalian untuk semua elemen ≠ 0
+a ≡ b (mod m)  ⇔  m | (a - b)
+Fermat: p prima, p∤a ⇒ a^(p-1) ≡ 1 (mod p)
+```
+:: example
+```python
+from math import gcd
+
+# sieve bilangan prima
+def sieve(n):
+    ada = [True] * (n + 1)
+    ada[0:2] = [False, False]
+    for i in range(2, int(n ** 0.5) + 1):
+        if ada[i]:
+            for j in range(i * i, n + 1, i):
+                ada[j] = False
+    return [i for i in range(n + 1) if ada[i]]
+
+p = sieve(49)
+print(p, len(p))   # 15 bilangan prima
+
+print(gcd(48, 18))     # 6
+print(17 % 5)          # 2 (17 ≡ 2 mod 5)
+print(pow(3, -1, 7))   # 5 (invers 3 mod 7)
+print(pow(2, 10, 11))  # 1 (Fermat)
+```
+:: practical
+```python
+# cek sifat grup, ring, dan field pada Z_n
+def grup_tambah(n):
+    G = range(n)
+    tertutup = all((a + b) % n in G for a in G for b in G)
+    identitas = all((a + 0) % n == a for a in G)
+    invers = all(any((a + b) % n == 0 for b in G) for a in G)
+    return tertutup and identitas and invers
+
+def field(n):
+    return all(any((a * b) % n == 1 for b in range(1, n)) for a in range(1, n))
+
+print(grup_tambah(6))   # True
+print(field(5))         # True (5 prima)
+print(field(6))         # False
+
+print([(a, b) for a in range(1, 6) for b in range(1, 6) if (a * b) % 6 == 0])
+# pembagi nol di Z6: (2,3), (3,2), (3,4), (4,3)
+
+# CRT sederhana: x ≡ 2 (mod 3), x ≡ 3 (mod 5)
+print(next(x for x in range(15) if x % 3 == 2 and x % 5 == 3))   # 8
+```
+:: mistakes
+- Mengira setiap Z_n adalah field padahal hanya jika n prima
+- Menganggap 1 adalah bilangan prima
+- Mencari invers modular saat a dan m tidak koprima
+- Mengira perkalian pada ring selalu komutatif
+:: exercise
+Cari invers 4 modulo 9, lalu periksa apakah Z9 adalah field.
+:: solution
+```python
+print(pow(4, -1, 9))   # 7 karena 4 * 7 = 28 ≡ 1 (mod 9)
+# Z9 bukan field karena 9 bukan prima (3 * 3 = 9 ≡ 0)
+print((3 * 3) % 9)     # 0
+```
+:: quiz
+? Z_n adalah field jika dan hanya jika...
+- n genap
+- n kuadrat
+* n prima
+- n lebih dari 10
+> Hanya modulus prima yang memberi invers bagi semua elemen bukan nol.
+? Apa itu pembagi nol?
+- Pembagian dengan nol
+* Dua elemen bukan nol yang hasil kalinya nol
+- Elemen nol itu sendiri
+- Invers dari nol
+> Contohnya 2 dan 3 di Z6.
+? Ada berapa bilangan prima kurang dari 50?
+- 12
+- 13
+- 14
+* 15
+> Yaitu 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.
+:: summary
+Aljabar abstrak mempelajari struktur grup, ring, dan field. Teori bilangan membahas bilangan prima, FPB, dan kongruensi yang menjadi dasar aritmetika modular dan kriptografi.
+=== teori-informasi-dan-proses-stokastik | Teori Informasi dan Proses Stokastik
+:: definition
+"Informasi" berasal dari kata Latin "informare" yang berarti membentuk atau memberi bentuk pada pikiran. "Stokastik" berasal dari bahasa Yunani "stochastikos" yang berarti pandai menebak. Teori informasi (Information Theory) mengukur seberapa besar ketidakpastian atau informasi dalam bit. Proses stokastik (Stochastic Process) adalah kumpulan variabel acak yang berubah menurut waktu.
+:: explanation
+Prasyarat: probabilitas dasar, logaritma, dan matriks. Dua topik ini berhubungan: keduanya memodelkan ketidakpastian, yang satu sebagai ukuran, yang lain sebagai dinamika.
+
+## 1. Entropi (entropy)
+
+Entropi H dari sumber dengan peluang p_i adalah H = -Σ p_i · log2(p_i), dalam satuan bit. Makin sulit ditebak hasilnya, makin tinggi entropinya. Koin adil punya entropi 1 bit, dadu adil log2(6) ≈ 2.585 bit, dan koin yang 90% selalu kepala hanya 0.469 bit.
+
+Analogi: permainan tebak-tebakan. Menebak isi kotak yang hampir selalu sama tidak butuh banyak pertanyaan; yang acak penuh butuh banyak.
+
+Contoh: sandi yang 1 bit per karakter lebih mudah ditebak daripada sandi 6 bit per karakter.
+
+Hati-hati: entropi tertinggi dicapai pada distribusi seragam.
+
+Ringkasnya: entropi = rata-rata kejutan; satuan bit.
+
+## 2. Rantai Markov (Markov chain)
+
+Rantai Markov adalah proses acak yang masa depannya hanya bergantung pada keadaan sekarang, bukan masa lalu (sifat tanpa memori, Markov property). Ia dinyatakan oleh matriks transisi P, baris-baris berjumlah 1. Dalam jangka panjang, banyak rantai mendekati distribusi stasioner π yang memenuhi π P = π.
+
+Analogi: cuaca sederhana. Besok cerah atau hujan hanya ditentukan hari ini.
+
+Contoh: P = [[0.9, 0.1], [0.5, 0.5]] untuk (cerah, hujan). Distribusi stasioner: π_cerah = 0.5 / (0.1 + 0.5) = 0.8333 dan π_hujan = 0.1667. Artinya jangka panjang sekitar 83% hari cerah.
+
+Hati-hati: tidak semua rantai punya satu distribusi stasioner yang dicapai dari semua keadaan awal.
+
+Ringkasnya: Markov = masa depan hanya melihat masa kini.
+
+## 3. Proses acak (random processes)
+
+Jalan acak (random walk) adalah proses stokastik paling sederhana: tiap langkah +1 atau -1 dengan peluang sama. Setelah n langkah, rata-rata posisi adalah 0 dan variansnya n. Proses Poisson memodelkan kedatangan acak dengan laju konstan (antrean, panggilan telepon).
+
+Analogi: orang mabuk berjalan; tiap langkah ke kiri atau kanan acak.
+
+Contoh: setelah 4 langkah, peluang kembali ke 0 adalah 6/16 = 0.375.
+
+Hati-hati: rata-rata nol tidak berarti selalu dekat nol; simpangan membesar sebesar √n.
+
+Ringkasnya: proses acak memodelkan perubahan yang tidak pasti.
+:: syntax
+```text
+Entropi  : H = -Σ p_i · log2(p_i)   [bit]
+Markov   : P(X_{t+1} | X_t, X_{t-1}, ...) = P(X_{t+1} | X_t)
+Stasioner: π P = π,  Σ π_i = 1
+Random walk: S_n = X_1 + ... + X_n,  X_i = ±1 sama peluang
+E[S_n] = 0,  Var[S_n] = n
+```
+:: example
+```python
+import math
+
+def entropi(p):
+    return -sum(x * math.log2(x) for x in p if x > 0)
+
+print(entropi([0.5, 0.5]))    # 1.0
+print(entropi([0.9, 0.1]))    # 0.4689955935892812
+print(entropi([1 / 6] * 6))   # 2.584962500721156
+```
+:: practical
+```python
+# rantai Markov cuaca: cari distribusi stasioner dengan iterasi
+P = [[0.9, 0.1], [0.5, 0.5]]
+pi = [1.0, 0.0]
+for _ in range(100):
+    pi = [pi[0] * P[0][0] + pi[1] * P[1][0],
+          pi[0] * P[0][1] + pi[1] * P[1][1]]
+print([round(x, 4) for x in pi])   # [0.8333, 0.1667]
+
+# distribusi jalan acak 4 langkah (DP eksak)
+dist = {0: 1.0}
+for _ in range(4):
+    baru = {}
+    for pos, pr in dist.items():
+        baru[pos + 1] = baru.get(pos + 1, 0) + pr / 2
+        baru[pos - 1] = baru.get(pos - 1, 0) + pr / 2
+    dist = baru
+print(sorted(dist.items()))   # peluang posisi 0 = 0.375
+```
+:: mistakes
+- Mengira entropi bisa negatif
+- Menganggap rantai Markov mengingat seluruh masa lalu
+- Lupa bahwa tiap baris matriks transisi harus berjumlah 1
+- Mengira jalan acak selalu kembali dekat titik awal
+:: exercise
+Hitung entropi distribusi (0.25, 0.25, 0.25, 0.25) dan jelaskan artinya.
+:: solution
+```python
+import math
+print(-sum(0.25 * math.log2(0.25) for _ in range(4)))   # 2.0 bit
+# empat hasil sama mungkin = 2 pertanyaan ya/tidak untuk menebak
+```
+:: quiz
+? Satuan entropi bila memakai logaritma basis 2?
+- Joule
+- Hertz
+* Bit
+- Persen
+> Basis 2 menghasilkan satuan bit.
+? Apa sifat Markov?
+- Bergantung pada seluruh sejarah
+* Masa depan hanya bergantung keadaan sekarang
+- Selalu deterministik
+- Tidak bisa dihitung
+> Keadaan sekarang cukup memprediksi langkah berikutnya.
+? Berapa varians jalan acak simetris setelah n langkah?
+- 0
+- √n
+* n
+- n²
+> Tiap langkah punya varians 1 dan langkah saling bebas, jadi jumlahnya n.
+:: summary
+Teori informasi mengukur ketidakpastian dengan entropi (bit). Rantai Markov dan jalan acak adalah proses stokastik yang menggambarkan perubahan acak menurut waktu.
+=== analisis-fourier-dan-teori-permainan | Analisis Fourier dan Teori Permainan
+:: definition
+Analisis Fourier dinamai dari Joseph Fourier (1768-1830) yang menunjukkan bahwa banyak fungsi periodik dapat dituliskan sebagai jumlah gelombang sinus dan kosinus. Teori permainan (Game Theory) adalah studi matematis tentang pengambilan keputusan strategis ketika hasil bergantung pada pilihan beberapa pemain.
+:: explanation
+Prasyarat: trigonometri, bilangan kompleks, matriks, dan probabilitas dasar. Dua topik ini tampak berbeda, tetapi sama-sama menguraikan sesuatu yang rumit menjadi bagian sederhana: gelombang menjadi frekuensi, interaksi menjadi strategi.
+
+## 1. Deret Fourier (Fourier series)
+
+Deret Fourier menguraikan fungsi periodik menjadi jumlah sinus dan kosinus. Gelombang persegi (square wave) setinggi 1 pada interval (0, π) dapat dituliskan (4/π)·[sin x + sin 3x / 3 + sin 5x / 5 + ...]. Makin banyak suku, makin dekat ke gelombang aslinya.
+
+Analogi: musik dari piano berisi banyak nada murni. Deret Fourier adalah partitur yang menguraikan setiap nada.
+
+Contoh: pada x = π/2 nilai sebenarnya 1. Satu suku memberi 1.2732, tiga suku 1.1035, dan lima puluh suku mendekati 1.
+
+Hati-hati: di titik lompatan terjadi osilasi (fenomena Gibbs).
+
+Ringkasnya: sembarang gelombang periodik bisa dibangun dari gelombang sinus.
+
+## 2. Transformasi Fourier (Fourier transform)
+
+Transformasi Fourier memetakan sinyal dari domain waktu ke domain frekuensi. Untuk data diskret, dipakai DFT (Discrete Fourier Transform): X_k = Σ x_n · e^(-2πi·k·n/N). Algoritma FFT menghitungnya cepat.
+
+Analogi: ekualizer pada pemutar musik yang menunjukkan seberapa kuat tiap frekuensi.
+
+Contoh: sinyal [1, 0, -1, 0] adalah satu siklus kosinus dari 4 sampel. DFT-nya [0, 2, 0, 2]: ada energi hanya pada frekuensi k = 1 dan k = 3 (bayangan k = 1).
+
+Hati-hati: hasil DFT berupa bilangan kompleks; magnitudo menyatakan kekuatan frekuensi.
+
+Ringkasnya: Fourier = pindah dari waktu ke frekuensi.
+
+## 3. Teori permainan: strategi matematis
+
+Dalam permainan dua pemain, setiap pemain memilih strategi dan memperoleh hasil (payoff) dari matriks. Keseimbangan Nash adalah keadaan di mana tidak ada pemain yang untung dengan menyimpang sendirian. Pada Prisoner's Dilemma, saling berkhianat (defect, defect) adalah keseimbangan Nash walau saling bekerja sama lebih baik bagi keduanya. Pada permainan jumlah nol (zero-sum), teorema minimax von Neumann menjamin adanya nilai permainan dengan strategi campuran.
+
+Analogi: dua penjual es krim di pantai memilih lokasi; masing-masing memperhitungkan langkah lawan.
+
+Contoh: matriks payoff baris [[3, -1], [-2, 1]]. Tidak ada titik pelana, jadi pemain baris memilih baris 1 dengan peluang 3/7 dan nilai permainan 1/7.
+
+Hati-hati: strategi terbaik belum tentu hasil yang paling baik bagi semua pemain.
+
+Ringkasnya: strategi matematis membantu memilih tindakan terbaik terhadap lawan yang juga cerdas.
+:: syntax
+```text
+Deret Fourier gelombang persegi: f(x) = (4/π)·Σ sin((2k-1)x)/(2k-1)
+DFT  : X_k = Σ_{n=0}^{N-1} x_n · e^(-2πi·kn/N)
+Nash : tak ada pemain yang untung dengan menyimpang sendiri
+Zero-sum 2×2 [[a,b],[c,d]] tanpa titik pelana:
+  p(baris 1) = (d-c)/(a-b-c+d)
+  nilai      = (a·d-b·c)/(a-b-c+d)
+```
+:: example
+```python
+import math
+
+# deret Fourier gelombang persegi di x = pi/2
+def parsial(n_suku, x=math.pi / 2):
+    return 4 / math.pi * sum(math.sin((2 * k - 1) * x) / (2 * k - 1) for k in range(1, n_suku + 1))
+
+print(round(parsial(1), 4))    # 1.2732
+print(round(parsial(3), 4))    # 1.1035
+print(round(parsial(50), 4))   # 0.9936 (mendekati 1)
+```
+:: practical
+```python
+import cmath
+import math
+
+# DFT dari [1, 0, -1, 0]
+def dft(x):
+    N = len(x)
+    return [sum(x[n] * cmath.exp(-2j * math.pi * k * n / N) for n in range(N)) for k in range(N)]
+
+print([round(abs(v), 6) for v in dft([1, 0, -1, 0])])   # [0.0, 2.0, 0.0, 2.0]
+
+# permainan jumlah nol 2x2: [[3,-1],[-2,1]]
+a, b, c, d = 3, -1, -2, 1
+den = a - b - c + d
+p = (d - c) / den
+nilai = (a * d - b * c) / den
+print(p, nilai)   # 0.428571... (3/7) dan 0.142857... (1/7)
+
+# cek: lawan memilih kolom mana pun, hasil sama
+print(p * a + (1 - p) * c, p * b + (1 - p) * d)   # keduanya 1/7
+```
+:: mistakes
+- Menganggap deret Fourier hanya untuk gelombang sinus murni
+- Lupa bahwa DFT menghasilkan bilangan kompleks
+- Mengira keseimbangan Nash selalu hasil terbaik bersama
+- Mencari strategi murni padahal permainan butuh strategi campuran
+:: exercise
+Pada matriks payoff [[2, 0], [-1, 1]] (pemain baris), cari peluang baris 1 dan nilai permainan.
+:: solution
+```python
+a, b, c, d = 2, 0, -1, 1
+den = a - b - c + d      # 4
+print((d - c) / den)     # 0.5
+print((a * d - b * c) / den)   # 0.5
+```
+:: quiz
+? Apa fungsi transformasi Fourier?
+- Mengubah warna sinyal
+* Memindahkan sinyal dari domain waktu ke domain frekuensi
+- Mengalikan sinyal dengan nol
+- Menghapus derau
+> Fourier menguraikan sinyal menjadi komponen frekuensi.
+? Apa itu keseimbangan Nash?
+- Hasil dengan total tertinggi
+- Strategi yang selalu menang
+* Keadaan di mana tidak ada pemain yang untung dengan menyimpang sendiri
+- Hasil acak
+> Setiap pemain sudah bereaksi terbaik terhadap yang lain.
+? Pada Prisoner's Dilemma, keseimbangan Nash adalah...
+- Saling bekerja sama
+* Saling berkhianat
+- Satu bekerja sama dan satu berkhianat
+- Tidak ada
+> Berkhianat adalah strategi dominan walau hasil bersama lebih buruk.
+:: summary
+Deret dan transformasi Fourier menguraikan fungsi atau sinyal menjadi frekuensi sinus. Teori permainan memakai matriks payoff, keseimbangan Nash, dan strategi campuran untuk memilih tindakan terbaik terhadap pemain lain.

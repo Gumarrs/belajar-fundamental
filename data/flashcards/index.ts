@@ -252,5 +252,113 @@ export const flashcards: Flashcard[] = [
       "deck": "Cost Control",
       "front": "Rumus GMROI?",
       "back": "Gross margin dollars ÷ average inventory cost (sebutkan periodenya)."
+  },
+  {
+    "id": "math-1",
+    "deck": "Matematika",
+    "front": "Sistem bilangan: urutan himpunan dari kecil ke besar?",
+    "back": "Asli ⊂ Bulat ⊂ Rasional ⊂ Real ⊂ Kompleks (irasional adalah real yang tidak rasional)."
+  },
+  {
+    "id": "math-2",
+    "deck": "Matematika",
+    "front": "Urutan operasi hitung?",
+    "back": "Kurung, pangkat/akar, kali/bagi (kiri ke kanan), tambah/kurang (kiri ke kanan)."
+  },
+  {
+    "id": "math-3",
+    "deck": "Matematika",
+    "front": "Rumus kuadrat (abc)?",
+    "back": "x = (−b ± √(b² − 4ac)) / 2a."
+  },
+  {
+    "id": "math-4",
+    "deck": "Matematika",
+    "front": "Definisi logaritma?",
+    "back": "log_a(b) = c berarti a^c = b."
+  },
+  {
+    "id": "math-5",
+    "deck": "Matematika",
+    "front": "Suku ke-n barisan aritmetika dan geometri?",
+    "back": "Aritmetika: a + (n−1)b. Geometri: a·r^(n−1)."
+  },
+  {
+    "id": "math-6",
+    "deck": "Matematika",
+    "front": "Rumus determinan matriks 2×2?",
+    "back": "ad − bc untuk [[a,b],[c,d]]."
+  },
+  {
+    "id": "math-7",
+    "deck": "Matematika",
+    "front": "Apa itu eigenvector?",
+    "back": "Vektor v tak nol dengan Av = λv; arahnya tidak berubah oleh transformasi, hanya diskalakan oleh λ."
+  },
+  {
+    "id": "math-8",
+    "deck": "Matematika",
+    "front": "Aturan rantai turunan?",
+    "back": "d/dx f(g(x)) = f'(g(x))·g'(x)."
+  },
+  {
+    "id": "math-9",
+    "deck": "Matematika",
+    "front": "Teorema Dasar Kalkulus?",
+    "back": "Integral tentu f dari a ke b = F(b) − F(a), dengan F antiturunan f."
+  },
+  {
+    "id": "math-10",
+    "deck": "Matematika",
+    "front": "Rumus Teorema Bayes?",
+    "back": "P(A|B) = P(B|A)·P(A) / P(B)."
+  },
+  {
+    "id": "math-11",
+    "deck": "Matematika",
+    "front": "Beda varians dan standar deviasi?",
+    "back": "Standar deviasi adalah akar kuadrat varians, satuannya sama dengan data."
+  },
+  {
+    "id": "math-12",
+    "deck": "Matematika",
+    "front": "Apa isi Teorema Limit Pusat?",
+    "back": "Rata-rata sampel besar mendekati distribusi normal, apa pun bentuk populasinya (varians terhingga)."
+  },
+  {
+    "id": "math-13",
+    "deck": "Matematika",
+    "front": "Kontraposisi dari p → q?",
+    "back": "¬q → ¬p, ekuivalen dengan p → q."
+  },
+  {
+    "id": "math-14",
+    "deck": "Matematika",
+    "front": "Permutasi vs kombinasi?",
+    "back": "Permutasi memperhatikan urutan: n!/(n−r)!; kombinasi tidak: n!/(r!(n−r)!)."
+  },
+  {
+    "id": "math-15",
+    "deck": "Matematika",
+    "front": "Langkah induksi matematika?",
+    "back": "Basis (P(1) benar) lalu langkah induksi (P(k) benar ⇒ P(k+1) benar)."
+  },
+  {
+    "id": "math-16",
+    "deck": "Matematika",
+    "front": "Apa itu galat (error) numerik?",
+    "back": "Selisih antara nilai hampiran dan nilai sebenarnya (absolut atau relatif)."
+  },
+  {
+    "id": "math-17",
+    "deck": "Matematika",
+    "front": "Entropi Shannon?",
+    "back": "H = −Σ p·log₂(p), ukuran ketidakpastian dalam bit."
+  },
+  {
+    "id": "math-18",
+    "deck": "Matematika",
+    "front": "Apa itu kongruensi modulo?",
+    "back": "a ≡ b (mod n) berarti n habis membagi (a − b)."
   }
 ]

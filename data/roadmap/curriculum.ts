@@ -7,6 +7,8 @@ const mod = (title: string, topics: string): Module => ({
   topics: topics.split(';').map(t => ({ id: slugify(t.trim()), title: t.trim() }))
 })
 
+const MATH = 'Matematika (Mathematics & Quantitative Sciences)'
+
 export const courses: Course[] = [
   {
     id: 'fundamentals', title: 'Programming Fundamentals', level: 'Beginner', icon: 'i-lucide-blocks',
@@ -105,6 +107,64 @@ export const courses: Course[] = [
       mod('Operasional dan Data', 'UOM dan Recipe; Sold Item dan Expected Usage; Stok dan Inventory Movement; Process Rendemen dan Waste; Alur Data Operasional'),
       mod('Analisis', 'Cost Driver; Variance Usage dan Penyusutan; Finding dan Corrective Action; Sales Mix dan Threshold Gap'),
       mod('Strategis dan Keuangan', 'Profit and Loss Forecasting dan KPI; Kamus Biaya dan Produksi; Anggaran dan EVM; ROI ROE NPV dan IRR; BEP dan GMROI; Case Study Margin Turun Waste Naik; Interview Bank dan Checklist 10 Hari')
+    ]
+  },
+  {
+    id: 'matematika-dasar', title: 'Matematika Dasar (Fundamental Mathematics)', level: 'Beginner', icon: 'i-lucide-sigma', category: MATH,
+    description: 'Bilangan, pecahan, persentase, pangkat, dan pengukuran sebagai fondasi semua matematika.',
+    modules: [
+      mod('Bilangan dan Operasi', 'Sistem Bilangan; Operasi Hitung; Pecahan dan Desimal'),
+      mod('Rasio dan Pengukuran', 'Persentase dan Perbandingan; Pangkat dan Akar; Dasar Pengukuran')
+    ]
+  },
+  {
+    id: 'aljabar-dan-fungsi', title: 'Aljabar dan Fungsi (Algebra & Functions)', level: 'Beginner', icon: 'i-lucide-variable', category: MATH,
+    description: 'Bentuk aljabar, persamaan, fungsi, logaritma, serta barisan dan deret.',
+    modules: [
+      mod('Aljabar', 'Dasar Aljabar; Persamaan dan Pertidaksamaan; Polinomial dan Faktorisasi'),
+      mod('Fungsi', 'Fungsi dan Grafik; Eksponen dan Logaritma; Barisan dan Deret')
+    ]
+  },
+  {
+    id: 'aljabar-linear', title: 'Aljabar Linear (Linear Algebra)', level: 'Intermediate', icon: 'i-lucide-grid-3x3', category: MATH,
+    description: 'Vektor, matriks, sistem persamaan linear, ruang vektor, dan eigenvalue.',
+    modules: [
+      mod('Vektor dan Matriks', 'Vektor dan Skalar; Matriks; Determinan dan Invers'),
+      mod('Sistem dan Ruang', 'Sistem Persamaan Linear; Ruang Vektor; Transformasi Linear')
+    ]
+  },
+  {
+    id: 'kalkulus', title: 'Kalkulus (Calculus)', level: 'Intermediate', icon: 'i-lucide-chart-line', category: MATH,
+    description: 'Trigonometri, limit, turunan, integral, dan pengantar kalkulus lanjut.',
+    modules: [
+      mod('Prakalkulus dan Limit', 'Trigonometri dan Prakalkulus; Limit dan Kekontinuan'),
+      mod('Diferensial', 'Diferensial (Turunan); Penerapan Turunan'),
+      mod('Integral dan Lanjutan', 'Integral; Penerapan Integral; Kalkulus Lanjut')
+    ]
+  },
+  {
+    id: 'statistika-dan-probabilitas', title: 'Statistika dan Probabilitas (Statistics & Probability)', level: 'Intermediate', icon: 'i-lucide-chart-bar', category: MATH,
+    description: 'Dari data dan statistik deskriptif sampai peluang, distribusi, inferensi, dan regresi.',
+    modules: [
+      mod('Dasar dan Deskriptif', 'Dasar Statistika; Statistika Deskriptif; Dasar Probabilitas'),
+      mod('Distribusi dan Inferensi', 'Distribusi Probabilitas; Statistika Inferensial; Analisis Data')
+    ]
+  },
+  {
+    id: 'logika-dan-matematika-diskrit', title: 'Logika Matematika dan Matematika Diskrit (Mathematical Logic & Discrete Mathematics)', level: 'Intermediate', icon: 'i-lucide-binary', category: MATH,
+    description: 'Logika, himpunan, pembuktian, kombinatorika, graf, dan aljabar Boolean.',
+    modules: [
+      mod('Logika dan Pembuktian', 'Logika Proposisi; Logika Predikat; Teori Himpunan dan Relasi; Teknik Pembuktian'),
+      mod('Matematika Diskrit', 'Kombinatorika; Teori Graf; Aljabar Boolean dan Rekurensi')
+    ]
+  },
+  {
+    id: 'matematika-lanjut', title: 'Matematika Lanjut (Advanced Mathematics)', level: 'Advanced', icon: 'i-lucide-infinity', category: MATH,
+    description: 'Analisis numerik, persamaan diferensial, optimisasi, analisis, aljabar abstrak, dan topik terapan.',
+    modules: [
+      mod('Metode dan Pemodelan', 'Analisis Numerik; Persamaan Diferensial; Optimisasi'),
+      mod('Analisis dan Aljabar Abstrak', 'Analisis Real dan Kompleks; Aljabar Abstrak dan Teori Bilangan'),
+      mod('Topik Terapan', 'Teori Informasi dan Proses Stokastik; Analisis Fourier dan Teori Permainan')
     ]
   }
 ]

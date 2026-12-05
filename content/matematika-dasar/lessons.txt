@@ -1,0 +1,535 @@
+=== sistem-bilangan | Sistem Bilangan
+:: definition
+"Bilangan" adalah lambang untuk menyatakan banyak, urutan, atau ukuran. Sistem bilangan adalah pengelompokan bilangan berdasarkan sifatnya, dari yang paling sederhana (bilangan asli) sampai yang paling luas (bilangan kompleks). Prasyarat: tidak ada, ini titik awal semua matematika.
+:: explanation
+Hampir semua hal di matematika berdiri di atas bilangan. Seperti peta kota, sistem bilangan memberi tahu kita "daerah" mana yang sedang kita pakai: untuk menghitung apel, mengukur suhu, membagi kue, atau menyelesaikan persamaan yang tak punya jawaban biasa.
+
+## 1. Bilangan asli, cacah, dan bulat
+
+Bilangan asli (natural numbers) adalah 1, 2, 3, ... yang dipakai untuk menghitung. Bilangan cacah (whole numbers) menambahkan 0. Bilangan bulat (integers) menambahkan bilangan negatif: ..., −2, −1, 0, 1, 2, ...
+
+Analogi: tangga di gedung. Lantai 1, 2, 3 adalah bilangan asli. Lantai dasar adalah 0. Basement B1, B2 adalah bilangan negatif.
+
+Contoh: suhu −5°C adalah bilangan bulat. Jumlah siswa di kelas (30) adalah bilangan asli.
+
+## 2. Bilangan rasional dan irasional
+
+Bilangan rasional (rational) adalah bilangan yang bisa ditulis sebagai pecahan a/b dengan a, b bilangan bulat dan b ≠ 0. Desimalnya berhenti (0,75) atau berulang (0,333...). Bilangan irasional (irrational) tidak bisa ditulis sebagai pecahan; desimalnya tak berhenti dan tak berpola, misalnya √2 dan π.
+
+Analogi: bilangan rasional seperti potongan kue yang bisa dinyatakan "3 dari 4 bagian". Bilangan irasional seperti panjang diagonal persegi satuan: ada panjangnya, tetapi tak pernah bisa dinyatakan sebagai perbandingan dua bilangan bulat.
+
+Contoh: 3/4 = 0,75 (rasional). √2 ≈ 1,41421356... (irasional). √9 = 3 itu rasional, karena hasilnya bulat.
+
+## 3. Bilangan real dan kompleks
+
+Bilangan real (real numbers) adalah gabungan rasional dan irasional; semuanya bisa digambar pada garis bilangan. Bilangan kompleks (complex numbers) berbentuk a + bi dengan i² = −1. Bilangan real adalah kasus khusus kompleks dengan b = 0.
+
+Analogi: garis bilangan real seperti jalan satu arah; bilangan kompleks menambahkan "sumbu samping" sehingga kita punya bidang datar.
+
+Contoh: persamaan x² + 1 = 0 tidak punya akar real, tetapi punya akar kompleks x = i atau x = −i. Modulus 3 + 4i adalah √(9+16) = 5.
+
+Hati-hati: bilangan 0,999... sama persis dengan 1, bukan "hampir 1". Dan komputer menyimpan desimal dengan biner, sehingga 0,1 + 0,2 tidak persis 0,3.
+
+Ringkasnya: asli ⊂ cacah ⊂ bulat ⊂ rasional ⊂ real ⊂ kompleks. Irasional adalah real yang bukan rasional.
+:: syntax
+```text
+ℕ asli      : 1, 2, 3, ...
+ℤ bulat     : ..., -2, -1, 0, 1, 2, ...
+ℚ rasional  : a/b, a,b ∈ ℤ, b ≠ 0
+irasional   : √2, π, e  (tak bisa a/b)
+ℝ real      : ℚ ∪ irasional
+ℂ kompleks  : a + bi, i² = -1
+ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ
+```
+:: example
+```python
+from fractions import Fraction
+import math
+
+print(Fraction(3, 4) + Fraction(1, 4))   # 1
+print(math.isqrt(49))                    # 7 (akar bulat)
+z = complex(3, 4)
+print(abs(z))                            # 5.0 (modulus)
+print((1 + 2j) * (3 - 1j))               # (5+5j)
+print(1j ** 2)                           # (-1+0j)
+```
+:: practical
+```python
+from fractions import Fraction
+
+print(0.1 + 0.2 == 0.3)                                  # False (galat biner)
+print(Fraction(1, 10) + Fraction(2, 10) == Fraction(3, 10))  # True (rasional eksak)
+
+import math
+print(math.sqrt(2) ** 2 == 2)    # False: √2 hanya aproksimasi
+print(math.isclose(math.sqrt(2) ** 2, 2))  # True
+```
+:: mistakes
+- Menganggap 0 sebagai bilangan asli (menurut definisi sekolah umum, asli mulai dari 1; 0 ada di bilangan cacah)
+- Mengira semua akar adalah irasional, padahal √16 = 4 itu rasional
+- Menyamakan "tak habis dibagi" dengan irasional; 1/3 berdesimal tak berhenti tetapi rasional
+- Membandingkan desimal komputer dengan == tanpa toleransi
+:: exercise
+Tentukan bilangan mana yang rasional: 0,25; √7; −3; √81; π. Lalu hitung modulus 5 + 12i dengan Python.
+:: solution
+```python
+import math
+# rasional: 0,25 (=1/4), -3, √81 (=9). Irasional: √7, π.
+print(abs(complex(5, 12)))   # 13.0
+print(math.isqrt(81))        # 9 -> bulat, jadi rasional
+```
+:: quiz
+? Bilangan manakah yang irasional?
+- 0,125
+- √49
+* √3
+- −7/2
+> √3 tidak bisa ditulis sebagai pecahan bilangan bulat.
+? Himpunan bagian yang benar adalah...
+- ℝ ⊂ ℚ
+- ℤ ⊂ ℕ
+- ℂ ⊂ ℝ
+* ℤ ⊂ ℚ
+> Setiap bilangan bulat n bisa ditulis n/1, sehingga bulat termasuk rasional.
+:: summary
+Bilangan tersusun berlapis: asli, cacah, bulat, rasional, real, dan kompleks. Rasional bisa ditulis a/b; irasional tidak; kompleks menambahkan i dengan i² = −1.
+
+=== operasi-hitung | Operasi Hitung
+:: definition
+"Operasi" berarti tindakan; operasi hitung adalah aturan untuk mengolah bilangan: penjumlahan, pengurangan, perkalian, dan pembagian. Urutan operasi (order of operations) adalah kesepakatan tentang operasi mana yang dikerjakan lebih dulu agar semua orang mendapat hasil yang sama. Prasyarat: Sistem Bilangan.
+:: explanation
+Kalau dua orang menghitung 8 + 2 × 3 dan mendapat jawaban berbeda, matematika jadi kacau. Karena itu ada aturan main yang disepakati bersama.
+
+## 1. Empat operasi dasar dan bilangan negatif
+
+Penjumlahan menggabungkan, pengurangan mencari selisih, perkalian adalah penjumlahan berulang, dan pembagian adalah pembagian rata. Dengan bilangan negatif: negatif × negatif = positif, negatif × positif = negatif. Mengurangi bilangan negatif sama dengan menambah.
+
+Analogi: berutang adalah bilangan negatif. "Menghapus utang" (mengurangi −5) sama saja dengan menambah uangmu 5.
+
+Contoh: −3 − (−5) = −3 + 5 = 2. (−4) × (−3) = 12. (−12) ÷ 4 = −3.
+
+## 2. Urutan operasi
+
+Urutan: kurung dulu, lalu pangkat dan akar, lalu perkalian dan pembagian (dari kiri ke kanan), terakhir penjumlahan dan pengurangan (dari kiri ke kanan). Di Indonesia sering disebut KaPangKaBaTaKu; di luar negeri PEMDAS atau BODMAS.
+
+Analogi: seperti urutan memakai pakaian. Kaus dalam dulu (kurung), baru jaket (tambah/kurang). Urutannya penting.
+
+Contoh:
+
+  8 + 2 × 3²      = 8 + 2 × 9 = 8 + 18 = 26
+  (8 + 2) × 3²    = 10 × 9 = 90
+  20 − 6 ÷ 2 × 3  = 20 − 3 × 3 = 20 − 9 = 11
+
+## 3. Pembagian dengan sisa
+
+Pembagian bilangan bulat dapat ditulis a = b × q + r dengan 0 ≤ r < b. Q adalah hasil bagi dan r adalah sisa. Ini dasar jam, kalender, dan banyak algoritma.
+
+Analogi: membagi 17 permen ke 5 anak. Tiap anak dapat 3, sisa 2 permen.
+
+Contoh: 17 = 5 × 3 + 2, jadi hasil bagi 3 dan sisa 2.
+
+Hati-hati: pembagian dengan 0 tidak terdefinisi. Dan −2² = −4, tetapi (−2)² = 4; tanda minus tanpa kurung berlaku setelah pangkat.
+
+Ringkasnya: kerjakan kurung, pangkat, kali/bagi, lalu tambah/kurang; kali/bagi sejajar dan dikerjakan dari kiri.
+:: syntax
+```text
+Urutan: ( )  →  pangkat/akar  →  × ÷ (kiri→kanan)  →  + − (kiri→kanan)
+a = b·q + r,  0 ≤ r < b
+(−)×(−) = (+)    (−)×(+) = (−)    a ÷ 0 tidak terdefinisi
+```
+:: example
+```python
+print(8 + 2 * 3 ** 2)        # 26
+print((8 + 2) * 3 ** 2)      # 90
+print(20 - 6 / 2 * 3)        # 11.0
+print(-3 - (-5))             # 2
+print((-4) * (-3))           # 12
+print(divmod(17, 5))         # (3, 2)
+```
+:: practical
+```python
+# Python membagi ke bawah (floor), bukan membuang desimal.
+print(-7 // 2)       # -4
+print(-7 % 2)        # 1
+print(int(-7 / 2))   # -3 (dipotong ke arah nol)
+print(-2 ** 2)       # -4
+print((-2) ** 2)     # 4
+```
+:: mistakes
+- Mengerjakan dari kiri ke kanan tanpa memperhatikan perkalian
+- Menganggap perkalian selalu lebih dulu dari pembagian (keduanya sejajar)
+- Salah tanda: −2² dianggap 4
+- Mengabaikan kurung bersarang
+:: exercise
+Hitung 12 − 3 × (2 + 4) ÷ 2 + 5² lalu cari hasil bagi dan sisa dari 100 ÷ 7.
+:: solution
+```python
+print(12 - 3 * (2 + 4) / 2 + 5 ** 2)   # 28.0
+print(divmod(100, 7))                  # (14, 2)
+```
+:: quiz
+? Hasil 6 + 4 × 2 adalah...
+- 20
+* 14
+- 12
+- 16
+> Perkalian lebih dulu: 4 × 2 = 8, lalu 6 + 8 = 14.
+? Nilai −3² − (−3)² adalah...
+- 0
+- 18
+- −9
+* −18
+> −3² = −9 dan (−3)² = 9, jadi −9 − 9 = −18.
+:: summary
+Gunakan urutan kurung, pangkat, kali/bagi, tambah/kurang. Perhatikan tanda negatif, dan ingat pembagian bersisa a = b·q + r.
+
+=== pecahan-dan-desimal | Pecahan dan Desimal
+:: definition
+"Pecahan" berasal dari kata "pecah", artinya bagian dari keseluruhan. Pecahan a/b menyatakan a bagian dari b bagian sama besar. Desimal adalah penulisan bilangan berbasis 10 dengan koma. Prasyarat: Operasi Hitung.
+:: explanation
+Pecahan dan desimal adalah dua cara menulis hal yang sama. Menguasainya membuat kamu tidak takut pada resep, diskon, dan rumus.
+
+## 1. Jenis pecahan dan penyederhanaan
+
+Pecahan biasa (proper) pembilang lebih kecil dari penyebut, misalnya 3/4. Pecahan tak sebenarnya (improper) pembilang ≥ penyebut, misalnya 7/3. Pecahan campuran (mixed) misalnya 2 1/3. Pecahan senilai: 1/2 = 2/4 = 3/6. Menyederhanakan berarti membagi pembilang dan penyebut dengan FPB-nya.
+
+Analogi: pizza dipotong 8 sama dengan dipotong 4; 2/8 dan 1/4 adalah porsi yang sama.
+
+Contoh: 18/24, FPB 18 dan 24 adalah 6, sehingga 18/24 = 3/4. Dan 7/3 = 2 1/3 karena 7 = 3 × 2 + 1.
+
+## 2. Operasi pecahan
+
+Tambah/kurang: samakan penyebut dulu. Kali: pembilang × pembilang, penyebut × penyebut. Bagi: kalikan dengan kebalikan.
+
+Analogi: menambah 1/2 jam dan 1/3 jam harus diubah ke menit (30 + 20) agar satuannya sama.
+
+Contoh: 2/3 + 3/4 = 8/12 + 9/12 = 17/12. 2/3 − 3/4 = −1/12. 2/3 × 3/4 = 1/2. 2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9.
+
+## 3. Konversi desimal
+
+Pecahan ke desimal: bagi pembilang dengan penyebut. Desimal berhenti seperti 3/8 = 0,375. Desimal berulang seperti 1/3 = 0,333... Desimal ke pecahan: 0,75 = 75/100 = 3/4. Untuk desimal berulang, misalnya x = 0,2727...: 100x − x = 27, sehingga x = 27/99 = 3/11.
+
+Analogi: kurs mata uang; nilainya sama, hanya "mata uang"-nya berbeda.
+
+Contoh: 0,125 = 125/1000 = 1/8.
+
+Hati-hati: jangan menjumlahkan penyebut (1/2 + 1/3 bukan 2/5). Dan hasil pecahan sebaiknya disederhanakan.
+
+Ringkasnya: samakan penyebut untuk tambah/kurang, kalikan langsung untuk kali, balik untuk bagi, dan sederhanakan dengan FPB.
+:: syntax
+```text
+a/b + c/d = (ad + bc)/(bd)
+a/b × c/d = ac/bd
+a/b ÷ c/d = a/b × d/c
+sederhana : bagi dengan FPB(a, b)
+campuran  : 7/3 = 2 1/3  (7 = 3·2 + 1)
+0,(27)    : x = 0,2727..  →  100x − x = 27  →  x = 27/99 = 3/11
+```
+:: example
+```python
+from fractions import Fraction
+
+print(Fraction(18, 24))                      # 3/4
+print(Fraction(2, 3) + Fraction(3, 4))       # 17/12
+print(Fraction(2, 3) - Fraction(3, 4))       # -1/12
+print(Fraction(2, 3) * Fraction(3, 4))       # 1/2
+print(Fraction(2, 3) / Fraction(3, 4))       # 8/9
+print(divmod(7, 3))                          # (2, 1) -> 2 1/3
+```
+:: practical
+```python
+from fractions import Fraction
+
+print(3 / 8)                      # 0.375
+print(1 / 3)                      # 0.3333333333333333
+print(Fraction("0.125"))          # 1/8
+print(Fraction(27, 99))           # 3/11  (0,2727...)
+print(float(Fraction(3, 11)))     # 0.2727272727272727
+```
+:: mistakes
+- Menjumlahkan pembilang dan penyebut sekaligus (1/2 + 1/3 = 2/5)
+- Lupa membalik pecahan saat membagi
+- Tidak menyederhanakan hasil akhir
+- Menganggap 0,333 sama persis dengan 1/3
+:: exercise
+Hitung 5/6 + 7/15 dan ubah 0,6363... menjadi pecahan paling sederhana.
+:: solution
+```python
+from fractions import Fraction
+print(Fraction(5, 6) + Fraction(7, 15))   # 13/10
+print(Fraction(63, 99))                   # 7/11
+```
+:: quiz
+? Bentuk paling sederhana dari 18/24 adalah...
+- 9/12
+- 2/3
+* 3/4
+- 6/8
+> FPB 18 dan 24 adalah 6, jadi 18/24 = 3/4.
+? 2/3 ÷ 3/4 sama dengan...
+* 8/9
+- 1/2
+- 9/8
+- 17/12
+> Bagi sama dengan kali kebalikan: 2/3 × 4/3 = 8/9.
+:: summary
+Pecahan senilai disederhanakan dengan FPB. Tambah/kurang butuh penyebut sama, kali langsung, bagi dengan kebalikan, dan desimal berulang bisa diubah dengan trik 100x − x.
+
+=== persentase-dan-perbandingan | Persentase dan Perbandingan
+:: definition
+"Persen" berasal dari bahasa Latin per centum, artinya "per seratus". Persentase menyatakan bagian dari 100. Perbandingan (rasio) membandingkan dua besaran, dan proporsi adalah kesamaan dua rasio. Prasyarat: Pecahan dan Desimal.
+:: explanation
+Persen ada di mana-mana: diskon, bunga, kadar lemak, nilai ujian. Rasio dan proporsi membantu menskalakan resep, peta, atau kecepatan kerja.
+
+## 1. Persentase dan diskon
+
+x% dari y adalah (x/100) × y. Diskon d% pada harga H menghasilkan harga bayar H × (1 − d/100). Persen perubahan adalah (baru − lama) ÷ lama × 100%.
+
+Analogi: persen seperti keping seratusan; 25% berarti ambil 25 keping dari 100.
+
+Contoh: harga Rp200.000 diskon 25% jadi 200.000 × 0,75 = Rp150.000. Gaji naik dari 4 juta ke 4,6 juta berarti naik 15%.
+
+## 2. Rasio dan proporsi
+
+Rasio a:b berarti a/b. Menyederhanakannya seperti pecahan: 12:18 = 2:3. Proporsi: a/b = c/d, sehingga a × d = b × c (kali silang).
+
+Analogi: resep kue untuk 4 orang dikali 2 untuk 8 orang; rasionya tetap.
+
+Contoh: 3/5 = x/20 → x = 12.
+
+## 3. Senilai dan berbalik nilai
+
+Senilai (proporsi langsung): jika satu naik, yang lain ikut naik dengan rasio sama. Berbalik nilai: jika satu naik, yang lain turun, dan hasil kalinya tetap.
+
+Analogi: bensin dan jarak itu senilai; pekerja dan lama pekerjaan itu berbalik nilai.
+
+Contoh: 5 kg apel Rp60.000, maka 8 kg adalah Rp96.000. Enam pekerja selesai dalam 12 hari; sembilan pekerja butuh 6 × 12 ÷ 9 = 8 hari.
+
+Hati-hati: diskon 20% lalu 10% bukan 30%. 100 → 80 → 72, total diskon 28%. Naik 10% lalu turun 10% jadi 99, bukan 100.
+
+Ringkasnya: persen = per seratus; hitung perubahan terhadap nilai awal; senilai pakai kali silang; berbalik nilai hasil kalinya tetap.
+:: syntax
+```text
+x% dari y         = x/100 × y
+harga diskon d%   = H × (1 − d/100)
+persen perubahan  = (baru − lama)/lama × 100%
+proporsi          : a/b = c/d  →  a·d = b·c
+berbalik nilai    : a1 × b1 = a2 × b2
+```
+:: example
+```python
+print(200000 * (1 - 25 / 100))           # 150000.0
+print((4_600_000 - 4_000_000) / 4_000_000 * 100)   # 15.0
+print(3 / 5 * 20)                        # 12.0
+print(60000 / 5 * 8)                     # 96000.0
+print(6 * 12 / 9)                        # 8.0
+```
+:: practical
+```python
+# diskon bertingkat 20% lalu 10%
+harga = 100
+akhir = harga * 0.8 * 0.9
+print(akhir, 100 - akhir)        # 72.0 28.0 -> total diskon 28%
+
+# naik 10% lalu turun 10%
+print(round(100 * 1.1 * 0.9, 6))    # 99.0
+```
+:: mistakes
+- Menjumlahkan diskon bertingkat
+- Menghitung persen perubahan terhadap nilai baru, bukan nilai awal
+- Memakai proporsi senilai untuk kasus berbalik nilai
+- Lupa mengubah persen ke desimal sebelum mengalikan
+:: exercise
+Sepatu Rp350.000 diskon 30%. Berapa harga bayar? Jika 8 mesin menyelesaikan pekerjaan dalam 15 hari, berapa hari untuk 10 mesin?
+:: solution
+```python
+print(round(350000 * 0.7))    # 245000
+print(8 * 15 / 10)     # 12.0
+```
+:: quiz
+? Diskon 20% disusul 10% setara diskon tunggal...
+- 30%
+- 25%
+- 32%
+* 28%
+> 0,8 × 0,9 = 0,72, jadi turun 28%.
+? Tiga pekerja menyelesaikan tugas dalam 20 hari. Lima pekerja menyelesaikannya dalam...
+- 33 hari
+- 15 hari
+* 12 hari
+- 8 hari
+> Berbalik nilai: 3 × 20 = 5 × t sehingga t = 12.
+:: summary
+Persen adalah per seratus. Hitung perubahan terhadap nilai awal, gunakan kali silang untuk proporsi, dan bedakan senilai dengan berbalik nilai.
+
+=== pangkat-dan-akar | Pangkat dan Akar
+:: definition
+Pangkat (eksponen) adalah perkalian berulang: aⁿ berarti a dikali dirinya sendiri n kali. Akar adalah kebalikannya: ⁿ√a adalah bilangan yang jika dipangkatkan n menghasilkan a. Prasyarat: Operasi Hitung dan Pecahan.
+:: explanation
+Pangkat membuat bilangan sangat besar atau sangat kecil bisa ditulis ringkas, dan akar membantu mencari sisi persegi atau nilai pertumbuhan.
+
+## 1. Eksponen dan sifat-sifatnya
+
+aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; (ab)ⁿ = aⁿbⁿ; a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ.
+
+Analogi: pangkat seperti tumpukan dobel: 2³ berarti melipat dua tiga kali, dari 1 menjadi 2, 4, 8.
+
+Contoh: 2³ × 2⁴ = 2⁷ = 128. 5⁻² = 1/25. (3²)³ = 3⁶ = 729.
+
+## 2. Akar kuadrat dan akar pangkat tiga
+
+√a adalah bilangan tak negatif yang kuadratnya a. ∛a adalah bilangan yang pangkat tiganya a. Akar adalah pangkat pecahan: a^(1/n) = ⁿ√a.
+
+Analogi: mencari sisi persegi dari luasnya. Luas 144 berarti sisi 12.
+
+Contoh: √144 = 12, ∛27 = 3, 8^(2/3) = (∛8)² = 4.
+
+## 3. Bentuk akar
+
+Menyederhanakan: √50 = √(25×2) = 5√2. Menjumlah: akar sejenis bisa dijumlah, √18 + √8 = 3√2 + 2√2 = 5√2. Merasionalkan penyebut: 1/√2 = √2/2, dan 1/(√3 − 1) = (√3 + 1)/2.
+
+Analogi: menyederhanakan akar seperti mengeluarkan "kotak sempurna" dari dalam kantong.
+
+Contoh: 6/√3 = 6√3/3 = 2√3.
+
+Hati-hati: √(a + b) bukan √a + √b. Dan √x² = |x|, bukan x.
+
+Ringkasnya: kuasai enam sifat pangkat, ingat akar = pangkat pecahan, dan sederhanakan bentuk akar dengan mengeluarkan kuadrat sempurna.
+:: syntax
+```text
+aᵐ·aⁿ = aᵐ⁺ⁿ    aᵐ/aⁿ = aᵐ⁻ⁿ    (aᵐ)ⁿ = aᵐⁿ    (ab)ⁿ = aⁿbⁿ
+a⁰ = 1          a⁻ⁿ = 1/aⁿ      a^(1/n) = ⁿ√a
+√(ab) = √a·√b  (a,b ≥ 0)
+1/√a = √a / a
+```
+:: example
+```python
+import math
+print(2 ** 3 * 2 ** 4)                 # 128
+print(5 ** -2)                         # 0.04
+print((3 ** 2) ** 3)                   # 729
+print(math.sqrt(144))                  # 12.0
+print(round(27 ** (1 / 3), 9))         # 3.0
+print(round(8 ** (2 / 3), 9))           # 4.0
+```
+:: practical
+```python
+import math
+print(math.isclose(math.sqrt(50), 5 * math.sqrt(2)))                    # True
+print(math.isclose(math.sqrt(18) + math.sqrt(8), 5 * math.sqrt(2)))     # True
+print(math.isclose(1 / math.sqrt(2), math.sqrt(2) / 2))                 # True
+print(math.isclose(6 / math.sqrt(3), 2 * math.sqrt(3)))                 # True
+print(math.sqrt((-3) ** 2))                                             # 3.0 -> |x|
+```
+:: mistakes
+- Menulis √(a + b) = √a + √b
+- Mengira a⁰ = 0
+- Mengalikan pangkat saat bilangan pokok dijumlah, (a+b)² = a² + b²
+- Lupa bahwa √x² = |x|
+:: exercise
+Sederhanakan √72 + √32 dan hitung 2⁻³ × 2⁵.
+:: solution
+```python
+import math
+print(math.isclose(math.sqrt(72) + math.sqrt(32), 10 * math.sqrt(2)))  # True: 6√2 + 4√2
+print(2 ** -3 * 2 ** 5)                                                # 4.0
+```
+:: quiz
+? Nilai 4⁻¹ adalah...
+- −4
+- 1/16
+* 1/4
+- 4
+> a⁻ⁿ = 1/aⁿ, jadi 4⁻¹ = 1/4.
+? √50 dapat disederhanakan menjadi...
+- 2√5
+* 5√2
+- 25√2
+- 10√5
+> √50 = √(25×2) = 5√2.
+:: summary
+Sifat pangkat memudahkan hitungan, akar adalah pangkat pecahan, dan bentuk akar disederhanakan dengan mengeluarkan kuadrat sempurna lalu merasionalkan penyebut.
+
+=== dasar-pengukuran | Dasar Pengukuran
+:: definition
+"Ukur" adalah membandingkan suatu besaran dengan satuan baku. Dasar pengukuran mencakup satuan, konversi, pembulatan, estimasi, dan notasi ilmiah. Prasyarat: Persentase dan Pangkat.
+:: explanation
+Angka tanpa satuan nyaris tak bermakna. 5 itu apa, 5 meter atau 5 kilometer? Pengukuran membuat angka bisa dipakai di dunia nyata.
+
+## 1. Satuan dan konversi
+
+Satuan internasional (SI): meter (panjang), kilogram (massa), sekon/detik (waktu). Awalan: kilo = 1000, centi = 1/100, mili = 1/1000. Untuk konversi, kalikan dengan faktor yang tepat.
+
+Analogi: menukar uang ke mata uang lain; nilainya sama, hanya satuannya beda.
+
+Contoh: 2,5 jam = 2,5 × 3600 = 9000 detik. 72 km/jam = 72 × 1000 ÷ 3600 = 20 m/s. 1 m² = 10.000 cm² (karena 100 × 100).
+
+## 2. Pembulatan dan estimasi
+
+Pembulatan memotong angka ke ketelitian tertentu. Aturan umum: 5 ke atas dibulatkan naik. Estimasi memakai angka mudah untuk perkiraan cepat.
+
+Analogi: menyebut harga "kurang lebih sepuluh ribu" padahal Rp9.850.
+
+Contoh: 3,14159 dibulatkan 2 desimal menjadi 3,14. Estimasi 49 × 21 ≈ 50 × 20 = 1000 (nilai sebenarnya 1029).
+
+## 3. Notasi ilmiah
+
+Bentuk a × 10ⁿ dengan 1 ≤ a < 10. Cocok untuk bilangan sangat besar atau kecil.
+
+Analogi: seperti memakai "juta" atau "miliar" agar tidak menulis banyak nol.
+
+Contoh: 45.000.000 = 4,5 × 10⁷. 0,00032 = 3,2 × 10⁻⁴.
+
+Hati-hati: round() di Python membulatkan setengah ke genap (round(2.5) = 2), bukan selalu naik. Dan konversi satuan luas atau volume memakai faktor dikuadratkan atau dipangkatkan tiga.
+
+Ringkasnya: tulis satuan, konversi dengan faktor yang benar, bulatkan sesuai kebutuhan, dan pakai notasi ilmiah untuk bilangan ekstrem.
+:: syntax
+```text
+1 km = 1000 m    1 jam = 3600 s    1 L = 1000 mL
+1 m² = 10.000 cm²   1 m³ = 1.000.000 cm³
+notasi ilmiah : a × 10ⁿ,  1 ≤ a < 10
+```
+:: example
+```python
+print(2.5 * 3600)             # 9000.0
+print(72 * 1000 / 3600)       # 20.0
+print(100 * 100)              # 10000 (cm² dalam 1 m²)
+print(f"{45000000:.2e}")      # 4.50e+07
+print(f"{0.00032:.1e}")       # 3.2e-04
+```
+:: practical
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+print(round(2.5), round(3.5))     # 2 4 (setengah ke genap)
+print(Decimal("2.5").quantize(Decimal("1"), rounding=ROUND_HALF_UP))   # 3
+print(round(3.14159, 2))          # 3.14
+print(49 * 21, 50 * 20)           # 1029 1000
+```
+:: mistakes
+- Lupa mengkuadratkan faktor konversi untuk luas
+- Mengira round() selalu membulatkan 5 naik
+- Membulatkan di setiap langkah sehingga galat menumpuk
+- Menulis notasi ilmiah dengan koefisien di luar 1 sampai 10
+:: exercise
+Ubah 90 km/jam ke m/s dan tulis 0,000075 dalam notasi ilmiah.
+:: solution
+```python
+print(90 * 1000 / 3600)      # 25.0
+print(f"{0.000075:.1e}")     # 7.5e-05
+```
+:: quiz
+? 5 L sama dengan...
+- 50 mL
+- 500 mL
+* 5000 mL
+- 50.000 mL
+> 1 L = 1000 mL.
+? Notasi ilmiah dari 45.000.000 adalah...
+- 45 × 10⁶
+- 0,45 × 10⁸
+- 4,5 × 10⁶
+* 4,5 × 10⁷
+> Koefisien harus antara 1 dan 10, jadi 4,5 × 10⁷.
+:: summary
+Pengukuran memerlukan satuan yang jelas, konversi dengan faktor tepat, pembulatan sesuai ketelitian, estimasi cepat, dan notasi ilmiah untuk angka ekstrem.

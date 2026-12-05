@@ -4,6 +4,10 @@ Platform belajar programming interaktif, **local-first** dan tanpa backend: tida
 
 ## Perubahan terbaru
 
+- **22 topik "Segera hadir" kini punya materi lengkap**: Python OOP (Classes, Inheritance, Encapsulation, Polymorphism, Abstraction), 13 topik Data Structures (String, Multidimensional Array, Singly/Doubly/Circular Linked List, Circular Queue, Deque, Hash Map, Set, AVL Tree, Priority Queue, Trie, Disjoint Set), dan 4 topik Algorithms (Heap Sort, Dijkstra, Topological Sort, Union Find). Semua topik di roadmap sekarang sudah tertulis (225 dari 225); semua kode contoh sudah dijalankan.
+
+- **Kategori baru: Matematika (Mathematics & Quantitative Sciences)** dengan 7 course dan 45 materi tertulis, disusun dari dasar ke lanjut: Matematika Dasar, Aljabar dan Fungsi, Aljabar Linear, Kalkulus, Statistika dan Probabilitas, Logika Matematika dan Matematika Diskrit, Matematika Lanjut. Setiap bullet kurikulum menjadi satu materi yang membahas semua subtopiknya. Struktur: kategori (field opsional `category` pada `Course`) → course → chapter (module) → lesson. Halaman Learning Roadmap kini mengelompokkan course per kategori; course lama otomatis masuk "Programming & Engineering" dan tidak diubah. Ada 18 flashcard (deck "Matematika"). Semua blok Python dijalankan tanpa error.
+
 - **2 course baru** (dari modul "System Problem Solving, AI Engineering & Cost Control F&B"):
   - `system-problem-solving` — *System Problem Solving & AI Engineering*: 22 materi (framework troubleshooting, metrics, kasus interview, memakai AI secara bertanggung jawab, system design, idempotency, cloud cost, interview bank).
   - `cost-control` — *Cost Control F&B*: 19 materi (margin ideal/expected/actual, COGS, UOM & recipe, stok, waste, cost driver, variance, finding, kamus biaya, EVM, ROI/NPV/IRR, BEP, GMROI, case study, checklist 10 hari).
@@ -64,7 +68,7 @@ Atau lewat CLI: `npx vercel` lalu `npx vercel --prod`.
 | Area | Isi |
 |---|---|
 | Dashboard | Progress, materi dan soal selesai, continue learning, daily challenge, aktivitas |
-| Learning | 11 course, 180 topik, **158 materi tertulis**, quiz, bookmark, progress |
+| Learning | 18 course, 225 topik, **225 materi tertulis**, quiz, bookmark, progress |
 | Playground | Monaco, Python (Pyodide), JavaScript (Web Worker), SQL (sql.js), input, output xterm, history |
 | Challenges | 133 soal coding (JavaScript dan Python, termasuk 21 Hard dan 7 soal debugging) + 36 soal SQL; Accepted / Wrong Answer / Runtime Error |
 | Visualizer | Array, Dynamic Array, Linked List, Stack, Queue, Binary Tree, BST, Heap, Graph, 5 algoritma sorting |
@@ -73,7 +77,6 @@ Atau lewat CLI: `npx vercel` lalu `npx vercel --prod`.
 
 ## Keterbatasan
 
-- 22 topik lanjutan baru berupa kerangka dan ditandai **Segera hadir** di roadmap.
 - Materi bersifat ringkas: satu quiz per materi.
 - Database SQL Playground tidak disimpan; refresh atau pindah halaman mengembalikan data sampel. Database ini juga terpisah dari mode SQL di Code Playground.
 - Input program diisi sebelum Run (tidak interaktif di terminal).

@@ -1,0 +1,585 @@
+=== dasar-aljabar | Dasar Aljabar
+:: definition
+"Aljabar" berasal dari kata Arab al-jabr, yang berarti "menyatukan bagian yang patah". Aljabar memakai huruf (variabel) untuk mewakili bilangan yang belum diketahui atau yang bisa berubah, sehingga aturan umum bisa ditulis ringkas. Prasyarat: Operasi Hitung dan Pangkat.
+:: explanation
+Kalau aritmetika berbicara tentang bilangan tertentu, aljabar berbicara tentang pola umum. Satu rumus aljabar menggantikan seribu contoh angka.
+
+## 1. Variabel, konstanta, koefisien, dan suku
+
+Variabel (variable) adalah huruf pengganti bilangan, misalnya x. Konstanta (constant) adalah bilangan tetap. Koefisien (coefficient) adalah angka di depan variabel. Suku (term) adalah bagian yang dipisah tanda + atau −. Bentuk aljabar adalah gabungan suku-suku.
+
+Analogi: variabel seperti kotak kosong dengan label; koefisien menyatakan berapa kotak yang kamu punya.
+
+Contoh: pada 3x² − 5x + 7, suku-sukunya 3x², −5x, dan 7. Koefisien x² adalah 3, koefisien x adalah −5, konstantanya 7.
+
+## 2. Menyederhanakan bentuk aljabar
+
+Suku sejenis (variabel dan pangkat sama) boleh dijumlah atau dikurang. Sifat distributif: a(b + c) = ab + ac.
+
+Analogi: 3 apel + 5 apel − 2 apel = 6 apel; tetapi apel dan jeruk tidak bisa digabung.
+
+Contoh: 3x + 5x − 2x = 6x. 2(3x − 4) − 5(x − 2) = 6x − 8 − 5x + 10 = x + 2.
+
+## 3. Substitusi (mengevaluasi)
+
+Substitusi artinya mengganti variabel dengan bilangan lalu menghitung. Ini cara terbaik memeriksa hasil penyederhanaan.
+
+Analogi: memasukkan koin ke mesin; mesin (rumus) mengeluarkan hasil sesuai koin.
+
+Contoh: untuk f = 3x² − x + 1 dengan x = 2: 12 − 2 + 1 = 11.
+
+Hati-hati: 2x tidak sama dengan x². Dan tanda minus di depan kurung membalik semua tanda di dalamnya.
+
+Ringkasnya: kenali variabel, koefisien, dan suku; gabungkan hanya suku sejenis; periksa dengan substitusi.
+:: syntax
+```text
+bentuk aljabar : 3x² − 5x + 7   (3 suku)
+sejenis        : 3x + 5x = 8x   (x² dan x tidak sejenis)
+distributif    : a(b + c) = ab + ac
+substitusi     : x = 2  →  3(2)² − 2 + 1 = 11
+```
+:: example
+```python
+f = lambda x: 3 * x ** 2 - x + 1
+print(f(2))                      # 11
+
+kiri = lambda x: 2 * (3 * x - 4) - 5 * (x - 2)
+kanan = lambda x: x + 2
+print(kiri(7), kanan(7))         # 9 9
+```
+:: practical
+```python
+# uji bahwa dua bentuk aljabar setara untuk banyak nilai x
+ok = all(
+    (3 * x + 5 * x - 2 * x) == 6 * x
+    and 2 * (3 * x - 4) - 5 * (x - 2) == x + 2
+    for x in range(-10, 11)
+)
+print(ok)   # True
+```
+:: mistakes
+- Menjumlahkan suku tak sejenis (3x + 2x² = 5x³)
+- Lupa mengalikan semua suku saat distributif
+- Tanda minus di depan kurung tidak membalik tanda dalam kurung
+- Menganggap 2x berarti x²
+:: exercise
+Sederhanakan 4(x + 3) − 2(2x − 5) dan hitung nilainya saat x = 4.
+:: solution
+```python
+# 4x + 12 − 4x + 10 = 22
+f = lambda x: 4 * (x + 3) - 2 * (2 * x - 5)
+print(f(4), f(100))   # 22 22
+```
+:: quiz
+? Koefisien x pada 7 − 4x + x² adalah...
+- 7
+- 1
+* −4
+- 4
+> Koefisien membawa tanda: −4.
+? Bentuk sederhana 5x + 3 − 2x + 4 adalah...
+- 7x + 7
+- 3x − 1
+- 10x + 7
+* 3x + 7
+> 5x − 2x = 3x dan 3 + 4 = 7.
+:: summary
+Aljabar memakai variabel untuk pola umum. Gabungkan suku sejenis, gunakan sifat distributif, dan periksa dengan substitusi.
+
+=== persamaan-dan-pertidaksamaan | Persamaan dan Pertidaksamaan
+:: definition
+Persamaan (equation) adalah pernyataan bahwa dua bentuk bernilai sama, ditandai "=". Pertidaksamaan (inequality) membandingkan dengan <, >, ≤, ≥. Menyelesaikannya berarti mencari nilai variabel yang membuat pernyataan benar. Prasyarat: Dasar Aljabar.
+:: explanation
+Persamaan itu seperti timbangan seimbang: apa pun yang kamu lakukan pada satu sisi harus dilakukan juga pada sisi lain.
+
+## 1. Persamaan dan pertidaksamaan linear satu variabel
+
+Isolasi variabel dengan operasi balik. Untuk pertidaksamaan, caranya sama, kecuali jika dikalikan atau dibagi bilangan negatif, tanda dibalik.
+
+Analogi: timbangan dua lengan. Pertidaksamaan seperti timbangan yang miring.
+
+Contoh: 3x − 7 = 11 → 3x = 18 → x = 6. Lalu −2x + 3 > 11 → −2x > 8 → x < −4 (tanda dibalik).
+
+## 2. Persamaan dan pertidaksamaan kuadrat
+
+Persamaan kuadrat ax² + bx + c = 0 diselesaikan dengan pemfaktoran atau rumus abc: x = (−b ± √D) / 2a, dengan diskriminan D = b² − 4ac. D > 0: dua akar real; D = 0: satu akar kembar; D < 0: tidak ada akar real.
+
+Analogi: bola yang dilempar ke atas melewati ketinggian tertentu dua kali (naik dan turun); itu dua akar.
+
+Contoh: x² − 5x + 6 = 0 → (x−2)(x−3) = 0 → x = 2 atau 3. Pertidaksamaan x² − 5x + 6 < 0 benar untuk 2 < x < 3. Persamaan x² + 2x + 5 = 0 punya D = −16 sehingga tak ada akar real.
+
+## 3. Sistem persamaan linear (SPLDV dan SPLTV)
+
+SPLDV: dua persamaan dua variabel. SPLTV: tiga persamaan tiga variabel. Metode: substitusi, eliminasi, atau gabungan.
+
+Analogi: dua petunjuk tentang dua orang yang belum diketahui; keduanya perlu dipakai bersama untuk menemukan jawabannya.
+
+Contoh SPLDV: x + y = 5 dan x − y = 1 → 2x = 6 → x = 3, y = 2. Contoh SPLTV: x + y + z = 6; x − y + z = 2; 2x + y − z = 1 memberi x = 1, y = 2, z = 3.
+
+Hati-hati: jangan lupa membalik tanda saat mengalikan atau membagi dengan bilangan negatif, dan periksa hasil dengan substitusi.
+
+Ringkasnya: perlakukan persamaan seperti timbangan, pakai rumus abc untuk kuadrat, dan pakai eliminasi untuk sistem.
+:: syntax
+```text
+linear      : ax + b = c  →  x = (c − b)/a
+pertidak.   : kalikan/bagi bilangan negatif → balik tanda
+kuadrat     : x = (−b ± √(b² − 4ac)) / 2a
+diskriminan : D > 0 dua akar, D = 0 kembar, D < 0 tak real
+SPLDV       : eliminasi / substitusi
+```
+:: example
+```python
+import math
+
+print((11 + 7) / 3)                  # 6.0
+a, b, c = 1, -5, 6
+D = b * b - 4 * a * c
+print(D)                             # 1
+print((-b + math.sqrt(D)) / (2 * a), (-b - math.sqrt(D)) / (2 * a))  # 3.0 2.0
+
+# SPLDV: x + y = 5, x - y = 1
+x = (5 + 1) / 2
+y = 5 - x
+print(x, y)                          # 3.0 2.0
+```
+:: practical
+```python
+import cmath
+from fractions import Fraction
+
+# akar kompleks bila D < 0: x² + 2x + 5 = 0
+D = 2 * 2 - 4 * 1 * 5
+print(D)                                      # -16
+print((-2 + cmath.sqrt(D)) / 2)               # (-1+2j)
+
+# SPLTV dengan eliminasi Gauss sederhana
+A = [[1, 1, 1, 6], [1, -1, 1, 2], [2, 1, -1, 1]]
+A = [[Fraction(v) for v in r] for r in A]
+n = 3
+for i in range(n):
+    p = next(r for r in range(i, n) if A[r][i] != 0)
+    A[i], A[p] = A[p], A[i]
+    A[i] = [v / A[i][i] for v in A[i]]
+    for r in range(n):
+        if r != i:
+            f = A[r][i]
+            A[r] = [a - f * b for a, b in zip(A[r], A[i])]
+print([str(A[i][3]) for i in range(n)])        # ['1', '2', '3']
+
+# daerah x² − 5x + 6 < 0
+print([x for x in range(0, 6) if x * x - 5 * x + 6 < 0])   # [] (di antara 2 dan 3 tak ada bulat)
+print(2.5 ** 2 - 5 * 2.5 + 6 < 0)                          # True
+```
+:: mistakes
+- Tidak membalik tanda pertidaksamaan saat dibagi bilangan negatif
+- Menyelesaikan x² = 9 hanya dengan x = 3, padahal ada juga x = −3
+- Salah menghitung diskriminan (lupa kurung pada b²)
+- Tidak memeriksa jawaban dengan substitusi
+:: exercise
+Selesaikan 5x − 3 ≤ 2x + 9 dan 2x² − 7x + 3 = 0.
+:: solution
+```python
+import math
+print((9 + 3) / 3)   # x ≤ 4
+D = 49 - 24
+print((7 + math.sqrt(D)) / 4, (7 - math.sqrt(D)) / 4)   # 3.0 0.5
+```
+:: quiz
+? Penyelesaian −2x + 3 > 11 adalah...
+- x > −4
+* x < −4
+- x > 4
+- x < 4
+> Membagi −2 membalik tanda: x < −4.
+? Persamaan x² + 2x + 5 = 0 memiliki...
+- dua akar real berbeda
+- satu akar real kembar
+* tidak ada akar real
+- akar 0
+> D = 4 − 20 = −16 < 0.
+:: summary
+Selesaikan linear dengan operasi balik, kuadrat dengan pemfaktoran atau rumus abc, dan sistem dengan eliminasi atau substitusi. Balik tanda pertidaksamaan saat dikali atau dibagi negatif.
+
+=== polinomial-dan-faktorisasi | Polinomial dan Faktorisasi
+:: definition
+"Poli" berarti banyak dan "nomial" berarti suku; polinomial (suku banyak) adalah bentuk aljabar dengan pangkat bulat tak negatif seperti 2x³ − x + 4. Faktorisasi adalah menuliskan polinomial sebagai hasil kali faktor-faktornya. Prasyarat: Dasar Aljabar dan Persamaan.
+:: explanation
+Faktorisasi mirip memecah bilangan menjadi faktor prima, seperti 12 = 2 × 2 × 3. Begitu polinomial terfaktor, mencari akarnya jadi mudah.
+
+## 1. Operasi suku banyak
+
+Derajat polinomial adalah pangkat tertinggi. Penjumlahan: gabungkan suku sejenis. Perkalian: distribusikan setiap suku.
+
+Analogi: menggandakan resep dua tahap, setiap bahan tahap pertama dikalikan setiap bahan tahap kedua.
+
+Contoh: (x + 2)(x² − 3x + 1) = x³ − 3x² + x + 2x² − 6x + 2 = x³ − x² − 5x + 2.
+
+## 2. Pemfaktoran
+
+Cara: faktor persekutuan, selisih kuadrat, trinomial. Untuk x² + bx + c, cari dua bilangan yang hasil kalinya c dan jumlahnya b.
+
+Analogi: membongkar mainan menjadi bagian-bagiannya; hasil susunan ulang harus sama.
+
+Contoh: x² − 9 = (x − 3)(x + 3). x² + 5x + 6 = (x + 2)(x + 3). 2x² + 7x + 3 = (2x + 1)(x + 3).
+
+## 3. Identitas aljabar dan teorema sisa
+
+Identitas: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; a² − b² = (a − b)(a + b); a³ + b³ = (a + b)(a² − ab + b²); a³ − b³ = (a − b)(a² + ab + b²). Teorema sisa: sisa pembagian P(x) oleh (x − k) adalah P(k). Jika P(k) = 0, maka (x − k) adalah faktor.
+
+Analogi: P(k) seperti mengecek apakah pintu k terbuka; kalau nol, "pintu" itu faktor.
+
+Contoh: x³ − 6x² + 11x − 6 punya P(1) = 1 − 6 + 11 − 6 = 0, sehingga terfaktor menjadi (x − 1)(x − 2)(x − 3).
+
+Hati-hati: (a + b)² bukan a² + b²; suku tengah 2ab tidak boleh hilang.
+
+Ringkasnya: kalikan dengan distribusi, faktorkan dengan pola, dan gunakan teorema sisa untuk mencari faktor.
+:: syntax
+```text
+(a+b)² = a² + 2ab + b²       (a−b)² = a² − 2ab + b²
+a² − b² = (a−b)(a+b)
+a³ + b³ = (a+b)(a² − ab + b²)   a³ − b³ = (a−b)(a² + ab + b²)
+Teorema sisa : P(x) ÷ (x−k) bersisa P(k)
+x² + bx + c  : cari p·q = c dan p + q = b  →  (x+p)(x+q)
+```
+:: example
+```python
+def mul(p, q):
+    """kalikan polinomial (koefisien dari pangkat tertinggi)"""
+    r = [0] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(q):
+            r[i + j] += a * b
+    return r
+
+print(mul([1, 2], [1, -3, 1]))        # [1, -1, -5, 2]
+print(mul([1, -3], [1, 3]))           # [1, 0, -9]
+print(mul([2, 1], [1, 3]))            # [2, 7, 3]
+```
+:: practical
+```python
+def P(coefs, x):
+    r = 0
+    for c in coefs:
+        r = r * x + c        # metode Horner
+    return r
+
+print(P([1, -1, -5, 2], 1))           # -3 (sisa jika dibagi x−1)
+f = [1, -6, 11, -6]
+print([P(f, k) for k in (1, 2, 3, 4)])  # [0, 0, 0, 6]
+
+a, b = 7, 3
+print((a + b) ** 2 == a * a + 2 * a * b + b * b)   # True
+print(a ** 3 - b ** 3 == (a - b) * (a * a + a * b + b * b))  # True
+```
+:: mistakes
+- Menulis (a + b)² = a² + b²
+- Lupa mencari faktor persekutuan paling dulu
+- Salah tanda saat memfaktorkan trinomial
+- Menganggap sisa pembagian oleh (x − k) adalah P(−k)
+:: exercise
+Faktorkan x² − 7x + 12 dan hitung sisa x³ + 2x − 5 dibagi (x − 2).
+:: solution
+```python
+# (x − 3)(x − 4); sisa = P(2)
+print(3 * 4, 3 + 4)                      # 12 7
+print(2 ** 3 + 2 * 2 - 5)                # 7
+```
+:: quiz
+? Faktor dari x² − 9 adalah...
+- (x − 3)²
+- (x + 9)(x − 1)
+* (x − 3)(x + 3)
+- (x + 3)²
+> Selisih kuadrat: a² − b² = (a − b)(a + b).
+? Jika P(2) = 0, maka...
+- (x + 2) adalah faktor
+* (x − 2) adalah faktor
+- sisa pembagian oleh (x − 2) adalah 2
+- P(x) tak punya akar
+> Teorema faktor: P(k) = 0 berarti (x − k) faktor.
+:: summary
+Polinomial dikalikan dengan distribusi dan difaktorkan dengan pola atau identitas. Teorema sisa menghubungkan nilai P(k) dengan sisa pembagian dan faktor.
+
+=== fungsi-dan-grafik | Fungsi dan Grafik
+:: definition
+"Fungsi" berasal dari bahasa Latin functio, yang berarti pelaksanaan. Fungsi adalah aturan yang memasangkan setiap anggota himpunan asal (domain) dengan tepat satu anggota himpunan tujuan. Prasyarat: Persamaan dan Bentuk Aljabar.
+:: explanation
+Fungsi seperti mesin: masukkan x, keluar tepat satu hasil f(x).
+
+## 1. Domain, kodomain, dan range
+
+Domain (daerah asal) adalah semua x yang boleh dimasukkan. Kodomain (daerah kawan) adalah himpunan tujuan. Range (daerah hasil) adalah nilai yang benar-benar muncul.
+
+Analogi: kodomain seperti daftar hadiah di lemari, range adalah hadiah yang benar-benar dibagikan.
+
+Contoh: f(x) = √(x − 2) punya domain x ≥ 2 dan range y ≥ 0. f(x) = 1/(x − 1) punya domain x ≠ 1.
+
+## 2. Komposisi dan invers
+
+Komposisi (f ∘ g)(x) = f(g(x)): hasil g dimasukkan ke f. Invers f⁻¹ mengembalikan hasil ke masukan; hanya ada jika f satu-satu (one-to-one).
+
+Analogi: komposisi seperti dua mesin berantai; invers seperti tombol undo.
+
+Contoh: f(x) = 2x + 1 dan g(x) = x². Maka f(g(x)) = 2x² + 1, sedangkan g(f(x)) = (2x + 1)² = 4x² + 4x + 1. Invers f(x) = 2x + 1 adalah f⁻¹(x) = (x − 1)/2.
+
+## 3. Koordinat Kartesius dan grafik
+
+Titik (x, y) pada bidang dengan sumbu x mendatar dan sumbu y tegak. Grafik fungsi adalah kumpulan titik (x, f(x)). Jarak dua titik: √((x₂−x₁)² + (y₂−y₁)²). Gradien garis: (y₂−y₁)/(x₂−x₁).
+
+Analogi: koordinat seperti nomor kursi di bioskop: baris dan nomor.
+
+Contoh: titik (1, 2) dan (4, 6) berjarak √(9 + 16) = 5. Garis y = 2x − 4 memotong sumbu x di (2, 0) dan sumbu y di (0, −4).
+
+Hati-hati: komposisi tidak komutatif (f∘g ≠ g∘f pada umumnya), dan f⁻¹ bukan 1/f.
+
+Ringkasnya: tentukan domain, susun komposisi dari dalam ke luar, tukar peran x dan y untuk invers, dan baca grafik pada bidang Kartesius.
+:: syntax
+```text
+f : A → B       domain = A, kodomain = B, range ⊆ B
+(f∘g)(x) = f(g(x))
+f⁻¹(f(x)) = x   (f harus satu-satu)
+jarak   = √((x₂−x₁)² + (y₂−y₁)²)
+gradien = (y₂−y₁)/(x₂−x₁)
+```
+:: example
+```python
+import math
+
+f = lambda x: 2 * x + 1
+g = lambda x: x ** 2
+print(f(g(3)), g(f(3)))              # 19 49
+f_inv = lambda y: (y - 1) / 2
+print(f_inv(f(5)))                   # 5.0
+
+print(math.dist((1, 2), (4, 6)))     # 5.0
+print((6 - 2) / (4 - 1))             # 1.3333333333333333 (gradien)
+```
+:: practical
+```python
+import math
+
+# domain f(x) = sqrt(x - 2)
+def aman(x):
+    try:
+        return math.sqrt(x - 2)
+    except ValueError:
+        return None
+
+print([aman(x) for x in (1, 2, 6)])   # [None, 0.0, 2.0]
+
+# titik potong y = 2x - 4
+print(2 * 2 - 4)       # 0 -> (2, 0) pada sumbu x
+print(2 * 0 - 4)       # -4 -> (0, -4) pada sumbu y
+
+# grafik teks sederhana y = x^2
+for x in range(-2, 3):
+    print(x, x ** 2)
+```
+:: mistakes
+- Menyamakan f⁻¹(x) dengan 1/f(x)
+- Mengira f(g(x)) selalu sama dengan g(f(x))
+- Lupa membatasi domain (akar negatif, penyebut nol)
+- Salah membaca urutan koordinat (x dulu, baru y)
+:: exercise
+Untuk f(x) = 3x − 2 dan g(x) = x + 4, tentukan f(g(x)) dan f⁻¹(x).
+:: solution
+```python
+f = lambda x: 3 * x - 2
+g = lambda x: x + 4
+print(f(g(1)))          # 13 -> f(g(x)) = 3x + 10
+f_inv = lambda y: (y + 2) / 3
+print(f_inv(f(7)))      # 7.0
+```
+:: quiz
+? Domain f(x) = 1/(x − 1) adalah...
+- x > 1
+- x ≥ 1
+- semua bilangan real
+* x ≠ 1
+> Penyebut tidak boleh nol.
+? Invers dari f(x) = 2x + 1 adalah...
+- 1/(2x + 1)
+- (x + 1)/2
+* (x − 1)/2
+- 2x − 1
+> Tukar x dan y lalu selesaikan: x = 2y + 1 → y = (x − 1)/2.
+:: summary
+Fungsi memasangkan tiap masukan dengan satu keluaran. Pahami domain, kodomain, range, komposisi dari dalam ke luar, invers sebagai "undo", dan koordinat Kartesius untuk grafik.
+
+=== eksponen-dan-logaritma | Eksponen dan Logaritma
+:: definition
+Fungsi eksponensial berbentuk f(x) = a·bˣ, tempat variabel berada di pangkat. "Logaritma" berasal dari logos (rasio) dan arithmos (bilangan); logaritma adalah invers eksponen: log_b(y) = x artinya bˣ = y. Prasyarat: Pangkat dan Akar, Fungsi.
+:: explanation
+Eksponensial menjelaskan pertumbuhan yang makin cepat (bunga majemuk, penyebaran virus), dan logaritma menjawab "berapa lama?" atau "berapa kali pangkat?".
+
+## 1. Fungsi eksponensial
+
+Untuk b > 1 fungsi tumbuh; untuk 0 < b < 1 fungsi meluruh. Bunga majemuk: A = P(1 + r)ᵗ.
+
+Analogi: bola salju yang menggelinding; makin besar, makin cepat membesar.
+
+Contoh: Rp1.000.000 dengan bunga 5% per tahun selama 10 tahun menjadi 1.000.000 × 1,05¹⁰ ≈ Rp1.628.895.
+
+## 2. Logaritma
+
+log_b(y) adalah pangkat yang harus dipakai pada b untuk memperoleh y. log₂ 8 = 3, log₁₀ 1000 = 3, ln e = 1 (ln adalah logaritma basis e ≈ 2,718).
+
+Analogi: "berapa kali 2 harus dikalikan untuk jadi 8?" Jawabannya 3 kali.
+
+Contoh: 2ˣ = 20 → x = log₂ 20 ≈ 4,32.
+
+## 3. Sifat-sifat logaritma
+
+log(ab) = log a + log b; log(a/b) = log a − log b; log(aⁿ) = n log a; ganti basis: log_a b = ln b / ln a; a^(log_a x) = x.
+
+Analogi: logaritma mengubah perkalian menjadi penjumlahan, seperti penggaris hitung kuno.
+
+Contoh: log₁₀ 2 + log₁₀ 5 = log₁₀ 10 = 1. Waktu menggandakan pada bunga 5%: t = ln 2 / ln 1,05 ≈ 14,2 tahun.
+
+Hati-hati: log(a + b) tidak sama dengan log a + log b. Dan logaritma hanya terdefinisi untuk bilangan positif.
+
+Ringkasnya: eksponen dan logaritma saling invers; pakai sifat logaritma untuk menyelesaikan variabel di pangkat.
+:: syntax
+```text
+y = bˣ  ⇔  x = log_b(y)       (b > 0, b ≠ 1, y > 0)
+log(ab) = log a + log b       log(a/b) = log a − log b
+log(aⁿ) = n·log a            log_a b = ln b / ln a
+A = P(1 + r)ᵗ                waktu gandakan = ln 2 / ln(1 + r)
+```
+:: example
+```python
+import math
+
+print(round(1_000_000 * 1.05 ** 10))        # 1628895
+print(math.log2(8), math.log10(1000))       # 3.0 3.0
+print(round(math.log(20, 2), 4))            # 4.3219
+print(math.log(math.e))                     # 1.0
+```
+:: practical
+```python
+import math
+
+print(math.isclose(math.log10(2) + math.log10(5), 1))     # True
+print(math.isclose(math.log(8, 2), math.log(8) / math.log(2)))   # True
+print(round(math.log(2) / math.log(1.05), 4))              # 14.2067
+t = 15
+print(round(1.05 ** t, 4))                                # 2.0789
+```
+:: mistakes
+- Menulis log(a + b) = log a + log b
+- Memakai logaritma pada bilangan nol atau negatif
+- Tertukar basis (log₂ 8 dengan 2 log 8)
+- Mengira ln dan log selalu sama basis
+:: exercise
+Hitung log₃ 81 dan berapa tahun agar uang berlipat tiga pada bunga majemuk 8% per tahun.
+:: solution
+```python
+import math
+print(math.log(81, 3))                    # 4.0 (kurang lebih)
+print(round(math.log(3) / math.log(1.08), 2))   # 14.27
+```
+:: quiz
+? log₂ 8 bernilai...
+- 2
+- 4
+* 3
+- 8
+> 2³ = 8.
+? Sifat yang benar adalah...
+- log(a + b) = log a + log b
+* log(aⁿ) = n·log a
+- log(a·b) = log a · log b
+- log(a/b) = log a / log b
+> Hanya sifat pangkat yang benar; perkalian menjadi penjumlahan.
+:: summary
+Eksponen dan logaritma adalah invers. Gunakan sifat logaritma dan ganti basis untuk menyelesaikan persamaan di pangkat, termasuk bunga majemuk dan waktu penggandaan.
+
+=== barisan-dan-deret | Barisan dan Deret
+:: definition
+Barisan (sequence) adalah daftar bilangan berurutan menurut aturan tertentu. Deret (series) adalah jumlah suku-suku barisan. "Deret" berarti berderet atau berjajar. Prasyarat: Dasar Aljabar dan Pangkat.
+:: explanation
+Barisan dan deret membantu menghitung cicilan, tabungan, tumpukan bola, dan pola dalam algoritma.
+
+## 1. Barisan dan deret aritmetika
+
+Selisih antarsuku tetap (beda b). Suku ke-n: Uₙ = a + (n − 1)b. Jumlah n suku: Sₙ = n/2 · (2a + (n − 1)b).
+
+Analogi: menaiki tangga dengan tinggi anak tangga tetap.
+
+Contoh: a = 3, b = 4 → U₁₀ = 3 + 36 = 39 dan S₁₀ = 5 × (6 + 36) = 210.
+
+## 2. Barisan dan deret geometri
+
+Rasio antarsuku tetap (r). Uₙ = a·rⁿ⁻¹. Sₙ = a(rⁿ − 1)/(r − 1). Jika |r| < 1, deret tak hingga konvergen ke a/(1 − r).
+
+Analogi: sel membelah diri; tiap tahap dikalikan dua.
+
+Contoh: a = 2, r = 3 → U₅ = 2 × 81 = 162 dan S₅ = 2 × (243 − 1)/2 = 242. Deret 1 + 1/2 + 1/4 + ... = 2.
+
+## 3. Pola bilangan
+
+Bilangan ganjil: 1, 3, 5, ... dan jumlah n suku pertamanya n². Bilangan persegi: n². Bilangan segitiga: n(n + 1)/2 (1, 3, 6, 10, ...). Fibonacci: tiap suku adalah jumlah dua suku sebelumnya (1, 1, 2, 3, 5, 8, ...).
+
+Analogi: menyusun kelereng membentuk segitiga baris demi baris.
+
+Contoh: bilangan segitiga ke-10 adalah 10 × 11 / 2 = 55.
+
+Hati-hati: Uₙ adalah suku ke-n, sedangkan Sₙ adalah jumlah n suku. Dan rumus deret tak hingga hanya berlaku jika |r| < 1.
+
+Ringkasnya: kenali beda atau rasio, pakai rumus suku ke-n dan jumlah, dan hafal pola bilangan populer.
+:: syntax
+```text
+aritmetika : Uₙ = a + (n−1)b       Sₙ = n/2 · (2a + (n−1)b)
+geometri   : Uₙ = a·rⁿ⁻¹            Sₙ = a(rⁿ − 1)/(r − 1)   (r ≠ 1)
+tak hingga : S = a/(1 − r),  |r| < 1
+segitiga   : n(n+1)/2     persegi : n²     Fibonacci : Fₙ = Fₙ₋₁ + Fₙ₋₂
+```
+:: example
+```python
+a, b, n = 3, 4, 10
+print(a + (n - 1) * b)                  # 39
+print(n * (2 * a + (n - 1) * b) // 2)   # 210
+
+a, r = 2, 3
+print(a * r ** 4)                       # 162
+print(a * (r ** 5 - 1) // (r - 1))      # 242
+```
+:: practical
+```python
+print(sum(1 / 2 ** k for k in range(60)))        # 2.0 (mendekati 2)
+print(sum(range(1, 11)), 10 * 11 // 2)           # 55 55
+print(sum(2 * k - 1 for k in range(1, 8)), 7 ** 2)   # 49 49
+
+fib = [1, 1]
+while len(fib) < 10:
+    fib.append(fib[-1] + fib[-2])
+print(fib)                                       # [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+```
+:: mistakes
+- Tertukar Uₙ (suku ke-n) dan Sₙ (jumlah)
+- Memakai n bukan n − 1 pada Uₙ
+- Memakai rumus tak hingga untuk |r| ≥ 1
+- Menghitung beda dengan urutan terbalik
+:: exercise
+Barisan aritmetika dengan a = 5 dan b = 3: hitung U₂₀ dan S₂₀. Lalu hitung jumlah 4 + 12 + 36 + ... sampai 6 suku.
+:: solution
+```python
+print(5 + 19 * 3)                       # 62
+print(20 * (2 * 5 + 19 * 3) // 2)       # 670
+print(4 * (3 ** 6 - 1) // (3 - 1))      # 1456
+```
+:: quiz
+? Suku ke-10 barisan 3, 7, 11, ... adalah...
+- 37
+* 39
+- 43
+- 40
+> Uₙ = 3 + 9 × 4 = 39.
+? Jumlah 1 + 1/2 + 1/4 + ... (tak hingga) adalah...
+- 1
+- 1,5
+- tak hingga
+* 2
+> S = a/(1 − r) = 1/(1/2) = 2.
+:: summary
+Barisan aritmetika punya beda tetap, geometri punya rasio tetap. Gunakan rumus Uₙ dan Sₙ, serta kenali pola segitiga, persegi, dan Fibonacci.

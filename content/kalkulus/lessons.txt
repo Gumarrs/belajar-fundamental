@@ -1,0 +1,718 @@
+=== trigonometri-dan-prakalkulus | Trigonometri dan Prakalkulus
+:: definition
+"Trigonometri" berasal dari bahasa Yunani "trigonon" (segitiga) dan "metron" (ukuran): ilmu yang mengukur hubungan sudut dan sisi segitiga. "Prakalkulus" (precalculus) adalah bekal sebelum kalkulus: fungsi trigonometri, identitas, grafik, dan fungsi-fungsi dasar.
+:: explanation
+Trigonometri dipakai untuk menghitung tinggi gedung dari bayangan, memodelkan gelombang suara, sampai memutar objek di game. Ia juga menjadi bahan utama kalkulus.
+
+## 1. Sin, cos, tan pada segitiga siku-siku
+
+Untuk sudut θ: sin θ = sisi depan / sisi miring, cos θ = sisi samping / sisi miring, tan θ = sisi depan / sisi samping = sin θ / cos θ.
+
+Analogi: tangga yang disandarkan ke dinding; makin curam sudutnya, makin tinggi puncaknya (sin makin besar).
+
+Contoh: segitiga 3-4-5 dengan sudut θ di depan sisi 3 memberi sin θ = 3/5 = 0,6 dan cos θ = 4/5 = 0,8.
+
+## 2. Satuan sudut dan lingkaran satuan
+
+Derajat dan radian dihubungkan oleh 180° = π radian. Pada lingkaran satuan, titik pada sudut θ berkoordinat (cos θ, sin θ).
+
+Contoh: sin 30° = 0,5, cos 60° = 0,5, tan 45° = 1, dan 90° = π/2 radian.
+
+## 3. Identitas trigonometri
+
+Identitas paling penting: sin²θ + cos²θ = 1. Dari sini muncul 1 + tan²θ = sec²θ. Rumus sudut ganda: sin 2θ = 2 sin θ cos θ dan cos 2θ = cos²θ - sin²θ.
+
+Contoh: dengan sin θ = 0,6 dan cos θ = 0,8, kita cek 0,36 + 0,64 = 1.
+
+## 4. Grafik fungsi trigonometri
+
+Untuk y = A sin(Bx), amplitudo = |A| dan periode = 2π/|B|. Grafik sin dan cos berbentuk gelombang yang berulang.
+
+Contoh: y = 3 sin(2x) memiliki amplitudo 3 dan periode 2π/2 = π.
+
+## 5. Fungsi dasar lain di prakalkulus
+
+Selain trigonometri, bekal kalkulus meliputi fungsi linear, kuadrat, polinomial, akar, eksponen, logaritma, dan nilai mutlak. Mengenali bentuk grafiknya membantu memahami limit dan turunan.
+
+Hati-hati: kalkulus hampir selalu memakai radian, bukan derajat. Kalkulator atau kode harus diatur sesuai satuan.
+
+Ringkasnya: sin, cos, tan berasal dari segitiga siku-siku dan lingkaran satuan; sin² + cos² = 1; amplitudo dan periode menentukan bentuk grafik; kalkulus memakai radian.
+:: syntax
+```text
+sin θ = depan/miring    cos θ = samping/miring    tan θ = sin θ / cos θ
+π rad = 180°
+sin²θ + cos²θ = 1
+y = A sin(Bx):  amplitudo = |A|,  periode = 2π/|B|
+```
+:: example
+```python
+import math
+
+print(round(math.sin(math.radians(30)), 4))  # 0.5
+print(round(math.cos(math.radians(60)), 4))  # 0.5
+print(round(math.tan(math.radians(45)), 4))  # 1.0
+print(round(math.sin(0.7) ** 2 + math.cos(0.7) ** 2, 10))  # 1.0
+```
+:: practical
+```python
+import math
+
+# tinggi pohon: berdiri 20 m dari pohon, sudut pandang ke puncak 35 derajat
+jarak = 20
+tinggi = jarak * math.tan(math.radians(35))
+print(round(tinggi, 2))   # 14.0
+
+# periode y = 3 sin(2x)
+B = 2
+periode = 2 * math.pi / B
+print(round(periode, 4), round(math.pi, 4))   # 3.1416 3.1416
+f = lambda x: 3 * math.sin(2 * x)
+print(round(f(0.4), 6) == round(f(0.4 + periode), 6))   # True
+```
+:: mistakes
+- Memakai mode derajat padahal rumus kalkulus memerlukan radian
+- Menganggap sin(2θ) sama dengan 2 sin(θ)
+- Lupa bahwa tan θ tidak terdefinisi saat cos θ = 0 (misalnya 90°)
+- Salah menghitung periode (rumusnya 2π/B, bukan 2πB)
+:: exercise
+Jika sin θ = 5/13 dan θ sudut lancip, hitung cos θ dan tan θ.
+:: solution
+```python
+import math
+s = 5 / 13
+c = math.sqrt(1 - s * s)
+print(round(c, 4), round(12 / 13, 4))   # 0.9231 0.9231
+print(round(s / c, 4), round(5 / 12, 4))  # 0.4167 0.4167
+```
+:: quiz
+? Identitas yang selalu benar untuk semua sudut adalah...
+- sin θ + cos θ = 1
+* sin²θ + cos²θ = 1
+- tan θ = cos θ / sin θ
+- sin 2θ = 2 sin θ
+> Identitas Pythagoras: sin²θ + cos²θ = 1.
+? Periode fungsi y = sin(2x) adalah...
+- 2π
+- 4π
+- π/2
+* π
+> Periode = 2π/B = 2π/2 = π.
+:: summary
+Trigonometri menghubungkan sudut dan sisi. Ingat sin² + cos² = 1, 180° = π radian, serta amplitudo dan periode untuk membaca grafik gelombang.
+
+=== limit-dan-kekontinuan | Limit dan Kekontinuan
+:: definition
+"Limit" berasal dari bahasa Latin "limes" yang berarti batas. Limit suatu fungsi di titik c adalah nilai yang didekati f(x) ketika x mendekati c, tanpa harus sama dengan f(c). Kekontinuan adalah sifat grafik yang tidak terputus di titik itu.
+:: explanation
+Limit adalah ide yang menjadi fondasi seluruh kalkulus. Bayangkan berjalan mendekati pintu: kamu menanyakan "mau ke mana aku sampai?", bukan "apakah aku sudah di pintu?".
+
+## 1. Konsep limit
+
+Perhatikan f(x) = (x² - 1)/(x - 1). Di x = 1 fungsi tak terdefinisi (0/0). Tetapi untuk x ≠ 1, f(x) = x + 1. Saat x mendekati 1, f(x) mendekati 2.
+
+Analogi: foto sebuah lubang di jalan; kamu tidak bisa berdiri di lubang, tapi bisa melihat ketinggian jalan di kedua sisinya.
+
+Contoh: lim x→1 (x² - 1)/(x - 1) = 2. Dengan x = 0,9 dan 1,1 hasilnya 1,9 dan 2,1.
+
+## 2. Limit satu sisi
+
+Limit kiri x → c⁻ dan limit kanan x → c⁺ boleh berbeda. Limit ada hanya bila keduanya sama.
+
+Contoh: f(x) = |x|/x. Dari kanan hasilnya 1, dari kiri -1, sehingga limit di 0 tidak ada.
+
+## 3. Limit tak hingga
+
+Limit saat x → ∞ menanyakan perilaku fungsi untuk x yang sangat besar. Untuk fungsi rasional, bandingkan pangkat tertinggi.
+
+Contoh: lim x→∞ (3x² + 1)/(x² + 5) = 3, karena suku x² mendominasi. Sedangkan lim x→0⁺ 1/x = +∞ (limit tak hingga).
+
+## 4. Kekontinuan
+
+Fungsi kontinu di c bila tiga syarat terpenuhi: f(c) ada, limit di c ada, dan keduanya sama. Jenis diskontinuitas: lubang (removable), lompatan (jump), dan tak hingga (infinite).
+
+Analogi: kontinu berarti kamu bisa menggambar grafik tanpa mengangkat pensil.
+
+Contoh: f(x) = (x² - 1)/(x - 1) diskontinu di x = 1 (ada lubang). Dengan mendefinisikan f(1) = 2, lubang itu tertutup.
+
+Hati-hati: limit tidak peduli pada nilai f(c). Dan menyubstitusi langsung yang menghasilkan 0/0 bukan berarti limit tidak ada; sederhanakan dulu.
+
+Ringkasnya: limit adalah nilai yang didekati; limit ada bila kiri = kanan; kontinu bila limit sama dengan nilai fungsi.
+:: syntax
+```text
+lim x→c f(x) = L        (f(x) mendekati L saat x mendekati c)
+limit ada ⇔ lim x→c⁻ f(x) = lim x→c⁺ f(x)
+Kontinu di c ⇔ f(c) ada, limit ada, dan lim x→c f(x) = f(c)
+lim x→∞ (ax² + ...)/(bx² + ...) = a/b
+```
+:: example
+```python
+f = lambda x: (x * x - 1) / (x - 1)
+
+for h in (0.1, 0.01, 0.001):
+    print(round(f(1 - h), 4), round(f(1 + h), 4))
+# 1.9 2.1
+# 1.99 2.01
+# 1.999 2.001
+
+g = lambda x: (3 * x * x + 1) / (x * x + 5)
+print(round(g(1e6), 4))   # 3.0
+```
+:: practical
+```python
+def sign_ratio(x):
+    return abs(x) / x
+
+print(sign_ratio(0.001), sign_ratio(-0.001))   # 1.0 -1.0  -> limit kiri != limit kanan
+
+def numeric_limit(f, c, h=1e-6):
+    left, right = f(c - h), f(c + h)
+    return left, right, abs(left - right) < 1e-4
+
+print(numeric_limit(lambda x: (x * x - 1) / (x - 1), 1)[2])  # True
+print(numeric_limit(sign_ratio, 0)[2])                        # False
+```
+:: mistakes
+- Mengira limit sama dengan nilai fungsi di titik itu
+- Menyimpulkan "limit tidak ada" hanya karena hasil substitusi 0/0
+- Lupa memeriksa limit kiri dan kanan pada fungsi bercabang
+- Mengira fungsi pasti kontinu hanya karena limit-nya ada
+:: exercise
+Hitung lim x→2 (x² - 4)/(x - 2) dan lim x→∞ (5x + 1)/(2x - 3).
+:: solution
+```python
+# (x²-4)/(x-2) = x+2 -> 4
+print(2 + 2)   # 4
+# pangkat tertinggi sama (x): 5/2
+print(5 / 2)   # 2.5
+```
+:: quiz
+? Limit lim x→1 (x² - 1)/(x - 1) bernilai...
+- Tidak ada
+- 1
+* 2
+- 0
+> Setelah difaktorkan menjadi x + 1, limit-nya 2.
+? Fungsi f kontinu di c apabila...
+- f(c) tidak terdefinisi
+- Limit kiri dan limit kanan berbeda
+* lim x→c f(x) = f(c)
+- Grafik memiliki lubang di c
+> Kontinu berarti limit ada dan sama dengan nilai fungsi di titik itu.
+:: summary
+Limit adalah nilai yang didekati fungsi. Limit ada bila kiri sama dengan kanan. Fungsi kontinu bila limit di titik itu sama dengan nilai fungsinya.
+
+=== diferensial-turunan | Diferensial (Turunan)
+:: definition
+"Diferensial" berasal dari kata Latin "differentia" (selisih). Turunan (derivative) adalah laju perubahan sesaat sebuah fungsi, yaitu kemiringan garis singgung grafiknya di sebuah titik.
+:: explanation
+Speedometer mobil menunjukkan kecepatan di detik ini, bukan kecepatan rata-rata. Itulah turunan: laju perubahan sesaat jarak terhadap waktu.
+
+## 1. Definisi turunan
+
+f'(x) = lim h→0 [f(x + h) - f(x)] / h. Rasio itu adalah kemiringan garis yang menghubungkan dua titik; saat h mengecil, garis menjadi garis singgung.
+
+Analogi: memperbesar kurva sampai tampak lurus; kemiringan garis itu adalah turunannya.
+
+Contoh: untuk f(x) = x², [(x + h)² - x²]/h = 2x + h, sehingga f'(x) = 2x.
+
+## 2. Aturan pangkat dan aturan dasar
+
+Aturan pangkat: (xⁿ)' = n xⁿ⁻¹. Turunan konstanta 0, (c f)' = c f', dan (f + g)' = f' + g'.
+
+Contoh: (x³)' = 3x². Di x = 2 nilainya 12.
+
+## 3. Aturan perkalian dan pembagian
+
+Perkalian: (f g)' = f' g + f g'. Pembagian: (f/g)' = (f' g - f g') / g².
+
+Contoh: (x² sin x)' = 2x sin x + x² cos x. Dan (x/(x + 1))' = 1/(x + 1)², bernilai 0,25 di x = 1.
+
+## 4. Aturan rantai
+
+Untuk fungsi bersarang: (f(g(x)))' = f'(g(x)) · g'(x).
+
+Analogi: roda gigi bertingkat; kecepatan akhir adalah hasil kali rasio tiap gigi.
+
+Contoh: ((3x + 1)⁵)' = 5(3x + 1)⁴ · 3 = 15(3x + 1)⁴. Di x = 1 nilainya 15 · 256 = 3840.
+
+## 5. Turunan implisit
+
+Bila y tidak diberikan secara eksplisit, turunkan kedua ruas terhadap x dan ingat dy/dx muncul setiap kali menurunkan y.
+
+Contoh: x² + y² = 25 menjadi 2x + 2y y' = 0, sehingga y' = -x/y. Di titik (3, 4), y' = -3/4.
+
+Hati-hati: turunan (f g)' bukan f' g'. Dan jangan lupa mengalikan dengan turunan bagian dalam pada aturan rantai.
+
+Ringkasnya: turunan = kemiringan sesaat; gunakan aturan pangkat, perkalian, pembagian, rantai, dan turunan implisit sesuai bentuk fungsi.
+:: syntax
+```text
+f'(x) = lim h→0 [f(x+h) - f(x)] / h
+(xⁿ)' = n xⁿ⁻¹
+(fg)' = f'g + fg'
+(f/g)' = (f'g - fg') / g²
+(f(g(x)))' = f'(g(x)) * g'(x)
+Implisit: turunkan kedua ruas terhadap x, kumpulkan y'
+```
+:: example
+```python
+def deriv(f, x, h=1e-6):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+print(round(deriv(lambda x: x ** 3, 2), 4))               # 12.0
+print(round(deriv(lambda x: (3 * x + 1) ** 5, 1), 2))     # 3840.0
+print(round(deriv(lambda x: x / (x + 1), 1), 4))          # 0.25
+```
+:: practical
+```python
+import math
+
+def deriv(f, x, h=1e-6):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+# aturan perkalian: (x² sin x)' di x = 1 -> 2 sin1 + cos1
+exact = 2 * math.sin(1) + math.cos(1)
+approx = deriv(lambda x: x * x * math.sin(x), 1)
+print(round(exact, 4), round(approx, 4))   # 2.2232 2.2232
+
+# turunan implisit x²+y²=25 di (3,4): y' = -x/y
+y = lambda x: math.sqrt(25 - x * x)
+print(round(deriv(y, 3), 4), -3 / 4)       # -0.75 -0.75
+```
+:: mistakes
+- Menulis (f g)' = f' g'
+- Lupa mengalikan dengan turunan fungsi dalam pada aturan rantai
+- Salah tanda pada pembilang aturan pembagian (f'g - fg')
+- Lupa bahwa menurunkan y terhadap x menghasilkan y' pada turunan implisit
+:: exercise
+Turunkan f(x) = (2x² + 1)³ dan hitung f'(1).
+:: solution
+```python
+# f' = 3(2x²+1)² * 4x ; di x = 1: 3 * 9 * 4 = 108
+print(3 * (2 * 1 + 1) ** 2 * 4 * 1)   # 108
+```
+:: quiz
+? Turunan dari f(x) = x⁵ adalah...
+- x⁴
+- 5x⁵
+* 5x⁴
+- 4x⁵
+> Aturan pangkat: (xⁿ)' = n xⁿ⁻¹.
+? Aturan rantai dipakai untuk menurunkan...
+- Penjumlahan dua fungsi
+- Perkalian dua fungsi
+* Fungsi di dalam fungsi, misalnya (3x + 1)⁵
+- Konstanta
+> Aturan rantai menurunkan fungsi komposisi: f'(g(x)) · g'(x).
+:: summary
+Turunan mengukur laju perubahan sesaat. Kuasai definisi limit, aturan pangkat, perkalian, pembagian, rantai, dan turunan implisit.
+
+=== penerapan-turunan | Penerapan Turunan
+:: definition
+Penerapan turunan adalah pemakaian turunan untuk menyelesaikan masalah nyata: mencari kemiringan (gradien) dan garis singgung, menentukan nilai maksimum dan minimum, mengoptimasi, serta menghitung laju perubahan.
+:: explanation
+Turunan bukan hanya soal rumus. Ia menjawab pertanyaan praktis seperti "berapa ukuran kemasan yang paling hemat bahan?" atau "seberapa cepat balon mengembang?".
+
+## 1. Gradien dan garis singgung
+
+Gradien kurva di titik x = a adalah f'(a). Persamaan garis singgung: y - f(a) = f'(a)(x - a).
+
+Analogi: kemiringan jalan di satu titik; sepeda merasakan tanjakan itu, bukan tanjakan rata-rata sepanjang jalan.
+
+Contoh: f(x) = x³ di x = 2: f(2) = 8, f'(2) = 12, sehingga garis singgung y = 12x - 16.
+
+## 2. Maksimum dan minimum
+
+Titik stasioner didapat dari f'(x) = 0. Jika f'' > 0 titik itu minimum lokal, jika f'' < 0 maksimum lokal.
+
+Contoh: f(x) = x² - 4x + 1. f'(x) = 2x - 4 = 0 menghasilkan x = 2, f''(2) = 2 > 0, nilai minimum f(2) = -3.
+
+## 3. Optimasi
+
+Langkah: tulis fungsi tujuan, hubungkan variabel lewat kendala, turunkan, cari titik stasioner, periksa jenisnya.
+
+Contoh: pagar 100 m untuk kebun persegi panjang. Misal lebar x, panjang 50 - x, luas L = x(50 - x). L' = 50 - 2x = 0 sehingga x = 25, luas maksimum 625 m².
+
+## 4. Laju perubahan
+
+Jika posisi h(t), kecepatan = h'(t) dan percepatan = h''(t). Pada laju terkait (related rates), turunkan hubungan antar besaran terhadap waktu.
+
+Contoh: bola dilempar, h = 20t - 5t². Kecepatan v = 20 - 10t; di puncak v = 0 pada t = 2 dan h = 20 m.
+
+Contoh: balon bola dengan jari-jari r = 3 cm bertambah 2 cm/s. V = (4/3)πr³ sehingga dV/dt = 4πr² · dr/dt = 4π · 9 · 2 = 72π ≈ 226,19 cm³/s.
+
+Hati-hati: f'(x) = 0 belum pasti maksimum atau minimum (bisa titik belok). Periksa juga ujung interval pada soal dengan batas.
+
+Ringkasnya: f'(a) = gradien; f' = 0 memberi kandidat maks/min; uji dengan f''; optimasi = kendala + turunan; laju terkait = turunkan terhadap waktu.
+:: syntax
+```text
+Garis singgung di x=a : y - f(a) = f'(a)(x - a)
+Titik stasioner       : f'(x) = 0
+f'' > 0 → minimum lokal    f'' < 0 → maksimum lokal
+Laju terkait          : turunkan hubungan antar besaran terhadap t
+```
+:: example
+```python
+import math
+
+f = lambda x: x ** 3
+fp = lambda x: 3 * x ** 2
+a = 2
+print(f(a), fp(a))                # 8 12
+print(f"y = {fp(a)}x - {fp(a)*a - f(a)}")   # y = 12x - 16
+
+g = lambda x: x * x - 4 * x + 1
+print(g(2))                       # -3
+
+L = lambda x: x * (50 - x)
+print(L(25))                      # 625
+print(round(4 * math.pi * 9 * 2, 2))   # 226.19
+```
+:: practical
+```python
+# cari maksimum luas dengan pencarian numerik untuk memeriksa hasil analitis
+best = max(((x / 100), (x / 100) * (50 - x / 100)) for x in range(0, 5001))
+print(best)   # (25.0, 625.0)
+
+# kecepatan bola h = 20t - 5t²
+h = lambda t: 20 * t - 5 * t * t
+v = lambda t: 20 - 10 * t
+print(v(2), h(2))   # 0 20
+```
+:: mistakes
+- Menganggap setiap titik dengan f'(x) = 0 pasti maksimum atau minimum
+- Lupa memeriksa nilai di ujung interval pada soal optimasi
+- Tidak memakai kendala sehingga fungsi tujuan masih punya dua variabel
+- Salah memakai satuan pada laju terkait
+:: exercise
+Persegi panjang dengan keliling 40 m. Tentukan ukuran yang membuat luasnya maksimum.
+:: solution
+```python
+# l + w = 20, L = x(20 - x), L' = 20 - 2x = 0 -> x = 10
+x = 10
+print(x, 20 - x, x * (20 - x))   # 10 10 100
+```
+:: quiz
+? Syarat perlu titik stasioner fungsi f adalah...
+- f(x) = 0
+* f'(x) = 0
+- f''(x) = 0
+- f(x) = f'(x)
+> Titik stasioner adalah titik dengan turunan pertama nol.
+? Jika f'(a) = 0 dan f''(a) > 0, maka di x = a terdapat...
+- Maksimum lokal
+* Minimum lokal
+- Titik tak kontinu
+- Garis asimtot
+> Turunan kedua positif berarti kurva cekung ke atas, sehingga minimum lokal.
+:: summary
+Turunan memberi gradien dan garis singgung, menemukan maksimum atau minimum lewat f' = 0 dan f'', menyelesaikan optimasi, serta menghitung laju perubahan.
+
+=== integral | Integral
+:: definition
+"Integral" berasal dari kata Latin "integer" yang berarti utuh: menyatukan bagian-bagian kecil menjadi keseluruhan. Integral adalah kebalikan turunan (antiturunan) sekaligus cara menghitung luas di bawah kurva sebagai jumlah potongan sangat tipis.
+:: explanation
+Kalau turunan menghitung "seberapa cepat", integral menjawab "berapa total". Dari kecepatan kita bisa mendapat jarak tempuh, dari laju air kita bisa mendapat volume.
+
+## 1. Antiturunan dan integral tak tentu
+
+F disebut antiturunan f bila F' = f. Integral tak tentu ∫f(x) dx = F(x) + C. Konstanta C muncul karena banyak fungsi yang turunannya sama.
+
+Analogi: jika kamu tahu kecepatan, posisi awal masih perlu ditentukan; konstanta C adalah posisi awal itu.
+
+Contoh: ∫x² dx = x³/3 + C. Aturan pangkat: ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C untuk n ≠ -1.
+
+## 2. Integral tentu
+
+Integral tentu dari a ke b memberi nilai (luas bertanda): ∫ₐᵇ f(x) dx = F(b) - F(a).
+
+Contoh: ∫₀² x² dx = 2³/3 - 0 = 8/3 ≈ 2,6667.
+
+## 3. Integral dengan substitusi
+
+Substitusi u membalik aturan rantai. Pilih u = fungsi dalam, ganti dx.
+
+Contoh: ∫2x cos(x²) dx. Misal u = x², du = 2x dx, sehingga hasilnya sin(x²) + C. Untuk tentu: ∫₀¹ 2x e^(x²) dx = e - 1 ≈ 1,7183.
+
+## 4. Integral parsial
+
+Membalik aturan perkalian: ∫u dv = uv - ∫v du. Pilih u yang menyederhana saat diturunkan.
+
+Contoh: ∫x eˣ dx dengan u = x, dv = eˣ dx menghasilkan x eˣ - eˣ + C. Maka ∫₀¹ x eˣ dx = 1.
+
+## 5. Pecahan parsial
+
+Untuk fungsi rasional, uraikan menjadi pecahan sederhana. 1/(x² - 1) = ½ [1/(x - 1) - 1/(x + 1)], sehingga ∫ = ½ ln|(x - 1)/(x + 1)| + C.
+
+Contoh: ∫₂³ 1/(x² - 1) dx = ½ ln(3/2) ≈ 0,2027.
+
+Hati-hati: jangan lupa + C pada integral tak tentu, dan ganti batas integral jika memakai substitusi pada integral tentu (atau kembalikan ke x).
+
+Ringkasnya: integral = antiturunan = luas kumpulan; gunakan aturan pangkat, substitusi, parsial, dan pecahan parsial sesuai bentuk integran.
+:: syntax
+```text
+∫ xⁿ dx = xⁿ⁺¹/(n+1) + C   (n ≠ -1)
+∫ₐᵇ f(x) dx = F(b) - F(a)
+Substitusi : u = g(x), du = g'(x) dx
+Parsial    : ∫ u dv = uv - ∫ v du
+Pecahan parsial: 1/(x²-1) = ½[1/(x-1) - 1/(x+1)]
+```
+:: example
+```python
+import math
+
+def simpson(f, a, b, n=1000):
+    h = (b - a) / n
+    s = f(a) + f(b)
+    for i in range(1, n):
+        s += f(a + i * h) * (4 if i % 2 else 2)
+    return s * h / 3
+
+print(round(simpson(lambda x: x * x, 0, 2), 4), round(8 / 3, 4))                 # 2.6667 2.6667
+print(round(simpson(lambda x: 2 * x * math.exp(x * x), 0, 1), 4), round(math.e - 1, 4))  # 1.7183 1.7183
+print(round(simpson(lambda x: x * math.exp(x), 0, 1), 4))                          # 1.0
+print(round(simpson(lambda x: 1 / (x * x - 1), 2, 3), 4), round(0.5 * math.log(1.5), 4))  # 0.2027 0.2027
+```
+:: practical
+```python
+# jarak dari kecepatan v(t) = 3t² (m/s) selama 0..4 detik = ∫ 3t² dt = t³ = 64
+def trapezoid(f, a, b, n=100000):
+    h = (b - a) / n
+    return h * (f(a) / 2 + sum(f(a + i * h) for i in range(1, n)) + f(b) / 2)
+
+print(round(trapezoid(lambda t: 3 * t * t, 0, 4), 2))   # 64.0
+```
+:: mistakes
+- Lupa menambahkan konstanta + C pada integral tak tentu
+- Memakai aturan pangkat untuk n = -1 (hasilnya ln|x|)
+- Salah memilih u pada integral parsial sehingga integral makin rumit
+- Tidak menyesuaikan batas saat memakai substitusi pada integral tentu
+:: exercise
+Hitung ∫₀³ (2x + 1) dx dan ∫ x cos x dx (rumus saja).
+:: solution
+```python
+# ∫(2x+1)dx = x² + x ; 9 + 3 = 12
+print(3 ** 2 + 3)   # 12
+# ∫ x cos x dx = x sin x + cos x + C
+```
+:: quiz
+? ∫x² dx sama dengan...
+- 2x + C
+- x³ + C
+* x³/3 + C
+- x²/2 + C
+> Aturan pangkat: ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C.
+? Integral parsial berasal dari kebalikan aturan...
+- Rantai
+- Pembagian
+- Pangkat
+* Perkalian
+> ∫u dv = uv - ∫v du berasal dari (uv)' = u'v + uv'.
+:: summary
+Integral adalah antiturunan dan luas. Teknik utama: aturan pangkat, substitusi, parsial, dan pecahan parsial; integral tentu dihitung F(b) - F(a).
+
+=== penerapan-integral | Penerapan Integral
+:: definition
+Penerapan integral adalah pemakaian integral tentu untuk menghitung besaran geometri dan fisika: luas di bawah kurva, luas daerah di antara dua kurva, dan volume benda putar.
+:: explanation
+Setelah bisa menghitung integral, kita dapat mengukur bentuk yang sisinya melengkung, yang tidak bisa diukur dengan rumus bangun datar biasa.
+
+## 1. Luas di bawah kurva
+
+Luas daerah antara kurva y = f(x) dan sumbu x dari a ke b adalah ∫ₐᵇ f(x) dx (bila f ≥ 0).
+
+Analogi: memotong daerah menjadi persegi panjang sangat tipis lalu menjumlahkan luasnya.
+
+Contoh: luas di bawah y = x² dari 0 ke 3 adalah 3³/3 = 9.
+
+## 2. Luas antara dua kurva
+
+Jika f(x) ≥ g(x) pada [a, b], luas = ∫ₐᵇ [f(x) - g(x)] dx. Cari dahulu titik potong untuk menentukan batas.
+
+Contoh: y = x dan y = x² berpotongan di x = 0 dan x = 1. Luas = ∫₀¹ (x - x²) dx = 1/2 - 1/3 = 1/6.
+
+## 3. Volume benda putar (cakram)
+
+Bila daerah di bawah y = f(x) diputar mengelilingi sumbu x, volume = π ∫ₐᵇ [f(x)]² dx. Setiap potongan berupa cakram (disk) dengan jari-jari f(x).
+
+Analogi: tumpukan koin tipis dengan ukuran berubah-ubah membentuk benda bulat.
+
+Contoh: y = √x diputar dari 0 ke 4: V = π ∫₀⁴ x dx = π · 8 ≈ 25,1327.
+
+## 4. Cincin (washer)
+
+Jika ada lubang di tengah, volume = π ∫ [R(x)² - r(x)²] dx, dengan R jari-jari luar dan r jari-jari dalam.
+
+Contoh: y = x² diputar dari 0 ke 1 mengelilingi sumbu x: V = π ∫₀¹ x⁴ dx = π/5 ≈ 0,6283.
+
+Hati-hati: luas selalu positif, jadi pastikan kurva atas dikurangi kurva bawah. Pada volume, jari-jari dikuadratkan sebelum diintegralkan, bukan setelahnya.
+
+Ringkasnya: luas = ∫(atas - bawah); volume putar = π ∫(jari-jari)² dx; cari titik potong untuk menentukan batas.
+:: syntax
+```text
+Luas di bawah kurva : ∫ₐᵇ f(x) dx
+Luas antar kurva    : ∫ₐᵇ [f(x) - g(x)] dx   (f ≥ g)
+Volume cakram       : V = π ∫ₐᵇ [f(x)]² dx   (putar terhadap sumbu x)
+Volume cincin       : V = π ∫ₐᵇ [R(x)² - r(x)²] dx
+```
+:: example
+```python
+import math
+
+def simpson(f, a, b, n=2000):
+    h = (b - a) / n
+    s = f(a) + f(b)
+    for i in range(1, n):
+        s += f(a + i * h) * (4 if i % 2 else 2)
+    return s * h / 3
+
+print(round(simpson(lambda x: x * x, 0, 3), 4))              # 9.0
+print(round(simpson(lambda x: x - x * x, 0, 1), 4), round(1 / 6, 4))  # 0.1667 0.1667
+print(round(math.pi * simpson(lambda x: x, 0, 4), 4))        # 25.1327
+print(round(math.pi * simpson(lambda x: x ** 4, 0, 1), 4))   # 0.6283
+```
+:: practical
+```python
+import math
+
+# volume tangki: y = r(x) = 1 + 0.5x diputar 0..2 (satuan meter)
+r = lambda x: 1 + 0.5 * x
+n = 100000
+h = 2 / n
+V = sum(math.pi * r((i + 0.5) * h) ** 2 * h for i in range(n))
+exact = math.pi * (1 + 0.5 * 2) ** 3 / (3 * 0.5) - math.pi * 1 / (3 * 0.5)
+print(round(V, 4), round(exact, 4))   # 14.6608 14.6608
+```
+:: mistakes
+- Mengurangkan kurva bawah dari kurva atas dengan urutan terbalik sehingga luas negatif
+- Lupa mencari titik potong sebagai batas integral
+- Mengintegralkan jari-jari lalu mengkuadratkan (seharusnya kuadratkan dahulu)
+- Lupa faktor π pada volume benda putar
+:: exercise
+Hitung luas daerah antara y = x + 2 dan y = x² dari titik potongnya.
+:: solution
+```python
+# x² = x + 2 -> x = -1 dan 2 ; luas = ∫(x + 2 - x²) dx = [x²/2 + 2x - x³/3]
+F = lambda x: x**2 / 2 + 2 * x - x**3 / 3
+print(F(2) - F(-1))   # 4.5
+```
+:: quiz
+? Volume benda putar y = f(x) terhadap sumbu x dengan metode cakram adalah...
+- ∫ f(x) dx
+* π ∫ [f(x)]² dx
+- 2π ∫ f(x) dx
+- π [∫ f(x) dx]²
+> Setiap cakram berjari-jari f(x) berluas π f(x)².
+? Luas daerah antara y = x dan y = x² untuk 0 ≤ x ≤ 1 adalah...
+- 1/2
+- 1/3
+- 1/4
+* 1/6
+> ∫₀¹ (x - x²) dx = 1/2 - 1/3 = 1/6.
+:: summary
+Integral tentu menghitung luas di bawah kurva, luas antar kurva, dan volume benda putar (cakram dan cincin).
+
+=== kalkulus-lanjut | Kalkulus Lanjut
+:: definition
+Kalkulus lanjut memperluas kalkulus satu variabel ke deret tak hingga dan ke fungsi beberapa variabel: turunan parsial, integral lipat, dan kalkulus vektor (gradien, divergensi, curl). "Parsial" berarti sebagian: turunan terhadap satu variabel sementara yang lain dianggap tetap.
+:: explanation
+Dunia nyata jarang bergantung pada satu variabel saja. Suhu ruangan bergantung pada posisi x, y, z. Di sini kita belajar menghitung perubahan dan total pada fungsi seperti itu, serta menjumlahkan tak hingga banyak suku.
+
+## 1. Barisan dan deret tak hingga
+
+Deret adalah jumlah suku-suku barisan. Deret konvergen bila jumlah parsialnya mendekati suatu bilangan. Deret geometri a + ar + ar² + ... konvergen ke a/(1 - r) bila |r| < 1.
+
+Analogi: memotong roti setengah, lalu setengah dari sisanya, dan seterusnya; total potongan mendekati satu roti utuh.
+
+Contoh: 1 + 1/2 + 1/4 + ... = 2. Deret ∑1/n² konvergen ke π²/6 ≈ 1,6449, sedangkan deret harmonik ∑1/n divergen (tumbuh tanpa batas, walau lambat).
+
+## 2. Fungsi multivariabel
+
+f(x, y) memberi satu nilai untuk setiap pasangan (x, y), seperti permukaan di ruang 3D.
+
+Contoh: f(x, y) = x²y + y³.
+
+## 3. Turunan parsial
+
+∂f/∂x menurunkan terhadap x dengan y konstan, dan sebaliknya.
+
+Analogi: menggeser hanya kemudi ke kanan sambil menjaga pedal gas tetap, lalu lihat apa yang berubah.
+
+Contoh: untuk f = x²y + y³: ∂f/∂x = 2xy dan ∂f/∂y = x² + 3y². Di (1, 2): 4 dan 13.
+
+## 4. Integral lipat
+
+Integral ganda menjumlahkan nilai fungsi atas daerah di bidang, dan memberi volume di bawah permukaan. Pada persegi panjang dan fungsi yang dapat dipisah, integral lipat menjadi hasil kali integral tunggal.
+
+Contoh: ∫₀² ∫₀³ xy dy dx = (∫₀² x dx)(∫₀³ y dy) = 2 · 4,5 = 9.
+
+## 5. Kalkulus vektor
+
+Gradien ∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z) menunjuk arah kenaikan tercuram. Divergensi ∇·F mengukur seberapa banyak medan menyebar keluar. Curl ∇×F mengukur putaran medan.
+
+Contoh: f = x² + y² memberi ∇f = (2x, 2y), di (1, 2) menjadi (2, 4). Untuk F = (x, y, z), divergensi = 3. Untuk F = (-y, x, 0), curl = (0, 0, 2).
+
+Hati-hati: pada turunan parsial, variabel lain adalah konstanta, bukan nol. Pada deret, suku yang menuju nol belum menjamin konvergen (deret harmonik buktinya).
+
+Ringkasnya: deret konvergen bila jumlah parsialnya mendekati batas; turunan parsial menurunkan satu variabel; integral lipat menjumlah di daerah 2D atau 3D; gradien, divergensi, dan curl adalah alat kalkulus vektor.
+:: syntax
+```text
+Geometri : Σ a rⁿ = a / (1 - r),  |r| < 1
+∂f/∂x : turunkan terhadap x, y dianggap konstan
+∬ f(x,y) dA = ∫ ∫ f(x,y) dy dx
+∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)
+div F = ∂P/∂x + ∂Q/∂y + ∂R/∂z
+curl F = (∂R/∂y - ∂Q/∂z, ∂P/∂z - ∂R/∂x, ∂Q/∂x - ∂P/∂y)
+```
+:: example
+```python
+import math
+
+print(sum(0.5 ** n for n in range(60)))                         # 2.0
+print(round(sum(1 / n ** 2 for n in range(1, 200001)), 4), round(math.pi ** 2 / 6, 4))  # 1.6449 1.6449
+print(round(sum(1 / n for n in range(1, 10001)), 4))            # 9.7876 (terus membesar)
+
+f = lambda x, y: x * x * y + y ** 3
+h = 1e-6
+print(round((f(1 + h, 2) - f(1 - h, 2)) / (2 * h), 3))   # 4.0
+print(round((f(1, 2 + h) - f(1, 2 - h)) / (2 * h), 3))   # 13.0
+```
+:: practical
+```python
+# integral lipat ∫0..2 ∫0..3 xy dy dx dengan jumlah Riemann titik tengah
+n = 400
+dx, dy = 2 / n, 3 / n
+total = sum(((i + .5) * dx) * ((j + .5) * dy) * dx * dy for i in range(n) for j in range(n))
+print(round(total, 4))   # 9.0
+
+# gradien f = x²+y² di (1, 2)
+f = lambda x, y: x * x + y * y
+h = 1e-6
+print(round((f(1 + h, 2) - f(1 - h, 2)) / (2 * h), 3), round((f(1, 2 + h) - f(1, 2 - h)) / (2 * h), 3))   # 2.0 4.0
+```
+:: mistakes
+- Menganggap deret pasti konvergen bila suku-sukunya menuju nol
+- Menganggap variabel lain bernilai nol saat menurunkan secara parsial
+- Mengacaukan urutan batas pada integral lipat
+- Menyamakan gradien (vektor) dengan divergensi (skalar)
+:: exercise
+Hitung ∂f/∂x dan ∂f/∂y dari f(x, y) = 3x²y + 2y² di (1, 1), dan jumlah deret 3 + 1,5 + 0,75 + ...
+:: solution
+```python
+# fx = 6xy = 6 ; fy = 3x² + 4y = 7 ; deret geometri a = 3, r = 0.5 -> 3 / 0.5 = 6
+print(6 * 1 * 1, 3 * 1 + 4 * 1, 3 / (1 - 0.5))   # 6 7 6.0
+```
+:: quiz
+? Deret harmonik 1 + 1/2 + 1/3 + ... adalah...
+- Konvergen ke 2
+- Konvergen ke 1
+- Konvergen ke π²/6
+* Divergen
+> Walaupun suku-sukunya menuju nol, jumlahnya tumbuh tanpa batas.
+? Pada turunan parsial ∂f/∂x, variabel y diperlakukan sebagai...
+- Nol
+- Variabel yang ikut berubah
+* Konstanta
+- Fungsi dari x
+> Saat menurunkan terhadap x, variabel lain dianggap konstan.
+:: summary
+Kalkulus lanjut memperluas kalkulus ke deret tak hingga, turunan parsial, integral lipat, dan kalkulus vektor (gradien, divergensi, curl).

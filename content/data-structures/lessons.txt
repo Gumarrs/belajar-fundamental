@@ -587,3 +587,1680 @@ print({k: len(v) for k, v in graph.items()})
 > Memori O(V + E).
 :: summary
 Graph memodelkan hubungan.
+
+=== string | String
+:: definition
+"String" berarti untaian atau tali. String adalah urutan karakter (huruf, angka, spasi, simbol) yang diperlakukan sebagai satu nilai teks. Secara struktur data, string mirip array karakter yang diakses lewat indeks.
+:: explanation
+Analogi: sebuah kalung manik-manik. Setiap manik adalah satu karakter, urutannya penting, dan kamu bisa menunjuk manik ke-3 dengan menghitung dari ujung. Tetapi di banyak bahasa (Python, JavaScript, Java), manik pada kalung itu tidak boleh diganti; kalau mau berbeda, kamu merangkai kalung baru.
+
+## 1. String itu urutan karakter berindeks
+
+Seperti array, string punya indeks mulai dari 0. Akses satu karakter lewat indeks O(1), dan panjang string (len) juga O(1) karena tersimpan.
+
+Contoh: s = "kopi". s[0] adalah "k", s[3] adalah "i", dan s[-1] (Python) juga "i". Mengiris s[1:3] menghasilkan "op".
+
+## 2. String bersifat immutable
+
+Di Python dan JavaScript, string tidak bisa diubah di tempat. Menulis s[0] = "t" menimbulkan error. Setiap "perubahan" sebenarnya membuat string baru: O(n) waktu dan memori untuk menyalin.
+
+Analogi: papan nama yang dilaminating. Kalau salah ketik, kamu mencetak papan baru, bukan menghapus huruf di papan lama.
+
+Contoh: dalam loop, s = s + "x" sebanyak n kali membuat n string baru dengan total penyalinan sekitar O(n^2). Solusinya, kumpulkan potongan di list lalu gabungkan sekali dengan "".join(potongan), yang O(n).
+
+## 3. Operasi umum dan biayanya
+
+Pencarian substring (in, find) naif O(n x m), dengan n panjang teks dan m panjang pola. Membandingkan dua string O(n). Membalik string O(n). Membelah (split) dan menggabung (join) juga O(n).
+
+Contoh: mengecek palindrom cukup membandingkan s dengan s[::-1] (O(n)).
+
+Hati-hati: karakter Unicode. Satu "huruf" yang tampak bisa terdiri dari beberapa code point, dan di JavaScript panjang string dihitung dalam unit UTF-16, sehingga emoji bisa berpanjang 2.
+
+Ringkasnya: string = array karakter yang immutable; akses O(1), ubah/gabung/cari butuh O(n), dan penggabungan berulang sebaiknya memakai join.
+:: syntax
+```python
+s = "halo"
+s[0]            # 'h'  akses O(1)
+s[1:3]          # 'al' irisan O(k)
+len(s)          # 4    O(1)
+"".join(["a", "b"])   # 'ab'
+```
+:: example
+```python
+s = "kopi susu"
+print(s[0], s[-1], len(s))
+print(s[5:])
+print(s.upper())
+try:
+    s[0] = "t"
+except TypeError:
+    print("string immutable")
+```
+:: practical
+```python
+def is_palindrome(text):
+    cleaned = [c.lower() for c in text if c.isalnum()]
+    return cleaned == cleaned[::-1]
+
+def count_chars(text):
+    counts = {}
+    for c in text:
+        counts[c] = counts.get(c, 0) + 1
+    return counts
+
+print(is_palindrome("Kasur ini rusak"))
+print(count_chars("banana"))
+```
+:: mistakes
+- Mencoba mengubah karakter string langsung lewat indeks
+- Menggabung string dalam loop dengan + untuk data besar (O(n^2))
+- Lupa bahwa indeks mulai dari 0 dan irisan s[a:b] tidak menyertakan b
+:: exercise
+Balikkan urutan kata dalam sebuah kalimat, misalnya "saya suka kopi" menjadi "kopi suka saya".
+:: solution
+```python
+kalimat = "saya suka kopi"
+print(" ".join(reversed(kalimat.split())))
+```
+:: quiz
+? Apa yang terjadi saat menjalankan s[0] = "x" pada string Python?
+- Karakter pertama berubah menjadi x
+* Terjadi TypeError karena string immutable
+- String menjadi kosong
+- Python otomatis membuat string baru
+> String di Python tidak bisa diubah di tempat.
+? Cara menggabung 10.000 potongan string yang paling efisien?
+- Menambahkan dengan + di dalam loop
+- Memakai rekursi
+* "".join(daftar_potongan)
+- Mengubah ke angka dulu
+> join menghitung ukuran akhir sekali dan menyalin satu kali, O(n).
+:: summary
+String adalah urutan karakter yang immutable: akses O(1), pengubahan membuat salinan O(n).
+=== multidimensional-array | Multidimensional Array
+:: definition
+"Multi" berarti banyak dan "dimensional" berarti ukuran/sumbu. Multidimensional array adalah array yang elemennya diakses dengan lebih dari satu indeks, misalnya baris dan kolom pada tabel (matriks) atau lapisan, baris, kolom pada kubus data.
+:: explanation
+Analogi: papan catur atau lembar spreadsheet. Satu sel dipilih dengan dua koordinat: baris lalu kolom. Menambah satu dimensi seperti menumpuk beberapa lembar spreadsheet menjadi buku kerja, sehingga butuh tiga koordinat: lembar, baris, kolom.
+
+## 1. Array dua dimensi
+
+Array 2D biasanya dibuat sebagai array yang berisi array (list of lists). Elemen di baris r, kolom c ditulis grid[r][c], akses O(1). Memori yang dipakai O(baris x kolom).
+
+Contoh: grid = [[1, 2, 3], [4, 5, 6]] punya 2 baris dan 3 kolom. grid[1][2] adalah 6.
+
+## 2. Menelusuri semua sel
+
+Untuk menelusuri semua sel dipakai loop bersarang: baris di luar, kolom di dalam. Waktunya O(baris x kolom).
+
+Analogi: membaca halaman buku, baris demi baris dari kiri ke kanan.
+
+Contoh: menjumlahkan semua sel grid di atas = 1+2+3+4+5+6 = 21.
+
+## 3. Jebakan membuat array 2D
+
+Menulis [[0] * 3] * 2 tampak benar, tetapi kedua baris adalah objek list yang sama. Mengubah satu sel mengubah sel di baris lain. Yang benar: [[0] * 3 for _ in range(2)].
+
+Hati-hati: jangan tertukar antara jumlah baris dan jumlah kolom; grid[r][c] adalah baris dulu, kolom kemudian. Pada matriks tidak persegi, tertukar indeks menyebabkan IndexError.
+
+## 4. Lebih dari dua dimensi
+
+Array 3D dibuat sebagai list of list of list, diakses cube[k][r][c]. Aplikasi umum: gambar berwarna (tinggi x lebar x kanal RGB) dan data berkala (hari x toko x produk).
+
+Ringkasnya: array multidimensi = array bersarang; akses O(1), penelusuran penuh O(total sel), dan buat dengan comprehension agar baris tidak berbagi memori.
+:: syntax
+```python
+grid = [[0] * cols for _ in range(rows)]   # benar
+grid[r][c] = 5                              # akses/ubah O(1)
+for r in range(rows):
+    for c in range(cols):
+        pass                                # O(rows x cols)
+```
+:: example
+```python
+grid = [[1, 2, 3], [4, 5, 6]]
+print(len(grid), len(grid[0]))
+print(grid[1][2])
+print(sum(sum(row) for row in grid))
+
+salah = [[0] * 3] * 2
+salah[0][0] = 9
+print(salah)
+
+benar = [[0] * 3 for _ in range(2)]
+benar[0][0] = 9
+print(benar)
+```
+:: practical
+```python
+def transpose(m):
+    return [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]
+
+def rotate_right(m):
+    return [list(row) for row in zip(*m[::-1])]
+
+m = [[1, 2, 3], [4, 5, 6]]
+print(transpose(m))
+print(rotate_right(m))
+```
+:: mistakes
+- Membuat baris dengan [[0] * n] * m sehingga semua baris berbagi objek yang sama
+- Menukar indeks baris dan kolom
+- Mengira len(grid) adalah jumlah semua sel
+:: exercise
+Hitung jumlah elemen pada diagonal utama matriks persegi.
+:: solution
+```python
+m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(sum(m[i][i] for i in range(len(m))))
+```
+:: quiz
+? Berapa kompleksitas menelusuri seluruh sel array 2D berukuran r x c?
+- O(r + c)
+- O(1)
+* O(r x c)
+- O(log(r x c))
+> Setiap sel dikunjungi tepat satu kali.
+? Apa masalah pada [[0] * 3] * 2?
+- Menghasilkan 3 baris
+* Kedua baris menunjuk list yang sama sehingga perubahan satu baris tampak di baris lain
+- Tidak bisa dijalankan
+- Nilainya bukan nol
+> Perkalian list menyalin referensi, bukan membuat list baru.
+:: summary
+Array multidimensi adalah array bersarang: akses O(1) dengan beberapa indeks, hati-hati saat membuatnya agar baris tidak berbagi memori.
+=== singly-linked-list | Singly Linked List
+:: definition
+"Singly" berarti tunggal, satu arah. Singly linked list adalah linked list yang setiap node-nya hanya punya satu penunjuk, yaitu next ke node sesudahnya, sehingga hanya bisa ditelusuri maju dari head.
+:: explanation
+Analogi: antrean kereta mainan yang hanya bisa ditarik dari lokomotif. Setiap gerbong hanya tahu gerbong di belakangnya, tidak tahu gerbong di depannya.
+
+## 1. Node, head, dan tail
+
+Setiap node menyimpan value dan next. Node terakhir (tail) punya next = None. Kita memegang head. Jika kita juga menyimpan tail, menambah di belakang menjadi O(1).
+
+Contoh: head -> 10 -> 20 -> 30 -> None.
+
+## 2. Operasi dan kompleksitas
+
+Insert di depan: O(1). Insert di belakang: O(n) tanpa penunjuk tail, O(1) dengan tail. Cari nilai: O(n). Hapus node di depan: O(1). Hapus node tertentu: O(n) karena harus mencari node sebelumnya (prev), sebab node tidak tahu pendahulunya. Memori O(n).
+
+Analogi: mencari gerbong ke-5, kamu mulai dari lokomotif dan menghitung satu per satu.
+
+## 3. Menghapus node
+
+Untuk menghapus node bernilai x, berjalan dengan penunjuk prev dan cur. Saat cur.value == x, arahkan prev.next ke cur.next. Kasus khusus: jika yang dihapus adalah head, geser head.
+
+Contoh: 10 -> 20 -> 30, hapus 20 menjadi 10 -> 30.
+
+Hati-hati: urutan perubahan referensi. Jika kamu memutus next sebelum menyimpan node berikutnya, sisa list hilang. Juga tangani list kosong dan hapus head.
+
+Ringkasnya: singly linked list hemat dan sederhana, cepat di depan, tetapi akses dan hapus tertentu O(n).
+:: syntax
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+```
+:: example
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    def push_front(self, v):          # O(1)
+        self.head = Node(v, self.head)
+
+    def append(self, v):              # O(n)
+        node = Node(v)
+        if not self.head:
+            self.head = node
+            return
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = node
+
+    def delete(self, v):              # O(n)
+        prev, cur = None, self.head
+        while cur:
+            if cur.value == v:
+                if prev:
+                    prev.next = cur.next
+                else:
+                    self.head = cur.next
+                return True
+            prev, cur = cur, cur.next
+        return False
+
+    def to_list(self):
+        out, cur = [], self.head
+        while cur:
+            out.append(cur.value)
+            cur = cur.next
+        return out
+
+ll = SinglyLinkedList()
+for x in (20, 30):
+    ll.append(x)
+ll.push_front(10)
+print(ll.to_list())
+print(ll.delete(20), ll.to_list())
+print(ll.delete(99))
+```
+:: practical
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+def from_list(items):
+    head = None
+    for x in reversed(items):
+        head = Node(x, head)
+    return head
+
+def to_list(head):
+    out = []
+    while head:
+        out.append(head.value)
+        head = head.next
+    return out
+
+def middle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+    return slow.value
+
+print(middle(from_list([1, 2, 3, 4, 5])))
+print(middle(from_list([1, 2, 3, 4])))
+print(to_list(from_list([7, 8, 9])))
+```
+:: mistakes
+- Menghapus node tanpa menyimpan referensi ke node sebelumnya
+- Lupa kasus list kosong atau menghapus head
+- Memutus next sebelum menyimpan node berikutnya sehingga sisa list hilang
+:: exercise
+Buat fungsi yang membalik singly linked list dalam O(n) waktu dan O(1) memori tambahan.
+:: solution
+```python
+class Node:
+    def __init__(self, value, next=None):
+        self.value, self.next = value, next
+
+def reverse(head):
+    prev = None
+    while head:
+        nxt = head.next
+        head.next = prev
+        prev, head = head, nxt
+    return prev
+
+h = reverse(Node(1, Node(2, Node(3))))
+out = []
+while h:
+    out.append(h.value)
+    h = h.next
+print(out)
+```
+:: quiz
+? Mengapa menghapus node tertentu di singly linked list O(n)?
+- Karena memori harus digeser
+* Karena harus mencari node sebelumnya dari head
+- Karena node tidak punya nilai
+- Karena list harus diurutkan dulu
+> Node tidak punya penunjuk ke pendahulunya.
+? Berapa waktu menambah node di depan?
+- O(n)
+- O(log n)
+* O(1)
+- O(n^2)
+> Cukup membuat node baru dan mengganti head.
+:: summary
+Singly linked list: node dengan satu penunjuk next; cepat di depan, O(n) untuk cari dan hapus tertentu.
+=== doubly-linked-list | Doubly Linked List
+:: definition
+"Doubly" berarti ganda. Doubly linked list adalah linked list yang setiap node-nya punya dua penunjuk: next ke node sesudahnya dan prev ke node sebelumnya, sehingga bisa ditelusuri maju maupun mundur.
+:: explanation
+Analogi: gerbong kereta yang saling berkait di depan dan belakang. Dari gerbong mana pun, kamu bisa berjalan ke depan atau ke belakang.
+
+## 1. Dua penunjuk per node
+
+Node menyimpan value, prev, dan next. Biasanya list menyimpan head dan tail. Karena ada tail dan prev, banyak operasi di kedua ujung menjadi O(1).
+
+Contoh: None <- 10 <-> 20 <-> 30 -> None.
+
+## 2. Operasi dan kompleksitas
+
+Insert di depan dan di belakang: O(1). Hapus di depan dan di belakang: O(1). Hapus node yang sudah kita pegang referensinya: O(1), karena prev dan next sudah tersedia. Cari nilai: O(n). Akses ke indeks: O(n), tetapi bisa mulai dari ujung yang lebih dekat. Memori: O(n), lebih besar dari singly karena satu penunjuk tambahan per node.
+
+Analogi: melepas gerbong yang sudah kamu pegang cukup menyambung gerbong depan dan belakangnya.
+
+## 3. Memasang ulang penunjuk
+
+Saat menyisipkan node baru antara A dan B, ada empat penunjuk yang harus diperbarui: new.prev = A, new.next = B, A.next = new, B.prev = new.
+
+Contoh: menyisipkan 15 di antara 10 dan 20.
+
+Hati-hati: lupa memperbarui salah satu dari empat penunjuk membuat list rusak, misalnya maju bisa tetapi mundur salah. Pastikan juga tail ikut diperbarui saat menghapus elemen terakhir.
+
+Ringkasnya: doubly linked list menukar memori ekstra dengan kemudahan menelusuri dua arah dan hapus O(1).
+:: syntax
+```python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.prev = None
+        self.next = None
+```
+:: example
+```python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.prev = None
+        self.next = None
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = self.tail = None
+
+    def append(self, v):                  # O(1)
+        node = Node(v)
+        if not self.tail:
+            self.head = self.tail = node
+        else:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+
+    def push_front(self, v):              # O(1)
+        node = Node(v)
+        if not self.head:
+            self.head = self.tail = node
+        else:
+            node.next = self.head
+            self.head.prev = node
+            self.head = node
+
+    def remove(self, node):               # O(1) jika node sudah dipegang
+        if node.prev:
+            node.prev.next = node.next
+        else:
+            self.head = node.next
+        if node.next:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+
+    def forward(self):
+        out, cur = [], self.head
+        while cur:
+            out.append(cur.value)
+            cur = cur.next
+        return out
+
+    def backward(self):
+        out, cur = [], self.tail
+        while cur:
+            out.append(cur.value)
+            cur = cur.prev
+        return out
+
+d = DoublyLinkedList()
+for x in (10, 20, 30):
+    d.append(x)
+d.push_front(5)
+print(d.forward())
+print(d.backward())
+d.remove(d.head.next)
+print(d.forward())
+```
+:: practical
+```python
+class Node:
+    def __init__(self, key, value):
+        self.key, self.value = key, value
+        self.prev = self.next = None
+
+class LRUCache:
+    """Cache dengan batas kapasitas: buang yang paling lama tidak dipakai."""
+    def __init__(self, capacity):
+        self.cap, self.map = capacity, {}
+        self.head, self.tail = Node(None, None), Node(None, None)
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def _remove(self, n):
+        n.prev.next, n.next.prev = n.next, n.prev
+
+    def _add_front(self, n):
+        n.next, n.prev = self.head.next, self.head
+        self.head.next.prev = n
+        self.head.next = n
+
+    def get(self, key):
+        if key not in self.map:
+            return -1
+        n = self.map[key]
+        self._remove(n)
+        self._add_front(n)
+        return n.value
+
+    def put(self, key, value):
+        if key in self.map:
+            self._remove(self.map[key])
+        n = self.map[key] = Node(key, value)
+        self._add_front(n)
+        if len(self.map) > self.cap:
+            lru = self.tail.prev
+            self._remove(lru)
+            del self.map[lru.key]
+
+c = LRUCache(2)
+c.put("a", 1)
+c.put("b", 2)
+c.get("a")
+c.put("c", 3)
+print(c.get("b"), c.get("a"), c.get("c"))
+```
+:: mistakes
+- Lupa memperbarui salah satu dari empat penunjuk saat menyisipkan
+- Tidak memperbarui tail saat menghapus elemen terakhir
+- Mengira doubly linked list lebih hemat memori daripada singly
+:: exercise
+Hitung panjang doubly linked list dengan menelusuri dari tail ke head.
+:: solution
+```python
+class Node:
+    def __init__(self, value):
+        self.value, self.prev, self.next = value, None, None
+
+a, b, c = Node(1), Node(2), Node(3)
+a.next, b.prev, b.next, c.prev = b, a, c, b
+tail, n = c, 0
+while tail:
+    n, tail = n + 1, tail.prev
+print(n)
+```
+:: quiz
+? Apa keunggulan utama doubly linked list dibanding singly?
+- Memakai lebih sedikit memori
+* Bisa ditelusuri dua arah dan hapus node yang dipegang dalam O(1)
+- Akses indeks O(1)
+- Selalu terurut
+> Penunjuk prev membuat mundur dan penghapusan langsung mudah.
+? Berapa penunjuk yang diperbarui saat menyisipkan node di tengah?
+- 1
+- 2
+- 3
+* 4
+> new.prev, new.next, A.next, dan B.prev.
+:: summary
+Doubly linked list: node punya prev dan next, sisip/hapus di kedua ujung O(1), harga memori lebih besar.
+=== circular-linked-list | Circular Linked List
+:: definition
+"Circular" berarti melingkar. Circular linked list adalah linked list yang node terakhirnya menunjuk kembali ke node pertama, sehingga tidak ada ujung None dan penelusuran bisa berputar terus.
+:: explanation
+Analogi: lintasan lari berbentuk oval. Setelah mencapai garis akhir, pelari langsung kembali ke garis awal tanpa berhenti.
+
+## 1. Ekor yang menunjuk ke kepala
+
+Pada circular singly linked list, tail.next = head. Cukup menyimpan satu penunjuk ke tail: head selalu tail.next. Dengan begitu insert di depan dan di belakang sama-sama O(1).
+
+Contoh: 10 -> 20 -> 30 -> (kembali ke 10).
+
+## 2. Operasi dan kompleksitas
+
+Insert di depan atau belakang: O(1) (dengan penunjuk tail). Hapus di depan: O(1). Cari: O(n). Akses indeks: O(n). Memori O(n).
+
+Analogi: giliran jaga bergantian. Setelah orang terakhir, giliran kembali ke orang pertama.
+
+## 3. Menelusuri tanpa loop tak berujung
+
+Karena tidak ada None, penelusuran dengan while node: tidak pernah berhenti. Berhentilah ketika kembali ke node awal, atau setelah n langkah.
+
+Contoh: Round-Robin scheduler, playlist yang berulang, dan permainan lempar giliran (Josephus). Pada Josephus dengan 5 orang dan setiap orang ke-2 tereliminasi, yang bertahan adalah orang ke-3.
+
+Hati-hati: kondisi berhenti. Gunakan do-while (jalankan sekali, lalu berhenti jika kembali ke awal). Juga pastikan list kosong dan satu node ditangani: pada satu node, node.next menunjuk dirinya sendiri.
+
+Ringkasnya: circular linked list menghilangkan ujung; cocok untuk proses berputar, tetapi hati-hati dengan loop tak berhingga.
+:: syntax
+```python
+# node terakhir menunjuk ke node pertama
+tail.next = head
+# berhenti ketika kembali ke awal
+node = head
+while True:
+    node = node.next
+    if node is head:
+        break
+```
+:: example
+```python
+class Node:
+    def __init__(self, value):
+        self.value, self.next = value, None
+
+class CircularList:
+    def __init__(self):
+        self.tail = None
+
+    def append(self, v):              # O(1)
+        node = Node(v)
+        if not self.tail:
+            node.next = node
+        else:
+            node.next = self.tail.next
+            self.tail.next = node
+        self.tail = node
+
+    def to_list(self):
+        if not self.tail:
+            return []
+        out, cur = [], self.tail.next
+        while True:
+            out.append(cur.value)
+            if cur is self.tail:
+                break
+            cur = cur.next
+        return out
+
+c = CircularList()
+for x in (10, 20, 30):
+    c.append(x)
+print(c.to_list())
+print(c.tail.next.value)
+```
+:: practical
+```python
+def josephus(n, k):
+    """n orang melingkar; setiap orang ke-k tereliminasi. Kembalikan yang bertahan (1-based)."""
+    people = list(range(1, n + 1))
+    i = 0
+    while len(people) > 1:
+        i = (i + k - 1) % len(people)
+        people.pop(i)
+    return people[0]
+
+print(josephus(5, 2))
+print(josephus(7, 3))
+```
+:: mistakes
+- Memakai while node: biasa sehingga loop tidak pernah berhenti
+- Lupa mengarahkan tail.next ke head saat membuat node pertama
+- Tidak menangani kasus list dengan satu node
+:: exercise
+Hitung jumlah node pada circular linked list yang diberikan satu node sembarang di dalamnya.
+:: solution
+```python
+class Node:
+    def __init__(self, v):
+        self.value, self.next = v, None
+
+a, b, c = Node(1), Node(2), Node(3)
+a.next, b.next, c.next = b, c, a
+start, n, cur = a, 1, a.next
+while cur is not start:
+    n, cur = n + 1, cur.next
+print(n)
+```
+:: quiz
+? Apa yang membedakan circular linked list dari linked list biasa?
+- Node tidak punya nilai
+* Node terakhir menunjuk kembali ke node pertama
+- Hanya bisa berisi angka
+- Selalu doubly
+> Tidak ada ujung None.
+? Kapan penelusuran berhenti pada circular list?
+- Ketika menemukan None
+- Tidak pernah berhenti
+* Ketika kembali ke node awal
+- Setelah 10 langkah
+> Kondisi berhenti harus dibuat sendiri.
+:: summary
+Circular linked list: ekor menunjuk ke kepala; bagus untuk proses berputar, awas loop tak berhingga.
+=== circular-queue | Circular Queue
+:: definition
+"Circular queue" berarti antrean melingkar. Circular queue (ring buffer) adalah antrean FIFO berukuran tetap yang disimpan dalam array dan memakai indeks yang "berputar" ke awal setelah mencapai ujung, sehingga ruang yang kosong di depan bisa dipakai ulang.
+:: explanation
+Analogi: meja putar di restoran dengan jumlah piring tetap. Piring baru ditaruh di posisi berikutnya; ketika sampai ujung meja, kembali ke posisi pertama jika posisi itu sudah kosong.
+
+## 1. Masalah antrean array biasa
+
+Pada antrean berbasis array biasa, setiap dequeue memajukan indeks depan. Ruang di depan tidak dipakai lagi walau kosong, sehingga antrean tampak penuh padahal masih ada tempat.
+
+Contoh: kapasitas 4. Setelah 4 enqueue dan 4 dequeue, indeks belakang ada di ujung, padahal antrean kosong.
+
+## 2. Indeks yang berputar
+
+Circular queue memakai operasi modulo: indeks berikutnya = (indeks + 1) % kapasitas. Kita menyimpan front (indeks elemen terdepan), size (jumlah elemen), dan capacity. Posisi belakang = (front + size) % capacity.
+
+Analogi: jarum jam. Setelah angka 12 kembali ke 1.
+
+Contoh: kapasitas 4, front = 3, size = 2. Elemen berada di indeks 3 dan 0.
+
+## 3. Penuh dan kosong
+
+Antrean kosong jika size == 0, penuh jika size == capacity. Memakai counter size menghindari kebingungan karena front == rear bisa berarti kosong maupun penuh.
+
+Operasi enqueue, dequeue, dan peek semuanya O(1). Memori O(capacity) tetap.
+
+Hati-hati: lupa modulo membuat indeks keluar batas. Tentukan juga perilaku saat penuh: menolak elemen baru atau menimpa elemen tertua (ring buffer untuk log/streaming).
+
+Ringkasnya: circular queue = antrean FIFO berkapasitas tetap dengan indeks modulo; semua operasi O(1) dan tanpa pemborosan ruang.
+:: syntax
+```python
+nxt = (idx + 1) % capacity          # indeks berikutnya
+rear = (front + size) % capacity    # posisi untuk enqueue
+```
+:: example
+```python
+class CircularQueue:
+    def __init__(self, capacity):
+        self.data = [None] * capacity
+        self.cap = capacity
+        self.front = 0
+        self.size = 0
+
+    def enqueue(self, v):             # O(1)
+        if self.size == self.cap:
+            return False
+        self.data[(self.front + self.size) % self.cap] = v
+        self.size += 1
+        return True
+
+    def dequeue(self):                # O(1)
+        if self.size == 0:
+            return None
+        v = self.data[self.front]
+        self.data[self.front] = None
+        self.front = (self.front + 1) % self.cap
+        self.size -= 1
+        return v
+
+q = CircularQueue(3)
+print(q.enqueue(1), q.enqueue(2), q.enqueue(3), q.enqueue(4))
+print(q.dequeue(), q.dequeue())
+print(q.enqueue(4), q.enqueue(5))
+print(q.data)
+print(q.dequeue(), q.dequeue(), q.dequeue(), q.dequeue())
+```
+:: practical
+```python
+class RingLog:
+    """Menyimpan N log terbaru; yang tertua tertimpa saat penuh."""
+    def __init__(self, n):
+        self.buf, self.n, self.count = [None] * n, n, 0
+
+    def add(self, item):
+        self.buf[self.count % self.n] = item
+        self.count += 1
+
+    def latest(self):
+        total = min(self.count, self.n)
+        start = self.count - total
+        return [self.buf[(start + i) % self.n] for i in range(total)]
+
+log = RingLog(3)
+for i in range(1, 6):
+    log.add(f"log{i}")
+print(log.latest())
+```
+:: mistakes
+- Lupa operasi modulo sehingga indeks keluar dari array
+- Mengandalkan front == rear untuk membedakan kosong dan penuh tanpa penanda tambahan
+- Tidak menentukan perilaku saat antrean penuh
+:: exercise
+Berapa posisi rear untuk enqueue berikutnya jika capacity 5, front 3, dan size 4? Hitung dengan kode.
+:: solution
+```python
+capacity, front, size = 5, 3, 4
+print((front + size) % capacity)
+```
+:: quiz
+? Apa kegunaan operasi modulo pada circular queue?
+- Mengurutkan elemen
+* Membuat indeks kembali ke awal setelah mencapai ujung array
+- Menghitung rata-rata
+- Menghapus elemen terlama
+> (indeks + 1) % kapasitas membuat indeks berputar.
+? Berapa kompleksitas enqueue dan dequeue pada circular queue?
+- O(n) dan O(n)
+- O(log n)
+* O(1) keduanya
+- O(1) dan O(n)
+> Hanya memperbarui indeks dan satu sel array.
+:: summary
+Circular queue memakai array tetap dan indeks modulo sehingga antrean FIFO O(1) tanpa membuang ruang.
+
+=== deque | Deque
+:: definition
+"Deque" dibaca "dek" dan merupakan singkatan dari double-ended queue, yaitu antrean berujung dua. Deque adalah struktur data yang boleh menambah dan mengeluarkan elemen dari depan maupun dari belakang.
+:: explanation
+Queue biasa itu seperti antrean kasir: masuk dari belakang, keluar dari depan. Deque lebih fleksibel: kedua ujungnya "pintu" yang bisa dipakai masuk dan keluar. Dengan satu struktur, kamu bisa berperan sebagai stack (pakai satu ujung saja) atau sebagai queue (masuk satu ujung, keluar ujung lain).
+
+## 1. Empat operasi utama
+
+Deque punya empat operasi: tambah di depan (appendleft), tambah di belakang (append), keluarkan dari depan (popleft), dan keluarkan dari belakang (pop). Pada implementasi yang baik, keempatnya O(1).
+
+Analogi: gerbong kereta yang bisa ditambah atau dilepas dari kepala maupun ekor rangkaian.
+
+Contoh: mulai dari deque kosong. append(2), append(3), appendleft(1) menghasilkan [1, 2, 3]. pop() mengeluarkan 3, popleft() mengeluarkan 1, tersisa [2].
+
+## 2. Kenapa bukan list biasa?
+
+Di Python, list.insert(0, x) dan list.pop(0) itu O(n) karena semua elemen digeser. collections.deque dibuat dari blok-blok yang saling terhubung sehingga kedua ujung O(1). Akses elemen tengah lewat indeks pada deque adalah O(n), jadi deque bukan pengganti array untuk akses acak. Memori O(n).
+
+Analogi: antrean dengan dua pintu tidak perlu menggeser siapa pun, sedangkan barisan kursi rapat harus menggeser semua orang kalau ada yang menyela di depan.
+
+Contoh: sliding window maksimum, antrean BFS, dan fitur undo/redo memakai deque karena sering butuh akses ke dua ujung.
+
+## 3. Deque dengan batas ukuran
+
+deque(maxlen=n) membuang elemen dari ujung seberang secara otomatis ketika penuh. Cocok untuk "n data terakhir", misalnya 3 suhu terakhir.
+
+Contoh: deque(maxlen=3) diisi 1, 2, 3, lalu append(4) menghasilkan [2, 3, 4]; angka 1 terbuang otomatis.
+
+Hati-hati: pada deque kosong, pop() dan popleft() melempar IndexError. Periksa dulu apakah deque kosong.
+
+Ringkasnya: deque = queue dengan dua pintu, semua operasi ujung O(1), akses tengah O(n).
+:: syntax
+```python
+from collections import deque
+d = deque()
+d.append(x)       # belakang, O(1)
+d.appendleft(x)   # depan, O(1)
+d.pop()           # belakang, O(1)
+d.popleft()       # depan, O(1)
+```
+:: example
+```python
+from collections import deque
+d = deque()
+d.append(2)
+d.append(3)
+d.appendleft(1)
+print(list(d))       # [1, 2, 3]
+print(d.pop())       # 3
+print(d.popleft())   # 1
+print(list(d))       # [2]
+```
+:: practical
+```python
+from collections import deque
+
+# Pengecekan palindrom: bandingkan ujung depan dan belakang
+def is_palindrome(s):
+    d = deque(c.lower() for c in s if c.isalnum())
+    while len(d) > 1:
+        if d.popleft() != d.pop():
+            return False
+    return True
+
+print(is_palindrome("Kasur ini rusak"))  # True
+print(is_palindrome("halo"))             # False
+
+# N data terakhir
+last3 = deque(maxlen=3)
+for x in [1, 2, 3, 4, 5]:
+    last3.append(x)
+print(list(last3))  # [3, 4, 5]
+```
+:: mistakes
+- Memakai list.pop(0) atau list.insert(0, x) yang O(n) padahal butuh operasi di depan
+- Memanggil pop() atau popleft() pada deque kosong
+- Mengira akses deque[i] di tengah O(1)
+:: exercise
+Buat fungsi yang menerima list angka dan menghasilkan list baru dengan urutan terbalik memakai deque (appendleft).
+:: solution
+```python
+from collections import deque
+
+def reverse(nums):
+    d = deque()
+    for x in nums:
+        d.appendleft(x)
+    return list(d)
+
+print(reverse([1, 2, 3]))  # [3, 2, 1]
+```
+:: quiz
+? Operasi mana yang O(1) pada deque?
+- Hanya append di belakang
+- Akses elemen tengah
+* Menambah dan mengeluarkan di depan maupun belakang
+- Mencari nilai tertentu
+> Kedua ujung deque O(1), sedangkan akses tengah dan pencarian O(n).
+? Hasil deque(maxlen=3) setelah append 1, 2, 3, 4?
+- [1, 2, 3, 4]
+- [1, 2, 3]
+* [2, 3, 4]
+- [4]
+> Saat penuh, elemen dari ujung seberang (yang tertua) dibuang otomatis.
+:: summary
+Deque adalah antrean dua ujung dengan operasi ujung O(1), bisa berperan sebagai stack maupun queue.
+=== hash-map | Hash Map
+:: definition
+"Hash" berarti mencincang atau mengacak, dan "map" berarti pemetaan. Hash map adalah struktur data yang menyimpan pasangan key dan value dan memakai fungsi hash untuk menemukan lokasi key dengan cepat.
+:: explanation
+Hash map adalah penerapan paling umum dari hash table. Kalau hash table adalah mesin di baliknya, hash map adalah antarmuka yang kita pakai sehari-hari: simpan value dengan key, lalu ambil lagi dengan key yang sama. Di Python namanya dict, di JavaScript namanya Map atau Object.
+
+## 1. Pasangan key dan value
+
+Setiap key unik dan menunjuk ke satu value. Menyimpan key yang sudah ada akan menimpa value lamanya.
+
+Analogi: buku kontak. Nama adalah key, nomor telepon adalah value. Kamu tidak membaca buku dari halaman satu; kamu langsung membuka nama yang dicari.
+
+Contoh: stok = {"apel": 5, "jeruk": 3}. stok["apel"] menghasilkan 5. stok["apel"] = 9 menimpa nilainya menjadi 9.
+
+## 2. Kompleksitas
+
+Rata-rata, tambah, cari, dan hapus adalah O(1). Pada kasus terburuk (banyak tabrakan) menjadi O(n). Memori O(n). Iterasi seluruh isi O(n). Hash map modern membesar otomatis ketika terlalu penuh (rehashing) agar tabrakan tetap sedikit.
+
+Analogi: laci arsip yang kalau terlalu penuh dipindahkan ke lemari yang lebih besar.
+
+Contoh: menghitung frekuensi kata dengan hash map cukup satu kali jalan, O(n), dibanding membandingkan semua pasangan yang O(n^2).
+
+## 3. Syarat key
+
+Key harus hashable, yaitu tidak berubah selama dipakai. Di Python, string, angka, dan tuple (berisi hal yang tidak berubah) boleh; list tidak boleh.
+
+Hati-hati: urutan iterasi bukan fondasi logika. Python dict menjaga urutan penyisipan sejak versi 3.7, tetapi jangan bergantung padanya untuk struktur yang memang butuh urutan terurut berdasar nilai.
+
+Ringkasnya: hash map = key ke value, rata-rata O(1), key harus unik dan hashable.
+:: syntax
+```python
+m = {}
+m[key] = value        # simpan, rata-rata O(1)
+v = m.get(key, 0)     # ambil dengan nilai default
+del m[key]            # hapus
+key in m              # cek keberadaan
+```
+:: example
+```python
+stok = {"apel": 5, "jeruk": 3}
+stok["apel"] = 9
+stok["mangga"] = 2
+print(stok["apel"])           # 9
+print(stok.get("kiwi", 0))    # 0
+print("jeruk" in stok)        # True
+print(len(stok))              # 3
+```
+:: practical
+```python
+# Menghitung frekuensi kata, O(n)
+def hitung(kata):
+    freq = {}
+    for k in kata:
+        freq[k] = freq.get(k, 0) + 1
+    return freq
+
+print(hitung("a b a c b a".split()))  # {'a': 3, 'b': 2, 'c': 1}
+
+# Mengelompokkan anagram
+def anagram(words):
+    groups = {}
+    for w in words:
+        groups.setdefault("".join(sorted(w)), []).append(w)
+    return list(groups.values())
+
+print(anagram(["eat", "tea", "tan", "ate", "nat", "bat"]))
+# [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+```
+:: mistakes
+- Mengakses key yang tidak ada dengan m[key] sehingga KeyError; pakai get atau cek dulu
+- Memakai list (mutable) sebagai key
+- Mengubah dict sambil mengiterasinya
+:: exercise
+Buat fungsi pertama_unik(s) yang mengembalikan karakter pertama yang hanya muncul sekali, atau None.
+:: solution
+```python
+def pertama_unik(s):
+    freq = {}
+    for c in s:
+        freq[c] = freq.get(c, 0) + 1
+    for c in s:
+        if freq[c] == 1:
+            return c
+    return None
+
+print(pertama_unik("aabbcd"))  # c
+print(pertama_unik("aabb"))    # None
+```
+:: quiz
+? Kompleksitas rata-rata mencari key di hash map?
+- O(n)
+- O(log n)
+* O(1)
+- O(n log n)
+> Fungsi hash langsung menunjuk lokasi key, sehingga rata-rata O(1).
+? Mana yang tidak boleh jadi key dict Python?
+- String
+- Angka
+- Tuple berisi angka
+* List
+> List mutable sehingga tidak hashable.
+:: summary
+Hash map menyimpan pasangan key-value dengan akses rata-rata O(1); key harus unik dan hashable.
+=== set | Set
+:: definition
+"Set" berarti himpunan. Set adalah kumpulan elemen unik tanpa urutan tertentu yang mendukung pengecekan keanggotaan dengan cepat.
+:: explanation
+Set mirip himpunan di pelajaran matematika: tiap anggota hanya sekali, dan yang dipikirkan hanya "ada atau tidak ada". Di balik layar set biasanya hash table yang hanya menyimpan key tanpa value.
+
+## 1. Unik dan tanpa urutan
+
+Menambahkan elemen yang sudah ada tidak mengubah apa pun. Set tidak punya indeks, jadi s[0] tidak berlaku.
+
+Analogi: daftar hadir. Siapa pun yang tanda tangan dua kali tetap tercatat sekali.
+
+Contoh: set([1, 2, 2, 3, 3, 3]) menghasilkan {1, 2, 3}. Cara cepat membuang duplikat dari list.
+
+## 2. Kompleksitas
+
+Rata-rata, tambah (add), hapus (remove), dan cek (in) adalah O(1); kasus terburuk O(n). Memori O(n). Bandingkan dengan mengecek "x in list" yang O(n).
+
+Analogi: bertanya "apakah Budi hadir?" pada daftar bertabel indeks (langsung ketemu) versus membaca daftar dari atas sampai bawah.
+
+Contoh: dari 100.000 angka, mengecek 1.000 angka lain di dalam set jauh lebih cepat dibanding di dalam list.
+
+## 3. Operasi himpunan
+
+Union (gabungan, a | b), intersection (irisan, a & b), difference (selisih, a - b), dan symmetric difference (a ^ b). Kompleksitas union dan intersection sekitar O(len(a) + len(b)).
+
+Contoh: a = {1, 2, 3}, b = {3, 4}. a | b = {1, 2, 3, 4}, a & b = {3}, a - b = {1, 2}, a ^ b = {1, 2, 4}.
+
+Hati-hati: urutan set tidak terjamin, dan elemen harus hashable (list tidak boleh). {} membuat dict kosong, bukan set; pakai set().
+
+Ringkasnya: set = kumpulan unik, cek keanggotaan rata-rata O(1), mendukung operasi himpunan.
+:: syntax
+```python
+s = set()
+s.add(x)
+s.remove(x)    # KeyError bila tidak ada
+s.discard(x)   # aman
+x in s
+a | b; a & b; a - b; a ^ b
+```
+:: example
+```python
+a = {1, 2, 3}
+b = {3, 4}
+print(sorted(a | b))   # [1, 2, 3, 4]
+print(sorted(a & b))   # [3]
+print(sorted(a - b))   # [1, 2]
+print(sorted(a ^ b))   # [1, 2, 4]
+print(sorted(set([1, 2, 2, 3, 3, 3])))  # [1, 2, 3]
+```
+:: practical
+```python
+# Deteksi duplikat O(n)
+def punya_duplikat(nums):
+    seen = set()
+    for n in nums:
+        if n in seen:
+            return True
+        seen.add(n)
+    return False
+
+print(punya_duplikat([1, 2, 3, 1]))  # True
+print(punya_duplikat([1, 2, 3]))     # False
+
+# Elemen yang sama dua daftar
+print(sorted(set([1, 2, 2, 3]) & set([2, 3, 3, 4])))  # [2, 3]
+```
+:: mistakes
+- Mengira set punya urutan atau indeks
+- Membuat set kosong dengan {} (itu dict)
+- Memasukkan list ke dalam set (tidak hashable)
+:: exercise
+Buat fungsi yang menerima dua list dan mengembalikan elemen yang hanya ada di list pertama (terurut).
+:: solution
+```python
+def hanya_pertama(a, b):
+    return sorted(set(a) - set(b))
+
+print(hanya_pertama([1, 2, 3, 4], [3, 4, 5]))  # [1, 2]
+```
+:: quiz
+? Hasil {1, 2, 3} & {2, 3, 4}?
+- {1, 2, 3, 4}
+- {1, 4}
+* {2, 3}
+- {1}
+> Operator & adalah irisan: elemen yang ada di kedua set.
+? Cara benar membuat set kosong di Python?
+- {}
+* set()
+- []
+- ()
+> {} membuat dict kosong; set kosong dibuat dengan set().
+:: summary
+Set menyimpan elemen unik, cek keanggotaan rata-rata O(1), dan mendukung union, irisan, serta selisih.
+=== avl-tree | AVL Tree
+:: definition
+AVL Tree dinamai dari penemunya, Adelson-Velsky dan Landis (1962). Ia adalah binary search tree yang menyeimbangkan diri: selisih tinggi subtree kiri dan kanan setiap node tidak pernah lebih dari 1.
+:: explanation
+Binary search tree (BST) biasa bisa timpang. Kalau kamu memasukkan 1, 2, 3, 4, 5 berurutan, pohonnya menjadi rantai lurus sehingga pencarian O(n). AVL tree memperbaiki ini dengan "memutar" bagian pohon setiap kali ketidakseimbangan muncul.
+
+## 1. Balance factor
+
+Balance factor sebuah node = tinggi anak kiri dikurangi tinggi anak kanan. Pada AVL nilainya harus -1, 0, atau 1. Jika menjadi 2 atau -2 setelah insert atau delete, pohon harus diseimbangkan lagi.
+
+Analogi: timbangan dua piringan. Boleh beda satu beban, tapi kalau beda dua, kita pindahkan beban agar kembali sejajar.
+
+Contoh: node 10 dengan anak kiri 5 (tanpa cucu) dan anak kanan kosong punya balance factor 1 - 0 = 1, masih boleh.
+
+## 2. Empat jenis rotasi
+
+LL (left-left): node tidak seimbang berat di kiri, dan anak kirinya juga berat di kiri. Perbaikan: rotasi kanan.
+RR (right-right): cermin dari LL. Perbaikan: rotasi kiri.
+LR (left-right): berat di kiri, tetapi anak kirinya berat di kanan. Perbaikan: rotasi kiri pada anak, lalu rotasi kanan pada node.
+RL (right-left): cermin LR. Perbaikan: rotasi kanan pada anak, lalu rotasi kiri pada node.
+
+Contoh LL: sisipkan 30, 20, 10. 30 punya anak kiri 20, yang punya anak kiri 10 (rantai ke kiri). Rotasi kanan di 30 menghasilkan 20 sebagai akar dengan anak 10 dan 30.
+Contoh LR: sisipkan 30, 10, 20. Rotasi kiri di 10 membuat rantai 30 - 20 - 10, lalu rotasi kanan di 30 menghasilkan akar 20 dengan anak 10 dan 30.
+
+## 3. Kompleksitas
+
+Karena tinggi pohon selalu O(log n), pencarian, insert, dan delete semuanya O(log n) (worst case, bukan rata-rata). Memori O(n). Tiap rotasi sendiri O(1). Harga yang dibayar: menyimpan tinggi di tiap node dan kode lebih rumit dibanding BST biasa.
+
+Hati-hati: setelah rotasi, tinggi node harus dihitung ulang dari bawah ke atas, dan balance factor diperiksa pada setiap node di jalur insert.
+
+Ringkasnya: AVL = BST yang selalu seimbang lewat rotasi LL, RR, LR, RL, sehingga semua operasi O(log n).
+:: syntax
+```python
+# Balance factor dan rotasi (kerangka)
+def bf(node):
+    return height(node.left) - height(node.right)
+
+# bf > 1  : berat di kiri  -> LL (rotasi kanan) atau LR
+# bf < -1 : berat di kanan -> RR (rotasi kiri) atau RL
+```
+:: example
+```python
+class Node:
+    def __init__(self, key):
+        self.key, self.left, self.right, self.h = key, None, None, 1
+
+def h(n): return n.h if n else 0
+def upd(n): n.h = 1 + max(h(n.left), h(n.right))
+def bf(n): return h(n.left) - h(n.right)
+
+def rot_right(y):
+    x = y.left
+    y.left, x.right = x.right, y
+    upd(y); upd(x)
+    return x
+
+def rot_left(x):
+    y = x.right
+    x.right, y.left = y.left, x
+    upd(x); upd(y)
+    return y
+
+def insert(n, key):
+    if not n:
+        return Node(key)
+    if key < n.key:
+        n.left = insert(n.left, key)
+    else:
+        n.right = insert(n.right, key)
+    upd(n)
+    b = bf(n)
+    if b > 1 and key < n.left.key:      # LL
+        return rot_right(n)
+    if b < -1 and key > n.right.key:    # RR
+        return rot_left(n)
+    if b > 1 and key > n.left.key:      # LR
+        n.left = rot_left(n.left)
+        return rot_right(n)
+    if b < -1 and key < n.right.key:    # RL
+        n.right = rot_right(n.right)
+        return rot_left(n)
+    return n
+
+def preorder(n):
+    return [n.key] + preorder(n.left) + preorder(n.right) if n else []
+
+for seq in ([30, 20, 10], [10, 20, 30], [30, 10, 20], [10, 30, 20]):
+    root = None
+    for k in seq:
+        root = insert(root, k)
+    print(seq, "->", preorder(root))
+# [30, 20, 10] -> [20, 10, 30]   (LL)
+# [10, 20, 30] -> [20, 10, 30]   (RR)
+# [30, 10, 20] -> [20, 10, 30]   (LR)
+# [10, 30, 20] -> [20, 10, 30]   (RL)
+```
+:: practical
+```python
+class Node:
+    def __init__(self, key):
+        self.key, self.left, self.right, self.h = key, None, None, 1
+
+def h(n): return n.h if n else 0
+def upd(n): n.h = 1 + max(h(n.left), h(n.right))
+def bf(n): return h(n.left) - h(n.right)
+
+def rot_right(y):
+    x = y.left
+    y.left, x.right = x.right, y
+    upd(y); upd(x)
+    return x
+
+def rot_left(x):
+    y = x.right
+    x.right, y.left = y.left, x
+    upd(x); upd(y)
+    return y
+
+def insert(n, key):
+    if not n:
+        return Node(key)
+    if key < n.key:
+        n.left = insert(n.left, key)
+    else:
+        n.right = insert(n.right, key)
+    upd(n)
+    b = bf(n)
+    if b > 1 and key < n.left.key: return rot_right(n)
+    if b < -1 and key > n.right.key: return rot_left(n)
+    if b > 1 and key > n.left.key:
+        n.left = rot_left(n.left); return rot_right(n)
+    if b < -1 and key < n.right.key:
+        n.right = rot_right(n.right); return rot_left(n)
+    return n
+
+# Memasukkan 1..1000 berurutan: BST biasa jadi rantai (tinggi 1000), AVL tetap rendah
+root = None
+for k in range(1, 1001):
+    root = insert(root, k)
+print(h(root))  # 10
+```
+:: mistakes
+- Lupa memperbarui tinggi node setelah rotasi
+- Memilih rotasi yang salah (LR dan RL butuh dua rotasi)
+- Mengira AVL menyeimbangkan sempurna; ia hanya menjamin selisih tinggi paling banyak 1
+:: exercise
+Sisipkan 10, 20, 30, 40, 50, 25 ke AVL kosong dan sebutkan preorder hasilnya. (Gunakan kode insert di materi ini.)
+:: solution
+```python
+class Node:
+    def __init__(self, key):
+        self.key, self.left, self.right, self.h = key, None, None, 1
+
+def h(n): return n.h if n else 0
+def upd(n): n.h = 1 + max(h(n.left), h(n.right))
+def bf(n): return h(n.left) - h(n.right)
+
+def rot_right(y):
+    x = y.left
+    y.left, x.right = x.right, y
+    upd(y); upd(x)
+    return x
+
+def rot_left(x):
+    y = x.right
+    x.right, y.left = y.left, x
+    upd(x); upd(y)
+    return y
+
+def insert(n, key):
+    if not n:
+        return Node(key)
+    if key < n.key:
+        n.left = insert(n.left, key)
+    else:
+        n.right = insert(n.right, key)
+    upd(n)
+    b = bf(n)
+    if b > 1 and key < n.left.key: return rot_right(n)
+    if b < -1 and key > n.right.key: return rot_left(n)
+    if b > 1 and key > n.left.key:
+        n.left = rot_left(n.left); return rot_right(n)
+    if b < -1 and key < n.right.key:
+        n.right = rot_right(n.right); return rot_left(n)
+    return n
+
+def preorder(n):
+    return [n.key] + preorder(n.left) + preorder(n.right) if n else []
+
+root = None
+for k in [10, 20, 30, 40, 50, 25]:
+    root = insert(root, k)
+print(preorder(root))  # [30, 20, 10, 25, 40, 50]
+```
+:: quiz
+? Balance factor yang valid pada AVL tree?
+- Semua bilangan bulat
+- Hanya 0
+* -1, 0, atau 1
+- 0, 1, atau 2
+> Selisih tinggi kiri dan kanan tidak boleh lebih dari 1.
+? Node berat di kiri dan anak kirinya berat di kanan. Perbaikannya?
+- Rotasi kanan saja
+- Rotasi kiri saja
+* Rotasi kiri pada anak, lalu rotasi kanan pada node (kasus LR)
+- Hapus node tersebut
+> Kasus LR memerlukan dua rotasi.
+? Kompleksitas search pada AVL tree?
+- O(n)
+* O(log n) pada kasus terburuk
+- O(1)
+- O(n log n)
+> Tinggi pohon selalu O(log n).
+:: summary
+AVL tree adalah BST yang menyeimbangkan diri dengan rotasi sehingga search, insert, dan delete selalu O(log n).
+=== priority-queue | Priority Queue
+:: definition
+"Priority" berarti prioritas dan "queue" berarti antrean. Priority queue adalah antrean di mana elemen yang keluar lebih dulu adalah yang prioritasnya paling tinggi, bukan yang masuk paling awal.
+:: explanation
+Di IGD rumah sakit, pasien tidak dilayani menurut siapa yang datang dulu, tetapi menurut seberapa gawat kondisinya. Priority queue bekerja seperti itu.
+
+## 1. Operasi dan implementasi
+
+Operasi utama: push (masukkan elemen dengan prioritas) dan pop (keluarkan elemen berprioritas tertinggi). Implementasi paling umum memakai heap, sehingga push dan pop masing-masing O(log n), sedangkan melihat elemen teratas (peek) O(1). Memori O(n).
+
+Analogi: antrean VIP di bandara; petugas selalu memanggil yang prioritasnya paling tinggi.
+
+Contoh: push tugas (3, "email"), (1, "bug kritis"), (2, "rapat"). Di heap min Python, angka terkecil dianggap prioritas tertinggi sehingga pop pertama menghasilkan (1, "bug kritis").
+
+## 2. heapq di Python
+
+Modul heapq membuat min-heap di atas list biasa. Untuk max-heap, simpan nilai negatifnya. Untuk prioritas yang sama, tambahkan counter sebagai pembeda agar urutan stabil dan elemen tidak perlu dibandingkan satu sama lain.
+
+Contoh: heappush(h, (2, "b")) lalu heappush(h, (1, "a")); heappop(h) menghasilkan (1, "a").
+
+## 3. Perbandingan dengan alternatif
+
+List tak terurut: push O(1), pop O(n). List terurut: push O(n), pop O(1) di ujung. Heap: kedua operasi O(log n), seimbang. Kegunaan: penjadwalan tugas, algoritma Dijkstra, mengambil k elemen terbesar, dan simulasi event.
+
+Hati-hati: heap hanya menjamin elemen teratas yang benar; list di dalamnya tidak terurut penuh, jadi jangan mengiterasinya dan berharap terurut.
+
+Ringkasnya: priority queue = antrean berdasar prioritas, biasanya heap, push dan pop O(log n).
+:: syntax
+```python
+import heapq
+h = []
+heapq.heappush(h, (prioritas, item))   # O(log n)
+heapq.heappop(h)                        # O(log n), terkecil keluar
+h[0]                                    # peek O(1)
+```
+:: example
+```python
+import heapq
+h = []
+heapq.heappush(h, (3, "email"))
+heapq.heappush(h, (1, "bug kritis"))
+heapq.heappush(h, (2, "rapat"))
+print(heapq.heappop(h))   # (1, 'bug kritis')
+print(heapq.heappop(h))   # (2, 'rapat')
+print(h[0])               # (3, 'email')
+```
+:: practical
+```python
+import heapq
+
+# k angka terbesar dengan min-heap berukuran k, O(n log k)
+def k_terbesar(nums, k):
+    h = []
+    for n in nums:
+        heapq.heappush(h, n)
+        if len(h) > k:
+            heapq.heappop(h)
+    return sorted(h, reverse=True)
+
+print(k_terbesar([5, 1, 9, 3, 7, 2], 3))  # [9, 7, 5]
+
+# Max-heap dengan nilai negatif
+m = []
+for n in [4, 8, 1]:
+    heapq.heappush(m, -n)
+print(-heapq.heappop(m))  # 8
+```
+:: mistakes
+- Mengira heapq adalah max-heap (ia min-heap)
+- Mengiterasi heap dan berharap hasilnya terurut
+- Memakai list terurut yang insert-nya O(n) untuk data besar
+:: exercise
+Gabungkan tiga list yang sudah terurut menjadi satu list terurut memakai heap (tanpa sorted).
+:: solution
+```python
+import heapq
+
+def gabung(lists):
+    h = []
+    for i, l in enumerate(lists):
+        if l:
+            heapq.heappush(h, (l[0], i, 0))
+    out = []
+    while h:
+        v, i, j = heapq.heappop(h)
+        out.append(v)
+        if j + 1 < len(lists[i]):
+            heapq.heappush(h, (lists[i][j + 1], i, j + 1))
+    return out
+
+print(gabung([[1, 4, 7], [2, 5], [3, 6, 8]]))  # [1, 2, 3, 4, 5, 6, 7, 8]
+```
+:: quiz
+? Kompleksitas push dan pop priority queue berbasis heap?
+- O(1) keduanya
+- O(n) keduanya
+* O(log n) keduanya
+- O(n log n) keduanya
+> Memasukkan dan mengeluarkan memerlukan perbaikan susunan heap sedalam O(log n).
+? Cara membuat max-heap dengan heapq?
+- Memakai heappop terbalik
+* Menyimpan nilai negatif
+- Menambahkan parameter max=True
+- Mengurutkan list lebih dulu
+> heapq hanya menyediakan min-heap, jadi negasi dipakai untuk membalik urutan.
+:: summary
+Priority queue mengeluarkan elemen berprioritas tertinggi lebih dulu; dengan heap, push dan pop O(log n).
+=== trie | Trie
+:: definition
+"Trie" berasal dari kata retrieval (pengambilan) dan dibaca "trai". Trie, atau prefix tree, adalah pohon di mana setiap jalur dari akar mewakili awalan (prefix) sebuah kata.
+:: explanation
+Bayangkan kamus yang disusun huruf demi huruf: dari akar, cabang "c" lalu "a" lalu "t" menghasilkan "cat". Kata-kata yang diawali sama berbagi jalur yang sama, jadi awalan seperti "ca" hanya disimpan sekali.
+
+## 1. Struktur node
+
+Setiap node menyimpan anak berdasarkan karakter (biasanya dict) dan penanda is_end yang menyatakan apakah ada kata yang berakhir di node itu. Penanda perlu karena "car" adalah kata sekaligus awalan dari "card".
+
+Analogi: peta jalan kota. Banyak tujuan berbagi jalan utama yang sama sebelum bercabang.
+
+Contoh: memasukkan "cat" dan "car" membuat jalur c -> a, lalu cabang t dan r. Node t dan r ditandai is_end.
+
+## 2. Operasi dan kompleksitas
+
+Insert, search, dan startsWith masing-masing O(L) dengan L panjang kata, tidak bergantung pada jumlah kata yang tersimpan. Memori O(total karakter) pada kasus terburuk; berbagi awalan menghemat tempat.
+
+Contoh: dengan 1 juta kata, mencari "cat" tetap hanya 3 langkah.
+
+## 3. Kapan dipakai
+
+Autocomplete, pengecekan ejaan, dan pencarian awalan. Dibanding hash map, trie unggul pada pertanyaan "kata apa saja yang diawali ..." karena tinggal menelusuri subtree.
+
+Hati-hati: search("ca") berbeda dengan startsWith("ca"). Search menuntut node akhir bertanda is_end; startsWith cukup jalurnya ada.
+
+Ringkasnya: trie = pohon awalan, operasi O(L), cocok untuk autocomplete.
+:: syntax
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+```
+:: example
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word):          # O(L)
+        node = self.root
+        for ch in word:
+            node = node.children.setdefault(ch, TrieNode())
+        node.is_end = True
+
+    def _find(self, s):
+        node = self.root
+        for ch in s:
+            if ch not in node.children:
+                return None
+            node = node.children[ch]
+        return node
+
+    def search(self, word):          # O(L)
+        node = self._find(word)
+        return bool(node and node.is_end)
+
+    def starts_with(self, prefix):   # O(L)
+        return self._find(prefix) is not None
+
+t = Trie()
+for w in ["cat", "car", "card"]:
+    t.insert(w)
+print(t.search("car"))        # True
+print(t.search("ca"))         # False
+print(t.starts_with("ca"))    # True
+print(t.starts_with("dog"))   # False
+```
+:: practical
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+def insert(root, word):
+    node = root
+    for ch in word:
+        node = node.children.setdefault(ch, TrieNode())
+    node.is_end = True
+
+def autocomplete(root, prefix):
+    node = root
+    for ch in prefix:
+        if ch not in node.children:
+            return []
+        node = node.children[ch]
+    out = []
+    def dfs(n, path):
+        if n.is_end:
+            out.append(prefix + path)
+        for ch in sorted(n.children):
+            dfs(n.children[ch], path + ch)
+    dfs(node, "")
+    return out
+
+root = TrieNode()
+for w in ["cat", "car", "card", "care", "dog"]:
+    insert(root, w)
+print(autocomplete(root, "car"))  # ['car', 'card', 'care']
+print(autocomplete(root, "x"))    # []
+```
+:: mistakes
+- Lupa penanda is_end sehingga awalan dianggap kata utuh
+- Menyamakan search dengan startsWith
+- Menyimpan anak dalam array 26 untuk alfabet besar padahal memori boros
+:: exercise
+Buat fungsi hitung_awalan(words, prefix) yang menghitung berapa kata berawalan prefix memakai trie (simpan counter di tiap node).
+:: solution
+```python
+class Node:
+    def __init__(self):
+        self.children = {}
+        self.count = 0
+
+def hitung_awalan(words, prefix):
+    root = Node()
+    for w in words:
+        node = root
+        for ch in w:
+            node = node.children.setdefault(ch, Node())
+            node.count += 1
+    node = root
+    for ch in prefix:
+        if ch not in node.children:
+            return 0
+        node = node.children[ch]
+    return node.count
+
+print(hitung_awalan(["cat", "car", "card", "dog"], "ca"))   # 3
+print(hitung_awalan(["cat", "car", "card", "dog"], "car"))  # 2
+```
+:: quiz
+? Kompleksitas insert kata sepanjang L pada trie?
+- O(1)
+- O(n) dengan n jumlah kata
+* O(L)
+- O(L^2)
+> Setiap karakter satu langkah, tidak bergantung jumlah kata.
+? Mengapa node trie butuh penanda is_end?
+- Agar pohon seimbang
+* Untuk membedakan kata utuh dari sekadar awalan kata lain
+- Untuk menghemat memori
+- Untuk mengurutkan kata
+> "car" adalah kata sekaligus awalan "card".
+:: summary
+Trie menyimpan kata per karakter di pohon sehingga insert, search, dan pencarian awalan O(L).
+=== disjoint-set | Disjoint Set
+:: definition
+"Disjoint" berarti terpisah (tidak beririsan). Disjoint set, atau Union-Find, adalah struktur data yang mengelola kumpulan elemen yang terbagi dalam himpunan-himpunan terpisah, dengan operasi menggabungkan himpunan dan menanyakan elemen berada di himpunan mana.
+:: explanation
+Bayangkan grup pertemanan. Awalnya setiap orang sendirian. Saat dua orang berteman, grup mereka digabung. Pertanyaan yang sering muncul: "apakah A dan B satu grup?"
+
+## 1. Dua operasi
+
+find(x): menemukan wakil (root) dari himpunan x. union(a, b): menggabungkan himpunan a dan b. Setiap himpunan disimpan sebagai pohon; root-nya adalah wakil. Dua elemen satu himpunan kalau find-nya sama.
+
+Analogi: setiap grup punya ketua. Untuk tahu dua orang sekelompok, tanyakan siapa ketua masing-masing.
+
+Contoh: parent = [0, 1, 2, 3, 4]. union(0, 1) membuat parent[1] = 0. union(1, 2) membuat root 0 menjadi induk 2. find(2) menghasilkan 0.
+
+## 2. Dua optimasi penting
+
+Path compression: saat find, arahkan semua node di jalur langsung ke root agar pencarian berikutnya cepat.
+Union by rank (atau size): saat menggabung, tempelkan pohon yang lebih pendek ke pohon yang lebih tinggi agar pohon tetap pendek.
+
+Dengan kedua optimasi, tiap operasi memiliki waktu amortized hampir konstan, yaitu O(alpha(n)) dengan alpha invers fungsi Ackermann yang praktis tidak pernah lebih dari 5. Tanpa optimasi, pohon bisa menjadi rantai dan find O(n). Memori O(n).
+
+Analogi: kalau semua anggota langsung melapor ke ketua (path compression), tidak perlu lewat banyak perantara.
+
+## 3. Kegunaan
+
+Mendeteksi siklus pada graph tak berarah, algoritma Kruskal untuk minimum spanning tree, menghitung jumlah komponen terhubung, dan menggabung akun yang sama.
+
+Hati-hati: union harus membandingkan root, bukan elemen aslinya; jika root sama, mereka sudah satu himpunan dan union tidak perlu apa-apa (pada graph, ini tanda siklus).
+
+Ringkasnya: disjoint set = find dan union dengan path compression dan union by rank, amortized hampir O(1).
+:: syntax
+```python
+parent = list(range(n))
+rank = [0] * n
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])   # path compression
+    return parent[x]
+```
+:: example
+```python
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+        self.count = n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.rank[ra] < self.rank[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        if self.rank[ra] == self.rank[rb]:
+            self.rank[ra] += 1
+        self.count -= 1
+        return True
+
+d = DSU(5)
+print(d.union(0, 1))                  # True
+print(d.union(1, 2))                  # True
+print(d.find(0) == d.find(2))         # True
+print(d.find(0) == d.find(3))         # False
+print(d.union(0, 2))                  # False
+print(d.count)                        # 3
+```
+:: practical
+```python
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.rank[ra] < self.rank[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        if self.rank[ra] == self.rank[rb]:
+            self.rank[ra] += 1
+        return True
+
+# Deteksi siklus pada graph tak berarah
+def punya_siklus(n, edges):
+    d = DSU(n)
+    for a, b in edges:
+        if not d.union(a, b):
+            return True
+    return False
+
+print(punya_siklus(4, [(0, 1), (1, 2), (2, 3)]))          # False
+print(punya_siklus(4, [(0, 1), (1, 2), (2, 0), (2, 3)]))  # True
+```
+:: mistakes
+- Membandingkan elemen langsung, bukan root hasil find
+- Tidak memakai path compression sehingga find bisa O(n)
+- Lupa bahwa union pada root yang sama menandakan siklus, bukan penggabungan baru
+:: exercise
+Hitung jumlah komponen terhubung dari n simpul dan daftar sisi memakai disjoint set.
+:: solution
+```python
+def komponen(n, edges):
+    parent = list(range(n))
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+    count = n
+    for a, b in edges:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+            count -= 1
+    return count
+
+print(komponen(5, [(0, 1), (1, 2), (3, 4)]))  # 2
+print(komponen(4, []))                          # 4
+```
+:: quiz
+? Dua optimasi utama disjoint set?
+- Binary search dan hashing
+* Path compression dan union by rank
+- Rotasi dan rebalancing
+- Memoization dan tabulasi
+> Keduanya menjaga pohon pendek sehingga operasi hampir O(1) amortized.
+? Union(a, b) mengembalikan "sudah satu himpunan" pada graph tak berarah menandakan apa?
+- Graph kosong
+- Graph berbobot
+* Menambah sisi itu membentuk siklus
+- Dua simpul tidak terhubung
+> Kedua simpul sudah terhubung lewat jalur lain, sehingga sisi baru membentuk siklus.
+:: summary
+Disjoint set mengelola himpunan terpisah dengan find dan union; path compression dan union by rank membuatnya hampir O(1).

@@ -1,0 +1,645 @@
+=== dasar-statistika | Dasar Statistika
+:: definition
+"Statistika" berasal dari kata Latin "status" (keadaan, negara): dulu dipakai negara untuk mencatat penduduk dan pajak. Kini statistika adalah ilmu tentang mengumpulkan, menyajikan, menganalisis, dan menafsirkan data untuk mengambil keputusan di tengah ketidakpastian.
+:: explanation
+Setiap hari kamu bertemu angka: rating aplikasi, nilai ujian, tinggi badan, hasil survei. Statistika memberi cara yang rapi untuk bertanya: data ini jenisnya apa, datang dari siapa, dan seberapa jauh kesimpulannya boleh dipercaya. Di materi ini kita kenalan dengan jenis data, populasi dan sampel (population and sample), serta teknik pengambilan sampel (sampling).
+
+## 1. Jenis data
+
+Data dibagi dua besar. Data kualitatif (kategorik) menyatakan kategori, sedangkan data kuantitatif menyatakan angka hasil hitung atau ukur. Data kuantitatif dibagi lagi menjadi diskrit (hasil menghitung, mis. jumlah anak) dan kontinu (hasil mengukur, mis. tinggi badan 167,4 cm).
+
+Menurut skala ukurnya ada empat tingkat: nominal (hanya nama, mis. golongan darah), ordinal (ada urutan tapi jarak tidak pasti, mis. puas, cukup, kurang), interval (jarak bermakna tetapi nol tidak mutlak, mis. suhu Celsius), dan rasio (jarak bermakna dan ada nol mutlak, mis. berat, harga).
+
+Analogi: nominal seperti nomor punggung pemain (hanya label), ordinal seperti juara 1, 2, 3 (ada urutan tetapi selisih waktu tidak sama), interval seperti jam dinding, rasio seperti stopwatch yang mulai dari nol.
+
+Contoh: kuesioner kepuasan 1 sampai 5 bintang adalah ordinal. Rata-rata bintang sering dipakai, tetapi secara ketat jaraknya belum tentu sama.
+
+## 2. Populasi dan sampel
+
+Populasi (population) adalah seluruh objek yang ingin kita ketahui. Sampel (sample) adalah sebagian populasi yang benar-benar diamati. Angka ringkasan populasi disebut parameter (mis. rata-rata populasi μ), sedangkan angka dari sampel disebut statistik (mis. rata-rata sampel x̄).
+
+Analogi: mencicipi satu sendok sup untuk menilai sepanci. Panci adalah populasi, sendok adalah sampel. Sup harus diaduk dulu supaya sendok mewakili panci.
+
+Contoh: ingin tahu rata-rata uang saku 2.000 siswa. Kamu mengukur 100 siswa. Rata-rata dari 100 siswa itu adalah statistik yang menaksir parameter μ.
+
+## 3. Teknik pengambilan sampel
+
+Ada beberapa cara. Simple random sampling: setiap anggota punya peluang sama. Systematic: ambil setiap anggota ke-k setelah titik awal acak. Stratified: bagi populasi menjadi kelompok (strata) lalu ambil acak dari tiap kelompok sesuai proporsi. Cluster: pilih beberapa kelompok utuh (mis. kelas) secara acak. Convenience: ambil yang mudah dijangkau (praktis, tetapi rawan bias).
+
+Contoh: sekolah punya 60 siswa SMP dan 40 siswa SMA. Untuk sampel 10 orang secara stratified, ambil 6 dari SMP dan 4 dari SMA.
+
+Hati-hati: sampel besar tidak otomatis baik. Survei online yang hanya diisi orang yang aktif di media sosial tetap bias walau jawabannya ribuan.
+
+Ringkasnya: kenali jenis dan skala data, bedakan parameter dengan statistik, dan pilih teknik sampling yang membuat sampel mewakili populasi.
+:: syntax
+```text
+Data      : kualitatif (nominal, ordinal) | kuantitatif (interval, rasio)
+Kuantitatif: diskrit (menghitung) | kontinu (mengukur)
+Populasi  -> parameter (μ, σ)
+Sampel    -> statistik  (x̄, s)
+Sampling  : acak sederhana | sistematis | stratifikasi | klaster | convenience
+```
+:: example
+```python
+import random
+
+populasi = list(range(1, 101))
+rng = random.Random(7)
+
+acak = rng.sample(populasi, 5)
+print(len(acak), all(x in populasi for x in acak))   # 5 True
+
+sistematis = populasi[2::20]                          # setiap ke-20 mulai dari indeks 2
+print(sistematis)                                     # [3, 23, 43, 63, 83]
+
+strata = {"SMP": list(range(1, 61)), "SMA": list(range(61, 101))}
+stratified = {k: rng.sample(v, len(v) // 10) for k, v in strata.items()}
+print({k: len(v) for k, v in stratified.items()})     # {'SMP': 6, 'SMA': 4}
+```
+:: practical
+```python
+def jenis_skala(contoh):
+    kamus = {
+        "golongan darah": "nominal",
+        "tingkat kepuasan": "ordinal",
+        "suhu celsius": "interval",
+        "berat badan": "rasio",
+    }
+    return kamus[contoh]
+
+for k in ["golongan darah", "tingkat kepuasan", "suhu celsius", "berat badan"]:
+    print(k, "->", jenis_skala(k))
+# golongan darah -> nominal
+# tingkat kepuasan -> ordinal
+# suhu celsius -> interval
+# berat badan -> rasio
+```
+:: mistakes
+- Menyebut rata-rata sampel sebagai parameter populasi
+- Memakai sampel convenience lalu menyimpulkan seolah mewakili semua orang
+- Menganggap data ordinal punya jarak yang sama antar kategori
+- Mengira sampel yang sangat besar pasti bebas bias
+:: exercise
+Sebuah kelas berisi 30 siswa putra dan 20 siswa putri. Kamu ingin sampel stratified berukuran 10 orang. Berapa siswa putra dan putri yang diambil? Buktikan dengan kode.
+:: solution
+```python
+kelas = {"putra": 30, "putri": 20}
+total = sum(kelas.values())
+sampel = {k: round(10 * v / total) for k, v in kelas.items()}
+print(sampel)   # {'putra': 6, 'putri': 4}
+```
+:: quiz
+? Angka ringkasan yang dihitung dari sampel disebut...
+- Parameter
+* Statistik
+- Populasi
+- Strata
+> Parameter milik populasi, statistik dihitung dari sampel.
+? Skala ukur yang punya nol mutlak dan jarak bermakna adalah...
+- Nominal
+- Ordinal
+- Interval
+* Rasio
+> Rasio (mis. berat, harga) punya nol mutlak sehingga perbandingan seperti "dua kali lipat" bermakna.
+? Mengambil 6 siswa SMP dan 4 siswa SMA sesuai proporsi populasi adalah sampling...
+* Stratified
+- Cluster
+- Convenience
+- Systematic
+> Populasi dibagi strata, lalu sampel diambil dari tiap strata sesuai proporsi.
+:: summary
+Statistika mengolah data dengan jenis dan skala yang jelas. Sampel yang diambil dengan teknik tepat memungkinkan kita menaksir parameter populasi.
+
+=== statistika-deskriptif | Statistika Deskriptif
+:: definition
+"Deskriptif" berasal dari kata Latin "describere", menggambarkan. Statistika deskriptif adalah kumpulan cara meringkas data menjadi angka dan tampilan yang mudah dipahami, tanpa menarik kesimpulan di luar data itu sendiri.
+:: explanation
+Bayangkan kamu punya nilai ujian 10 siswa. Membaca satu per satu melelahkan. Statistika deskriptif meringkasnya dengan dua jenis ukuran: ukuran pusat (di mana data berkumpul) dan ukuran sebaran (seberapa menyebar).
+
+## 1. Ukuran pemusatan: mean, median, modus
+
+Mean (rata-rata) adalah jumlah semua nilai dibagi banyaknya data. Median adalah nilai tengah setelah data diurutkan (jika genap, rata-rata dua nilai tengah). Modus (mode) adalah nilai yang paling sering muncul.
+
+Analogi: mean itu titik seimbang papan jungkat-jungkit. Median itu garis tengah antrean: separuh orang di depan, separuh di belakang. Modus itu menu yang paling banyak dipesan.
+
+Contoh: data 4, 8, 6, 5, 3, 8, 9, 5, 8, 7. Jumlah 63 sehingga mean 6,3. Terurut: 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, median (6+7)/2 = 6,5, modus 8.
+
+## 2. Ukuran sebaran: rentang, varians, standar deviasi
+
+Rentang (range) adalah nilai terbesar dikurangi terkecil. Varians (variance) adalah rata-rata kuadrat selisih terhadap mean. Standar deviasi (standard deviation, σ atau s) adalah akar varians, sehingga satuannya sama dengan data.
+
+Untuk populasi, varians σ² = Σ(x − μ)² / N. Untuk sampel, s² = Σ(x − x̄)² / (n − 1). Pembagi n − 1 (koreksi Bessel) dipakai agar taksiran varians populasi tidak cenderung terlalu kecil.
+
+Contoh: pada data tadi, Σ(x − x̄)² = 36,1. Varians populasi 3,61 (σ ≈ 1,90), varians sampel 36,1/9 ≈ 4,01 (s ≈ 2,00). Rentang = 9 − 3 = 6.
+
+## 3. Memilih ukuran yang tepat
+
+Mean peka terhadap pencilan (outlier), median tidak. Gaji 5 orang: 4, 4, 5, 5, 100 (juta). Mean 23,6 juta menyesatkan, sedangkan median 5 juta lebih menggambarkan kebanyakan orang.
+
+Hati-hati: standar deviasi kecil tidak berarti data "bagus", hanya berarti data rapat. Selalu laporkan juga konteks dan ukuran sampel.
+
+Ringkasnya: mean, median, modus menunjukkan pusat; rentang, varians, dan standar deviasi menunjukkan sebaran. Pilih median ketika ada pencilan.
+:: syntax
+```text
+mean    = Σx / n
+median  = nilai tengah data terurut
+modus   = nilai dengan frekuensi tertinggi
+rentang = maks − min
+σ²      = Σ(x − μ)² / N        (populasi)
+s²      = Σ(x − x̄)² / (n − 1)  (sampel)
+σ, s    = akar varians
+```
+:: example
+```python
+import statistics as st
+
+data = [4, 8, 6, 5, 3, 8, 9, 5, 8, 7]
+print(st.mean(data))                 # 6.3
+print(st.median(data))               # 6.5
+print(st.mode(data))                 # 8
+print(max(data) - min(data))         # 6
+print(round(st.pvariance(data), 2))  # 3.61
+print(round(st.pstdev(data), 2))     # 1.9
+print(round(st.variance(data), 2))   # 4.01
+print(round(st.stdev(data), 2))      # 2.0
+```
+:: practical
+```python
+import statistics as st
+
+gaji = [4, 4, 5, 5, 100]   # juta rupiah
+print(st.mean(gaji))       # 23.6
+print(st.median(gaji))     # 5
+# median lebih mewakili karena ada pencilan 100
+```
+:: mistakes
+- Memakai mean pada data dengan pencilan ekstrem tanpa memeriksa median
+- Memakai pembagi N untuk sampel, padahal biasanya n − 1
+- Menyebut standar deviasi tanpa satuan atau tanpa tahu apakah populasi atau sampel
+- Mengira modus selalu ada tunggal; data bisa bimodal
+:: exercise
+Hitung mean, median, dan standar deviasi sampel dari 2, 4, 4, 4, 5, 5, 7, 9.
+:: solution
+```python
+import statistics as st
+d = [2, 4, 4, 4, 5, 5, 7, 9]
+print(st.mean(d), st.median(d), round(st.stdev(d), 3))   # 5 4.5 2.138
+```
+:: quiz
+? Ukuran pemusatan yang paling tahan terhadap pencilan adalah...
+- Mean
+- Rentang
+* Median
+- Varians
+> Median hanya bergantung pada urutan, bukan besar nilai ekstrem.
+? Varians sampel memakai pembagi...
+- N
+- n + 1
+- n
+* n − 1
+> Koreksi Bessel (n − 1) membuat varians sampel tidak bias menaksir varians populasi.
+:: summary
+Ringkas data dengan ukuran pusat dan sebaran. Pilih ukuran yang cocok dengan bentuk data dan jangan lupa membedakan populasi dari sampel.
+
+=== dasar-probabilitas | Dasar Probabilitas
+:: definition
+"Probabilitas" berasal dari kata Latin "probabilis", sesuatu yang masuk akal atau mungkin terjadi. Probabilitas (peluang) adalah angka antara 0 dan 1 yang mengukur seberapa mungkin suatu kejadian terjadi.
+:: explanation
+Cuaca, undian, hasil tes medis: semuanya mengandung ketidakpastian. Probabilitas memberi bahasa angka untuk ketidakpastian itu, dan menjadi fondasi seluruh statistika inferensial.
+
+## 1. Ruang sampel dan kejadian
+
+Ruang sampel (sample space) S adalah himpunan semua hasil yang mungkin. Kejadian (event) A adalah himpunan bagian dari S. Jika semua hasil sama mungkin, P(A) = banyak hasil di A / banyak hasil di S. Selalu berlaku 0 ≤ P(A) ≤ 1, P(S) = 1, dan P(bukan A) = 1 − P(A).
+
+Analogi: ruang sampel adalah seluruh kartu di tumpukan, kejadian adalah kartu yang kamu harapkan (mis. semua kartu hati).
+
+Contoh: melempar dua dadu. |S| = 36. Kejadian jumlah 7 punya enam hasil: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), sehingga P = 6/36 = 1/6.
+
+## 2. Gabungan dan peluang bersyarat
+
+Untuk dua kejadian, P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Peluang bersyarat (conditional probability) P(A | B) = P(A ∩ B) / P(B): peluang A jika B sudah diketahui terjadi. Dua kejadian independen jika P(A ∩ B) = P(A) × P(B).
+
+Contoh: dua dadu. Misal B = dadu pertama genap (peluang 1/2), A = jumlah 8. Pasangan jumlah 8 dengan dadu pertama genap: (2,6), (4,4), (6,2), jadi P(A ∩ B) = 3/36 dan P(A | B) = (3/36) / (1/2) = 1/6.
+
+## 3. Teorema Bayes
+
+Teorema Bayes membalik arah syarat: P(A | B) = P(B | A) × P(A) / P(B), dengan P(B) = P(B | A) P(A) + P(B | bukan A) P(bukan A).
+
+Contoh: penyakit langka diderita 1% orang. Tes mendeteksi 99% penderita (sensitivitas) tetapi salah positif pada 5% orang sehat. Jika hasil positif, peluang benar sakit = 0,99 × 0,01 / (0,99 × 0,01 + 0,05 × 0,99) = 0,0099 / 0,0594 ≈ 0,1667 atau sekitar 16,7%. Mengejutkan, tetapi masuk akal karena orang sehat jauh lebih banyak.
+
+Hati-hati: P(A | B) tidak sama dengan P(B | A). Mengabaikan prevalensi (prior) adalah kesalahan klasik yang disebut base rate fallacy.
+
+Ringkasnya: hitung peluang dari ruang sampel, gunakan peluang bersyarat saat ada informasi tambahan, dan Bayes untuk memperbarui keyakinan.
+:: syntax
+```text
+P(A)       = |A| / |S|          (hasil sama mungkin)
+P(A')      = 1 − P(A)
+P(A ∪ B)   = P(A) + P(B) − P(A ∩ B)
+P(A | B)   = P(A ∩ B) / P(B)
+Independen : P(A ∩ B) = P(A) P(B)
+Bayes      : P(A | B) = P(B | A) P(A) / P(B)
+```
+:: example
+```python
+from itertools import product
+from fractions import Fraction
+
+S = list(product(range(1, 7), repeat=2))
+jumlah7 = [s for s in S if sum(s) == 7]
+print(len(S), len(jumlah7), Fraction(len(jumlah7), len(S)))   # 36 6 1/6
+
+B = [s for s in S if s[0] % 2 == 0]
+AB = [s for s in B if sum(s) == 8]
+print(Fraction(len(AB), len(B)))                              # 1/6
+```
+:: practical
+```python
+prevalensi = 0.01
+sensitivitas = 0.99
+salah_positif = 0.05
+
+p_positif = sensitivitas * prevalensi + salah_positif * (1 - prevalensi)
+p_sakit_jika_positif = sensitivitas * prevalensi / p_positif
+print(round(p_sakit_jika_positif, 4))   # 0.1667
+```
+:: mistakes
+- Menyamakan P(A | B) dengan P(B | A)
+- Menjumlahkan peluang dua kejadian yang beririsan tanpa mengurangi irisannya
+- Menganggap kejadian independen hanya karena terlihat tidak berhubungan
+- Mengabaikan prevalensi (base rate) saat menafsirkan hasil tes
+:: exercise
+Sebuah kantong berisi 3 bola merah dan 2 biru. Diambil dua bola tanpa pengembalian. Berapa peluang keduanya merah?
+:: solution
+```python
+from fractions import Fraction
+print(Fraction(3, 5) * Fraction(2, 4))   # 3/10
+```
+:: quiz
+? Jika P(A) = 0,3, maka P(bukan A) adalah...
+- 0,3
+* 0,7
+- 1,3
+- 0,03
+> P(A') = 1 − P(A) = 0,7.
+? Teorema Bayes terutama dipakai untuk...
+- Menghitung rata-rata
+* Memperbarui peluang suatu sebab setelah melihat bukti
+- Mengurutkan data
+- Menghitung rentang
+> Bayes menghitung P(sebab | bukti) dari P(bukti | sebab) dan prior.
+? Dua kejadian A dan B independen jika...
+- P(A ∪ B) = 0
+* P(A ∩ B) = P(A) P(B)
+- P(A) = P(B)
+- P(A | B) = P(B | A)
+> Definisi independensi: peluang bersama sama dengan hasil kali peluang masing-masing.
+:: summary
+Probabilitas mengukur ketidakpastian dari 0 sampai 1. Peluang bersyarat dan Bayes memungkinkan kita memperbarui peluang saat informasi bertambah.
+
+=== distribusi-probabilitas | Distribusi Probabilitas
+:: definition
+"Distribusi" berarti pembagian atau penyebaran. Distribusi probabilitas adalah aturan yang menyatakan seberapa besar peluang setiap nilai yang mungkin dari sebuah variabel acak (random variable), yaitu besaran yang nilainya ditentukan oleh hasil percobaan acak.
+:: explanation
+Variabel acak mengubah hasil percobaan menjadi angka: jumlah sisi gambar dari 10 lemparan koin, jumlah pelanggan yang datang per jam, atau tinggi badan seseorang. Distribusi memberi tahu peluang tiap angka itu.
+
+## 1. Variabel acak diskrit dan kontinu
+
+Variabel acak diskrit bernilai terhitung dan punya fungsi massa peluang (PMF): P(X = x). Jumlah semua peluang sama dengan 1. Variabel acak kontinu bernilai pada rentang dan punya fungsi kepadatan (PDF); peluang dihitung sebagai luas di bawah kurva, dan P(X = satu titik) = 0. Nilai harapan E[X] = Σ x P(x) adalah rata-rata jangka panjang.
+
+Analogi: PMF seperti batang histogram yang tingginya adalah peluang; PDF seperti kurva halus yang luasnya adalah peluang.
+
+Contoh: satu dadu, E[X] = (1+2+3+4+5+6)/6 = 3,5.
+
+## 2. Distribusi binomial
+
+Binomial menghitung banyak sukses dalam n percobaan independen dengan peluang sukses p yang sama: P(X = k) = C(n, k) p^k (1 − p)^(n − k). Mean = np dan varians = np(1 − p).
+
+Contoh: melempar koin adil 10 kali, peluang tepat 3 gambar = C(10,3) × 0,5^10 = 120/1024 ≈ 0,1172.
+
+## 3. Distribusi Poisson
+
+Poisson menghitung banyak kejadian dalam interval tetap bila kejadian terjadi acak dengan laju rata-rata λ: P(X = k) = e^(−λ) λ^k / k!. Mean dan varians sama-sama λ.
+
+Contoh: sebuah kafe rata-rata menerima 3 pesanan online per 10 menit. Peluang tepat 2 pesanan = e^(−3) × 9/2 ≈ 0,2240.
+
+## 4. Distribusi normal
+
+Distribusi normal (kurva lonceng) ditentukan oleh mean μ dan standar deviasi σ. Aturan empiris: sekitar 68% data berada dalam μ ± σ, 95% dalam μ ± 2σ, dan 99,7% dalam μ ± 3σ. Nilai z = (x − μ)/σ menyatakan berapa σ jarak x dari mean.
+
+Contoh: nilai ujian μ = 70, σ = 10. Nilai 90 punya z = 2, yaitu lebih tinggi dari sekitar 97,7% peserta.
+
+Hati-hati: binomial butuh percobaan independen dengan p tetap. Poisson butuh laju yang stabil. Tidak semua data berbentuk lonceng, jadi periksa dulu sebelum memakai normal.
+
+Ringkasnya: pilih distribusi sesuai cerita datanya: hitung sukses (binomial), hitung kejadian per interval (Poisson), ukuran kontinu simetris (normal).
+:: syntax
+```text
+Binomial(n, p)  : P(k) = C(n,k) p^k (1−p)^(n−k)   mean np, var np(1−p)
+Poisson(λ)      : P(k) = e^(−λ) λ^k / k!          mean λ,  var λ
+Normal(μ, σ)    : z = (x − μ) / σ                 68-95-99.7
+E[X] = Σ x P(x)
+```
+:: example
+```python
+import math
+
+def binom(n, p, k):
+    return math.comb(n, k) * p**k * (1 - p)**(n - k)
+
+def poisson(lam, k):
+    return math.exp(-lam) * lam**k / math.factorial(k)
+
+def phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+print(round(binom(10, 0.5, 3), 4))     # 0.1172
+print(round(poisson(3, 2), 4))         # 0.224
+print(round(phi(1) - phi(-1), 4))      # 0.6827
+print(round(phi(2), 4))                # 0.9772
+print(sum(binom(10, 0.5, k) for k in range(11)))   # 1.0
+```
+:: practical
+```python
+import math
+
+# Peluang paling banyak 1 produk cacat dari 20 jika p cacat = 0.05
+p = 0.05
+n = 20
+hasil = sum(math.comb(n, k) * p**k * (1 - p)**(n - k) for k in range(2))
+print(round(hasil, 4))   # 0.7358
+```
+:: mistakes
+- Memakai binomial padahal percobaan tidak independen atau p berubah-ubah
+- Mengira P(X = x) pada distribusi kontinu bernilai positif
+- Lupa bahwa jumlah seluruh peluang harus 1
+- Memakai distribusi normal untuk data yang jelas miring tanpa memeriksa
+:: exercise
+Rata-rata 4 telepon masuk per jam. Berapa peluang tepat 0 telepon dalam satu jam (Poisson)?
+:: solution
+```python
+import math
+print(round(math.exp(-4), 4))   # 0.0183
+```
+:: quiz
+? Banyak sukses dalam n percobaan independen dengan p tetap mengikuti distribusi...
+- Poisson
+- Normal
+* Binomial
+- Seragam
+> Itulah definisi dasar distribusi binomial.
+? Pada distribusi normal, kira-kira berapa persen data berada dalam μ ± 2σ?
+- 68%
+* 95%
+- 99,7%
+- 50%
+> Aturan empiris: 68%, 95%, 99,7% untuk 1σ, 2σ, 3σ.
+? Pada distribusi Poisson, mean dan varians...
+- Berbeda jauh
+- Mean dua kali varians
+* Sama-sama λ
+- Keduanya nol
+> Ciri khas Poisson: mean = varians = λ.
+:: summary
+Variabel acak mengubah hasil percobaan jadi angka. Binomial, Poisson, dan normal adalah tiga distribusi utama yang perlu dikuasai.
+
+=== statistika-inferensial | Statistika Inferensial
+:: definition
+"Inferensi" berasal dari kata Latin "inferre", menyimpulkan. Statistika inferensial adalah cara menarik kesimpulan tentang populasi berdasarkan sampel, lengkap dengan ukuran ketidakpastiannya.
+:: explanation
+Statistika deskriptif berhenti pada data yang ada. Inferensial melompat: dari 100 siswa yang disurvei, apa yang bisa kita katakan tentang 2.000 siswa? Jawabannya selalu berupa taksiran plus tingkat keyakinan.
+
+## 1. Estimasi titik dan interval
+
+Estimasi titik (point estimate) memberi satu angka, mis. x̄ untuk μ. Estimasi interval memberi rentang. Galat baku (standard error) rata-rata adalah SE = σ/√n: makin besar sampel, makin kecil SE.
+
+Analogi: estimasi titik seperti menebak "tingginya 170 cm", estimasi interval seperti "antara 168 dan 172 cm, saya 95% yakin".
+
+## 2. Interval kepercayaan (confidence interval)
+
+Interval kepercayaan 95% untuk mean dengan σ diketahui: x̄ ± 1,96 × σ/√n. Maknanya: jika prosedur ini diulang pada banyak sampel, sekitar 95% interval yang terbentuk akan memuat μ. Bukan berarti μ punya peluang 95% berada di satu interval tertentu.
+
+Contoh: n = 25, x̄ = 52, σ = 10. SE = 10/5 = 2, sehingga interval 52 ± 1,96 × 2 = (48,08; 55,92) dengan pembulatan dua desimal.
+
+## 3. Teorema Limit Pusat (Central Limit Theorem)
+
+Rata-rata sampel acak berukuran n dari populasi apa pun (dengan varians hingga) cenderung berdistribusi normal dengan mean μ dan galat baku σ/√n ketika n cukup besar (aturan praktis n ≥ 30). Inilah alasan distribusi normal begitu sentral.
+
+Analogi: satu lemparan dadu sangat acak, tetapi rata-rata 30 lemparan hampir selalu dekat 3,5.
+
+## 4. Pengujian hipotesis (hypothesis testing)
+
+Langkahnya: (1) rumuskan H0 (tidak ada efek) dan H1; (2) pilih tingkat signifikansi α (mis. 0,05); (3) hitung statistik uji; (4) hitung nilai-p (p-value), peluang mendapat hasil seekstrem itu jika H0 benar; (5) tolak H0 bila p < α. Kesalahan tipe I: menolak H0 yang benar (peluang α). Tipe II: gagal menolak H0 yang salah.
+
+Contoh: H0: μ = 50. Sampel n = 25, x̄ = 52, σ = 10. z = (52 − 50)/2 = 1,0 dan p dua arah = 0,3173. Karena p > 0,05, kita gagal menolak H0.
+
+Hati-hati: gagal menolak H0 bukan bukti H0 benar. Nilai-p bukan peluang H0 benar. Signifikan secara statistik belum tentu penting secara praktis.
+
+Ringkasnya: taksir parameter dengan interval, andalkan CLT untuk rata-rata, dan uji klaim dengan hipotesis serta nilai-p.
+:: syntax
+```text
+SE         = σ / √n
+CI 95%     = x̄ ± 1,96 · SE
+z          = (x̄ − μ0) / SE
+p dua arah = 2 · (1 − Φ(|z|))
+Tolak H0 jika p < α
+```
+:: example
+```python
+import math
+
+def phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+n, xbar, sigma, mu0 = 25, 52, 10, 50
+se = sigma / math.sqrt(n)
+low, high = xbar - 1.96 * se, xbar + 1.96 * se
+print(round(low, 2), round(high, 2))          # 48.08 55.92
+
+z = (xbar - mu0) / se
+p = 2 * (1 - phi(abs(z)))
+print(round(z, 2), round(p, 4))               # 1.0 0.3173
+print("tolak H0" if p < 0.05 else "gagal tolak H0")   # gagal tolak H0
+```
+:: practical
+```python
+import random
+import statistics as st
+
+rng = random.Random(1)
+n = 30
+rata2 = [st.mean(rng.expovariate(1.0) for _ in range(n)) for _ in range(5000)]
+
+# Populasi eksponensial(1): mean 1, sd 1. Rata-rata sampel mendekati normal(1, 1/sqrt(30)).
+print(abs(st.mean(rata2) - 1) < 0.02)                       # True
+print(abs(st.stdev(rata2) - 1 / n**0.5) < 0.02)            # True
+```
+:: mistakes
+- Menafsirkan interval 95% sebagai "peluang μ ada di interval ini adalah 95%"
+- Menganggap p-value adalah peluang H0 benar
+- Menyimpulkan H0 benar hanya karena gagal menolaknya
+- Memakai CLT pada sampel sangat kecil dari populasi sangat miring
+:: exercise
+Dengan n = 100, x̄ = 52, σ = 10, hitung interval kepercayaan 95% untuk μ.
+:: solution
+```python
+se = 10 / 100**0.5
+print(round(52 - 1.96 * se, 2), round(52 + 1.96 * se, 2))   # 50.04 53.96
+```
+:: quiz
+? Jika ukuran sampel naik 4 kali, galat baku rata-rata menjadi...
+- Dua kali lebih besar
+- Tetap
+* Setengahnya
+- Seperempatnya
+> SE = σ/√n, sehingga n × 4 membuat SE × 1/2.
+? Nilai-p adalah...
+- Peluang H0 benar
+* Peluang hasil sekstrem itu bila H0 benar
+- Tingkat signifikansi yang dipilih
+- Peluang H1 benar
+> Nilai-p dihitung dengan mengandaikan H0 benar.
+? Teorema Limit Pusat menyatakan bahwa...
+- Semua data berdistribusi normal
+- Sampel kecil selalu normal
+* Rata-rata sampel mendekati normal untuk n besar
+- Mean sampel selalu sama dengan μ
+> CLT berbicara tentang distribusi rata-rata sampel, bukan data mentah.
+:: summary
+Inferensi memakai sampel untuk menyimpulkan populasi. Estimasi interval, CLT, dan uji hipotesis adalah alat utamanya.
+
+=== analisis-data | Analisis Data
+:: definition
+"Analisis" berasal dari bahasa Yunani "analysis", menguraikan. Analisis data adalah rangkaian teknik untuk menguraikan hubungan, perbedaan, dan pola dalam data: korelasi, regresi, ANOVA, dan analisis deret waktu.
+:: explanation
+Setelah memahami ringkasan dan inferensi, saatnya melihat hubungan antar variabel dan perubahan seiring waktu.
+
+## 1. Korelasi
+
+Koefisien korelasi Pearson r bernilai −1 sampai 1. r mendekati 1 berarti naik bersama, mendekati −1 berarti berlawanan arah, mendekati 0 berarti tidak ada hubungan linear. r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² Σ(y − ȳ)²).
+
+Contoh: x = 1..5 dan y = 2, 4, 5, 4, 5 memberi r ≈ 0,7746.
+
+Hati-hati: korelasi bukan sebab-akibat. Penjualan es krim dan kasus tenggelam sama-sama naik di musim panas.
+
+## 2. Regresi linear sederhana
+
+Regresi mencari garis y = a + bx dengan kuadrat galat terkecil (least squares). Kemiringan b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² dan intersep a = ȳ − b x̄. Koefisien determinasi R² = r² menyatakan porsi variasi y yang dijelaskan x.
+
+Contoh: data di atas menghasilkan b = 0,6, a = 2,2, dan R² = 0,6.
+
+## 3. Regresi linear berganda
+
+Regresi berganda memakai beberapa prediktor: y = b0 + b1 x1 + b2 x2 + ... . Koefisien diperoleh dari persamaan normal (XᵀX) b = Xᵀy. Tiap koefisien dibaca sebagai efek prediktor itu dengan prediktor lain dianggap tetap.
+
+Hati-hati: prediktor yang sangat berkorelasi satu sama lain (multikolinearitas) membuat koefisien tidak stabil.
+
+## 4. ANOVA
+
+ANOVA (analysis of variance) menguji apakah mean beberapa kelompok sama. Statistik F = (SSB/(k − 1)) / (SSW/(N − k)), dengan SSB variasi antar kelompok dan SSW variasi dalam kelompok. F besar berarti perbedaan antar kelompok melebihi kebisingan di dalam kelompok.
+
+Contoh: kelompok (1,2,3), (2,3,4), (5,6,7) memberi SSB = 26, SSW = 6, F = 13.
+
+## 5. Analisis deret waktu (time series)
+
+Deret waktu adalah data berurutan menurut waktu. Biasanya diuraikan menjadi tren, musiman, dan sisa acak. Rata-rata bergerak (moving average) menghaluskan fluktuasi, dan tren dapat diperkirakan dengan regresi terhadap waktu.
+
+Contoh: penjualan 10, 12, 13, 15, 16, 18 dengan rata-rata bergerak 3 periode menghasilkan 11,67; 13,33; 14,67; 16,33.
+
+Ringkasnya: korelasi mengukur hubungan, regresi memprediksi, ANOVA membandingkan kelompok, dan deret waktu membaca pola dari waktu ke waktu.
+:: syntax
+```text
+r   = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² Σ(y−ȳ)²)
+b   = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²     a = ȳ − b·x̄
+R²  = r²
+Berganda: (XᵀX) b = Xᵀy
+F   = [SSB/(k−1)] / [SSW/(N−k)]
+MA(3)_t = (y_{t−2} + y_{t−1} + y_t) / 3
+```
+:: example
+```python
+import math
+
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 5, 4, 5]
+mx, my = sum(x) / 5, sum(y) / 5
+sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+sxx = sum((a - mx) ** 2 for a in x)
+syy = sum((b - my) ** 2 for b in y)
+
+r = sxy / math.sqrt(sxx * syy)
+b = sxy / sxx
+a = my - b * mx
+print(round(r, 4), round(b, 2), round(a, 2), round(r * r, 2))   # 0.7746 0.6 2.2 0.6
+```
+:: practical
+```python
+# Regresi berganda lewat persamaan normal (XtX) b = Xty, diselesaikan dengan eliminasi Gauss
+def solve(A, v):
+    n = len(A)
+    M = [row[:] + [v[i]] for i, row in enumerate(A)]
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(M[r][i]))
+        M[i], M[p] = M[p], M[i]
+        for r in range(n):
+            if r != i:
+                f = M[r][i] / M[i][i]
+                M[r] = [c - f * d for c, d in zip(M[r], M[i])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+x1 = [1, 2, 3, 4, 5, 6]
+x2 = [2, 1, 4, 3, 6, 5]
+y = [1 + 2 * a + 3 * b for a, b in zip(x1, x2)]
+X = [[1, a, b] for a, b in zip(x1, x2)]
+XtX = [[sum(r[i] * r[j] for r in X) for j in range(3)] for i in range(3)]
+Xty = [sum(r[i] * yy for r, yy in zip(X, y)) for i in range(3)]
+print([round(c, 6) for c in solve(XtX, Xty)])   # [1.0, 2.0, 3.0]
+
+# ANOVA satu arah
+g = [[1, 2, 3], [2, 3, 4], [5, 6, 7]]
+N = sum(len(k) for k in g)
+gm = sum(sum(k) for k in g) / N
+ssb = sum(len(k) * (sum(k) / len(k) - gm) ** 2 for k in g)
+ssw = sum((v - sum(k) / len(k)) ** 2 for k in g for v in k)
+print(round(ssb, 2), round(ssw, 2), round((ssb / 2) / (ssw / (N - 3)), 2))   # 26.0 6.0 13.0
+
+# Deret waktu: rata-rata bergerak 3 periode
+s = [10, 12, 13, 15, 16, 18]
+ma = [round(sum(s[i:i + 3]) / 3, 2) for i in range(len(s) - 2)]
+print(ma)   # [11.67, 13.33, 14.67, 16.33]
+```
+:: mistakes
+- Menyimpulkan sebab-akibat dari korelasi
+- Memperpanjang garis regresi jauh di luar rentang data (ekstrapolasi)
+- Memakai ANOVA lalu langsung menyebut kelompok mana yang beda tanpa uji lanjutan
+- Mengabaikan tren dan musiman saat membaca deret waktu
+:: exercise
+Untuk x = 1, 2, 3, 4 dan y = 3, 5, 7, 9, hitung kemiringan dan intersep regresi, lalu prediksi y saat x = 6.
+:: solution
+```python
+x = [1, 2, 3, 4]
+y = [3, 5, 7, 9]
+mx, my = sum(x) / 4, sum(y) / 4
+b = sum((a - mx) * (c - my) for a, c in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+a0 = my - b * mx
+print(b, a0, a0 + b * 6)   # 2.0 1.0 13.0
+```
+:: quiz
+? Koefisien korelasi r = −0,9 menunjukkan...
+- Tidak ada hubungan
+- Hubungan positif kuat
+* Hubungan negatif kuat
+- Hubungan sebab-akibat negatif
+> Tanda negatif berarti berlawanan arah, nilai besar berarti kuat. Sebab-akibat tidak dibuktikan oleh r.
+? ANOVA dipakai untuk...
+- Memprediksi satu variabel dari dua variabel
+* Membandingkan mean lebih dari dua kelompok
+- Menghaluskan deret waktu
+- Menghitung median
+> ANOVA menguji kesamaan mean beberapa kelompok.
+? R² = 0,6 berarti...
+- Korelasi 0,6
+- Model benar 60% waktu
+* 60% variasi y dijelaskan oleh model
+- 60% data pencilan
+> R² adalah porsi variasi yang dijelaskan model.
+:: summary
+Korelasi, regresi, ANOVA, dan deret waktu adalah alat utama analisis data. Selalu periksa asumsi dan hindari menyimpulkan sebab-akibat dari asosiasi saja.

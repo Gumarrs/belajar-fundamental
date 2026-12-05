@@ -984,3 +984,476 @@ print(max(take, skip))
 > Dan optimal substructure.
 :: summary
 Ingat hasil, jangan hitung ulang.
+
+=== heap-sort | Heap Sort
+:: definition
+"Heap" berarti tumpukan, dan "sort" berarti mengurutkan. Heap Sort adalah algoritma pengurutan yang membangun max-heap dari data, lalu berulang kali mengambil elemen terbesar (akar) dan menaruhnya di akhir array.
+:: explanation
+Heap Sort memanfaatkan struktur heap, yaitu pohon biner lengkap yang disimpan di dalam array. Pada max-heap, setiap induk lebih besar atau sama dengan anak-anaknya, sehingga elemen terbesar selalu ada di indeks 0.
+
+## 1. Heap di dalam array
+
+Untuk node di indeks i, anak kirinya ada di 2i + 1, anak kanannya di 2i + 2, dan induknya di (i - 1) // 2. Jadi tidak perlu pointer; cukup array biasa.
+
+Analogi: seperti turnamen gugur. Pemenang (terbesar) selalu duduk di puncak bagan, dan setiap pertandingan di bawahnya sudah menentukan siapa yang naik.
+
+Contoh: array [4, 10, 3, 5, 1]. Setelah dibuat menjadi max-heap menjadi [10, 5, 3, 4, 1]: 10 di puncak, anaknya 5 dan 3, anak 5 adalah 4 dan 1.
+
+## 2. Dua fase
+
+Fase 1, bangun max-heap dari array (heapify) dengan memperbaiki node dari tengah array ke awal. Fase 2, tukar akar (terbesar) dengan elemen terakhir, kecilkan ukuran heap satu, lalu perbaiki akar yang baru (sift down). Ulangi sampai heap habis.
+
+Analogi: kamu mengambil juara pertama tiap ronde, menaruhnya di barisan belakang, lalu mengadakan pertandingan ulang untuk sisanya.
+
+Contoh: dari [10, 5, 3, 4, 1], tukar 10 dengan 1 menjadi [1, 5, 3, 4, 10]. Elemen 10 sudah di posisi akhirnya. Perbaiki heap [1, 5, 3, 4] menjadi [5, 4, 3, 1], lalu ulangi.
+
+## 3. Kompleksitas
+
+Membangun heap memerlukan O(n), tiap pengambilan akar O(log n), jadi total O(n log n) pada kasus terbaik, rata-rata, dan terburuk. Ruang tambahan O(1) karena dilakukan di tempat (in-place). Heap Sort tidak stabil: elemen sama bisa tertukar urutannya.
+
+Hati-hati: batas heap harus dikecilkan setiap kali satu elemen "dikunci" di belakang, kalau tidak, elemen yang sudah terurut ikut teracak lagi.
+
+Ringkasnya: Heap Sort = bangun max-heap, lalu pindahkan terbesar ke belakang berulang kali. O(n log n), in-place, tidak stabil.
+:: syntax
+```python
+def sift_down(a, n, i):
+    # perbaiki subtree di indeks i dalam heap berukuran n
+    ...
+
+# 1. for i dari n//2 - 1 turun ke 0: sift_down
+# 2. for end dari n-1 turun ke 1: tukar a[0] dan a[end], sift_down(a, end, 0)
+```
+:: example
+```python
+def sift_down(a, n, i):
+    while True:
+        largest, l, r = i, 2 * i + 1, 2 * i + 2
+        if l < n and a[l] > a[largest]:
+            largest = l
+        if r < n and a[r] > a[largest]:
+            largest = r
+        if largest == i:
+            return
+        a[i], a[largest] = a[largest], a[i]
+        i = largest
+
+def heap_sort(a):
+    n = len(a)
+    for i in range(n // 2 - 1, -1, -1):
+        sift_down(a, n, i)
+    for end in range(n - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]
+        sift_down(a, end, 0)
+    return a
+
+print(heap_sort([4, 10, 3, 5, 1]))
+```
+:: practical
+```python
+import heapq
+
+# Mengambil 3 nilai terbesar dengan heap (tanpa mengurutkan semuanya)
+data = [7, 2, 9, 4, 11, 5]
+print(heapq.nlargest(3, data))
+```
+:: mistakes
+- Tidak mengecilkan ukuran heap setelah menukar akar
+- Salah menghitung indeks anak (2i + 1 dan 2i + 2)
+- Mengira Heap Sort stabil
+:: exercise
+Urutkan [9, 4, 7, 1] dengan heap_sort dan tulis hasilnya.
+:: solution
+```python
+def sift_down(a, n, i):
+    while True:
+        largest, l, r = i, 2 * i + 1, 2 * i + 2
+        if l < n and a[l] > a[largest]:
+            largest = l
+        if r < n and a[r] > a[largest]:
+            largest = r
+        if largest == i:
+            return
+        a[i], a[largest] = a[largest], a[i]
+        i = largest
+
+a = [9, 4, 7, 1]
+for i in range(len(a) // 2 - 1, -1, -1):
+    sift_down(a, len(a), i)
+for end in range(len(a) - 1, 0, -1):
+    a[0], a[end] = a[end], a[0]
+    sift_down(a, end, 0)
+print(a)
+```
+:: quiz
+? Kompleksitas waktu Heap Sort pada kasus terburuk?
+- O(n)
+* O(n log n)
+- O(n^2)
+- O(log n)
+> Tiap pengambilan akar O(log n) dikali n elemen.
+? Apakah Heap Sort stabil?
+- Ya, selalu
+- Hanya untuk angka
+* Tidak
+- Hanya jika data sudah terurut
+> Pertukaran akar dengan elemen terakhir dapat mengubah urutan elemen yang sama.
+:: summary
+Heap Sort membangun max-heap lalu memindahkan terbesar ke akhir. O(n log n), in-place, tidak stabil.
+
+=== dijkstra | Dijkstra
+:: definition
+Dijkstra dinamai dari Edsger W. Dijkstra, ilmuwan komputer Belanda. Algoritma Dijkstra mencari jalur terpendek dari satu titik awal ke semua titik lain pada graph berbobot yang bobotnya tidak negatif.
+:: explanation
+Bayangkan kamu memakai aplikasi peta untuk mencari rute tercepat. Setiap ruas jalan punya waktu tempuh (bobot). Dijkstra selalu memperluas titik yang jaraknya paling kecil dari titik awal, lalu memperbarui jarak tetangganya jika lewat titik itu ternyata lebih dekat.
+
+## 1. Ide dasar
+
+Simpan jarak terbaik yang diketahui ke tiap titik (awalnya tak hingga, kecuali titik awal = 0). Pada setiap langkah, ambil titik yang belum final dengan jarak terkecil. Untuk setiap tetangganya, hitung jarak baru = jarak titik itu + bobot sisi. Jika lebih kecil, perbarui. Teknik ini disebut relaxation.
+
+Analogi: kabar menyebar dari satu desa. Desa terdekat mendengar lebih dulu, lalu meneruskan ke desa di sebelahnya.
+
+Contoh: graph A-B (4), A-C (1), C-B (2), B-D (1). Dari A: C = 1, B langsung = 4 tetapi lewat C = 1 + 2 = 3, jadi B = 3. D = 3 + 1 = 4.
+
+## 2. Priority queue
+
+Agar cepat, titik dengan jarak terkecil diambil memakai min-heap (priority queue). Kompleksitasnya O((V + E) log V) dengan heap.
+
+Hati-hati: Dijkstra tidak benar jika ada bobot negatif. Untuk itu pakai Bellman-Ford. Untuk graph tanpa bobot, BFS sudah cukup.
+
+Ringkasnya: Dijkstra = selalu proses titik dengan jarak terkecil, lalu relax tetangganya. Hanya untuk bobot non-negatif.
+:: syntax
+```python
+dist = {node: inf for node in graph}
+dist[start] = 0
+heap = [(0, start)]
+# pop (d, u) terkecil; untuk tiap (v, w): jika d + w < dist[v], perbarui dan push
+```
+:: example
+```python
+import heapq
+
+def dijkstra(graph, start):
+    dist = {n: float('inf') for n in graph}
+    dist[start] = 0
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue
+        for v, w in graph[u]:
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+    return dist
+
+g = {'A': [('B', 4), ('C', 1)], 'B': [('D', 1)], 'C': [('B', 2)], 'D': []}
+print(dijkstra(g, 'A'))
+```
+:: practical
+```python
+import heapq
+
+# Rute tercepat antar kota (menit)
+roads = {
+    'Jakarta': [('Bekasi', 40), ('Bogor', 60)],
+    'Bekasi': [('Karawang', 50)],
+    'Bogor': [('Karawang', 120)],
+    'Karawang': [],
+}
+dist = {c: float('inf') for c in roads}
+dist['Jakarta'] = 0
+heap = [(0, 'Jakarta')]
+while heap:
+    d, u = heapq.heappop(heap)
+    if d > dist[u]:
+        continue
+    for v, w in roads[u]:
+        if d + w < dist[v]:
+            dist[v] = d + w
+            heapq.heappush(heap, (d + w, v))
+print(dist['Karawang'])
+```
+:: mistakes
+- Memakai Dijkstra pada graph dengan bobot negatif
+- Tidak melewati entri heap yang sudah usang (d > dist[u])
+- Memakai list biasa lalu mencari minimum tiap langkah sehingga lambat
+:: exercise
+Dari graph {'S': [('A', 2), ('B', 5)], 'A': [('B', 1)], 'B': []}, hitung jarak terpendek dari S ke B.
+:: solution
+```python
+import heapq
+
+g = {'S': [('A', 2), ('B', 5)], 'A': [('B', 1)], 'B': []}
+dist = {n: float('inf') for n in g}
+dist['S'] = 0
+heap = [(0, 'S')]
+while heap:
+    d, u = heapq.heappop(heap)
+    if d > dist[u]:
+        continue
+    for v, w in g[u]:
+        if d + w < dist[v]:
+            dist[v] = d + w
+            heapq.heappush(heap, (d + w, v))
+print(dist['B'])
+```
+:: quiz
+? Dijkstra tidak boleh dipakai bila graph memiliki...
+- Siklus
+- Banyak titik
+* Bobot sisi negatif
+- Sisi dua arah
+> Dijkstra mengandalkan asumsi bahwa menambah sisi tidak mengecilkan jarak.
+? Struktur data yang mempercepat Dijkstra?
+- Stack
+* Min-heap (priority queue)
+- Hash set
+- Linked list
+> Heap mengambil titik berjarak terkecil dalam O(log V).
+:: summary
+Dijkstra mencari jarak terpendek dari satu titik pada graph berbobot non-negatif dengan priority queue, O((V + E) log V).
+
+=== topological-sort | Topological Sort
+:: definition
+"Topologi" berkaitan dengan susunan hubungan, dan "sort" berarti mengurutkan. Topological sort adalah pengurutan titik pada graph berarah tanpa siklus (DAG) sehingga setiap sisi u → v membuat u muncul sebelum v.
+:: explanation
+Bayangkan jadwal kuliah dengan prasyarat. Kamu harus lulus Dasar Pemrograman sebelum Struktur Data, dan Struktur Data sebelum Algoritma. Urutan yang memenuhi semua prasyarat itulah topological order.
+
+## 1. Syarat: DAG
+
+Graph harus berarah dan tidak punya siklus. Kalau A butuh B dan B butuh A, tidak ada urutan yang mungkin, dan algoritma harus mendeteksinya.
+
+Analogi: memakai kaus kaki dulu, baru sepatu. Tidak mungkin kedua syarat itu saling menunggu.
+
+Contoh: tugas A → B, A → C, B → D, C → D. Urutan valid: A, B, C, D atau A, C, B, D. Topological order tidak harus unik.
+
+## 2. Algoritma Kahn (BFS)
+
+Hitung in-degree (jumlah sisi masuk) setiap titik. Masukkan semua titik ber-in-degree 0 ke queue. Ambil satu, tambahkan ke hasil, kurangi in-degree tetangganya, dan masukkan yang menjadi 0. Jika hasil berisi kurang dari V titik, graph punya siklus.
+
+Analogi: kerjakan dulu tugas yang tidak menunggu siapa pun, lalu centang agar tugas lain terbuka.
+
+Contoh: A ber-in-degree 0, jadi masuk dulu. Setelah A selesai, B dan C ber-in-degree 0, dan setelah keduanya selesai D terbuka.
+
+## 3. Kompleksitas dan kegunaan
+
+Waktu O(V + E). Dipakai pada urutan build/dependency, jadwal mata kuliah, dan urutan eksekusi task pada pipeline.
+
+Hati-hati: hasil lebih pendek dari jumlah titik berarti ada siklus, jangan diabaikan.
+
+Ringkasnya: topological sort mengurutkan DAG sesuai ketergantungan. Kahn: mulai dari in-degree 0, O(V + E).
+:: syntax
+```python
+indeg = {n: 0 for n in graph}
+# hitung in-degree; queue berisi node berindeg 0
+# pop node, tambah ke order, kurangi in-degree tetangga
+# jika len(order) < len(graph): ada siklus
+```
+:: example
+```python
+from collections import deque
+
+def topo_sort(graph):
+    indeg = {n: 0 for n in graph}
+    for u in graph:
+        for v in graph[u]:
+            indeg[v] += 1
+    q = deque(n for n in graph if indeg[n] == 0)
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return order if len(order) == len(graph) else None
+
+print(topo_sort({'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': []}))
+```
+:: practical
+```python
+from collections import deque
+
+courses = {
+    'Dasar Pemrograman': ['Struktur Data'],
+    'Struktur Data': ['Algoritma'],
+    'Algoritma': [],
+}
+indeg = {c: 0 for c in courses}
+for c in courses:
+    for n in courses[c]:
+        indeg[n] += 1
+q = deque(c for c in courses if indeg[c] == 0)
+order = []
+while q:
+    c = q.popleft()
+    order.append(c)
+    for n in courses[c]:
+        indeg[n] -= 1
+        if indeg[n] == 0:
+            q.append(n)
+print(order)
+```
+:: mistakes
+- Menerapkannya pada graph yang punya siklus tanpa mengecek hasil
+- Lupa menghitung in-degree semua titik, termasuk yang tidak punya sisi keluar
+- Mengira urutannya selalu unik
+:: exercise
+Apakah graph {'X': ['Y'], 'Y': ['X']} bisa diurutkan secara topologis?
+:: solution
+```python
+from collections import deque
+
+g = {'X': ['Y'], 'Y': ['X']}
+indeg = {n: 0 for n in g}
+for u in g:
+    for v in g[u]:
+        indeg[v] += 1
+q = deque(n for n in g if indeg[n] == 0)
+count = 0
+while q:
+    u = q.popleft()
+    count += 1
+    for v in g[u]:
+        indeg[v] -= 1
+        if indeg[v] == 0:
+            q.append(v)
+print(count == len(g))
+```
+:: quiz
+? Topological sort hanya bisa dilakukan pada...
+- Graph tak berarah
+- Graph apa pun
+* Graph berarah tanpa siklus (DAG)
+- Pohon biner
+> Adanya siklus membuat urutan prasyarat mustahil.
+? Pada algoritma Kahn, titik mana yang diproses lebih dulu?
+- In-degree terbesar
+* In-degree 0
+- Titik acak
+- Out-degree 0
+> Titik tanpa prasyarat bisa langsung dikerjakan.
+:: summary
+Topological sort mengurutkan DAG sesuai ketergantungan; algoritma Kahn bekerja dalam O(V + E) dan mendeteksi siklus.
+
+=== union-find | Union Find
+:: definition
+"Union" berarti menggabungkan dan "find" berarti mencari. Union Find (Disjoint Set Union) adalah teknik untuk melacak elemen yang terbagi ke dalam beberapa kelompok terpisah, dengan dua operasi: find (cari wakil kelompok) dan union (gabungkan dua kelompok).
+:: explanation
+Bayangkan kamu mengelola kelompok pertemanan. Setiap kelompok punya satu "ketua". Untuk tahu apakah dua orang sekelompok, cukup bandingkan ketuanya. Untuk menggabungkan dua kelompok, jadikan ketua yang satu bawahan ketua yang lain.
+
+## 1. Find dan union
+
+Setiap elemen punya parent. Akar (root) adalah elemen yang parent-nya dirinya sendiri. find(x) menelusuri parent sampai ke akar. union(a, b) menyambungkan akar a ke akar b jika berbeda.
+
+Analogi: dua grup WhatsApp digabung; admin utama salah satu grup menjadi admin gabungan.
+
+Contoh: 1 dan 2 digabung, lalu 3 dan 4, lalu 2 dan 3. Sekarang find(1) == find(4), semuanya satu kelompok.
+
+## 2. Dua optimasi
+
+Path compression: saat find, arahkan semua node yang dilewati langsung ke akar. Union by rank/size: sambungkan pohon yang lebih kecil ke yang lebih besar. Dengan keduanya, tiap operasi hampir O(1), tepatnya O(α(n)) yang tumbuh sangat lambat.
+
+Analogi: jalan pintas. Setelah kamu tahu siapa ketua sebenarnya, catat langsung supaya lain kali tidak perlu bertanya berantai.
+
+Contoh: tanpa optimasi rantai 1 → 2 → 3 → 4 bisa panjang; setelah find(1) dengan compression, 1 langsung menunjuk ke 4.
+
+## 3. Penggunaan
+
+Mendeteksi siklus pada graph tak berarah, menghitung jumlah komponen terhubung, dan algoritma Kruskal untuk minimum spanning tree.
+
+Hati-hati: bandingkan akar (find), bukan elemennya langsung; dan jangan lupa inisialisasi parent[i] = i.
+
+Ringkasnya: Union Find melacak kelompok dengan find dan union; path compression dan union by size membuatnya nyaris O(1).
+:: syntax
+```python
+parent = list(range(n))
+def find(x): ...   # telusuri ke akar, kompres jalur
+def union(a, b): ... # gabungkan dua akar
+```
+:: example
+```python
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+
+    def find(self, x):
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.size[ra] < self.size[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        self.size[ra] += self.size[rb]
+        return True
+
+uf = UnionFind(5)
+uf.union(0, 1)
+uf.union(1, 2)
+print(uf.find(0) == uf.find(2), uf.find(0) == uf.find(4))
+```
+:: practical
+```python
+# Hitung jumlah komponen terhubung
+edges = [(0, 1), (1, 2), (3, 4)]
+parent = list(range(6))
+
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+for a, b in edges:
+    ra, rb = find(a), find(b)
+    if ra != rb:
+        parent[rb] = ra
+
+print(len({find(i) for i in range(6)}))
+```
+:: mistakes
+- Membandingkan elemen langsung, bukan akarnya
+- Tidak melakukan path compression sehingga rantai menjadi panjang
+- Lupa menginisialisasi parent[i] = i
+:: exercise
+Dengan 4 elemen (0 sampai 3) dan penggabungan (0,1) lalu (2,3), berapa jumlah kelompok?
+:: solution
+```python
+parent = list(range(4))
+
+def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+for a, b in [(0, 1), (2, 3)]:
+    ra, rb = find(a), find(b)
+    if ra != rb:
+        parent[rb] = ra
+
+print(len({find(i) for i in range(4)}))
+```
+:: quiz
+? Apa fungsi path compression?
+- Menghapus elemen
+* Mengarahkan node langsung ke akar agar find lebih cepat
+- Mengurutkan elemen
+- Menggabungkan semua kelompok
+> Jalur yang pernah ditelusuri dipendekkan.
+? Salah satu penggunaan Union Find?
+- Mengurutkan array
+- Mencari substring
+* Mendeteksi siklus pada graph tak berarah
+- Menghitung faktorial
+> Jika dua ujung sisi sudah satu kelompok, sisi itu membentuk siklus.
+:: summary
+Union Find melacak kelompok terpisah lewat find dan union, hampir O(1) dengan path compression dan union by size.

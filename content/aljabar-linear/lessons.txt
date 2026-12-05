@@ -1,0 +1,657 @@
+=== vektor-dan-skalar | Vektor dan Skalar
+:: definition
+"Skalar" berasal dari kata Latin "scala" (tangga/skala): besaran yang cukup dinyatakan dengan satu angka. "Vektor" berasal dari kata Latin "vehere" (membawa): besaran yang punya besar sekaligus arah. Aljabar linear mempelajari cara menghitung dengan vektor, termasuk panjang, dot product, dan cross product.
+:: explanation
+Suhu 30 derajat itu skalar: cukup satu angka. Tetapi "berjalan 3 km ke timur dan 4 km ke utara" itu vektor: ada dua komponen yang tidak bisa dijumlahkan begitu saja. Di materi ini kita belajar berhitung dengan panah-panah seperti itu.
+
+## 1. Skalar dan vektor
+
+Skalar adalah bilangan biasa. Vektor adalah daftar bilangan berurutan, misalnya a = (1, 2, 3). Setiap bilangan disebut komponen.
+
+Analogi: skalar seperti harga satu barang, vektor seperti struk belanja yang berisi harga banyak barang sekaligus.
+
+Contoh: kecepatan angin (5, -2) berarti 5 satuan ke kanan dan 2 satuan ke bawah.
+
+## 2. Operasi vektor
+
+Penjumlahan dan pengurangan dilakukan per komponen. Perkalian skalar mengalikan setiap komponen dengan angka yang sama dan mengubah panjang (negatif membalik arah).
+
+Analogi: dua orang menarik gerobak dengan arah berbeda; gaya totalnya adalah jumlah kedua vektor gaya.
+
+Contoh: a = (1, 2, 3) dan b = (4, 5, 6). a + b = (5, 7, 9), b - a = (3, 3, 3), dan 2a = (2, 4, 6).
+
+## 3. Panjang vektor (norm)
+
+Panjang vektor adalah akar jumlah kuadrat komponennya, yaitu perluasan teorema Pythagoras: |a| = √(a1² + a2² + a3²).
+
+Contoh: |(3, 4)| = √(9 + 16) = 5. Untuk a = (1, 2, 3), |a| = √14 ≈ 3,7417.
+
+## 4. Dot product
+
+Dot product (hasil kali titik) menghasilkan skalar: a · b = a1b1 + a2b2 + a3b3 = |a||b| cos θ. Jika hasilnya 0, kedua vektor tegak lurus (ortogonal).
+
+Analogi: dot product mengukur seberapa searah dua panah. Searah hasilnya besar positif, tegak lurus nol, berlawanan negatif.
+
+Contoh: (1, 2, 3) · (4, 5, 6) = 4 + 10 + 18 = 32. Sedangkan (1, 0) · (0, 1) = 0.
+
+## 5. Cross product
+
+Cross product (hasil kali silang) hanya ada di 3 dimensi dan menghasilkan vektor yang tegak lurus terhadap kedua vektor asal. Panjangnya sama dengan luas jajar genjang yang dibentuk keduanya, yaitu |a||b| sin θ.
+
+Contoh: (1, 2, 3) × (4, 5, 6) = (2·6 - 3·5, 3·4 - 1·6, 1·5 - 2·4) = (-3, 6, -3).
+
+Hati-hati: a × b = -(b × a), jadi urutan penting. Dot product menghasilkan skalar, cross product menghasilkan vektor.
+
+Ringkasnya: vektor dijumlah per komponen, panjangnya dari Pythagoras, dot product memberi skalar (ukuran keselarasan), cross product memberi vektor tegak lurus.
+:: syntax
+```text
+a + b   = (a1+b1, a2+b2, a3+b3)
+k * a   = (k*a1, k*a2, k*a3)
+|a|     = √(a1² + a2² + a3²)
+a · b   = a1*b1 + a2*b2 + a3*b3 = |a||b| cos θ
+a × b   = (a2*b3 - a3*b2, a3*b1 - a1*b3, a1*b2 - a2*b1)
+```
+:: example
+```python
+import math
+
+a = (1, 2, 3)
+b = (4, 5, 6)
+
+add = tuple(x + y for x, y in zip(a, b))
+norm = math.sqrt(sum(x * x for x in a))
+dot = sum(x * y for x, y in zip(a, b))
+cross = (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+
+print(add)             # (5, 7, 9)
+print(round(norm, 4))  # 3.7417
+print(dot)             # 32
+print(cross)           # (-3, 6, -3)
+```
+:: practical
+```python
+import math
+
+def dot(u, v):
+    return sum(x * y for x, y in zip(u, v))
+
+def norm(u):
+    return math.sqrt(dot(u, u))
+
+def angle_deg(u, v):
+    return math.degrees(math.acos(dot(u, v) / (norm(u) * norm(v))))
+
+# kemiripan dua dokumen (cosine similarity) dipakai di mesin pencari dan AI
+doc1 = (3, 0, 1)
+doc2 = (2, 1, 0)
+print(round(dot(doc1, doc2) / (norm(doc1) * norm(doc2)), 4))  # 0.8485
+print(round(angle_deg((1, 0), (0, 1)), 1))                    # 90.0
+```
+:: mistakes
+- Menjumlahkan vektor dengan panjang berbeda tanpa memperhatikan komponen
+- Mengira dot product menghasilkan vektor (hasilnya skalar)
+- Menukar urutan cross product dan mengira hasilnya sama
+- Memakai cross product pada vektor 2 dimensi tanpa menaikkannya ke 3 dimensi
+:: exercise
+Untuk u = (2, -1, 2) dan v = (1, 2, 2), hitung panjang u, u · v, dan u × v.
+:: solution
+```python
+import math
+u = (2, -1, 2)
+v = (1, 2, 2)
+print(math.sqrt(sum(x*x for x in u)))              # 3.0
+print(sum(x*y for x, y in zip(u, v)))              # 4
+print((u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]))  # (-6, -2, 5)
+```
+:: quiz
+? Hasil dot product dua vektor yang saling tegak lurus adalah...
+- 1
+- Vektor nol
+* 0
+- Panjang kedua vektor
+> Karena cos 90° = 0, maka a · b = 0.
+? Hasil cross product a × b adalah...
+- Bilangan skalar
+- Vektor yang sejajar dengan a
+- Sama dengan b × a
+* Vektor yang tegak lurus terhadap a dan b
+> Cross product tegak lurus terhadap kedua vektor asal dan berubah tanda jika urutan ditukar.
+:: summary
+Vektor memiliki besar dan arah. Operasi dilakukan per komponen; dot product menghasilkan skalar, cross product menghasilkan vektor tegak lurus (3D).
+
+=== matriks | Matriks
+:: definition
+"Matriks" berasal dari kata Latin "matrix" yang berarti rahim atau induk, yaitu tempat sesuatu tumbuh. Dalam matematika, matriks adalah susunan bilangan berbentuk baris dan kolom yang dipakai untuk menyimpan data dan merepresentasikan transformasi.
+:: explanation
+Tabel nilai rapor, piksel gambar, dan koordinat objek di game semuanya matriks. Aljabar linear memberi aturan untuk menghitung dengan tabel-tabel itu.
+
+## 1. Ordo dan jenis matriks
+
+Ordo matriks ditulis m × n: m baris dan n kolom. Beberapa jenis penting: matriks persegi (m = n), matriks diagonal (hanya diagonal utama yang tidak nol), matriks nol, dan matriks identitas.
+
+Analogi: matriks seperti lembar spreadsheet; ordo adalah ukuran lembar itu.
+
+Contoh: [[1, 2, 3], [4, 5, 6]] berordo 2 × 3.
+
+## 2. Penjumlahan dan pengurangan
+
+Dua matriks hanya bisa dijumlahkan atau dikurangkan bila ordonya sama; operasinya per elemen.
+
+Contoh: A = [[1, 2], [3, 4]] dan B = [[5, 6], [7, 8]]. A + B = [[6, 8], [10, 12]] dan A - B = [[-4, -4], [-4, -4]].
+
+## 3. Perkalian matriks
+
+Elemen (i, j) hasil AB adalah dot product baris ke-i dari A dengan kolom ke-j dari B. Syaratnya: jumlah kolom A sama dengan jumlah baris B.
+
+Analogi: baris A seperti daftar harga, kolom B seperti daftar jumlah beli; dot product-nya adalah total belanja.
+
+Contoh: AB = [[1·5 + 2·7, 1·6 + 2·8], [3·5 + 4·7, 3·6 + 4·8]] = [[19, 22], [43, 50]]. Sedangkan BA = [[23, 34], [31, 46]], jadi AB tidak sama dengan BA.
+
+## 4. Transpose dan identitas
+
+Transpose (Aᵀ) menukar baris dan kolom. Matriks identitas I punya angka 1 di diagonal utama dan 0 di tempat lain, dan berperan seperti angka 1: AI = IA = A.
+
+Contoh: transpose [[1, 2], [3, 4]] adalah [[1, 3], [2, 4]].
+
+Hati-hati: perkalian matriks tidak komutatif. Selalu periksa ordo sebelum mengalikan: (m × n)(n × p) menghasilkan m × p.
+
+Ringkasnya: matriks adalah tabel bilangan; jumlah per elemen, kalikan dengan baris dikali kolom, transpose menukar baris-kolom, identitas adalah "angka 1" untuk matriks.
+:: syntax
+```text
+Ordo        : m × n (m baris, n kolom)
+(A + B)ij   = Aij + Bij        (ordo sama)
+(AB)ij      = Σk Aik * Bkj     ((m×n)(n×p) → m×p)
+(Aᵀ)ij      = Aji
+I           = [[1,0],[0,1]]  →  A I = I A = A
+```
+:: example
+```python
+def add(A, B):
+    return [[a + b for a, b in zip(r, s)] for r, s in zip(A, B)]
+
+def mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+def transpose(A):
+    return [list(r) for r in zip(*A)]
+
+A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+print(add(A, B))        # [[6, 8], [10, 12]]
+print(mul(A, B))        # [[19, 22], [43, 50]]
+print(mul(B, A))        # [[23, 34], [31, 46]]
+print(transpose(A))     # [[1, 3], [2, 4]]
+```
+:: practical
+```python
+def mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+# total belanja: baris = toko, kolom = barang; vektor = jumlah beli
+harga = [[10, 20, 5],   # toko 1
+         [12, 18, 6]]   # toko 2
+beli = [[2], [1], [4]]
+print(mul(harga, beli))  # [[60], [66]]
+
+I = [[1, 0], [0, 1]]
+A = [[1, 2], [3, 4]]
+print(mul(A, I) == A)    # True
+```
+:: mistakes
+- Menjumlahkan matriks dengan ordo berbeda
+- Mengira AB selalu sama dengan BA
+- Mengalikan matriks elemen per elemen padahal aturannya baris dikali kolom
+- Tidak memeriksa kecocokan ordo sebelum mengalikan
+:: exercise
+Hitung AB untuk A = [[2, 0], [1, 3]] dan B = [[1, 4], [2, 5]], lalu tulis transpose AB.
+:: solution
+```python
+A = [[2, 0], [1, 3]]
+B = [[1, 4], [2, 5]]
+AB = [[sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+print(AB)                       # [[2, 8], [7, 19]]
+print([list(r) for r in zip(*AB)])  # [[2, 7], [8, 19]]
+```
+:: quiz
+? Matriks berordo 2 × 3 dikalikan dengan matriks 3 × 4 menghasilkan ordo...
+- 3 × 3
+* 2 × 4
+- 3 × 4
+- 2 × 3
+> (m × n)(n × p) menghasilkan m × p, jadi 2 × 4.
+? Pernyataan yang benar tentang perkalian matriks adalah...
+- Selalu komutatif
+- Dilakukan per elemen
+- Hanya berlaku untuk matriks persegi
+* Pada umumnya AB ≠ BA
+> Perkalian matriks umumnya tidak komutatif.
+:: summary
+Matriks adalah tabel bilangan berordo m × n. Penjumlahan per elemen, perkalian baris kali kolom (tidak komutatif), transpose menukar baris-kolom, dan identitas bersifat netral.
+
+=== determinan-dan-invers | Determinan dan Invers
+:: definition
+"Determinan" berasal dari kata Latin "determinare" yang berarti menentukan: angka yang menentukan apakah sebuah matriks persegi bisa dibalik. "Invers" berarti kebalikan. Invers matriks A (ditulis A⁻¹) adalah matriks yang jika dikalikan dengan A menghasilkan matriks identitas.
+:: explanation
+Pada bilangan biasa, kebalikan dari 5 adalah 1/5, karena 5 × 1/5 = 1. Matriks punya versi serupa, tetapi tidak semua matriks punya kebalikan. Determinan adalah alat untuk mengecek.
+
+## 1. Determinan matriks 2 × 2
+
+Untuk A = [[a, b], [c, d]], determinan = ad - bc.
+
+Analogi: determinan adalah faktor pembesaran luas. Jika determinan 10, bangun datar yang diubah oleh matriks itu luasnya menjadi 10 kali lipat.
+
+Contoh: A = [[4, 7], [2, 6]] punya det = 4·6 - 7·2 = 24 - 14 = 10.
+
+## 2. Determinan 3 × 3
+
+Gunakan ekspansi kofaktor sepanjang baris pertama: det = a(ei - fh) - b(di - fg) + c(dh - eg) untuk [[a, b, c], [d, e, f], [g, h, i]].
+
+Contoh: [[1, 2, 3], [0, 1, 4], [5, 6, 0]] punya det = 1(0 - 24) - 2(0 - 20) + 3(0 - 5) = -24 + 40 - 15 = 1.
+
+## 3. Invers matriks 2 × 2
+
+Rumusnya: A⁻¹ = (1/det) · [[d, -b], [-c, a]]. Invers hanya ada jika det ≠ 0.
+
+Contoh: untuk A di atas, A⁻¹ = (1/10) · [[6, -7], [-2, 4]] = [[0,6, -0,7], [-0,2, 0,4]].
+
+## 4. Matriks singular
+
+Jika det = 0, matriks disebut singular dan tidak punya invers. Artinya transformasinya "meremukkan" bidang menjadi garis atau titik sehingga informasi hilang dan tidak bisa dibalikkan.
+
+Analogi: seperti memfoto benda 3D; dari foto 2D kamu tidak bisa memulihkan kedalamannya.
+
+Contoh: [[1, 2], [2, 4]] punya det = 4 - 4 = 0, karena baris kedua adalah dua kali baris pertama.
+
+Hati-hati: det(AB) = det(A) · det(B), tetapi det(A + B) tidak sama dengan det(A) + det(B).
+
+Ringkasnya: det ≠ 0 berarti matriks punya invers; det = 0 berarti singular. Untuk 2 × 2: invers = (1/det) [[d, -b], [-c, a]].
+:: syntax
+```text
+det [[a,b],[c,d]] = ad - bc
+A⁻¹ = (1/det) [[d,-b],[-c,a]]     (det ≠ 0)
+A A⁻¹ = A⁻¹ A = I
+det(AB) = det(A) * det(B)
+```
+:: example
+```python
+def det2(M):
+    return M[0][0] * M[1][1] - M[0][1] * M[1][0]
+
+def inv2(M):
+    d = det2(M)
+    if d == 0:
+        raise ValueError("matriks singular")
+    return [[M[1][1] / d, -M[0][1] / d], [-M[1][0] / d, M[0][0] / d]]
+
+A = [[4, 7], [2, 6]]
+print(det2(A))      # 10
+print(inv2(A))      # [[0.6, -0.7], [-0.2, 0.4]]
+print(det2([[1, 2], [2, 4]]))  # 0
+```
+:: practical
+```python
+def det3(M):
+    (a, b, c), (d, e, f), (g, h, i) = M
+    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+def mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+M = [[1, 2, 3], [0, 1, 4], [5, 6, 0]]
+print(det3(M))   # 1
+inv = [[-24, 18, 5], [20, -15, -4], [-5, 4, 1]]   # invers M (karena det = 1)
+print(mul(M, inv))  # [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+```
+:: mistakes
+- Lupa memeriksa det ≠ 0 sebelum mencari invers
+- Salah tanda pada ekspansi kofaktor (tanda bergantian + - +)
+- Menganggap det(A + B) = det(A) + det(B)
+- Menukar posisi a dan d dengan benar tetapi lupa mengubah tanda b dan c pada invers 2 × 2
+:: exercise
+Hitung determinan dan invers dari [[3, 1], [5, 2]], lalu periksa hasil A · A⁻¹.
+:: solution
+```python
+A = [[3, 1], [5, 2]]
+d = A[0][0]*A[1][1] - A[0][1]*A[1][0]
+inv = [[ A[1][1]/d, -A[0][1]/d], [-A[1][0]/d, A[0][0]/d]]
+print(d)    # 1
+print(inv)  # [[2.0, -1.0], [-5.0, 3.0]]
+print([[sum(A[i][k]*inv[k][j] for k in range(2)) for j in range(2)] for i in range(2)])  # [[1.0, 0.0], [0.0, 1.0]]
+```
+:: quiz
+? Matriks persegi tidak punya invers jika...
+- Semua elemennya positif
+- Ordo matriksnya besar
+* Determinannya nol
+- Determinannya 1
+> Matriks dengan determinan nol disebut singular dan tidak dapat dibalik.
+? Determinan [[4, 7], [2, 6]] adalah...
+- 38
+- 24
+- 14
+* 10
+> 4·6 - 7·2 = 24 - 14 = 10.
+:: summary
+Determinan menentukan apakah matriks dapat dibalik. Jika det ≠ 0, invers ada; untuk 2 × 2: (1/det)·[[d, -b], [-c, a]].
+
+=== sistem-persamaan-linear | Sistem Persamaan Linear
+:: definition
+Sistem persamaan linear (SPL) adalah kumpulan beberapa persamaan linear dengan variabel yang sama. "Eliminasi Gauss" dinamai dari matematikawan Carl Friedrich Gauss: metode menyederhanakan sistem menjadi bentuk segitiga lalu menyelesaikannya dari bawah.
+:: explanation
+Misalnya kamu membeli 2 kopi dan 1 roti seharga Rp40.000, lalu 1 kopi dan 3 roti seharga Rp45.000. Berapa harga masing-masing? Itu SPL dua variabel. Dengan matriks, kita bisa menyelesaikan sistem sebesar apa pun secara sistematis.
+
+## 1. Bentuk matriks Ax = b
+
+Sistem ditulis sebagai A x = b, dengan A matriks koefisien, x vektor variabel, dan b vektor hasil. Gabungan [A | b] disebut matriks augmented.
+
+Analogi: matriks augmented seperti tabel resep; setiap baris adalah satu persamaan, dan kolom terakhir adalah hasilnya.
+
+Contoh: 2x + y - z = 8, -3x - y + 2z = -11, -2x + y + 2z = -3 ditulis sebagai [[2, 1, -1 | 8], [-3, -1, 2 | -11], [-2, 1, 2 | -3]].
+
+## 2. Eliminasi Gauss
+
+Tiga operasi baris elementer yang tidak mengubah solusi: tukar dua baris, kalikan baris dengan angka bukan nol, tambahkan kelipatan satu baris ke baris lain. Tujuannya membuat bentuk segitiga (echelon).
+
+Contoh: pada sistem di atas, setelah eliminasi, kita dapat z dari baris terakhir, lalu substitusi mundur untuk y dan x.
+
+## 3. Gauss-Jordan
+
+Gauss-Jordan melanjutkan eliminasi sampai bentuk eselon baris tereduksi: setiap pivot bernilai 1 dan kolomnya nol di tempat lain. Hasil akhir langsung terbaca sebagai solusi.
+
+Contoh: untuk sistem di atas, hasilnya [[1, 0, 0 | 2], [0, 1, 0 | 3], [0, 0, 1 | -1]], jadi x = 2, y = 3, z = -1.
+
+## 4. Solusi dengan invers
+
+Jika A punya invers, solusinya x = A⁻¹ b. Namun dalam praktik eliminasi lebih efisien dan stabil daripada menghitung invers.
+
+## 5. Jenis solusi
+
+Sistem bisa punya tepat satu solusi, tak hingga banyak solusi, atau tidak ada solusi. Di eliminasi, baris [0 0 0 | c] dengan c ≠ 0 berarti tidak ada solusi, sedangkan baris nol penuh berarti variabel bebas (banyak solusi).
+
+Hati-hati: setiap operasi baris harus diterapkan juga ke kolom hasil (b). Menggunakan pecahan (Fraction) di kode menghindari galat pembulatan.
+
+Ringkasnya: tulis sebagai [A | b], lakukan operasi baris sampai bentuk eselon, baca solusinya; cek jumlah solusi lewat baris-baris khusus.
+:: syntax
+```text
+Ax = b
+Operasi baris elementer:
+  1. tukar baris Ri ↔ Rj
+  2. kalikan Ri dengan k ≠ 0
+  3. Ri ← Ri + k * Rj
+Gauss-Jordan → [I | x]
+x = A⁻¹ b   (jika det A ≠ 0)
+```
+:: example
+```python
+from fractions import Fraction
+
+def gauss_jordan(aug):
+    M = [[Fraction(x) for x in row] for row in aug]
+    n = len(M)
+    for c in range(n):
+        p = next(r for r in range(c, n) if M[r][c] != 0)
+        M[c], M[p] = M[p], M[c]
+        M[c] = [x / M[c][c] for x in M[c]]
+        for r in range(n):
+            if r != c:
+                M[r] = [a - M[r][c] * b for a, b in zip(M[r], M[c])]
+    return [row[-1] for row in M]
+
+aug = [[2, 1, -1, 8], [-3, -1, 2, -11], [-2, 1, 2, -3]]
+print([str(v) for v in gauss_jordan(aug)])  # ['2', '3', '-1']
+```
+:: practical
+```python
+# Soal kopi dan roti: 2k + r = 40000 ; k + 3r = 45000
+a, b, e = 2, 1, 40000
+c, d, f = 1, 3, 45000
+det = a * d - b * c
+k = (e * d - b * f) / det
+r = (a * f - e * c) / det
+print(k, r)  # 15000.0 10000.0
+```
+:: mistakes
+- Hanya mengubah sisi kiri saat melakukan operasi baris (lupa kolom hasil)
+- Membagi dengan pivot nol tanpa menukar baris
+- Salah menyimpulkan: baris [0 0 0 | 5] berarti tidak ada solusi, bukan banyak solusi
+- Membulatkan terlalu dini sehingga hasil akhir meleset
+:: exercise
+Selesaikan x + y = 10 dan x - y = 2 dengan eliminasi, lalu periksa hasilnya.
+:: solution
+```python
+# tambahkan kedua persamaan: 2x = 12 -> x = 6, lalu y = 4
+x = (10 + 2) / 2
+y = 10 - x
+print(x, y)               # 6.0 4.0
+print(x + y == 10, x - y == 2)  # True True
+```
+:: quiz
+? Baris [0 0 0 | 5] pada matriks augmented menunjukkan...
+- Solusi tunggal
+- Banyak solusi
+* Tidak ada solusi
+- Variabel bernilai 5
+> Itu berarti 0 = 5, kontradiksi, sehingga sistem tidak memiliki solusi.
+? Hasil akhir eliminasi Gauss-Jordan adalah matriks augmented berbentuk...
+- Segitiga atas saja
+* [I | x] dengan I identitas
+- Semua elemen nol
+- Matriks transpose
+> Gauss-Jordan mereduksi bagian koefisien menjadi identitas sehingga solusi terbaca langsung.
+:: summary
+SPL dapat ditulis Ax = b. Eliminasi Gauss dan Gauss-Jordan memakai operasi baris elementer untuk menemukan solusi tunggal, banyak, atau tanpa solusi.
+
+=== ruang-vektor | Ruang Vektor
+:: definition
+Ruang vektor (vector space) adalah himpunan vektor yang bisa dijumlahkan dan dikalikan skalar tanpa keluar dari himpunan itu. "Basis" artinya dasar: sekumpulan vektor minimal yang dapat membentuk semua vektor lain di ruang tersebut. "Dimensi" adalah banyaknya vektor dalam basis.
+:: explanation
+Bayangkan bidang datar. Setiap titik dapat dicapai dengan berjalan sekian langkah ke timur dan sekian langkah ke utara. Dua arah itu adalah "bahan dasar" bidang. Ruang vektor merumuskan ide ini secara umum.
+
+## 1. Kombinasi linear dan span
+
+Kombinasi linear adalah penjumlahan vektor yang masing-masing dikalikan skalar: c1·v1 + c2·v2 + ... Himpunan semua kombinasi linear disebut span.
+
+Analogi: warna-warna dibuat dari campuran merah, hijau, biru. Campuran itu kombinasi linear, dan semua warna yang bisa dicapai adalah span-nya.
+
+Contoh: (3, 2) = 3·(1, 0) + 2·(0, 1).
+
+## 2. Independensi linear
+
+Vektor-vektor disebut bebas linear (linearly independent) bila satu-satunya cara mendapat vektor nol adalah semua skalar nol. Bila ada vektor yang bisa ditulis dari vektor lain, itu bergantung linear (linearly dependent).
+
+Analogi: anggota tim yang kemampuannya tumpang tindih penuh itu redundan; tim bebas linear berarti setiap anggota menyumbang kemampuan baru.
+
+Contoh: (1, 2, 3), (4, 5, 6), (7, 8, 9) bergantung linear karena (7, 8, 9) = 2·(4, 5, 6) - (1, 2, 3).
+
+## 3. Basis dan dimensi
+
+Basis adalah himpunan vektor yang bebas linear dan membentangkan (span) seluruh ruang. Banyak vektor dalam basis adalah dimensi. Dimensi ruang R³ adalah 3, dengan basis standar (1,0,0), (0,1,0), (0,0,1).
+
+Contoh: tiga vektor di atas hanya menghasilkan bidang, jadi dimensi span-nya 2, bukan 3.
+
+## 4. Rank sebagai alat hitung
+
+Rank matriks adalah banyaknya baris bebas linear, dihitung lewat eliminasi baris. Dimensi span dari sekumpulan vektor sama dengan rank matriks yang barisnya adalah vektor-vektor itu.
+
+Hati-hati: banyak vektor lebih dari dimensi ruang pasti bergantung linear. Dan tiga vektor di R³ belum tentu basis; periksa rank-nya.
+
+Ringkasnya: span = semua kombinasi linear; bebas linear = tanpa redundansi; basis = bebas linear + span seluruh ruang; dimensi = jumlah vektor basis; rank dihitung dengan eliminasi.
+:: syntax
+```text
+c1*v1 + c2*v2 + ... + ck*vk                (kombinasi linear)
+Bebas linear   : c1*v1 + ... + ck*vk = 0  hanya jika semua ci = 0
+Basis          : bebas linear + span seluruh ruang
+dim(R^n) = n
+dim(span{v1..vk}) = rank [v1; ...; vk]
+```
+:: example
+```python
+from fractions import Fraction
+
+def rank(rows):
+    M = [[Fraction(x) for x in r] for r in rows]
+    rk, col = 0, 0
+    while rk < len(M) and col < len(M[0]):
+        p = next((r for r in range(rk, len(M)) if M[r][col] != 0), None)
+        if p is None:
+            col += 1
+            continue
+        M[rk], M[p] = M[p], M[rk]
+        M[rk] = [x / M[rk][col] for x in M[rk]]
+        for r in range(len(M)):
+            if r != rk:
+                M[r] = [a - M[r][col] * b for a, b in zip(M[r], M[rk])]
+        rk += 1
+        col += 1
+    return rk
+
+print(rank([(1, 2, 3), (4, 5, 6), (7, 8, 9)]))   # 2 (bergantung linear)
+print(rank([(1, 0, 0), (0, 1, 0), (0, 0, 1)]))   # 3 (basis R^3)
+```
+:: practical
+```python
+v1, v2, v3 = (1, 2, 3), (4, 5, 6), (7, 8, 9)
+combo = tuple(2 * b - a for a, b in zip(v1, v2))
+print(combo == v3)   # True -> v3 = 2*v2 - v1, jadi bergantung linear
+
+# cek apakah (3, 2) dapat ditulis dari basis (1,0) dan (0,1)
+c1, c2 = 3, 2
+print((c1 * 1 + c2 * 0, c1 * 0 + c2 * 1))  # (3, 2)
+```
+:: mistakes
+- Mengira tiga vektor di R³ selalu membentuk basis
+- Menyamakan "tidak sejajar berpasangan" dengan bebas linear untuk tiga vektor atau lebih
+- Lupa bahwa vektor nol membuat himpunan bergantung linear
+- Mengira dimensi sama dengan jumlah vektor yang diberikan, padahal harus dihitung dari rank
+:: exercise
+Apakah (1, 0, 1), (0, 1, 1), (1, 1, 2) bebas linear? Tentukan dimensi span-nya.
+:: solution
+```python
+v1, v2, v3 = (1, 0, 1), (0, 1, 1), (1, 1, 2)
+print(tuple(a + b for a, b in zip(v1, v2)) == v3)  # True -> bergantung linear, dimensi span = 2
+```
+:: quiz
+? Dimensi ruang R³ adalah...
+- 1
+- 2
+* 3
+- Tak hingga
+> R³ memiliki basis standar dengan 3 vektor.
+? Himpunan (1,2,3), (4,5,6), (7,8,9) adalah...
+* Bergantung linear
+- Bebas linear
+- Basis R³
+- Himpunan kosong
+> (7,8,9) = 2·(4,5,6) - (1,2,3), sehingga bergantung linear dan rank-nya 2.
+:: summary
+Ruang vektor tertutup terhadap penjumlahan dan perkalian skalar. Basis adalah vektor bebas linear yang membentang ruang; dimensinya adalah banyak vektor basis dan bisa dihitung dengan rank.
+
+=== transformasi-linear | Transformasi Linear
+:: definition
+Transformasi linear adalah fungsi antar ruang vektor yang mempertahankan penjumlahan dan perkalian skalar; setiap transformasi linear dapat ditulis sebagai perkalian matriks. "Eigen" adalah kata Jerman yang berarti "milik sendiri/khas": eigenvector adalah arah khas yang tidak berubah arah ketika ditransformasi, hanya diregangkan oleh faktor eigenvalue.
+:: explanation
+Matriks bukan sekadar tabel; ia adalah mesin yang memutar, meregangkan, atau menggeser bidang. Di antara semua arah, ada arah-arah istimewa yang hanya diregangkan, tidak diputar. Arah itulah eigenvector.
+
+## 1. Transformasi linear sebagai matriks
+
+T(x) = A x. Matriks [[2, 0], [0, 3]] meregangkan sumbu x dua kali dan sumbu y tiga kali.
+
+Analogi: seperti filter foto yang selalu bekerja dengan cara yang sama pada setiap piksel.
+
+Contoh: A = [[2, 1], [1, 2]] mengubah (1, 0) menjadi (2, 1).
+
+## 2. Eigenvalue dan eigenvector
+
+Eigenvector v (v ≠ 0) memenuhi A v = λ v, dengan λ disebut eigenvalue. Cara mencarinya: selesaikan det(A - λI) = 0.
+
+Contoh: A = [[4, 1], [2, 3]]. Jumlah diagonal (trace) 7 dan determinan 10, sehingga λ² - 7λ + 10 = 0, jadi λ = 5 atau λ = 2. Untuk λ = 5, v = (1, 1); untuk λ = 2, v = (1, -2).
+
+## 3. Memeriksa eigenvector
+
+Kalikan A dengan v dan lihat apakah hasilnya kelipatan v. A(1, 1) = (4 + 1, 2 + 3) = (5, 5) = 5·(1, 1). A(1, -2) = (4 - 2, 2 - 6) = (2, -4) = 2·(1, -2).
+
+## 4. Diagonalisasi
+
+Jika A punya cukup eigenvector bebas linear, maka A = P D P⁻¹ dengan kolom P adalah eigenvector dan D diagonal berisi eigenvalue. Keuntungannya: Aⁿ = P Dⁿ P⁻¹, dan Dⁿ cukup memangkatkan diagonal.
+
+Analogi: menghitung dari sudut pandang "arah khas" membuat perhitungan rumit menjadi pengalian sederhana.
+
+Contoh: untuk A di atas, A⁵ = P D⁵ P⁻¹ dengan D = diag(5, 2). Nilai 5⁵ = 3125 dan 2⁵ = 32.
+
+Hati-hati: tidak semua matriks bisa didiagonalisasi, dan eigenvalue bisa berupa bilangan kompleks. Eigenvector tidak boleh vektor nol.
+
+Ringkasnya: A v = λ v; eigenvalue dicari dari det(A - λI) = 0; matriks yang dapat didiagonalisasi menjadi A = P D P⁻¹ sehingga pangkatnya mudah dihitung.
+:: syntax
+```text
+T(x) = A x
+A v = λ v                (v ≠ 0)
+det(A - λI) = 0          → λ² - tr(A)λ + det(A) = 0   (2×2)
+A = P D P⁻¹              → Aⁿ = P Dⁿ P⁻¹
+```
+:: example
+```python
+import math
+
+A = [[4, 1], [2, 3]]
+tr = A[0][0] + A[1][1]
+det = A[0][0] * A[1][1] - A[0][1] * A[1][0]
+disc = math.sqrt(tr * tr - 4 * det)
+l1, l2 = (tr + disc) / 2, (tr - disc) / 2
+print(l1, l2)   # 5.0 2.0
+
+def apply(A, v):
+    return (A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1])
+
+print(apply(A, (1, 1)))    # (5, 5)  = 5 * (1, 1)
+print(apply(A, (1, -2)))   # (2, -4) = 2 * (1, -2)
+```
+:: practical
+```python
+from fractions import Fraction as F
+
+def mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+
+A = [[F(4), F(1)], [F(2), F(3)]]
+P = [[F(1), F(1)], [F(1), F(-2)]]          # kolom = eigenvector
+D5 = [[F(5**5), F(0)], [F(0), F(2**5)]]    # D^5
+det = P[0][0] * P[1][1] - P[0][1] * P[1][0]
+Pinv = [[P[1][1] / det, -P[0][1] / det], [-P[1][0] / det, P[0][0] / det]]
+
+A5 = mul(mul(P, D5), Pinv)
+direct = A
+for _ in range(4):
+    direct = mul(direct, A)
+print([[int(x) for x in r] for r in A5])      # [[2111, 1014], [2028, 1097]]
+print(A5 == direct)                           # True
+```
+:: mistakes
+- Menganggap eigenvector boleh vektor nol
+- Lupa mengurangkan λ hanya dari diagonal saat membentuk A - λI
+- Mengira semua matriks dapat didiagonalisasi
+- Mencampuradukkan urutan P D P⁻¹ dengan P⁻¹ D P
+:: exercise
+Tentukan eigenvalue A = [[2, 1], [1, 2]] dan eigenvector-nya.
+:: solution
+```python
+# tr = 4, det = 3 -> λ² - 4λ + 3 = 0 -> λ = 3 atau 1
+# A(1,1) = (3,3) = 3(1,1) ; A(1,-1) = (1,-1) = 1(1,-1)
+A = [[2, 1], [1, 2]]
+ap = lambda v: (A[0][0]*v[0] + A[0][1]*v[1], A[1][0]*v[0] + A[1][1]*v[1])
+print(ap((1, 1)), ap((1, -1)))   # (3, 3) (1, -1)
+```
+:: quiz
+? Eigenvector v dari matriks A memenuhi...
+- A v = v²
+* A v = λ v untuk suatu skalar λ
+- A + v = λ
+- v = 0
+> Eigenvector hanya diregangkan oleh faktor λ, arahnya tetap.
+? Keuntungan diagonalisasi A = P D P⁻¹ adalah...
+- A pasti menjadi matriks identitas
+- Determinan menjadi nol
+* Pangkat Aⁿ mudah dihitung karena Dⁿ hanya memangkatkan diagonal
+- Eigenvalue menjadi tidak berguna
+> Aⁿ = P Dⁿ P⁻¹, dan Dⁿ dihitung dengan memangkatkan tiap elemen diagonal.
+:: summary
+Transformasi linear diwakili matriks. Eigenvalue λ dan eigenvector v memenuhi A v = λ v; bila cukup eigenvector, A dapat didiagonalisasi menjadi P D P⁻¹.
