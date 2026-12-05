@@ -148,7 +148,7 @@ a { text-underline-offset: 3px; }
     border-radius: 3px 3px 3px 3px;
     background-color: var(--c-surface);
     background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--c-rule) 31px 32px);
-    background-position: 0 14px;
+    background-position: 0 0;
   }
   .notebook::before { content: ''; position: absolute; inset: 0 auto 0 3.25rem; width: 1px; background: var(--c-margin); }
 
@@ -156,9 +156,9 @@ a { text-underline-offset: 3px; }
   .marker { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--c-mark) var(--mark-strength), transparent) 58%); padding: 0 .15em; margin: 0 -.15em; }
 
   /* Kertas tempel. Satu-satunya elemen yang sedikit miring. */
-  .sticky { background: var(--c-mark); color: var(--c-mark-ink); border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 6px 12px -8px rgb(0 0 0 / .45); }
-  .sticky .btn-ink { display: inline-flex; align-items: center; gap: .375rem; border: 1.5px solid var(--c-mark-ink); border-radius: 6px; padding: .3rem .75rem; font-size: .8125rem; font-weight: 700; color: var(--c-mark-ink); background: transparent; transition: background-color .12s ease; }
-  .sticky .btn-ink:hover { background: rgb(27 34 52 / .1); }
+  .sticky-note { background: var(--c-mark); color: var(--c-mark-ink); border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 6px 12px -8px rgb(0 0 0 / .45); }
+  .sticky-note .btn-ink { display: inline-flex; align-items: center; gap: .375rem; border: 1.5px solid var(--c-mark-ink); border-radius: 6px; padding: .3rem .75rem; font-size: .8125rem; font-weight: 700; color: var(--c-mark-ink); background: transparent; transition: background-color .12s ease; }
+  .sticky-note .btn-ink:hover { background: rgb(27 34 52 / .1); }
 
   .link { color: var(--c-brand); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--c-brand) 35%, transparent); }
   .link:hover { text-decoration-color: var(--c-brand); }
@@ -170,7 +170,7 @@ a { text-underline-offset: 3px; }
 
   /* Navigasi samping. */
   .side { background: var(--c-surface); border-right: 1px solid var(--c-line); }
-  .nav-item { display: flex; align-items: center; gap: .75rem; padding: .45rem .75rem; font-size: .875rem; font-weight: 500; color: var(--c-muted); border-radius: 4px; }
+  .nav-item { display: flex; align-items: center; gap: .75rem; padding: .4rem .75rem; line-height: 1.4; font-size: .875rem; font-weight: 500; color: var(--c-muted); border-radius: 4px; }
   .nav-item:hover { color: var(--c-ink); background: var(--color-slate-50); }
   .nav-item.is-active { color: var(--c-ink); font-weight: 700; }
   .nav-item.is-active .nav-text { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--c-mark) var(--mark-strength), transparent) 55%); }

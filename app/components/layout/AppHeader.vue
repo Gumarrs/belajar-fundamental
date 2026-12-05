@@ -7,7 +7,7 @@ const days = useLive(async () => new Set((await db.activity.toArray()).map(a => 
 </script>
 
 <template>
-  <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 md:px-8">
+  <header class="sticky top-0 z-30 flex h-[4.5rem] items-center gap-3 border-b border-line bg-canvas px-4 md:px-8">
     <button class="btn !px-2.5 lg:hidden" aria-label="Buka menu" @click="$emit('menu')">
       <UIcon name="i-lucide-menu" class="size-5" />
     </button>

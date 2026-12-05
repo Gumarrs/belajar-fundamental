@@ -74,14 +74,14 @@ const week = computed(() => {
   <div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_21rem]">
     <div class="min-w-0 space-y-10">
       <!-- Halaman buku tulis: satu-satunya "hero", rata kiri, mengajak lanjut belajar -->
-      <section class="notebook py-8 pl-[4.5rem] pr-6 md:pb-10 md:pr-16">
+      <section class="notebook pb-8 pl-[4.5rem] pr-6 pt-8 md:pr-16">
         <p class="font-hand text-2xl leading-8 text-muted">{{ greeting }}, {{ settings.name }}.</p>
-        <h1 class="mt-3 max-w-[20ch] text-4xl leading-[1.1] md:text-5xl">
+        <h1 class="max-w-[17ch] text-[2.5rem] font-bold leading-[64px] md:text-[3rem]">
           <template v-if="started && nextLesson">Lanjut: <span class="marker">{{ nextLesson.title }}</span></template>
-          <template v-else>Mulai dari dasar, pelan-pelan saja.</template>
+          <template v-else>Mulai dari yang paling dasar.</template>
         </h1>
-        <p v-if="nextLesson" class="mt-5 max-w-lg leading-8 text-muted line-clamp-2">{{ nextLesson.definition }}</p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <p v-if="nextLesson" class="max-w-lg leading-8 text-muted line-clamp-2">{{ nextLesson.definition }}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <NuxtLink :to="nextLesson ? `/learn/${nextLesson.id}` : '/learn'" class="btn-primary !px-5 !py-2.5 !text-[15px]">
             {{ started ? 'Buka materi' : 'Mulai belajar' }}
           </NuxtLink>
@@ -146,7 +146,7 @@ const week = computed(() => {
 
     <!-- Kolom samping -->
     <aside class="min-w-0 space-y-8">
-      <section class="sticky p-5" aria-label="Tantangan hari ini">
+      <section class="sticky-note p-5" aria-label="Tantangan hari ini">
         <p class="font-hand text-xl leading-none">Tantangan hari ini, {{ today.getDate() }} {{ dailyMonth }}</p>
         <h2 class="sub-title mt-2 !text-xl">{{ daily.title }}</h2>
         <p class="mt-1 line-clamp-3 text-sm opacity-80">{{ daily.description }}</p>

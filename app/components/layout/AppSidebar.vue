@@ -12,7 +12,7 @@ function active(to: string) {
 
 <template>
   <div class="flex h-full flex-col">
-    <NuxtLink to="/" class="block shrink-0 border-b border-line px-5 pb-4 pt-5">
+    <NuxtLink to="/" class="flex h-[4.5rem] shrink-0 flex-col justify-center border-b border-line px-5">
       <span class="font-display text-[19px] font-extrabold leading-none tracking-tight">Belajar Bareng</span>
       <span class="font-hand -mt-0.5 block text-[22px] leading-none text-brand">Kak Agus</span>
     </NuxtLink>
@@ -33,8 +33,6 @@ function active(to: string) {
         </NuxtLink>
       </div>
     </nav>
-
-    <p class="font-hand mx-5 mb-3 text-xl leading-snug text-muted">Salah itu bagian dari belajar. Yang penting dicoba lagi.</p>
 
     <NuxtLink to="/settings" class="flex items-center gap-3 border-t border-line px-5 py-3 hover:bg-slate-50">
       <span class="flex size-8 shrink-0 items-center justify-center bg-mark text-sm font-bold text-[color:var(--c-mark-ink)]" style="border-radius: 4px">
