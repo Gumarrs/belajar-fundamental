@@ -22,17 +22,14 @@ function retry() {
 </script>
 
 <template>
-  <section class="card">
-    <h2 class="mb-3 font-bold">Quiz</h2>
+  <section>
+    <h2 class="sec-title mb-4">Quiz</h2>
     <fieldset v-for="(q, i) in questions" :key="i" class="mb-4" :disabled="submitted">
-      <legend class="mb-2 text-sm font-medium">{{ q.question }}</legend>
+      <legend class="mb-2 text-[15px] font-semibold">{{ q.question }}</legend>
       <label
         v-for="(option, o) in q.options" :key="o"
-        class="mb-1.5 flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm"
-        :class="[
-          submitted && o === q.answer ? 'anim-pop border-ok bg-green-50' : submitted && picked[i] === o ? 'anim-shake border-red-300 bg-red-50' : 'border-line',
-          !submitted && 'hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-blue-50'
-        ]"
+        class="opt mb-1.5"
+        :class="submitted && o === q.answer ? 'anim-pop opt-ok' : submitted && picked[i] === o ? 'anim-shake opt-bad' : ''"
       >
         <input v-model="picked[i]" type="radio" :name="`${lessonId}-${i}`" :value="o">
         <span class="font-mono text-[13px]">{{ option }}</span>

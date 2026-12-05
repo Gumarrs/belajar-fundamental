@@ -13,9 +13,9 @@ const clearRuns = () => window.confirm('Hapus seluruh riwayat kode?') && db.code
 
 <template>
   <div>
-    <PageHeader title="Coding History" description="Maksimal 100 eksekusi playground terakhir disimpan.">
+    <PageHeader title="Riwayat Kode" description="Maksimal 100 eksekusi playground terakhir disimpan.">
       <button :class="tab === 'runs' ? 'btn-primary' : 'btn'" @click="tab = 'runs'">Playground</button>
-      <button :class="tab === 'attempts' ? 'btn-primary' : 'btn'" @click="tab = 'attempts'">Challenge attempts</button>
+      <button :class="tab === 'attempts' ? 'btn-primary' : 'btn'" @click="tab = 'attempts'">Percobaan soal</button>
       <button v-if="tab === 'runs' && runs.length" class="btn-danger" @click="clearRuns">Bersihkan</button>
     </PageHeader>
     <template v-if="tab === 'runs'">
@@ -23,7 +23,7 @@ const clearRuns = () => window.confirm('Hapus seluruh riwayat kode?') && db.code
       <details v-for="r in runs" :key="r.id" class="card mb-2 !p-3">
         <summary class="flex cursor-pointer items-center gap-2 text-sm">
           <span class="badge">{{ r.language }}</span>
-          <span :class="r.ok ? 'text-ok' : 'text-red-600'">{{ r.ok ? 'sukses' : 'error' }}</span>
+          <span :class="r.ok ? 'text-ok' : 'text-danger'">{{ r.ok ? 'sukses' : 'error' }}</span>
           <span class="ml-auto text-xs text-muted">{{ formatDateTime(r.createdAt) }}</span>
         </summary>
         <pre class="code-block mt-2">{{ r.code }}</pre>
@@ -36,7 +36,7 @@ const clearRuns = () => window.confirm('Hapus seluruh riwayat kode?') && db.code
         <summary class="flex cursor-pointer flex-wrap items-center gap-2 text-sm">
           <b>{{ title(a.challengeId) }}</b>
           <span class="badge">{{ a.language }}</span>
-          <span :class="a.verdict === 'Accepted' ? 'text-ok' : 'text-red-600'">{{ a.verdict }} ({{ a.passed }}/{{ a.total }})</span>
+          <span :class="a.verdict === 'Accepted' ? 'text-ok' : 'text-danger'">{{ a.verdict }} ({{ a.passed }}/{{ a.total }})</span>
           <span class="ml-auto text-xs text-muted">{{ formatDateTime(a.createdAt) }}</span>
         </summary>
         <pre class="code-block mt-2">{{ a.code }}</pre>

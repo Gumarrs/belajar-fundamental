@@ -7,8 +7,8 @@ const emit = defineEmits<{ 'update:modelValue': [number] }>()
 
 function style(i: number) {
   if (props.reveal) {
-    if (i === props.question.answer) return 'anim-pop border-ok bg-green-50'
-    if (i === props.modelValue) return 'anim-shake border-red-300 bg-red-50'
+    if (i === props.question.answer) return 'anim-pop opt-ok'
+    if (i === props.modelValue) return 'anim-shake opt-bad'
     return 'border-line opacity-70'
   }
   return props.modelValue === i ? 'border-brand bg-blue-50' : 'border-line hover:border-brand'
@@ -27,15 +27,15 @@ function style(i: number) {
       <legend class="sr-only">Pilihan jawaban</legend>
       <label
         v-for="(option, i) in question.options" :key="i"
-        class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors"
+        class="opt !items-start"
         :class="style(i)"
       >
         <input type="radio" class="mt-0.5" :name="question.id" :checked="modelValue === i" @change="emit('update:modelValue', i)">
         <span>{{ option }}</span>
       </label>
     </fieldset>
-    <p v-if="reveal" class="anim-rise rounded-lg border-l-4 border-brand bg-slate-50 px-3 py-2">
-      <b :class="modelValue === question.answer ? 'text-ok' : 'text-red-600'">
+    <p v-if="reveal" class="anim-rise callout">
+      <b :class="modelValue === question.answer ? 'text-ok' : 'text-danger'">
         {{ modelValue === undefined ? 'Tidak dijawab.' : modelValue === question.answer ? 'Benar.' : 'Kurang tepat.' }}
       </b>
       {{ question.explanation }}

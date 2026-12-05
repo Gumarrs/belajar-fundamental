@@ -83,7 +83,7 @@ onBeforeUnmount(() => session.dispose())
           <button v-for="ex in examples" :key="ex.label" class="btn text-xs" @click="code = ex.code">{{ ex.label }}</button>
         </div>
         <CodeEditor v-model="code" language="sql" height="260px" @run="run" />
-        <p v-if="error" class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-mono text-sm text-red-700">{{ error }}</p>
+        <p v-if="error" class="note-error">{{ error }}</p>
         <p v-else class="text-sm text-muted">{{ message }}</p>
         <SqlResultTable :results="results" />
       </div>

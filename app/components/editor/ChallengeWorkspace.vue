@@ -97,12 +97,12 @@ async function addMistake() {
       <div><p class="label">Input</p><p>{{ challenge.input }}</p></div>
       <div><p class="label">Output</p><p>{{ challenge.output }}</p></div>
       <div>
-        <p class="label mb-1">Example</p>
+        <p class="label mb-1">Contoh</p>
         <pre v-for="(t, i) in challenge.tests.slice(0, 2)" :key="i" class="code-block mb-2">{{ challenge.fn }}({{ t.args.map(show).join(', ') }})
 → {{ show(t.expected) }}</pre>
       </div>
       <div>
-        <p class="label">Constraints</p>
+        <p class="label">Batasan</p>
         <ul class="list-disc pl-5"><li v-for="x in challenge.constraints" :key="x">{{ x }}</li></ul>
       </div>
       <template v-if="!exam">
@@ -127,15 +127,15 @@ async function addMistake() {
       </div>
       <CodeEditor v-if="loaded" v-model="code" :language="language" height="340px" @run="submit" />
 
-      <p v-if="runtimeError" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ runtimeError }}</p>
+      <p v-if="runtimeError" class="note-error">{{ runtimeError }}</p>
       <div v-if="verdict" class="card !p-3" aria-live="polite">
         <div class="flex items-center justify-between gap-2">
-          <p class="w-fit font-bold" :class="verdict === 'Accepted' ? 'anim-pop text-ok' : 'anim-shake text-red-600'">{{ verdict }}</p>
-          <button v-if="verdict !== 'Accepted'" class="btn text-xs" :disabled="noted" @click="addMistake">{{ noted ? 'Tercatat' : 'Catat ke Mistake Notebook' }}</button>
+          <p class="w-fit font-bold" :class="verdict === 'Accepted' ? 'anim-pop text-ok' : 'anim-shake text-danger'">{{ verdict }}</p>
+          <button v-if="verdict !== 'Accepted'" class="btn text-xs" :disabled="noted" @click="addMistake">{{ noted ? 'Tercatat' : 'Catat ke Buku Kesalahan' }}</button>
         </div>
         <ul class="mt-2 space-y-2">
           <li v-for="(r, i) in results" :key="i" class="rounded-lg border border-line p-2 text-xs">
-            <p class="font-semibold" :class="r.passed ? 'text-ok' : 'text-red-600'">Test {{ i + 1 }}: {{ r.passed ? 'lolos' : 'gagal' }}</p>
+            <p class="font-semibold" :class="r.passed ? 'text-ok' : 'text-danger'">Test {{ i + 1 }}: {{ r.passed ? 'lolos' : 'gagal' }}</p>
             <div v-if="!r.passed && !exam" class="mt-1 font-mono break-all whitespace-pre-wrap">
               <p>args: {{ show(challenge.tests[i]?.args) }}</p>
               <p>expected: {{ show(challenge.tests[i]?.expected) }}</p>

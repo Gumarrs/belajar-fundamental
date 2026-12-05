@@ -48,20 +48,20 @@ async function wipe() {
 
 <template>
   <div class="mx-auto max-w-xl space-y-4">
-    <PageHeader title="Settings" description="Semua data tersimpan di browser ini (IndexedDB)." />
+    <PageHeader title="Pengaturan" description="Semua data tersimpan di browser ini (IndexedDB)." />
     <section class="card space-y-3 text-sm">
       <label class="block">Nama<input class="input mt-1" :value="settings.name" @change="update('name', $event)"></label>
       <label class="block">Ukuran font editor<input type="number" min="11" max="22" class="input mt-1" :value="settings.fontSize" @change="update('fontSize', $event)"></label>
       <label class="block">Batas waktu eksekusi (detik)<input type="number" min="2" max="60" class="input mt-1" :value="settings.timeoutSec" @change="update('timeoutSec', $event)"></label>
     </section>
     <section class="card space-y-3">
-      <p class="font-bold">Backup</p>
+      <h2 class="sub-title">Cadangan data</h2>
       <div class="flex flex-wrap gap-2">
-        <button class="btn-primary" @click="download"><UIcon name="i-lucide-download" class="size-4" /> Export JSON</button>
-        <label class="btn"><UIcon name="i-lucide-upload" class="size-4" /> Import JSON<input type="file" accept="application/json,.json" class="sr-only" @change="upload"></label>
+        <button class="btn-primary" @click="download"><UIcon name="i-lucide-download" class="size-4" /> Ekspor JSON</button>
+        <label class="btn"><UIcon name="i-lucide-upload" class="size-4" /> Impor JSON<input type="file" accept="application/json,.json" class="sr-only" @change="upload"></label>
         <button class="btn-danger" @click="wipe">Reset semua data</button>
       </div>
-      <p v-if="message" class="text-sm" :class="failed ? 'text-red-600' : 'text-ok'" aria-live="polite">{{ message }}</p>
+      <p v-if="message" class="text-sm" :class="failed ? 'text-danger' : 'text-ok'" aria-live="polite">{{ message }}</p>
     </section>
   </div>
 </template>

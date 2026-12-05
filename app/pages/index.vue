@@ -91,8 +91,8 @@ const week = computed(() => {
 
       <!-- Jalur belajar: urutan nyata, jadi bernomor -->
       <section>
-        <div class="flex items-baseline justify-between gap-3 border-b border-ink pb-2" style="border-color: var(--c-ink)">
-          <h2 class="text-xl">Jalur belajar</h2>
+        <div class="sec-head">
+          <h2>Jalur belajar</h2>
           <NuxtLink to="/learn" class="link text-sm">Semua course</NuxtLink>
         </div>
         <ol class="rows">
@@ -114,8 +114,8 @@ const week = computed(() => {
 
       <!-- Materi berikutnya -->
       <section>
-        <div class="flex items-baseline justify-between gap-3 border-b pb-2" style="border-color: var(--c-ink)">
-          <h2 class="text-xl">Berikutnya</h2>
+        <div class="sec-head">
+          <h2>Berikutnya</h2>
         </div>
         <ul v-if="upcoming.length" class="rows">
           <li v-for="u in upcoming" :key="u.lesson.id">
@@ -133,7 +133,7 @@ const week = computed(() => {
 
       <!-- Aktivitas -->
       <section>
-        <div class="border-b pb-2" style="border-color: var(--c-ink)"><h2 class="text-xl">Aktivitas terakhir</h2></div>
+        <div class="sec-head"><h2>Aktivitas terakhir</h2></div>
         <p v-if="!recent.length" class="pt-3 text-sm text-muted">Belum ada aktivitas. Buka materi pertama atau coba Playground.</p>
         <ul v-else class="rows">
           <li v-for="a in recent" :key="a.id" class="flex justify-between gap-3 py-2 text-sm">
@@ -148,25 +148,25 @@ const week = computed(() => {
     <aside class="min-w-0 space-y-8">
       <section class="sticky p-5" aria-label="Tantangan hari ini">
         <p class="font-hand text-xl leading-none">Tantangan hari ini, {{ today.getDate() }} {{ dailyMonth }}</p>
-        <h2 class="mt-2 text-xl">{{ daily.title }}</h2>
+        <h2 class="sub-title mt-2 !text-xl">{{ daily.title }}</h2>
         <p class="mt-1 line-clamp-3 text-sm opacity-80">{{ daily.description }}</p>
         <p class="mt-2 text-xs font-semibold">{{ daily.difficulty }}<span v-if="dailyDone"> · sudah selesai hari ini</span></p>
         <NuxtLink :to="`/practice/challenges/${daily.id}`" class="btn-ink mt-3">{{ dailyDone ? 'Buka lagi' : 'Kerjakan' }}</NuxtLink>
       </section>
 
       <section>
-        <h2 class="border-b pb-2 text-xl" style="border-color: var(--c-ink)">Progress</h2>
-        <p class="font-display mt-4 text-4xl font-bold tabular-nums leading-none">{{ overall.done }}<span class="text-xl font-semibold text-muted"> dari {{ overall.total }} materi</span></p>
+        <h2 class="sec-title">Progress</h2>
+        <p class="stat-num mt-4 !text-4xl">{{ overall.done }}<span class="text-xl font-semibold text-muted"> dari {{ overall.total }} materi</span></p>
         <ProgressBar class="mt-3" :percent="overall.percent" />
         <dl class="mt-4 grid grid-cols-2 gap-4 text-sm">
-          <div><dt class="text-muted">Latihan selesai</dt><dd class="font-display text-2xl font-bold tabular-nums">{{ solved.size }}</dd></div>
-          <div><dt class="text-muted">Hari beruntun</dt><dd class="font-display text-2xl font-bold tabular-nums">{{ streakDays }}</dd></div>
+          <div><dt class="text-muted">Latihan selesai</dt><dd class="stat-num !text-2xl">{{ solved.size }}</dd></div>
+          <div><dt class="text-muted">Hari beruntun</dt><dd class="stat-num !text-2xl">{{ streakDays }}</dd></div>
         </dl>
         <NuxtLink to="/progress" class="link mt-3 inline-block text-sm">Detail progress</NuxtLink>
       </section>
 
       <section>
-        <h2 class="border-b pb-2 text-xl" style="border-color: var(--c-ink)">Minggu ini</h2>
+        <h2 class="sec-title">Minggu ini</h2>
         <div class="mt-4 flex h-28 items-end justify-between gap-2" role="img" :aria-label="`${week.total} aktivitas minggu ini`">
           <div v-for="d in week.days" :key="d.name" class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
             <div class="flex w-full flex-1 items-end">

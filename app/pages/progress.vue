@@ -28,45 +28,72 @@ const quizScore = computed(() => {
 </script>
 
 <template>
-  <div class="space-y-4">
-    <PageHeader title="Progress Tracking" />
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <StatCard label="Materi selesai" :value="`${overall.done}/${overall.total}`" icon="i-lucide-book-check" />
-      <StatCard label="Soal selesai" :value="solved.size" :hint="`${attempts.length} percobaan`" icon="i-lucide-circle-check" />
-      <StatCard label="Rata-rata quiz" :value="quizScore" icon="i-lucide-percent" />
-      <StatCard label="Streak" :value="`${streak(new Set(activity.map(a => a.date)))} hari`" icon="i-lucide-flame" />
-    </div>
+  <div class="space-y-8">
+    <PageHeader title="Progress" description="Ringkasan belajar kamu sejauh ini." />
 
-    <section class="card">
-      <p class="label mb-3">Daily activity (14 hari)</p>
-      <div class="flex h-32 items-end gap-1">
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-5 border-b border-line pb-6 lg:grid-cols-4">
+      <div>
+        <dt class="text-sm text-muted">Materi selesai</dt>
+        <dd class="stat-num">{{ overall.done }}<span class="text-lg font-semibold text-muted">/{{ overall.total }}</span></dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Soal selesai</dt>
+        <dd class="stat-num">{{ solved.size }}<span class="text-sm font-medium text-muted"> dari {{ attempts.length }} percobaan</span></dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Rata-rata quiz</dt>
+        <dd class="stat-num">{{ quizScore }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Hari beruntun</dt>
+        <dd class="stat-num">{{ streak(new Set(activity.map(a => a.date))) }}<span class="text-lg font-semibold text-muted"> hari</span></dd>
+      </div>
+    </dl>
+
+    <section>
+      <h2 class="sec-title">Aktivitas 14 hari terakhir</h2>
+      <div class="mt-4 flex h-32 items-end gap-1.5">
         <div v-for="d in days" :key="d.key" class="flex h-full flex-1 flex-col justify-end text-center" :title="`${d.key}: ${d.count} aktivitas`">
-          <div class="rounded-t bg-brand" :style="{ height: (d.count / max) * 100 + '%' }" />
+          <div class="bar bg-brand" style="border-radius: 2px 2px 0 0" :style="{ height: Math.max(d.count ? 6 : 2, (d.count / max) * 100) + '%' }" />
           <span class="mt-1 text-[10px] text-muted">{{ d.label }}</span>
         </div>
       </div>
     </section>
 
-    <section class="card space-y-3">
-      <p class="label">Course progress</p>
-      <NuxtLink v-for="c in courses" :key="c.id" :to="`/learn/${c.id}`" class="grid grid-cols-[1fr_auto] gap-x-3 text-sm">
-        <span>{{ c.title }}</span><span class="text-muted">{{ courseProgress(c.id).done }}/{{ courseProgress(c.id).total }}</span>
-        <ProgressBar class="col-span-2 mt-1" :percent="courseProgress(c.id).percent" />
-      </NuxtLink>
+    <section>
+      <h2 class="sec-title">Progress per course</h2>
+      <ul class="rows">
+        <li v-for="c in courses" :key="c.id">
+          <NuxtLink :to="`/learn/${c.id}`" class="row-link text-sm">
+            <span class="min-w-0 flex-1">
+              <span class="block font-medium">{{ c.title }}</span>
+              <ProgressBar class="mt-2 max-w-xs" :percent="courseProgress(c.id).percent" />
+            </span>
+            <span class="shrink-0 text-muted tabular-nums">{{ courseProgress(c.id).done }}/{{ courseProgress(c.id).total }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
     </section>
 
-    <div class="grid gap-4 lg:grid-cols-2">
-      <section class="card">
-        <p class="label mb-2">Bookmarks</p>
-        <p v-if="!bookmarks.length" class="text-sm text-muted">Belum ada bookmark.</p>
-        <NuxtLink v-for="b in bookmarks" :key="b.lessonId" :to="`/learn/${b.lessonId}`" class="block py-1 text-sm text-brand">
-          {{ lessonMap.get(b.lessonId)?.title ?? b.lessonId }} <span class="text-muted">({{ b.courseId }})</span>
-        </NuxtLink>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <section>
+        <h2 class="sec-title">Bookmark</h2>
+        <p v-if="!bookmarks.length" class="mt-3 text-sm text-muted">Belum ada bookmark.</p>
+        <ul v-else class="rows">
+          <li v-for="b in bookmarks" :key="b.lessonId">
+            <NuxtLink :to="`/learn/${b.lessonId}`" class="row-link text-sm">
+              <span class="flex-1 font-medium">{{ lessonMap.get(b.lessonId)?.title ?? b.lessonId }}</span>
+              <span class="text-muted">{{ b.courseId }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
       </section>
-      <section class="card">
-        <p class="label mb-2">Mock interview terakhir</p>
-        <p v-if="!interviews.length" class="text-sm text-muted">Belum ada sesi.</p>
-        <p v-for="i in interviews" :key="i.id" class="py-1 text-sm">{{ i.solved }}/{{ i.total }} soal · {{ Math.round(i.durationSec / 60) }} menit</p>
+      <section>
+        <h2 class="sec-title">Simulasi interview terakhir</h2>
+        <p v-if="!interviews.length" class="mt-3 text-sm text-muted">Belum ada sesi.</p>
+        <ul v-else class="rows">
+          <li v-for="i in interviews" :key="i.id" class="py-2.5 text-sm">{{ i.solved }}/{{ i.total }} soal, {{ Math.round(i.durationSec / 60) }} menit</li>
+        </ul>
       </section>
     </div>
   </div>

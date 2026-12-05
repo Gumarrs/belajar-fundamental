@@ -117,9 +117,9 @@ onBeforeRouteLeave(() => state.value !== 'running' || window.confirm('Sesi inter
 
 <template>
   <div>
-    <PageHeader title="Mock Interview" description="Timed test dari bank soal: tanpa hint dan solusi. Pilih coding, SQL, teori, atau campuran. Simulasi ini belum memiliki pewawancara AI.">
+    <PageHeader title="Simulasi Interview" description="Timed test dari bank soal: tanpa hint dan solusi. Pilih coding, SQL, teori, atau campuran. Simulasi ini belum memiliki pewawancara AI.">
       <template v-if="state === 'running'">
-        <span class="badge font-mono !text-base" :class="left < 300 ? '!text-red-600' : ''">{{ clock }}</span>
+        <span class="badge font-mono !text-base" :class="left < 300 ? '!text-danger' : ''">{{ clock }}</span>
         <button class="btn-danger" @click="finish">Selesaikan</button>
       </template>
     </PageHeader>
@@ -137,7 +137,7 @@ onBeforeRouteLeave(() => state.value !== 'running' || window.confirm('Sesi inter
       <label class="block">Durasi
         <select v-model.number="minutes" class="input mt-1"><option v-for="n in [15, 30, 45, 60, 90, 120]" :key="n" :value="n">{{ n }} menit</option></select>
       </label>
-      <p v-if="noQuestions" class="text-red-600">Tidak ada soal untuk kombinasi ini. Coba tingkat lain.</p>
+      <p v-if="noQuestions" class="text-danger">Tidak ada soal untuk kombinasi ini. Coba tingkat lain.</p>
       <button type="submit" class="btn-primary w-full">Mulai</button>
     </form>
 
@@ -156,7 +156,7 @@ onBeforeRouteLeave(() => state.value !== 'running' || window.confirm('Sesi inter
     </template>
 
     <section v-else class="card mx-auto max-w-2xl space-y-3">
-      <h2 class="text-lg font-bold">Hasil: {{ score }}/{{ questions.length }} benar</h2>
+      <h2 class="sub-title">Hasil: {{ score }}/{{ questions.length }} benar</h2>
       <p class="text-sm text-muted">Waktu terpakai {{ Math.floor(duration / 60) }} menit {{ duration % 60 }} detik. Coding dan SQL dihitung bila Accepted; teori bila jawaban benar.</p>
       <template v-for="q in questions" :key="q.id">
         <NuxtLink v-if="q.kind !== 'theory'" :to="`/practice/challenges/${q.id}`" class="block text-sm text-brand">

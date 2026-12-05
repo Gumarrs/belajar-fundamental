@@ -15,29 +15,24 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <div>
-    <PageHeader title="Learning Roadmap" description="Urutan belajar yang disarankan, dari beginner hingga advanced." />
-    <section v-for="group in groups" :key="group.name" class="mb-8">
-      <h2 v-if="groups.length > 1" class="mb-3 text-lg font-bold">{{ group.name }}</h2>
-      <ol class="space-y-3">
+  <div class="space-y-10">
+    <PageHeader title="Learning Roadmap" description="Urutan belajar yang disarankan, dari dasar sampai lanjut." />
+    <section v-for="group in groups" :key="group.name">
+      <div class="sec-head"><h2>{{ group.name }}</h2><span class="text-sm text-muted">{{ group.items.length }} course</span></div>
+      <ol class="rows">
         <li v-for="{ course, n } in group.items" :key="course.id">
-          <NuxtLink :to="`/learn/${course.id}`" class="card-link">
-            <div class="flex gap-4">
-              <span class="grid size-9 shrink-0 place-items-center bg-blue-50 text-brand" style="border-radius: 4px">
-                <UIcon :name="course.icon" class="size-5" />
+          <NuxtLink :to="`/learn/${course.id}`" class="row-link !items-start !py-3.5">
+            <span class="font-display w-6 shrink-0 pt-0.5 text-lg font-bold text-muted">{{ n }}</span>
+            <UIcon :name="course.icon" class="mt-1 size-5 shrink-0 text-brand" />
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-baseline gap-x-3">
+                <span class="font-semibold">{{ course.title }}</span>
+                <span class="badge">{{ course.level }}</span>
               </span>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-bold">{{ n }}. {{ course.title }}</h3>
-                  <span class="badge">{{ course.level }}</span>
-                </div>
-                <p class="text-sm text-muted">{{ course.description }}</p>
-                <div class="mt-3 flex items-center gap-3">
-                  <ProgressBar class="flex-1" :percent="courseProgress(course.id).percent" />
-                  <span class="text-xs text-muted">{{ courseProgress(course.id).done }}/{{ courseProgress(course.id).total }}</span>
-                </div>
-              </div>
-            </div>
+              <span class="mt-0.5 block text-sm text-muted">{{ course.description }}</span>
+              <ProgressBar class="mt-2.5 max-w-xs" :percent="courseProgress(course.id).percent" />
+            </span>
+            <span class="shrink-0 pt-0.5 text-sm tabular-nums text-muted">{{ courseProgress(course.id).done }}/{{ courseProgress(course.id).total }}</span>
           </NuxtLink>
         </li>
       </ol>

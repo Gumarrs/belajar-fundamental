@@ -10,7 +10,7 @@ const linear = computed(() => ['sorting', 'bst', 'graph'].includes(tab.value) ? 
 
 <template>
   <div>
-    <PageHeader title="DSA Visualizer" description="Jalankan operasi, lalu telusuri langkahnya satu per satu." />
+    <PageHeader title="Visualisasi DSA" description="Jalankan operasi, lalu telusuri langkahnya satu per satu." />
     <div class="mb-4 flex gap-1.5 overflow-x-auto pb-1">
       <button v-for="t in tabs" :key="t.id" :class="tab === t.id ? 'btn-primary' : 'btn'" class="shrink-0" @click="tab = t.id">{{ t.label }}</button>
     </div>

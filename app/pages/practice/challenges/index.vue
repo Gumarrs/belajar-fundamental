@@ -17,7 +17,7 @@ const tried = computed(() => new Set(attempts.value.map(a => a.challengeId)))
 
 <template>
   <div>
-    <PageHeader title="Coding Challenges" :description="`${all.length} soal dengan test case nyata. ${solved.size} sudah Accepted.`" />
+    <PageHeader title="Latihan Soal" :description="`${all.length} soal dengan test case nyata. ${solved.size} sudah Accepted.`" />
     <div class="mb-4 grid gap-2 sm:grid-cols-3">
       <input v-model="search" class="input" placeholder="Cari soal…" aria-label="Cari soal">
       <select v-model="level" class="input" aria-label="Tingkat">
@@ -30,9 +30,9 @@ const tried = computed(() => new Set(attempts.value.map(a => a.challengeId)))
       </select>
     </div>
     <EmptyState v-if="!filtered.length">Tidak ada soal yang cocok.</EmptyState>
-    <ul v-else class="card divide-y divide-line !py-1">
+    <ul v-else class="rows">
       <li v-for="c in filtered" :key="c.id">
-        <NuxtLink :to="`/practice/challenges/${c.id}`" class="flex items-center gap-3 py-2.5 text-sm hover:text-brand">
+        <NuxtLink :to="`/practice/challenges/${c.id}`" class="row-link text-sm">
           <UIcon
             :name="solved.has(c.id) ? 'i-lucide-circle-check' : tried.has(c.id) ? 'i-lucide-circle-dot' : 'i-lucide-circle'"
             class="size-4 shrink-0" :class="solved.has(c.id) ? 'text-ok' : 'text-muted'"

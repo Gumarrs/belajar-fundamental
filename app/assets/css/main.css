@@ -176,6 +176,28 @@ a { text-underline-offset: 3px; }
   .nav-item.is-active .nav-text { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--c-mark) var(--mark-strength), transparent) 55%); }
   .side-scroll { scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
 }
+/* ==========================================================================
+   Pola bersama supaya semua halaman terasa satu buku:
+   judul bagian bergaris tinta, daftar berbaris, catatan, status benar/salah.
+   ========================================================================== */
+@layer components {
+  .sec-title, .sec-head > h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em; }
+  .sec-title { border-bottom: 1.5px solid var(--c-ink); padding-bottom: .5rem; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; border-bottom: 1.5px solid var(--c-ink); padding-bottom: .5rem; }
+  .sub-title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 650; }
+  .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  .note-error { border: 1px solid color-mix(in srgb, var(--c-red) 45%, var(--c-line)); background: color-mix(in srgb, var(--c-red) 8%, var(--c-surface)); color: var(--c-red); border-radius: 4px; padding: .5rem .75rem; font-size: .875rem; }
+  .callout { border-left: 3px solid var(--c-brand); background: var(--color-slate-50); border-radius: 0 4px 4px 0; padding: .5rem .875rem; }
+  .callout-warn { border-left-color: var(--c-mark); background: color-mix(in srgb, var(--c-mark) 16%, var(--c-surface)); }
+
+  .opt { display: flex; align-items: center; gap: .625rem; border: 1px solid var(--c-line); border-radius: 4px; padding: .5rem .75rem; font-size: .875rem; cursor: pointer; transition: border-color .12s ease, background-color .12s ease; }
+  .opt:not(.opt-ok):not(.opt-bad):hover, .opt:has(:checked) { border-color: var(--c-brand); }
+  .opt:has(:checked):not(.opt-ok):not(.opt-bad) { background: var(--c-brand-soft); }
+  .opt-ok { border-color: var(--c-ok); background: color-mix(in srgb, var(--c-ok) 12%, var(--c-surface)); }
+  .opt-bad { border-color: var(--c-red); background: color-mix(in srgb, var(--c-red) 10%, var(--c-surface)); }
+}
+
 .ring-fill { transition: stroke-dashoffset 1s cubic-bezier(.22, 1, .36, 1); }
 .bar { transition: height .6s cubic-bezier(.22, 1, .36, 1); }
 html.dark kbd { background: var(--color-slate-100); }

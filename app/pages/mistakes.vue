@@ -32,7 +32,7 @@ async function remove(id: number) {
 
 <template>
   <div>
-    <PageHeader title="Mistake Notebook" description="Catat kesalahan dan cara memperbaikinya agar tidak terulang." />
+    <PageHeader title="Buku Kesalahan" description="Catat kesalahan dan cara memperbaikinya agar tidak terulang." />
     <form class="card mb-4 grid gap-2" @submit.prevent="save">
       <div class="grid gap-2 sm:grid-cols-3">
         <input v-model="form.title" class="input sm:col-span-2" placeholder="Judul kesalahan" aria-label="Judul" required>

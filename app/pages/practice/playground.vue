@@ -99,7 +99,7 @@ function restore(item: { language: Language; code: string }) {
 
 <template>
   <div>
-    <PageHeader title="Code Playground" description="Python (Pyodide), JavaScript (Web Worker), dan SQL (SQLite WASM) dijalankan langsung di browser. Ctrl/⌘ + Enter untuk run.">
+    <PageHeader title="Playground Kode" description="Python (Pyodide), JavaScript (Web Worker), dan SQL (SQLite WASM) dijalankan langsung di browser. Ctrl/⌘ + Enter untuk run.">
       <select class="input w-40" :value="language" :disabled="running" aria-label="Bahasa" @change="selectLanguage(($event.target as HTMLSelectElement).value as Language)">
         <option value="python">Python</option>
         <option value="javascript">JavaScript</option>
@@ -124,21 +124,21 @@ function restore(item: { language: Language; code: string }) {
           <span class="text-xs text-muted">{{ status }}</span>
         </div>
         <OutputTerminal :output="output" :error="error" />
-        <p v-if="error" class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">Eksekusi menghasilkan error. Detail ada di konsol.</p>
+        <p v-if="error" class="note-error">Eksekusi menghasilkan error. Detail ada di konsol.</p>
       </div>
     </div>
 
     <SqlResultTable v-if="tables.length" :results="tables" class="mt-4" />
 
     <section class="mt-6">
-      <div class="mb-2 flex items-center justify-between">
-        <h2 class="font-semibold">Code history</h2>
-        <NuxtLink to="/history" class="text-sm text-brand">Lihat semua</NuxtLink>
+      <div class="sec-head">
+        <h2>Riwayat kode</h2>
+        <NuxtLink to="/history" class="link text-sm">Lihat semua</NuxtLink>
       </div>
       <EmptyState v-if="!history.length">Belum ada kode yang dijalankan.</EmptyState>
-      <ul v-else class="card divide-y divide-line !py-1">
+      <ul v-else class="rows">
         <li v-for="item in history" :key="item.id" class="flex items-center gap-3 py-2 text-sm">
-          <span class="badge">{{ item.language }}</span>
+          <span class="badge font-mono">{{ item.language }}</span>
           <code class="min-w-0 flex-1 truncate font-mono text-xs">{{ item.code }}</code>
           <span class="hidden text-xs text-muted sm:inline">{{ formatDateTime(item.createdAt) }}</span>
           <button class="btn" :disabled="running" @click="restore(item)">Muat</button>

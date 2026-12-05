@@ -27,9 +27,9 @@ const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
 </script>
 
 <template>
-  <article class="mx-auto max-w-3xl space-y-5">
+  <article class="mx-auto max-w-3xl space-y-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb">
-      <NuxtLink :to="`/learn/${courseId}`" class="text-brand">{{ course!.title }}</NuxtLink> / {{ courseModule!.title }}
+      <NuxtLink :to="`/learn/${courseId}`" class="link">{{ course!.title }}</NuxtLink> / {{ courseModule!.title }}
     </nav>
     <PageHeader :title="topic!.title">
       <template v-if="lesson">
@@ -49,48 +49,52 @@ const bookmarked = useLive(async () => !!(await db.bookmarks.get(id)), false)
     </EmptyState>
 
     <template v-else>
-      <section class="card space-y-3">
-        <div><p class="label">Definition</p><p class="mt-1">{{ lesson.definition }}</p></div>
-        <div>
-          <p class="label">Explanation</p>
-          <div class="mt-1 space-y-3 text-sm leading-relaxed">
-            <template v-for="(para, i) in paragraphs" :key="i">
-              <h3 v-if="para.startsWith('## ')" class="pt-3 text-base font-semibold">{{ para.slice(3) }}</h3>
-              <p
-                v-else
-                class="whitespace-pre-wrap"
-                :class="[
-                  /^(Contoh|Analogi)/.test(para) && 'rounded-lg border-l-4 border-brand bg-slate-50 px-3 py-2',
-                  /^(Hati-hati|Ingat|Tips)/.test(para) && 'rounded-lg border-l-4 border-amber-500 bg-amber-50 px-3 py-2',
-                  /\n {2,}/.test(para) && 'overflow-x-auto font-mono text-[13px]'
-                ]"
-              >{{ para }}</p>
-            </template>
-          </div>
+      <section>
+        <h2 class="sec-title">Definisi</h2>
+        <p class="mt-3 text-[15px] leading-relaxed">{{ lesson.definition }}</p>
+      </section>
+      <section>
+        <h2 class="sec-title">Penjelasan</h2>
+        <div class="mt-3 space-y-3 text-[15px] leading-relaxed">
+          <template v-for="(para, i) in paragraphs" :key="i">
+            <h3 v-if="para.startsWith('## ')" class="sub-title pt-3">{{ para.slice(3) }}</h3>
+            <p
+              v-else
+              class="whitespace-pre-wrap"
+              :class="[
+                /^(Contoh|Analogi)/.test(para) && 'callout',
+                /^(Hati-hati|Ingat|Tips)/.test(para) && 'callout callout-warn',
+                /\n {2,}/.test(para) && 'overflow-x-auto font-mono text-[13px]'
+              ]"
+            >{{ para }}</p>
+          </template>
         </div>
       </section>
-      <CodeSamples title="Syntax" illustrative :samples="lesson.syntax" />
-      <CodeSamples title="Code Example" :samples="lesson.example" />
-      <CodeSamples title="Practical Example" :samples="lesson.practical" />
-      <section class="card">
-        <h2 class="mb-2 font-bold">Common Mistakes</h2>
-        <ul class="list-disc space-y-1 pl-5 text-sm"><li v-for="m in lesson.mistakes" :key="m">{{ m }}</li></ul>
+      <CodeSamples title="Sintaks" illustrative :samples="lesson.syntax" />
+      <CodeSamples title="Contoh Kode" :samples="lesson.example" />
+      <CodeSamples title="Contoh Praktis" :samples="lesson.practical" />
+      <section>
+        <h2 class="sec-title">Kesalahan Umum</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-[15px]"><li v-for="m in lesson.mistakes" :key="m">{{ m }}</li></ul>
       </section>
-      <section class="card space-y-3">
-        <h2 class="font-bold">Exercise</h2>
-        <p class="text-sm">{{ lesson.exercise }}</p>
-        <details>
-          <summary class="cursor-pointer text-sm font-medium text-brand">Lihat contoh solusi</summary>
+      <section>
+        <h2 class="sec-title">Latihan</h2>
+        <p class="mt-3 text-[15px]">{{ lesson.exercise }}</p>
+        <details class="mt-3">
+          <summary class="link cursor-pointer text-sm">Lihat contoh solusi</summary>
           <CodeSamples class="mt-3" title="Solusi" :samples="lesson.solution" />
         </details>
       </section>
       <LessonQuiz :lesson-id="id" :title="lesson.title" :questions="lesson.quiz" />
-      <section class="card"><h2 class="mb-1 font-bold">Summary</h2><p class="text-sm">{{ lesson.summary }}</p></section>
+      <section>
+        <h2 class="sec-title">Ringkasan</h2>
+        <p class="callout mt-3 text-[15px]">{{ lesson.summary }}</p>
+      </section>
     </template>
 
     <div class="flex justify-between gap-3">
       <NuxtLink :to="`/learn/${courseId}`" class="btn">Daftar materi</NuxtLink>
-      <NuxtLink v-if="next" :to="`/learn/${next.id}`" class="btn-primary">Next: {{ next.title }} <UIcon name="i-lucide-arrow-right" class="size-4" /></NuxtLink>
+      <NuxtLink v-if="next" :to="`/learn/${next.id}`" class="btn-primary">Berikutnya: {{ next.title }} <UIcon name="i-lucide-arrow-right" class="size-4" /></NuxtLink>
     </div>
   </article>
 </template>

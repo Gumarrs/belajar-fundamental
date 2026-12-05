@@ -69,9 +69,9 @@ async function submit() {
     <CodeEditor v-model="code" language="sql" height="220px" @run="submit" />
     <div class="flex items-center gap-3">
       <button class="btn-primary" :disabled="running" @click="submit"><UIcon name="i-lucide-play" class="size-4" /> Periksa Query</button>
-      <p v-if="verdict" class="w-fit font-bold" :class="verdict === 'Accepted' ? 'anim-pop text-ok' : 'anim-shake text-red-600'">{{ verdict }}</p>
+      <p v-if="verdict" class="w-fit font-bold" :class="verdict === 'Accepted' ? 'anim-pop text-ok' : 'anim-shake text-danger'">{{ verdict }}</p>
     </div>
-    <p v-if="error" class="rounded-lg border border-red-200 bg-red-50 p-3 font-mono text-sm text-red-700">{{ error }}</p>
+    <p v-if="error" class="note-error">{{ error }}</p>
     <SqlResultTable :results="results" />
   </div>
 </template>
