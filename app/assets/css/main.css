@@ -2,135 +2,184 @@
 @import "@nuxt/ui";
 @config "../../../tailwind.config.ts";
 
+/* ==========================================================================
+   Identitas visual: "buku tulis" di siang hari, "papan tulis" di malam hari.
+   - Siang: kertas bergaris, tinta pulpen biru, stabilo kuning, koreksi merah.
+   - Malam: papan tulis hijau tua, kapur putih, kapur kuning, kapur biru.
+   Tipografi: Bricolage Grotesque (judul), Plus Jakarta Sans (isi),
+   IBM Plex Mono (kode), Caveat (catatan tangan, dipakai hemat).
+   ========================================================================== */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
+  /* Sudut kecil dan konsisten, bukan bulat berlebihan. */
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
 }
 
+/* ---------- Token warna: siang (buku tulis) ---------- */
 :root {
-  --ui-primary: #2563EB;
-  --ui-text-muted: #64748B;
+  --c-canvas: #ECEEE6;      /* meja */
+  --c-surface: #FBFBF8;     /* halaman kertas */
+  --c-ink: #1B2234;         /* tinta biru-hitam */
+  --c-muted: #566074;
+  --c-line: #D3D7CC;        /* garis pensil */
+  --c-brand: #2747B8;       /* pulpen biru */
+  --c-brand-ink: #FFFFFF;   /* warna teks di atas brand */
+  --c-brand-soft: #E2E8F7;
+  --c-mark: #F3DC4F;        /* stabilo */
+  --c-mark-ink: #1B2234;
+  --mark-strength: 85%;
+  --c-red: #BC2E2E;         /* pulpen koreksi */
+  --c-ok: #2B7A4B;
+  --c-rule: #CCD9EA;        /* garis buku tulis */
+  --c-margin: #E7A6A6;      /* garis margin merah muda */
+
+  --ui-primary: var(--c-brand);
+  --ui-text-muted: var(--c-muted);
+
+  /* Palet Tailwind yang dipakai langsung di komponen, diarahkan ke warna kertas dan tinta. */
+  --color-slate-50: #F2F3EC;
+  --color-slate-100: #E8EAE0;
+  --color-slate-200: #DADDD1;
+  --color-slate-600: #4C566A;
+  --color-blue-50: var(--c-brand-soft);
+  --color-blue-200: #BFCAEC;
+}
+
+/* ---------- Token warna: malam (papan tulis) ---------- */
+html.dark {
+  color-scheme: dark;
+  --c-canvas: #0F1714;
+  --c-surface: #17211D;
+  --c-ink: #E8EDE4;         /* kapur putih */
+  --c-muted: #9AA99F;
+  --c-line: #2B3A33;
+  --c-brand: #9CBBFF;       /* kapur biru */
+  --c-brand-ink: #0F1A2E;
+  --c-brand-soft: #22324A;
+  --c-mark: #E8D36B;        /* kapur kuning */
+  --c-mark-ink: #1B2234;
+  --mark-strength: 34%;     /* stabilo tipis agar teks kapur tetap terbaca */
+  --c-red: #F29486;
+  --c-ok: #8FD6A4;
+  --c-rule: #25342E;
+  --c-margin: #5A3F3F;
+
+  --color-slate-50: #1D2824;
+  --color-slate-100: #223029;
+  --color-slate-200: #2B3A33;
+  --color-slate-600: #9AA99F;
+  --color-blue-200: #35506F;
+  --color-red-50: #3A1F1D;
+  --color-red-200: #7A3A34;
+  --color-red-300: #8F4740;
+  --color-red-600: #F29486;
+  --color-red-700: #F6AEA3;
+  --color-green-50: #16301F;
+  --color-green-700: #8FD6A4;
+  --color-amber-50: #33290F;
+  --color-amber-700: #EBCB6B;
+  --color-amber-800: #F0D88C;
 }
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
-  background-image: var(--bg-grad);
-  background-attachment: fixed;
+  font-size: 15px;
+  line-height: 1.65;
 }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; line-height: 1.15; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 650; }
+.font-hand { font-family: var(--font-hand); font-weight: 600; }
+code, kbd, pre { font-family: var(--font-mono); }
+::selection { background: var(--c-mark); color: var(--c-mark-ink); }
+:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; border-radius: 3px; }
+a { text-underline-offset: 3px; }
 
 /* Catatan: Tailwind v4 tidak bisa @apply class buatan sendiri, jadi gaya dasar dibagi lewat selector gabungan. */
 @layer components {
-  .card, .card-link { @apply rounded-2xl border border-line bg-surface p-5; box-shadow: var(--shadow-card); }
-  .card-link { @apply block transition-colors; }
-  .card-link:hover { @apply border-brand; }
+  /* Lembar kertas: datar, garis tipis, sudut hampir siku. */
+  .card, .card-link { @apply border border-line bg-surface p-5; border-radius: 4px; }
+  .card-link { @apply block; transition: border-color .15s ease, background-color .15s ease; }
+  .card-link:hover { border-color: var(--c-ink); }
 
-  .btn, .btn-primary, .btn-danger { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink cursor-pointer; }
-  .btn:hover { @apply bg-slate-50; }
-  .btn-primary { @apply border-brand bg-brand text-white; }
-  .btn-primary:hover { @apply bg-blue-700; }
-  .btn-danger { @apply text-red-600; }
-  .btn-danger:hover { @apply bg-red-50; }
+  /* Tombol: terasa seperti tombol fisik, ada tepi bawah yang menekan saat diklik. */
+  .btn, .btn-primary, .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-ink cursor-pointer;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 var(--c-line);
+    transition: background-color .12s ease, box-shadow .12s ease, transform .12s ease;
+  }
+  .btn:hover:not(:disabled) { background: var(--color-slate-50); }
+  .btn-primary { border-color: var(--c-brand); background: var(--c-brand); color: var(--c-brand-ink); box-shadow: 0 3px 0 color-mix(in srgb, var(--c-brand) 55%, #000); }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--c-brand) 88%, #000); }
+  .btn-danger { color: var(--c-red); }
+  .btn-danger:hover:not(:disabled) { background: var(--color-red-50); }
+  .btn:active:not(:disabled), .btn-primary:active:not(:disabled), .btn-danger:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 transparent; }
   .btn:disabled, .btn-primary:disabled, .btn-danger:disabled { @apply cursor-not-allowed opacity-50; }
 
-  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none; }
-  .input:focus { @apply border-brand; }
-  .badge { @apply inline-flex items-center rounded-md border border-line bg-slate-50 px-2 py-0.5 text-xs font-medium text-muted; }
-  .label { @apply text-xs font-semibold uppercase tracking-wide text-muted; }
-  .code-block { @apply overflow-x-auto rounded-lg border border-line bg-slate-50 p-4 font-mono text-[13px] leading-relaxed whitespace-pre; }
+  .input { @apply w-full border border-line bg-surface px-3 py-2 text-sm outline-none; border-radius: 6px; transition: border-color .15s ease, box-shadow .15s ease; }
+  .input:focus { border-color: var(--c-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-brand) 20%, transparent); }
+
+  /* Tanda kecil berupa teks biasa, bukan pil. */
+  .badge { @apply text-xs font-medium text-muted; }
+  .label { @apply text-xs font-semibold text-muted; }
+  .code-block { @apply overflow-x-auto border border-line p-4 text-[13px] leading-relaxed whitespace-pre; border-radius: 4px; font-family: var(--font-mono); background: var(--color-slate-50); }
   .table { @apply w-full border-collapse text-sm; }
-  .table th { @apply border-b border-line bg-slate-50 px-3 py-2 text-left font-semibold whitespace-nowrap; }
-  .table td { @apply border-b border-line px-3 py-1.5 font-mono text-xs whitespace-nowrap; }
+  .table th { @apply border-b border-line px-3 py-2 text-left font-semibold whitespace-nowrap; background: var(--color-slate-50); }
+  .table td { @apply border-b border-line px-3 py-1.5 text-xs whitespace-nowrap; font-family: var(--font-mono); }
 }
 
-
 /* ==========================================================================
-   Desain dashboard (sidebar gelap melayang, kartu lembut, hero)
+   Komponen khas: halaman buku tulis, stabilo, sticky note, tautan
    ========================================================================== */
 @layer components {
-  .glass { @apply border border-line text-ink; background: var(--glass-bg); backdrop-filter: blur(10px); box-shadow: var(--shadow-card); }
-  .side-panel { background: linear-gradient(180deg, #14275A 0%, #0E1B42 100%); box-shadow: 0 20px 50px -20px rgb(15 30 80 / .7); }
-  .hero { background: var(--hero-bg); box-shadow: var(--shadow-card); min-height: 18rem; }
-  .cta { @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-900; background: #FBBF24; box-shadow: 0 10px 20px -10px rgb(245 158 11 / .8); transition: transform .15s ease, box-shadow .15s ease; }
-  .cta:hover { transform: translateY(-2px); }
-  .cta-sm { @apply px-4 py-2; }
-  .icon-chip { @apply flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand; }
-  .pill { @apply inline-flex items-center rounded-full px-3 py-0.5 text-xs font-semibold; }
-  .pill-on { @apply bg-blue-600 text-white; }
-  .pill-ok { @apply bg-green-50 text-green-700; }
-  .pill-idle { @apply bg-slate-100 text-muted; }
-  .path-step { @apply relative flex h-full flex-col items-center gap-2 rounded-2xl border border-line bg-surface px-3 pb-4 pt-6; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .path-step:hover { transform: translateY(-3px); border-color: var(--c-brand); box-shadow: 0 12px 24px -14px rgb(37 99 235 / .5); }
-  .path-step.is-active { border-color: color-mix(in srgb, var(--c-brand) 45%, transparent); }
-  .step-num { @apply absolute left-1/2 top-0 flex size-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-bold; }
-  .lesson-row { @apply flex items-center gap-4 rounded-2xl border border-line bg-surface p-3; transition: border-color .2s ease, transform .2s ease; }
-  .lesson-row:hover { border-color: var(--c-brand); transform: translateX(3px); }
-  .lesson-thumb { @apply flex size-16 shrink-0 items-center justify-center rounded-xl; background: linear-gradient(135deg, #3B82F6, #1E40AF); }
-  .dark-card { @apply rounded-3xl text-white; background: linear-gradient(145deg, #15307A 0%, #0D1B45 100%); box-shadow: 0 18px 40px -20px rgb(15 30 90 / .8); }
-  .mini-stat { @apply flex flex-col items-center gap-0.5 rounded-2xl bg-white/10 px-2 py-3; }
-  .mini-stat b { @apply text-xl font-extrabold tabular-nums; }
-  .mini-stat span { @apply text-[11px] text-slate-300; }
+  .glass { @apply border border-line text-ink; background: var(--c-surface); border-radius: 6px; }
+
+  /* Halaman bergaris dengan garis margin. Dipakai sekali, di dashboard. */
+  .notebook {
+    position: relative;
+    border: 1px solid var(--c-line);
+    border-radius: 3px 3px 3px 3px;
+    background-color: var(--c-surface);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--c-rule) 31px 32px);
+    background-position: 0 14px;
+  }
+  .notebook::before { content: ''; position: absolute; inset: 0 auto 0 3.25rem; width: 1px; background: var(--c-margin); }
+
+  /* Stabilo: sapuan warna di belakang teks. */
+  .marker { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--c-mark) var(--mark-strength), transparent) 58%); padding: 0 .15em; margin: 0 -.15em; }
+
+  /* Kertas tempel. Satu-satunya elemen yang sedikit miring. */
+  .sticky { background: var(--c-mark); color: var(--c-mark-ink); border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 6px 12px -8px rgb(0 0 0 / .45); }
+  .sticky .btn-ink { display: inline-flex; align-items: center; gap: .375rem; border: 1.5px solid var(--c-mark-ink); border-radius: 6px; padding: .3rem .75rem; font-size: .8125rem; font-weight: 700; color: var(--c-mark-ink); background: transparent; transition: background-color .12s ease; }
+  .sticky .btn-ink:hover { background: rgb(27 34 52 / .1); }
+
+  .link { color: var(--c-brand); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--c-brand) 35%, transparent); }
+  .link:hover { text-decoration-color: var(--c-brand); }
+
+  /* Daftar baris dengan garis pemisah. Struktur, bukan hiasan kartu. */
+  .rows > li + li { border-top: 1px solid var(--c-line); }
+  .row-link { display: flex; align-items: center; gap: 1rem; padding: .75rem .25rem; transition: background-color .12s ease; }
+  .row-link:hover { background: var(--color-slate-50); }
+
+  /* Navigasi samping. */
+  .side { background: var(--c-surface); border-right: 1px solid var(--c-line); }
+  .nav-item { display: flex; align-items: center; gap: .75rem; padding: .45rem .75rem; font-size: .875rem; font-weight: 500; color: var(--c-muted); border-radius: 4px; }
+  .nav-item:hover { color: var(--c-ink); background: var(--color-slate-50); }
+  .nav-item.is-active { color: var(--c-ink); font-weight: 700; }
+  .nav-item.is-active .nav-text { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--c-mark) var(--mark-strength), transparent) 55%); }
+  .side-scroll { scrollbar-width: thin; scrollbar-color: var(--c-line) transparent; }
 }
 .ring-fill { transition: stroke-dashoffset 1s cubic-bezier(.22, 1, .36, 1); }
-.bar { transition: height .8s cubic-bezier(.22, 1, .36, 1); }
-.side-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .2) transparent; }
-.side-panel nav a:hover { transform: none; }
-html.dark .glass kbd, html.dark kbd { background: #1E293B; }
-html.dark .lesson-row:hover, html.dark .path-step:hover { border-color: var(--c-brand); }
-
-/* ==========================================================================
-   Tema (terang / gelap)
-   Warna kustom (bg-surface, text-ink, dst.) membaca variabel di bawah lewat tailwind.config.ts.
-   Mode gelap = class "dark" di <html>, diatur oleh app/composables/useTheme.ts.
-   ========================================================================== */
-:root {
-  --c-canvas: #F8FAFC;
-  --c-surface: #FFFFFF;
-  --c-ink: #0F172A;
-  --c-muted: #64748B;
-  --c-line: #E2E8F0;
-  --c-brand: #2563EB;
-  --c-ok: #16A34A;
-  --bg-grad: radial-gradient(900px 500px at 85% -5%, #D6E6FF 0%, transparent 60%), radial-gradient(700px 500px at 0% 100%, #E3EEFF 0%, transparent 60%), linear-gradient(160deg, #EEF4FF 0%, #F8FAFF 45%, #E8F0FF 100%);
-  --shadow-card: 0 10px 30px -14px rgb(30 64 130 / .22);
-  --glass-bg: rgb(255 255 255 / .72);
-  --hero-bg: linear-gradient(120deg, #E4EEFF 0%, #CFE0FF 55%, #B9D3FF 100%);
-}
-
-html.dark {
-  color-scheme: dark;
-  --c-canvas: #0B1120;
-  --c-surface: #111A2E;
-  --c-ink: #E2E8F0;
-  --c-muted: #94A3B8;
-  --c-line: #243049;
-  --c-brand: #60A5FA;
-  --c-ok: #4ADE80;
-  --bg-grad: radial-gradient(900px 500px at 85% -5%, #12254D 0%, transparent 60%), linear-gradient(160deg, #0B1120 0%, #0D1730 100%);
-  --shadow-card: 0 10px 30px -14px rgb(0 0 0 / .6);
-  --glass-bg: rgb(17 26 46 / .75);
-  --hero-bg: linear-gradient(120deg, #13264F 0%, #17306B 55%, #1C3E8C 100%);
-  --ui-primary: #60A5FA;
-  --ui-text-muted: #94A3B8;
-
-  /* Palet bawaan Tailwind yang dipakai langsung di komponen (badge, error, hover, dll). */
-  --color-slate-50: #172033;
-  --color-slate-100: #1E293B;
-  --color-blue-50: #13264F;
-  --color-red-50: #3A1219;
-  --color-red-200: #7F1D1D;
-  --color-red-300: #991B1B;
-  --color-red-600: #F87171;
-  --color-red-700: #FCA5A5;
-  --color-green-50: #0E2A1B;
-  --color-green-700: #4ADE80;
-  --color-amber-50: #33260A;
-  --color-amber-700: #FBBF24;
-  --color-amber-800: #FCD34D;
-}
-html.dark .text-slate-600 { color: #94A3B8; }
-html.dark .btn-primary { border-color: #2563EB; background-color: #2563EB; color: #fff; }
-html.dark .btn-primary:hover { border-color: #1D4ED8; background-color: #1D4ED8; }
-html.dark .card-link:hover { border-color: var(--c-brand); }
+.bar { transition: height .6s cubic-bezier(.22, 1, .36, 1); }
+html.dark kbd { background: var(--color-slate-100); }
+html.dark .btn-primary { box-shadow: 0 3px 0 color-mix(in srgb, var(--c-brand) 45%, #000); }
 
 /* Visualizer (SVG): teks bawaan mengikuti warna tema, node & garis disesuaikan. */
 svg text:not([fill]) { fill: currentColor; }
@@ -145,64 +194,39 @@ html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
-  transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease, stroke .35s ease !important;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease, fill .3s ease, stroke .3s ease !important;
 }
 
 /* ==========================================================================
-   Animasi & interaksi
+   Gerak: hanya yang menjawab aksi pengguna (benar/salah, membalik kartu,
+   drawer, visualizer). Tidak ada animasi masuk di setiap bagian halaman.
    ========================================================================== */
-@keyframes bbka-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes bbka-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bbka-slide-in { from { transform: translateX(-100%); } to { transform: none; } }
-@keyframes bbka-pop { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
-@keyframes bbka-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
-@keyframes bbka-flame { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(-6deg); } }
-@keyframes bbka-node { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes bbka-pop { 0% { transform: scale(.94); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes bbka-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@keyframes bbka-node { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
 
-.anim-rise { animation: bbka-rise .4s cubic-bezier(.22, 1, .36, 1) both; }
-.anim-fade { animation: bbka-fade .2s ease both; }
-.anim-slide-in { animation: bbka-slide-in .25s cubic-bezier(.22, 1, .36, 1) both; }
-.anim-pop { animation: bbka-pop .4s cubic-bezier(.22, 1, .36, 1) both; }
-.anim-shake { animation: bbka-shake .45s ease both; }
-.anim-flame { animation: bbka-flame 1.8s ease-in-out infinite; }
+.anim-rise, .anim-fade { animation: bbka-fade .18s ease both; }
+.anim-slide-in { animation: bbka-slide-in .22s cubic-bezier(.22, 1, .36, 1) both; }
+.anim-pop { animation: bbka-pop .3s ease both; }
+.anim-shake { animation: bbka-shake .35s ease both; }
 
-/* Setiap halaman masuk dengan fade-up; kartu dan daftar muncul berurutan (stagger). */
-main > * { animation: bbka-rise .4s cubic-bezier(.22, 1, .36, 1) both; }
-main .grid > *, main ol > li { animation: bbka-rise .45s cubic-bezier(.22, 1, .36, 1) both; }
-main .grid > :nth-child(2), main ol > li:nth-child(2) { animation-delay: .05s; }
-main .grid > :nth-child(3), main ol > li:nth-child(3) { animation-delay: .1s; }
-main .grid > :nth-child(4), main ol > li:nth-child(4) { animation-delay: .15s; }
-main .grid > :nth-child(5), main ol > li:nth-child(5) { animation-delay: .2s; }
-main .grid > :nth-child(n + 6), main ol > li:nth-child(n + 6) { animation-delay: .25s; }
+.progress-fill { transition: width .6s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
 
-/* Kartu, tombol, dan navigasi. */
-.card-link { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.card-link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgb(37 99 235 / .5); }
-.btn, .btn-primary, .btn-danger { transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.btn:hover:not(:disabled), .btn-primary:hover:not(:disabled), .btn-danger:hover:not(:disabled) { transform: translateY(-1px); }
-.btn:active:not(:disabled), .btn-primary:active:not(:disabled), .btn-danger:active:not(:disabled) { transform: scale(.96); }
-.input { transition: border-color .15s ease, box-shadow .15s ease; }
-.input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-brand) 22%, transparent); }
-nav[aria-label="Navigasi utama"] a { transition: transform .15s ease, background-color .15s ease, color .15s ease; }
-nav[aria-label="Navigasi utama"] a:hover { transform: translateX(3px); }
-.logo-mark { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
-a:hover > .logo-mark { transform: rotate(-12deg) scale(1.1); }
-.progress-fill { transition: width .8s cubic-bezier(.22, 1, .36, 1), background-color .3s ease; }
-
-/* Tombol ganti tema: ikon berputar dan bertukar. */
-.theme-icon { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
-.theme-icon--off { opacity: 0; transform: rotate(-90deg) scale(.4); }
-.theme-toggle:hover .theme-icon:not(.theme-icon--off) { transform: rotate(15deg) scale(1.1); }
+/* Tombol ganti tema: ikon bertukar. */
+.theme-icon { transition: transform .25s ease, opacity .2s ease; }
+.theme-icon--off { opacity: 0; transform: rotate(-60deg) scale(.5); }
 
 /* Flashcard: membalik 3D. */
 .flip-scene { perspective: 1000px; }
-.flip-card { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+.flip-card { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
 .flip-card.is-flipped { transform: rotateY(180deg); }
 .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
 
-/* Visualizer: node muncul dengan efek pop, perubahan warna dan posisi meluncur halus. */
-svg circle, svg rect[rx="6"] { transform-box: fill-box; transform-origin: center; animation: bbka-node .35s cubic-bezier(.34, 1.56, .64, 1) both; }
+/* Visualizer: node muncul, perubahan warna dan posisi meluncur halus. */
+svg circle, svg rect[rx="6"] { transform-box: fill-box; transform-origin: center; animation: bbka-node .3s ease both; }
 svg circle, svg rect { transition: fill .3s ease, stroke .3s ease, cx .4s ease, cy .4s ease, x .3s ease, y .3s ease, height .3s ease; }
 svg line { transition: x1 .4s ease, y1 .4s ease, x2 .4s ease, y2 .4s ease; }
 

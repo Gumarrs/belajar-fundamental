@@ -14,7 +14,9 @@ export default {
         ink: 'var(--c-ink)',
         muted: 'var(--c-muted)',
         line: 'var(--c-line)',
-        ok: 'var(--c-ok)'
+        ok: 'var(--c-ok)',
+        mark: 'var(--c-mark)',
+        danger: 'var(--c-red)'
       }
     }
   }

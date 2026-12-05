@@ -7,14 +7,14 @@ const days = useLive(async () => new Set((await db.activity.toArray()).map(a => 
 </script>
 
 <template>
-  <header class="sticky top-0 z-30 flex items-center gap-3 px-4 py-4 md:px-6">
-    <button class="glass flex size-11 shrink-0 items-center justify-center rounded-full lg:hidden" aria-label="Buka menu" @click="$emit('menu')">
+  <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-canvas px-4 md:px-8">
+    <button class="btn !px-2.5 lg:hidden" aria-label="Buka menu" @click="$emit('menu')">
       <UIcon name="i-lucide-menu" class="size-5" />
     </button>
     <GlobalSearch />
-    <div class="ml-auto flex items-center gap-2 text-sm">
-      <span class="glass hidden h-11 items-center gap-1.5 rounded-full px-4 font-semibold sm:inline-flex" title="Hari beruntun belajar">
-        <UIcon name="i-lucide-flame" class="anim-flame size-4 text-orange-500" /> {{ streak(days) }} hari
+    <div class="ml-auto flex items-center gap-4 text-sm">
+      <span class="hidden items-center gap-1.5 font-medium sm:inline-flex" title="Hari beruntun belajar">
+        <UIcon name="i-lucide-flame" class="size-4 text-danger" /> {{ streak(days) }} hari beruntun
       </span>
       <ThemeToggle />
     </div>

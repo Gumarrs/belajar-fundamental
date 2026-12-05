@@ -43,25 +43,25 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <template>
   <div class="relative w-full max-w-md">
-    <UIcon name="i-lucide-search" class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+    <UIcon name="i-lucide-search" class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
     <input
       ref="input"
       v-model="query"
       type="search"
-      class="glass h-11 w-full rounded-full pl-11 pr-20 text-sm outline-none placeholder:text-muted focus:ring-2 focus:ring-blue-500/40"
-      placeholder="Cari materi, topik, atau latihan..."
+      class="input h-9 !py-0 pl-10 pr-20"
+      placeholder="Cari materi atau latihan"
       aria-label="Cari"
       @focus="focused = true"
       @blur="onBlur"
       @keydown.enter="results[0] && go(results[0].to)"
       @keydown.esc="input?.blur()"
     >
-    <kbd class="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-muted sm:block">Ctrl + K</kbd>
+    <kbd class="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 border border-line bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-muted sm:block">Ctrl + K</kbd>
 
-    <ul v-if="focused && query.trim()" class="glass absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl p-1.5 shadow-xl">
+    <ul v-if="focused && query.trim()" class="glass absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden p-1 shadow-lg">
       <li v-if="!results.length" class="px-3 py-2 text-sm text-muted">Tidak ada hasil untuk "{{ query }}".</li>
       <li v-for="r in results" :key="r.type + r.to">
-        <button type="button" class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm hover:bg-blue-50" @mousedown.prevent="go(r.to)">
+        <button type="button" class="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-slate-100" @mousedown.prevent="go(r.to)">
           <UIcon :name="r.icon" class="size-4 shrink-0 text-brand" />
           <span class="flex-1 truncate">{{ r.label }}</span>
           <span class="text-xs text-muted">{{ r.type }}</span>

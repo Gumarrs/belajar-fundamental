@@ -71,92 +71,71 @@ const week = computed(() => {
 </script>
 
 <template>
-  <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-    <!-- Kolom utama -->
-    <div class="min-w-0 space-y-5">
-      <!-- Hero -->
-      <section class="hero relative overflow-hidden rounded-3xl p-6 md:p-8">
-        <div class="relative z-10 max-w-md">
-          <span class="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium">
-            {{ greeting }}, {{ settings.name }} <span aria-hidden="true">👋</span>
-          </span>
-          <h1 class="mt-3 text-4xl font-extrabold italic leading-[1.05] tracking-tight text-ink md:text-5xl">
-            Belajar Bareng
-            <span class="block text-brand">Kak Agus</span>
-          </h1>
-          <svg viewBox="0 0 200 8" class="-mt-1 h-2 w-48" aria-hidden="true"><path d="M2 5 C 50 1, 150 1, 198 4" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" /></svg>
-          <p class="mt-4 max-w-sm text-[15px] text-muted">
-            Tingkatkan skill programming kamu secara bertahap dan menyenangkan!
-          </p>
-          <NuxtLink :to="nextLesson ? `/learn/${nextLesson.id}` : '/learn'" class="cta mt-5">
-            {{ started ? 'Lanjut Belajar' : 'Mulai Belajar' }} <UIcon name="i-lucide-arrow-right" class="size-4" />
+  <div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_21rem]">
+    <div class="min-w-0 space-y-10">
+      <!-- Halaman buku tulis: satu-satunya "hero", rata kiri, mengajak lanjut belajar -->
+      <section class="notebook py-8 pl-[4.5rem] pr-6 md:pb-10 md:pr-16">
+        <p class="font-hand text-2xl leading-8 text-muted">{{ greeting }}, {{ settings.name }}.</p>
+        <h1 class="mt-3 max-w-[20ch] text-4xl leading-[1.1] md:text-5xl">
+          <template v-if="started && nextLesson">Lanjut: <span class="marker">{{ nextLesson.title }}</span></template>
+          <template v-else>Mulai dari dasar, pelan-pelan saja.</template>
+        </h1>
+        <p v-if="nextLesson" class="mt-5 max-w-lg leading-8 text-muted line-clamp-2">{{ nextLesson.definition }}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <NuxtLink :to="nextLesson ? `/learn/${nextLesson.id}` : '/learn'" class="btn-primary !px-5 !py-2.5 !text-[15px]">
+            {{ started ? 'Buka materi' : 'Mulai belajar' }}
           </NuxtLink>
-          <p v-if="nextLesson && started" class="mt-3 text-sm text-muted">Berikutnya: <b class="text-ink">{{ nextLesson.title }}</b></p>
-        </div>
-        <div class="pointer-events-none absolute -bottom-2 right-2 hidden h-[110%] w-[48%] md:block">
-          <HeroIllustration />
+          <NuxtLink to="/learn" class="link text-sm">Lihat semua course</NuxtLink>
         </div>
       </section>
 
-      <!-- Jalur pembelajaran -->
-      <section class="card">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="icon-chip"><UIcon name="i-lucide-graduation-cap" class="size-5" /></span>
-            <div>
-              <h2 class="text-lg font-bold">Jalur Pembelajaran</h2>
-              <p class="text-sm text-muted">Ikuti roadmap belajar untuk menjadi developer yang lebih baik.</p>
-            </div>
-          </div>
-          <NuxtLink to="/learn" class="shrink-0 text-sm font-semibold text-brand">Lihat Semua →</NuxtLink>
+      <!-- Jalur belajar: urutan nyata, jadi bernomor -->
+      <section>
+        <div class="flex items-baseline justify-between gap-3 border-b border-ink pb-2" style="border-color: var(--c-ink)">
+          <h2 class="text-xl">Jalur belajar</h2>
+          <NuxtLink to="/learn" class="link text-sm">Semua course</NuxtLink>
         </div>
-        <ol class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="rows">
           <li v-for="s in pathSteps" :key="s.course.id">
-            <NuxtLink :to="`/learn/${s.course.id}`" class="path-step" :class="{ 'is-active': s.status !== 'idle' }">
-              <span class="step-num" :class="s.status === 'idle' ? 'bg-slate-200 text-slate-600' : 'bg-blue-600 text-white'">
-                <UIcon v-if="s.status === 'done'" name="i-lucide-check" class="size-3" />
-                <template v-else>{{ s.n }}</template>
+            <NuxtLink :to="`/learn/${s.course.id}`" class="row-link">
+              <span class="font-display w-6 shrink-0 text-lg font-bold text-muted">{{ s.n }}</span>
+              <UIcon :name="s.course.icon" class="size-5 shrink-0 text-brand" />
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold">{{ s.course.title }}</span>
+                <ProgressBar class="mt-2 max-w-xs" :percent="s.percent" />
               </span>
-              <UIcon :name="s.course.icon" class="size-8 text-brand" />
-              <span class="text-center text-sm font-semibold leading-snug">{{ s.course.title }}</span>
-              <span class="pill" :class="s.status === 'idle' ? 'pill-idle' : s.status === 'done' ? 'pill-ok' : 'pill-on'">{{ s.label }}</span>
+              <span class="shrink-0 text-sm" :class="s.status === 'done' ? 'font-semibold text-ok' : s.status === 'active' ? 'font-semibold text-brand' : 'text-muted'">
+                <UIcon v-if="s.status === 'done'" name="i-lucide-check" class="mr-0.5 inline size-4 align-text-bottom" />{{ s.label }}
+              </span>
             </NuxtLink>
           </li>
         </ol>
       </section>
 
-      <!-- Materi terbaru -->
-      <section class="card">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="icon-chip"><UIcon name="i-lucide-book-open" class="size-5" /></span>
-            <div>
-              <h2 class="text-lg font-bold">Materi Terbaru</h2>
-              <p class="text-sm text-muted">Pembelajaran berikutnya untuk kamu.</p>
-            </div>
-          </div>
-          <NuxtLink to="/learn" class="shrink-0 text-sm font-semibold text-brand">Lihat Semua →</NuxtLink>
+      <!-- Materi berikutnya -->
+      <section>
+        <div class="flex items-baseline justify-between gap-3 border-b pb-2" style="border-color: var(--c-ink)">
+          <h2 class="text-xl">Berikutnya</h2>
         </div>
-        <ul v-if="upcoming.length" class="mt-4 space-y-3">
+        <ul v-if="upcoming.length" class="rows">
           <li v-for="u in upcoming" :key="u.lesson.id">
-            <NuxtLink :to="`/learn/${u.lesson.id}`" class="lesson-row">
-              <span class="lesson-thumb"><UIcon :name="u.course?.icon ?? 'i-lucide-book'" class="size-7 text-white" /></span>
+            <NuxtLink :to="`/learn/${u.lesson.id}`" class="row-link">
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-semibold">{{ u.lesson.title }}</span>
                 <span class="line-clamp-1 text-sm text-muted">{{ u.lesson.definition }}</span>
               </span>
-              <span class="pill pill-ok hidden shrink-0 sm:inline-flex">{{ u.course?.level ?? 'Beginner' }}</span>
+              <span class="hidden shrink-0 text-sm text-muted sm:block">{{ u.course?.title }}</span>
             </NuxtLink>
           </li>
         </ul>
-        <p v-else class="mt-4 text-sm text-ok">Semua materi yang tersedia sudah selesai. Mantap!</p>
+        <p v-else class="pt-3 text-sm text-ok">Semua materi yang tersedia sudah selesai.</p>
       </section>
 
-      <!-- Aktivitas terakhir -->
-      <section class="card">
-        <h2 class="text-lg font-bold">Aktivitas Terakhir</h2>
-        <p v-if="!recent.length" class="mt-2 text-sm text-muted">Belum ada aktivitas. Mulai dari materi pertama atau coba Playground.</p>
-        <ul v-else class="mt-2 divide-y divide-line">
+      <!-- Aktivitas -->
+      <section>
+        <div class="border-b pb-2" style="border-color: var(--c-ink)"><h2 class="text-xl">Aktivitas terakhir</h2></div>
+        <p v-if="!recent.length" class="pt-3 text-sm text-muted">Belum ada aktivitas. Buka materi pertama atau coba Playground.</p>
+        <ul v-else class="rows">
           <li v-for="a in recent" :key="a.id" class="flex justify-between gap-3 py-2 text-sm">
             <span>{{ a.label }}</span>
             <span class="shrink-0 text-xs text-muted">{{ formatDateTime(a.createdAt) }}</span>
@@ -166,77 +145,44 @@ const week = computed(() => {
     </div>
 
     <!-- Kolom samping -->
-    <div class="min-w-0 space-y-5">
-      <!-- Progress -->
-      <section class="dark-card p-5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold">Progress Belajarmu</h2>
-          <NuxtLink to="/progress" class="text-xs font-semibold text-sky-300">Lihat Detail →</NuxtLink>
-        </div>
-        <div class="mt-4 flex items-center gap-5">
-          <ProgressRing :percent="overall.percent" :size="116" :stroke="11" />
-          <div>
-            <p class="text-3xl font-extrabold tabular-nums">{{ overall.done }} <span class="text-slate-400">/ {{ overall.total }}</span></p>
-            <p class="text-sm text-slate-300">Materi Selesai</p>
-          </div>
-        </div>
-        <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
-          <div class="mini-stat"><UIcon name="i-lucide-book-open" class="size-5 text-sky-300" /><b>{{ overall.done }}</b><span>Pelajaran</span></div>
-          <div class="mini-stat"><UIcon name="i-lucide-circle-check" class="size-5 text-emerald-400" /><b>{{ solved.size }}</b><span>Latihan</span></div>
-          <div class="mini-stat"><UIcon name="i-lucide-flame" class="size-5 text-orange-400" /><b>{{ streakDays }}</b><span>Hari Streak</span></div>
-        </div>
+    <aside class="min-w-0 space-y-8">
+      <section class="sticky p-5" aria-label="Tantangan hari ini">
+        <p class="font-hand text-xl leading-none">Tantangan hari ini, {{ today.getDate() }} {{ dailyMonth }}</p>
+        <h2 class="mt-2 text-xl">{{ daily.title }}</h2>
+        <p class="mt-1 line-clamp-3 text-sm opacity-80">{{ daily.description }}</p>
+        <p class="mt-2 text-xs font-semibold">{{ daily.difficulty }}<span v-if="dailyDone"> · sudah selesai hari ini</span></p>
+        <NuxtLink :to="`/practice/challenges/${daily.id}`" class="btn-ink mt-3">{{ dailyDone ? 'Buka lagi' : 'Kerjakan' }}</NuxtLink>
       </section>
 
-      <!-- Daily challenge -->
-      <section class="card">
-        <div class="flex items-center gap-3">
-          <span class="icon-chip !bg-amber-50 !text-amber-500"><UIcon name="i-lucide-trophy" class="size-5" /></span>
-          <div>
-            <h2 class="text-lg font-bold leading-tight">Daily Challenge</h2>
-            <p class="text-sm text-muted">Tantangan coding hari ini!</p>
-          </div>
-        </div>
-        <div class="dark-card mt-4 p-4">
-          <div class="flex items-center gap-3">
-            <div class="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl bg-white text-slate-900">
-              <span class="text-lg font-extrabold leading-none">{{ today.getDate() }}</span>
-            </div>
-            <p class="text-sm text-slate-300">{{ dailyMonth }}</p>
-            <DifficultyBadge :level="daily.difficulty" class="ml-auto !border-white/20 !bg-white/10 !text-white" />
-          </div>
-          <p class="mt-3 font-semibold">{{ daily.title }}</p>
-          <p class="line-clamp-2 text-sm text-slate-300">{{ daily.description }}</p>
-          <p v-if="dailyDone" class="mt-2 text-sm font-semibold text-emerald-400">Selesai hari ini ✓</p>
-          <NuxtLink :to="`/practice/challenges/${daily.id}`" class="cta cta-sm mt-3">
-            {{ dailyDone ? 'Buka Lagi' : 'Mulai Tantangan' }} <UIcon name="i-lucide-arrow-right" class="size-4" />
-          </NuxtLink>
-        </div>
+      <section>
+        <h2 class="border-b pb-2 text-xl" style="border-color: var(--c-ink)">Progress</h2>
+        <p class="font-display mt-4 text-4xl font-bold tabular-nums leading-none">{{ overall.done }}<span class="text-xl font-semibold text-muted"> dari {{ overall.total }} materi</span></p>
+        <ProgressBar class="mt-3" :percent="overall.percent" />
+        <dl class="mt-4 grid grid-cols-2 gap-4 text-sm">
+          <div><dt class="text-muted">Latihan selesai</dt><dd class="font-display text-2xl font-bold tabular-nums">{{ solved.size }}</dd></div>
+          <div><dt class="text-muted">Hari beruntun</dt><dd class="font-display text-2xl font-bold tabular-nums">{{ streakDays }}</dd></div>
+        </dl>
+        <NuxtLink to="/progress" class="link mt-3 inline-block text-sm">Detail progress</NuxtLink>
       </section>
 
-      <!-- Statistik -->
-      <section class="card">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <UIcon name="i-lucide-chart-column" class="size-5 text-brand" />
-            <h2 class="text-lg font-bold">Statistik Belajar</h2>
-          </div>
-          <span class="pill pill-idle">Minggu ini</span>
-        </div>
-        <div class="mt-4 flex h-36 items-end justify-between gap-2" role="img" :aria-label="`${week.total} aktivitas minggu ini`">
-          <div v-for="d in week.days" :key="d.name" class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+      <section>
+        <h2 class="border-b pb-2 text-xl" style="border-color: var(--c-ink)">Minggu ini</h2>
+        <div class="mt-4 flex h-28 items-end justify-between gap-2" role="img" :aria-label="`${week.total} aktivitas minggu ini`">
+          <div v-for="d in week.days" :key="d.name" class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
             <div class="flex w-full flex-1 items-end">
               <div
-                class="bar w-full rounded-lg"
-                :class="d.today ? 'bg-blue-600' : 'bg-blue-200'"
-                :style="{ height: Math.max(12, (d.count / week.max) * 100) + '%' }"
+                class="bar w-full"
+                :class="d.today ? 'bg-brand' : 'bg-slate-200'"
+                style="border-radius: 2px 2px 0 0"
+                :style="{ height: Math.max(8, (d.count / week.max) * 100) + '%' }"
                 :title="`${d.count} aktivitas`"
               />
             </div>
-            <span class="text-xs" :class="d.today ? 'font-bold text-ink' : 'text-muted'">{{ d.name }}</span>
+            <span class="text-xs" :class="d.today ? 'font-bold' : 'text-muted'">{{ d.name }}</span>
           </div>
         </div>
-        <p class="mt-3 text-xs text-muted">{{ week.total }} aktivitas minggu ini</p>
+        <p class="mt-2 text-xs text-muted">{{ week.total }} aktivitas</p>
       </section>
-    </div>
+    </aside>
   </div>
 </template>

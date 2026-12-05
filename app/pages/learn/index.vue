@@ -23,7 +23,7 @@ const groups = computed(() => {
         <li v-for="{ course, n } in group.items" :key="course.id">
           <NuxtLink :to="`/learn/${course.id}`" class="card-link">
             <div class="flex gap-4">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-brand">
+              <span class="grid size-9 shrink-0 place-items-center bg-blue-50 text-brand" style="border-radius: 4px">
                 <UIcon :name="course.icon" class="size-5" />
               </span>
               <div class="min-w-0 flex-1">

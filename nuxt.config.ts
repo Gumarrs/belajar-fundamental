@@ -22,8 +22,10 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700], global: true },
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], global: true }
+      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 500, 600, 700], global: true },
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [600, 700, 800], global: true },
+      { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500], global: true },
+      { name: 'Caveat', provider: 'google', weights: [600, 700], global: true }
     ]
   },
   vite: {

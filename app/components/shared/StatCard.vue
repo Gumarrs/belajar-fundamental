@@ -39,7 +39,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
       <p class="label">{{ label }}</p>
       <UIcon :name="icon" class="size-4 text-muted" />
     </div>
-    <p class="mt-2 text-2xl font-bold tabular-nums">{{ shown }}</p>
+    <p class="font-display mt-2 text-3xl font-bold tabular-nums">{{ shown }}</p>
     <p v-if="hint" class="text-xs text-muted">{{ hint }}</p>
   </div>
 </template>
